@@ -101,6 +101,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     private val _state = MutableStateFlow<AnalysisState>(AnalysisState.Idle); val state: StateFlow<AnalysisState> = _state
     private val _result = MutableStateFlow<FinalResult?>(null); val result: StateFlow<FinalResult?> = _result
     private val _cv = MutableStateFlow<List<CvScore>>(emptyList()); val cv: StateFlow<List<CvScore>> = _cv
+    private var leaves: List<CvScore> = emptyList()          // v4 classes of the photo on screen
     private val _voice = MutableStateFlow<VoiceState>(VoiceState.Idle); val voice: StateFlow<VoiceState> = _voice
     private val _chat = MutableStateFlow<List<ChatTurn>>(emptyList()); val chat: StateFlow<List<ChatTurn>> = _chat
     private val _early = MutableStateFlow<EarlyLook?>(null); val early: StateFlow<EarlyLook?> = _early
@@ -129,22 +130,22 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         // profile pre-fills age band + skin tone (shown on the questions, the user can still change them)
         val prof = c.profiles.profile.value
         _photo.value = b; _quality.value = null; qualityForced = false;   // null: the last photo's verdict must never wave this one through
-        _result.value = null; savedId = null; _cv.value = emptyList(); _chat.value = emptyList(); _early.value = null
+        _result.value = null; savedId = null; _cv.value = emptyList(); leaves = emptyList(); _chat.value = emptyList(); _early.value = null
         _draft.value = Draft(ageBand = prof.ageBand, skinTone = prof.skinTone)
         warmUp()   // v2.1 item 5: load the model while the user reviews the photo and answers (not only on the questions)
         viewModelScope.launch(Dispatchers.Default) {
             val rgb = b.toRgb()
             // skin detector first; the image model runs now (not at analysis time) so its scores are ready for the early look
-            val (q, scores) = checkPhoto(rgb)
-            if (_photo.value === b) { _cv.value = scores; _quality.value = q }   // a newer photo replaced this one meanwhile
+            val (q, out) = checkPhoto(rgb)
+            if (_photo.value === b) { _cv.value = out.scores; leaves = out.leaves; _quality.value = q }   // a newer photo replaced this one meanwhile
         }
     }
 
     /** Quality checks + skin detector + image model. A photo that is clearly not skin is never classified. */
-    private fun checkPhoto(rgb: com.skinnova.app.ml.Rgb): Pair<Quality, List<CvScore>> {
+    private fun checkPhoto(rgb: com.skinnova.app.ml.Rgb): Pair<Quality, com.skinnova.app.ml.CvOut> {
         val q = QualityGate.check(rgb)
         val look = if (c.skinGate.available) runCatching { c.skinGate.look(rgb) }.getOrNull() else null
-        if (look?.verdict == com.skinnova.app.ml.SkinVerdict.NOT_SKIN) return q.copy(issues = listOf(Quality.Issue.NOT_SKIN)) to emptyList()
+        if (look?.verdict == com.skinnova.app.ml.SkinVerdict.NOT_SKIN) return q.copy(issues = listOf(Quality.Issue.NOT_SKIN)) to com.skinnova.app.ml.CvOut(emptyList(), null)
         val cvOut = if (c.cv.available) runCatching { c.cv.classifyWithSkin(rgb) }.getOrNull() else null
         // the detector replaces the colour box (NO_SKIN) and the old head; both stay as the fallback when it cannot run
         val issues = when {
@@ -152,7 +153,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
             look.verdict == com.skinnova.app.ml.SkinVerdict.UNSURE -> q.issues - Quality.Issue.NO_SKIN + Quality.Issue.MAYBE_SKIN
             else -> q.issues - Quality.Issue.NO_SKIN
         }
-        return q.copy(issues = issues) to (cvOut?.scores ?: emptyList())
+        return q.copy(issues = issues) to (cvOut ?: com.skinnova.app.ml.CvOut(emptyList(), null))
     }
 
     fun setPhotoFromUri(uri: Uri) = viewModelScope.launch(Dispatchers.IO) {
@@ -183,11 +184,11 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
             try {
                 _state.value = AnalysisState.CheckingPhoto
                 val rgb = withContext(Dispatchers.Default) { bmp.toRgb() }
-                if (_quality.value == null) { val (q, s) = withContext(Dispatchers.Default) { checkPhoto(rgb) }; _quality.value = q; _cv.value = s }
+                if (_quality.value == null) { val (q, s) = withContext(Dispatchers.Default) { checkPhoto(rgb) }; _quality.value = q; _cv.value = s.scores; leaves = s.leaves }
                 if (_quality.value?.blocked == true) { _state.value = AnalysisState.Failed(app.getString(com.skinnova.app.R.string.qg_notskin)); return@launch }
                 _state.value = AnalysisState.Classifying
                 if (!c.cv.available) { _state.value = AnalysisState.Failed("Image model not found in this build"); return@launch }
-                val cv = _cv.value.ifEmpty { withContext(Dispatchers.Default) { c.cv.classify(rgb) } }
+                val cv = _cv.value.ifEmpty { withContext(Dispatchers.Default) { c.cv.classifyWithSkin(rgb) }.also { leaves = it.leaves }.scores }
                 _cv.value = cv
                 // early look (same deterministic rules the pipeline runs; the LLM can only raise the level)
                 val rules = com.skinnova.app.safety.RedFlagRules.evaluate(answers, cv, c.labels, qualityForced)
@@ -197,7 +198,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
                 val img = if (EngineHolder.SEND_PHOTO_TO_LLM) withContext(Dispatchers.IO) { writeLlmImage(rgb) }.path else null
                 var basic: FinalResult? = null
                 val loadStart = System.currentTimeMillis(); val expectLoad = expectedLoadMs()
-                val res0 = c.pipeline().run(answers, cv, qualityForced, img, c.settings.lang.value) { st ->
+                val res0 = c.pipeline().run(answers, cv, qualityForced, img, c.settings.lang.value, leaves) { st ->
                     when (st) {
                         is AnalysisState.Preliminary -> {   // result first: the screen switches to it now
                             basic = st.result; _result.value = st.result; _pending.value = true; _updatedTop.value = false

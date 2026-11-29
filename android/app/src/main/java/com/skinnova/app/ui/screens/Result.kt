@@ -228,6 +228,7 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
             }
         }
         Spacer(Modifier.height(12.dp))
+        PhotoOnlyCard(r, vm.c.cv.pre)
         // 4 uncertainty
         val lvl = r.output.uncertainty.level
         SnCard(framed = false) {
@@ -314,6 +315,30 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         text = { Text(stringResource(R.string.res_save_body)) },
         confirmButton = { TextButton({ askSave = false; vm.c.settings.setHistory(true); vm.save(); saved = true }) { Text(stringResource(R.string.res_save_ok)) } },
         dismissButton = { TextButton({ askSave = false }) { Text(stringResource(R.string.cancel)) } })
+}
+
+/** v4 selective answer: up to three names, a family, or "not enough to tell". Never one headline diagnosis; the tier is untouched by this card. */
+@Composable
+private fun PhotoOnlyCard(r: FinalResult, pre: com.skinnova.app.ml.CvPreprocess?) {
+    if (r.leaves.isEmpty() || pre?.old == null || r.leaves.any { it.key !in pre.groups }) return
+    val sn = LocalSn.current
+    val a = remember(r.createdAt) { com.skinnova.app.ml.V4View.decide(r.leaves, pre.groups, pre.t_leaf, pre.t_group) }
+    SnCard(framed = false) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(stringResource(R.string.v4_title), style = SnType.title, color = sn.ink)
+            when (a.kind) {
+                com.skinnova.app.ml.V4View.Kind.LEAF -> {
+                    Text(stringResource(R.string.v4_leaf), style = SnType.body, color = sn.mut)
+                    a.keys.mapNotNull { com.skinnova.app.ui.components.leafNameRes(it) }.forEach { Text("• " + stringResource(it), style = SnType.body, color = sn.ink) }
+                }
+                com.skinnova.app.ml.V4View.Kind.GROUP ->
+                    Text(stringResource(R.string.v4_group, stringResource(com.skinnova.app.ui.components.groupNameRes(a.keys.first()) ?: R.string.grp_other)), style = SnType.body, color = sn.ink)
+                com.skinnova.app.ml.V4View.Kind.UNSURE -> Text(stringResource(R.string.v4_unsure), style = SnType.body, color = sn.ink)
+            }
+            Text(stringResource(R.string.v4_limit), style = SnType.micro, color = sn.mut)
+        }
+    }
+    Spacer(Modifier.height(12.dp))
 }
 
 @Composable

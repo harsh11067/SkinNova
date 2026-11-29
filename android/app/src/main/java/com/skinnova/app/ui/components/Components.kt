@@ -308,3 +308,61 @@ fun PixelProgressBar(fraction: Float?, modifier: Modifier = Modifier, segments: 
         }
     }
 }
+
+/** v4 classes and families; null = not a v4 key (never guessed). */
+fun leafNameRes(key: String): Int? = when (key) {
+    "candidiasis" -> R.string.leaf_candidiasis
+    "other_fungal" -> R.string.leaf_other_fungal
+    "tinea" -> R.string.leaf_tinea
+    "folliculitis_boils" -> R.string.leaf_folliculitis_boils
+    "other_bacterial" -> R.string.leaf_other_bacterial
+    "other_viral" -> R.string.leaf_other_viral
+    "warts" -> R.string.leaf_warts
+    "insect_bite" -> R.string.leaf_insect_bite
+    "scabies" -> R.string.leaf_scabies
+    "contact_dermatitis" -> R.string.leaf_contact_dermatitis
+    "eczema_atopic" -> R.string.leaf_eczema_atopic
+    "lichen_simplex_prurigo" -> R.string.leaf_lichen_simplex_prurigo
+    "other_eczema" -> R.string.leaf_other_eczema
+    "photodermatitis" -> R.string.leaf_photodermatitis
+    "lichen_planus" -> R.string.leaf_lichen_planus
+    "other_papulosquamous" -> R.string.leaf_other_papulosquamous
+    "psoriasis" -> R.string.leaf_psoriasis
+    "other_pigmentary" -> R.string.leaf_other_pigmentary
+    "vitiligo" -> R.string.leaf_vitiligo
+    "drug_eruption" -> R.string.leaf_drug_eruption
+    "other_reactive" -> R.string.leaf_other_reactive
+    "urticaria" -> R.string.leaf_urticaria
+    "vasculitis_purpura" -> R.string.leaf_vasculitis_purpura
+    "bullous" -> R.string.leaf_bullous
+    "granulomatous" -> R.string.leaf_granulomatous
+    "other_autoimmune" -> R.string.leaf_other_autoimmune
+    "acne" -> R.string.leaf_acne
+    "other_appendages" -> R.string.leaf_other_appendages
+    "rosacea" -> R.string.leaf_rosacea
+    "keratosis_xerosis" -> R.string.leaf_keratosis_xerosis
+    "benign_lesion" -> R.string.leaf_benign_lesion
+    "other_growths" -> R.string.leaf_other_growths
+    "suspicious_lesion" -> R.string.leaf_suspicious_lesion
+    "normal_skin" -> R.string.leaf_normal_skin
+    "other_skin" -> R.string.leaf_other_skin
+    else -> null
+}
+
+fun groupNameRes(key: String): Int? = when (key) {
+    "fungal" -> R.string.grp_fungal
+    "bacterial" -> R.string.grp_bacterial
+    "viral" -> R.string.grp_viral
+    "parasitic" -> R.string.grp_parasitic
+    "eczema" -> R.string.grp_eczema
+    "papulosquamous" -> R.string.grp_papulosquamous
+    "pigmentary" -> R.string.grp_pigmentary
+    "reactive" -> R.string.grp_reactive
+    "autoimmune" -> R.string.grp_autoimmune
+    "appendages" -> R.string.grp_appendages
+    "keratinisation" -> R.string.grp_keratinisation
+    "growths" -> R.string.grp_growths
+    "normal" -> R.string.grp_normal
+    "other" -> R.string.grp_other
+    else -> null
+}

@@ -94,6 +94,8 @@ data class FinalResult(
     val localized: Localized? = null,
     val answers: QuestionnaireAnswers,
     @SerialName("quality_forced") val qualityForced: Boolean = false,
+    /** v4: the image model's own classes (empty for results made by an older model). Shown on screen only; rules and prompt use cvTop3. */
+    val leaves: List<CvScore> = emptyList(),
     @SerialName("created_at") val createdAt: Long = System.currentTimeMillis(),
 )
 

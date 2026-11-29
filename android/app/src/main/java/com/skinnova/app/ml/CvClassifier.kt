@@ -22,6 +22,10 @@ data class CvPreprocess(
     /** Test-time augmentation views averaged as calibrated probabilities (ml/cv/tta_eval.py, adopted by a pre-registered
      *  val rule 2026-10-08): "id", "h" (mirror), "v" (vertical flip), "r180". The skin gate always uses the "id" view. */
     val tta: List<String> = listOf("id"),
+    /** v4 (ml/cv/export_v4.py): leaf → old key (rules, floor and LLM prompt read the old keys, see V4View), leaf → group, selective thresholds.
+     *  tta_mode "logits" = views are averaged before the softmax, exactly as the model was evaluated. */
+    val old: Map<String, String>? = null, val groups: Map<String, String> = emptyMap(), val tta_mode: String = "probs",
+    val t_leaf: Double? = null, val t_group: Double? = null,
 )
 
 /** ml/cv/skin_gate.py: p(skin photo) = sigmoid(skin_logit); below [threshold] the photo is probably not skin. */
@@ -29,7 +33,7 @@ data class CvPreprocess(
 data class SkinGate(val output: String = "skin_logit", val threshold: Double, val report: String = "")
 
 /** Calibrated scores + p(skin photo) (null with a single-output model). */
-data class CvOut(val scores: List<CvScore>, val pSkin: Double?)
+data class CvOut(val scores: List<CvScore>, val pSkin: Double?, val leaves: List<CvScore> = emptyList())
 
 /**
  * LiteRT .tflite classifier (architecture §2). Preprocessing ≡ ml/cv/dataset.py eval_transform via ImageOps (PIL port).
@@ -107,6 +111,12 @@ class CvClassifier(private val ctx: Context, private val allKeys: List<String>) 
         var skin: Float? = null
         val avg = DoubleArray(allKeys.size)
         val views = p.tta.ifEmpty { listOf("id") }
+        p.old?.let { old ->
+            val lg = DoubleArray(p.classes.size); var sk: Float? = null
+            for (v in views) { val (l, k) = runTensor(view(x, p.size, v)); if (v == "id") sk = k; for (i in lg.indices) lg[i] += l[i].toDouble() / views.size }
+            val leaf = V4View.softmax(lg, p.temperature); val named = p.classes.mapIndexed { i, c -> c to leaf[i] }.toMap()
+            return CvOut(V4View.oldScores(named, old, allKeys).sortedByDescending { it.p }, sk?.let { 1.0 / (1.0 + exp(-it.toDouble())) }, named.map { CvScore(it.key, it.value) }.sortedByDescending { it.p })
+        }
         for (v in views) {
             val (lg, sk) = runTensor(view(x, p.size, v))
             if (v == "id") skin = sk

@@ -179,4 +179,29 @@ class SharedFixtureTest {
             assertTrue(runCatching { com.skinnova.app.ml.V4View.checkMap(old + ch, classes, keys) }.isFailure)
         assertTrue(runCatching { com.skinnova.app.ml.V4View.checkMap(old - "tinea", classes, keys) }.isFailure)
     }
+
+    @Test fun v4SelectiveAnswerMatchesPython() {
+        val f = SnJson.parseToJsonElement(javaClass.classLoader!!.getResource("v4_select_cases.json")!!.readText()).jsonObject
+        val cl = f["classes"]!!.jsonArray.map { it.jsonPrimitive.content }; val g = f["groups"]!!.jsonObject.mapValues { it.value.jsonPrimitive.content }; val t = f["T"]!!.jsonPrimitive.doubleOrNull!!
+        for (c in f["cases"]!!.jsonArray.map { it.jsonObject }) {
+            val p = com.skinnova.app.ml.V4View.softmax(c["logits"]!!.jsonArray.map { it.jsonPrimitive.doubleOrNull!! }.toDoubleArray(), t)
+            c["p"]!!.jsonArray.forEachIndexed { i, w -> assertEquals(w.jsonPrimitive.doubleOrNull!!, p[i], 1e-12) }
+            val o = "override" in c; val tl = (if (o) c else f)["t_leaf"]!!.jsonPrimitive.doubleOrNull; val tg = (if (o) c else f)["t_group"]!!.jsonPrimitive.doubleOrNull
+            val a = com.skinnova.app.ml.V4View.decide(cl.mapIndexed { i, k -> CvScore(k, p[i]) }, g, tl, tg)
+            assertEquals(c["kind"]!!.jsonPrimitive.content, a.kind.name); assertEquals(c["keys"]!!.jsonArray.map { it.jsonPrimitive.content }, a.keys)
+        }
+        assertEquals(com.skinnova.app.ml.V4View.Kind.UNSURE, com.skinnova.app.ml.V4View.decide(emptyList(), g, 0.1, 0.1).kind)
+    }
+
+    /** The shipped asset itself: map complete, every class and family has a name in both languages, thresholds sane, hash = the parity report's. */
+    @Test fun shippedV4AssetIsConsistent() {
+        val pre = SnJson.decodeFromString(com.skinnova.app.ml.CvPreprocess.serializer(), asset("cv/preprocess.json")); val old = pre.old!!
+        com.skinnova.app.ml.V4View.checkMap(old, pre.classes, labels.keys); assertEquals(pre.classes.toSet(), pre.groups.keys); assertEquals("logits", pre.tta_mode)
+        val sha = java.security.MessageDigest.getInstance("SHA-256").digest(File("src/main/assets/cv/skin_cls.tflite").readBytes()).joinToString("") { "%02x".format(it) }
+        assertEquals(pre.model_sha256, sha)
+        for (f in listOf("values", "values-hi")) { val x = File("src/main/res/$f/strings.xml").readText()
+            pre.classes.forEach { assertTrue("$f leaf_$it", "\"leaf_$it\"" in x) }; pre.groups.values.toSet().forEach { assertTrue("$f grp_$it", "\"grp_$it\"" in x) } }
+        pre.classes.forEach { assertTrue(it, com.skinnova.app.ui.components.leafNameRes(it) != null) }; pre.groups.values.forEach { assertTrue(it, com.skinnova.app.ui.components.groupNameRes(it) != null) }
+        listOfNotNull(pre.t_leaf, pre.t_group).forEach { assertTrue(it > 0.5 && it < 1.0) }
+    }
 }
