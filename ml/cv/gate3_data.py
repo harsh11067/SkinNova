@@ -3,7 +3,6 @@ Rows: path, mask ('' or png with the skin mask), kind (pos | neg | parsing), sou
 import hashlib
 import io
 import json
-import tarfile
 
 import numpy as np
 import pandas as pd
@@ -15,7 +14,6 @@ from ml.cv.skin_gate import COCO, DTD, DTD_SKIN_LIKE, IMAGENETTE, coco_no_person
 G = PROCESSED / "gate"
 SKIN_IDS = [11, 12, 13, 14, 15]              # human_parsing_dataset: face, left/right leg, left/right arm
 MINC_DROP = {"skin", "hair", "other"}        # may show a person
-PLACES_N = 6000
 
 
 def sp(name: str) -> str:
@@ -68,10 +66,10 @@ def main():
     for p in sorted(IMAGENETTE.rglob("*.JPEG")):
         rows.append((save(Image.open(p), f"imagenette/{p.stem}.jpg"), "", "neg", "imagenette", sp(p.name)))
     print("coco/dtd/imagenette done", len(rows), flush=True)
-    with tarfile.open(RAW / "gate" / "places_val_256.tar") as t:
-        mem = sorted((m for m in t.getmembers() if m.isfile() and m.name.endswith(".jpg")), key=lambda m: hashlib.sha1(m.name.encode()).hexdigest())[:PLACES_N]
-        for m in mem:
-            rows.append((save(Image.open(io.BytesIO(t.extractfile(m).read())), "places/" + m.name.split("/")[-1]), "", "neg", "places365", "test"))
+    n = 0
+    for b in pq.ParquetFile(RAW / "gate" / "places.parquet").iter_batches(64):      # shard 0 of 5 (7,300 scenes): held out, test only
+        for im_d in b.column("image").to_pylist():
+            rows.append((save(Image.open(io.BytesIO(im_d["bytes"])), f"places/{n:05d}.jpg"), "", "neg", "places365", "test")); n += 1
     df = pd.DataFrame(rows, columns=["path", "mask", "kind", "source", "split"])
     df.to_csv(G / "index.csv", index=False)
     print(df.assign(s=df.source.str.split("_").str[0]).groupby(["s", "split"]).size().unstack(fill_value=0))

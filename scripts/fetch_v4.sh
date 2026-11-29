@@ -5,7 +5,7 @@
 set -uo pipefail
 cd "$(dirname "$0")/.."; set -a; . ./.env; set +a
 RAW=~/skinnova-data/data/raw; K=~/.local/bin/kaggle; PY=.venv/bin/python
-room() { f=$(df -BG --output=avail /mnt/c | tail -1 | tr -dc 0-9); [ "$f" -ge 4 ] || { echo "STOP_LOW_DISK C: ${f}G"; exit 9; }; }
+room() { f=$(df -BG --output=avail /mnt/c | tail -1 | tr -dc 0-9); [ "$f" -ge 3 ] || { echo "STOP_LOW_DISK C: ${f}G"; exit 9; }; }
 kg() { # dataset dir long_side only skip
   [ -f "$RAW/$2/.done" ] && return 0; room; mkdir -p "$RAW/$2"
   for i in 1 2 3 4 5; do $K datasets download "$1" -p "$RAW/$2" -q && break; sleep 15; done
@@ -21,7 +21,7 @@ if [ ! -f "$RAW/dermacon_in/.done" ]; then
 fi
 if [ "${1:-all}" != kg ]; then
 url $HF/mattmdjaga/human_parsing_dataset/resolve/main/data/train-00000-of-00002-f3a663f7140ee7fd.parquet $RAW/gate/parsing0.parquet
-url https://data.csail.mit.edu/places/places365/val_256.tar $RAW/gate/places_val_256.tar
+url $HF/dpdl-benchmark/Places365-Validation/resolve/main/data/val-00000-of-00005.parquet $RAW/gate/places.parquet   # csail.mit.edu: ~20 KB/s
 url $HF/mcimpoi/minc-2500_split_1/resolve/main/data/test-00000-of-00001-9ca799ad09695eff.parquet $RAW/gate/minc_test.parquet
 url $HF/mcimpoi/minc-2500_split_1/resolve/main/data/validation-00000-of-00001-7984726e190ae40b.parquet $RAW/gate/minc_val.parquet
 url $HF/mcimpoi/minc-2500_split_1/resolve/main/data/train-00000-of-00005-dbe3fdb3f07f1fda.parquet $RAW/gate/minc_train0.parquet

@@ -3,6 +3,7 @@
 *.litertlm
 *.tflite
 !android/app/src/main/assets/cv/skin_cls.tflite
+!android/app/src/main/assets/cv/skin_gate.tflite
 !android/app/src/androidTest/assets/**
 .env
 *.jks
@@ -33,3 +34,6 @@ reports/library/
 docs/diy.md
 docs/decisions.md
 d2y.md
+
+# v4 gate fixtures contain DermaCon-IN / COCO photos: rebuilt locally by ml.cv.export_gate, never committed
+android/app/src/androidTest/assets/gate_fixtures/

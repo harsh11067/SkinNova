@@ -28,9 +28,9 @@ OUT = SPLITS / "v4"
 REP = REPORTS / "v4"
 LIC = {"dermacon_in": "CC BY-NC-SA 4.0", "fitzpatrick17k": "CC BY-NC-SA 3.0", "scin": "CC BY 4.0", "pad_ufes20": "CC BY 4.0", "mgmitesh": "CC BY 4.0 (page; mixed)",
        "pacificrm": "DermNet NC", "dermnet": "DermNet NC", "skindisnet": "CC BY-NC 4.0", "skindiseasebd": "CC BY-NC 4.0", "atlas31": "unstated (atlas + ISIC)",
-       "msldv2": "CC BY-NC-SA 4.0 (page)"}
+       "msldv2": "CC BY-NC 4.0"}
 PHONE = {"dermacon_in", "scin", "pad_ufes20", "skindisnet", "skindiseasebd", "passion"}
-MIN_LEAF, MIN_PHONE = 300, 60
+MIN_LEAF, MIN_PHONE = 300, 60      # D-leaf (pre-registered)
 EXT = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
 
 
@@ -175,6 +175,8 @@ def enumerate_():
     V4.mkdir(parents=True, exist_ok=True); REP.mkdir(parents=True, exist_ok=True)
     rows = old_rows(); print("old", len(rows))
     for k, fn in NEW.items():
+        if not (RAW / k / ".done").exists() and k != "scin":       # not downloaded yet: joins training on the next run (eval sets stay frozen)
+            print(k, "NOT AVAILABLE YET"); continue
         x = fn(); print(k, len(x), flush=True); rows += x
         assert x, f"{k}: no images found"
     df = pd.DataFrame(rows)
@@ -187,7 +189,7 @@ def enumerate_():
     print(df.groupby(["leaf", "source"]).size().unstack(fill_value=0).to_string())
 
 
-def normalize(workers: int = 10):
+def normalize(workers: int = 6):
     from ml.data.normalize import process
     df = pd.read_csv(V4 / "labeled.csv", low_memory=False)
     known = {}
@@ -217,7 +219,7 @@ def normalize(workers: int = 10):
 def dedupe():
     import ml.data.embed_dedupe as ed
     ed.PROCESSED, ed.EMB, ed.REPORTS = V4, V4 / "emb_dinov2s.npy", REP     # embedding / ORB / pair caches stay shared (keyed by sha1)
-    ed.embed(); ed.pairs(workers=10)
+    ed.embed(); ed.pairs(workers=6)
 
 
 def split():
