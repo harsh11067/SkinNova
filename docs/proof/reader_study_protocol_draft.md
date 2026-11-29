@@ -45,3 +45,6 @@ Readers consent; readings are coded, not named. Reader performance is never repo
 
 ## Open questions for the partner
 1. Source and consent basis of the cases. 2. Referral definitions at the local PHC/CHC. 3. Languages readers need. 4. Safety margin. 5. Compensation. 6. Who holds the key linking codes to patients (proposed: hospital only, never the engineering team).
+
+## Feasibility finding (2026-11-30, from labels and metadata only; no model output and no photo of india_test was read)
+With action table v1, DermaCon-IN `india_test` has 415 patients: 103 home, 256 routine, 70 soon and **1 urgent** (india_val: 2). Fever, "unwell" and most blister facts are not on the record; about 18 more could become urgent if a clinician knew them. **The urgent under-referral safety endpoint cannot be measured on this dataset.** Options for the co-investigator: (a) add urgent cases from another licensed source with documented fever / blisters; (b) clinician-written vignettes attached to photos, marked as constructed and analysed separately; (c) drop the claim. A study with one urgent case must not report "no under-referral".

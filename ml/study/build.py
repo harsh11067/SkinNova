@@ -16,7 +16,7 @@ from ml.study.actions import FILE, approved, dermacon_facts, load, reference
 HERE = Path(__file__).parent
 
 
-def draw(d: pd.DataFrame, n: int, seed: int, share=(("urgent", .20), ("soon", .25), ("routine", .30), ("home", .25))) -> pd.DataFrame:
+def draw(d: pd.DataFrame, n: int, seed: int, allow_short: bool = False, share=(("urgent", .20), ("soon", .25), ("routine", .30), ("home", .25))) -> pd.DataFrame:
     """One photo per patient; inside each action, labels and tones take turns so that tinea does not fill the set. Never reads a p_ column."""
     a, _ = load(); d = d[[c for c in d if not c.startswith("p_")]].copy(); miss = sorted(set(d.y) - set(a))
     if miss: raise ValueError(f"no action for {miss}")
@@ -32,7 +32,7 @@ def draw(d: pd.DataFrame, n: int, seed: int, share=(("urgent", .20), ("soon", .2
                     if d.case_id[i] not in used:
                         used.add(d.case_id[i]); out.append(i); got += 1; break
                 if got >= want: break
-        if got < want: raise ValueError(f"only {got} of {want} '{k}' patients available")
+        if got < want and not allow_short: raise ValueError(f"only {got} of {want} '{k}' patients available")
     return d.loc[out]
 
 
@@ -42,9 +42,9 @@ def screen(row, classes, group):
     return [{"name": classes[i].replace("_", " "), "group": group[classes[i]], "level": w(p[i])} for i in t]
 
 
-def build(csv, out, n, seed, classes_json, repo):
+def build(csv, out, n, seed, classes_json, repo, allow_short=False):
     from PIL import Image
-    d = pd.read_csv(csv, low_memory=False); c = json.loads(Path(classes_json).read_text()); pick = draw(d, n, seed); out = Path(out); (out / "img").mkdir(parents=True, exist_ok=True); cases, key = [], []
+    d = pd.read_csv(csv, low_memory=False); c = json.loads(Path(classes_json).read_text()); pick = draw(d, n, seed, allow_short); out = Path(out); (out / "img").mkdir(parents=True, exist_ok=True); cases, key = [], []
     for k, i in enumerate(np.random.default_rng(seed + 1).permutation(pick.index)):
         r = d.loc[i]; im = Image.open(r.img if str(r.img).startswith("/") else Path(repo) / r.img).convert("RGB"); im.thumbnail((1000, 1000)); im.save(out / "img" / f"c{k:03d}.jpg", quality=90)
         cases.append({"id": f"c{k:03d}", "body": str(r.get("body_part", "")), "ai": screen(r, c["classes"], c["group"])})
@@ -59,4 +59,5 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("preds"); ap.add_argument("out"); ap.add_argument("--n", type=int, default=20); ap.add_argument("--seed", type=int, default=3407); a = ap.parse_args()
     if "india_val" not in a.preds and not approved(load(FILE)[1]): raise SystemExit("main study: the action table is not approved (approved_by, approved_on, sources_complete). Only the india_val pilot can be built.")
     if "ddi" in a.preds.lower(): raise SystemExit("DDI images may not be shown to readers: the Research Use Agreement forbids distribution without Stanford's written permission")
-    build(a.preds, a.out, a.n, a.seed, SPLITS / "v4" / "classes.json", REPO)
+    c, k = build(a.preds, a.out, a.n, a.seed, SPLITS / "v4" / "classes.json", REPO, allow_short="india_val" in a.preds)      # pilot only (main sets stopped above unless approved)
+    print("actions drawn", pd.Series([x["action"] for x in k]).value_counts().to_dict(), "of", a.n, "asked")

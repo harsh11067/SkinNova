@@ -17,10 +17,18 @@ class ShareTest {
     @Test fun summaryHasTheEssentialsAndNothingPersonal() {
         val t = CaseSummary.text(res()); assertTrue("Advice level: URGENT" in t); assertTrue("R9" in t && "R1" in t); assertTrue("tinea 61%" in t); assertTrue("blisters" in t)
         assertFalse("Ramesh" in t || "98765" in t || "free text" in t); assertTrue(t.all { it.code < 128 }); assertTrue(t.toByteArray().size <= CaseSummary.MAX_BYTES)
-        assertTrue("LEPROSY-SIGN" in CaseSummary.text(res(msgs = listOf("rf_l1"), rules = emptyList())))
+        assertTrue("LEPROSY SIGN" in CaseSummary.text(res(msgs = listOf("rf_l1"), rules = emptyList())))
     }
     @Test fun longestSummaryFitsAndKeepsTheWarnings() {
         val t = CaseSummary.text(res(ans.copy(safety = List(60) { "a_very_long_safety_key_$it" }))); Qr.encode(t); assertTrue("Advice level: URGENT" in t && "R9" in t)
+    }
+    /** A doctor must never see a raw key: every answer option and every rule has words. */
+    @Test fun noCodesWithoutWords() {
+        val cat = File("src/main/java/com/skinnova/app/safety/RedFlagRules.kt").readText(); val ids = Regex("\"(R[0-9]+|T[1-3])\"").findAll(cat).map { it.groupValues[1] }.toSet(); assertTrue(ids.size >= 15)
+        ids.forEach { val t = CaseSummary.text(res(rules = listOf(it), msgs = listOf("x"))); assertTrue(it, "($it)" in t) }
+        val q = File("src/main/java/com/skinnova/app/ui/screens/Questions.kt").readText()
+        val opts = Regex("Opt\\(\"([a-z0-9_]+)\", R\\.string\\.(dur|age)_").findAll(q).map { it.groupValues[1] }.toList(); assertEquals(9, opts.size)
+        opts.forEach { k -> val t = CaseSummary.text(res(ans.copy(duration = k, ageBand = k))); assertFalse("$k is not in words", Regex("(for|age) (lt|gt|gte|[0-9]+ [0-9a-z]+)").containsMatchIn(t)) }
     }
     @Test fun tooLongIsRefusedNotCut() { Qr.encode("x".repeat(Qr.capacity(20))); assertTrue(runCatching { Qr.encode("x".repeat(Qr.capacity(20) + 1)) }.isFailure) }
     @Test fun privateSites() { assertFalse(Privacy.keepPhoto("groin")); assertFalse(Privacy.keepPhoto("chest")); assertTrue(Privacy.keepPhoto("arm")) }
