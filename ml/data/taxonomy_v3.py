@@ -161,6 +161,22 @@ def leaf_of(name: str, default: str | None = None) -> str | None:
     return default
 
 
+# stock-site names ("photo-1561…", "pexels-photo-…", "stock-photo-a-man-with-…", "…-k-view-of-human-with-dermatitis-…") are captions, not diagnoses:
+# the folder label is used. Found by the gate: horses and sunsets in Unknown_Normal had become "photodermatitis" through "photo".
+_STOCK = re.compile(r"photo[-_ ]|stock|pexels|unsplash|shutterstock|premium", re.I)
+JUNK_FOLDERS = {"Unknown_Normal"}
+
+
+def slug_leaf(slug: str, source: str, folder: str) -> str:
+    """Leaf of a PacificRM / mgmitesh image: DermNet-style file name first, then the folder; junk folders are never labelled."""
+    folder = folder.strip()
+    if folder in JUNK_FOLDERS:
+        return EXCLUDE
+    named = not slug[:4].isdigit() and not slug.startswith(("image", "isic", "img")) and not _STOCK.search(slug) and len(re.split(r"[-_ ]", slug)) <= 8
+    leaf = leaf_of(slug) if named else None
+    return leaf if leaf is not None else FOLDERS[source].get(folder, EXCLUDE)
+
+
 def all_leaves() -> list[str]:
     return [l for ls in GROUPS.values() for l in ls]
 

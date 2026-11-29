@@ -32,3 +32,18 @@ def test_no_cancer_name_is_ever_outside_suspicious():
     for n in ["malignant melanoma", "superficial spreading melanoma ssm", "squamous cell carcinoma", "basal cell carcinoma morpheiform", "solid cystic basal cell carcinoma",
               "Cutaneous T Cell Lymphoma", "Kaposi's sarcoma of skin", "Cutaneous metastasis", "Angiosarcoma of skin", "Arsenical keratosis", "Paget disease"]:
         assert leaf_of(n) == "suspicious_lesion", n
+
+
+def test_stock_photo_names_are_not_diagnoses():
+    from ml.data.taxonomy_v3 import EXCLUDE, slug_leaf
+    for s in ("photo-1561780535-118e36e56095", "pexels-photo-2295744", "premium_photo-1666361680422-dde2b34f91cb", "tinea-border-5"):
+        assert slug_leaf(s, "pacificrm", "Unknown_Normal") == EXCLUDE
+    assert slug_leaf("stock-photo-a-case-of-localized-epidermolysis-bullosa-simplex-in-a-young-man-1327228601", "pacificrm", "Bullous") == "bullous"
+    assert slug_leaf("ack-view-of-human-with-dermatitis-problem-of-rash-allergy-rash-and-636128177", "pacificrm", "DrugEruption") == "drug_eruption"
+    assert slug_leaf("photo-3a80154a459320082da96f807fd7a358fb60c81c", "mgmitesh", "Acne") == "acne"
+    # real DermNet-style names still win over the folder
+    assert slug_leaf("tinea-versicolor-92", "pacificrm", "Tinea") == "pityriasis_versicolor"
+    assert slug_leaf("keratoacanthoma-185", "pacificrm", "Benign_tumors") == "suspicious_lesion"
+    assert slug_leaf("lichen-sclerosus-skin-94", "pacificrm", "Lichen") == "other_skin"
+    assert slug_leaf("photosensitivity-12", "pacificrm", "Sun_Sunlight_Damage") == "photodermatitis"
+    assert slug_leaf("rosacea-2-dr.-ben-barankin-4-e1417628132564-400x302", "mgmitesh", "Acne") == "rosacea"

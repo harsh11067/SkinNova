@@ -364,10 +364,8 @@ fitzpatrick17k,urticaria pigmentosa,other_skin,110
 fitzpatrick17k,vitiligo,vitiligo,165
 fitzpatrick17k,xanthomas,HELD_OUT,53
 fitzpatrick17k,xeroderma pigmentosum,HELD_OUT,80
-mgmitesh,Acne,acne,582
-mgmitesh,Acne,benign_lesion,1
+mgmitesh,Acne,acne,585
 mgmitesh,Acne,hidradenitis,31
-mgmitesh,Acne,photodermatitis,2
 mgmitesh,Acne,rosacea,109
 mgmitesh,Acne,vasculitis_purpura,1
 mgmitesh,Actinic Keratosis,suspicious_lesion,3259
@@ -407,18 +405,14 @@ pacificrm,Benign_tumors,keloid,76
 pacificrm,Benign_tumors,keratoderma,7
 pacificrm,Benign_tumors,other_skin,2
 pacificrm,Benign_tumors,suspicious_lesion,133
-pacificrm,Bullous,EXCLUDE,7
-pacificrm,Bullous,bullous,545
-pacificrm,Bullous,impetigo,3
-pacificrm,Bullous,photodermatitis,4
+pacificrm,Bullous,EXCLUDE,5
+pacificrm,Bullous,bullous,553
+pacificrm,Bullous,impetigo,1
 pacificrm,Candidiasis,candidiasis,275
 pacificrm,DrugEruption,EXCLUDE,14
-pacificrm,DrugEruption,drug_eruption,577
-pacificrm,DrugEruption,insect_bite,1
+pacificrm,DrugEruption,drug_eruption,590
 pacificrm,DrugEruption,lichen_planus,1
-pacificrm,DrugEruption,photodermatitis,5
-pacificrm,DrugEruption,suspicious_lesion,2
-pacificrm,DrugEruption,urticaria,6
+pacificrm,DrugEruption,urticaria,1
 pacificrm,DrugEruption,viral_exanthem,1
 pacificrm,Eczema,eczema_atopic,1109
 pacificrm,Infestations_Bites,EXCLUDE,1
@@ -449,8 +443,7 @@ pacificrm,Sun_Sunlight_Damage,photodermatitis,239
 pacificrm,Sun_Sunlight_Damage,vitiligo,1
 pacificrm,Tinea,pityriasis_versicolor,128
 pacificrm,Tinea,tinea,833
-pacificrm,Unknown_Normal,EXCLUDE,1738
-pacificrm,Unknown_Normal,photodermatitis,62
+pacificrm,Unknown_Normal,EXCLUDE,1800
 pacificrm,Vascular_Tumors,benign_lesion,382
 pacificrm,Vascular_Tumors,suspicious_lesion,42
 pacificrm,Vasculitis,erythema_multiforme,142

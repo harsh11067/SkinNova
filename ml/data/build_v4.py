@@ -21,7 +21,7 @@ import pandas as pd
 
 from ml.common.paths import PROCESSED, RAW, REPO, REPORTS, SEED, SPLITS, report_meta
 from ml.data.build_label_map import slug_of
-from ml.data.taxonomy_v3 import (ALWAYS_SHIP, EXCLUDE, FOLDERS, GROUP_OF, GROUPS, HELD, NO_OLD, OLD, all_leaves, leaf_of)
+from ml.data.taxonomy_v3 import (ALWAYS_SHIP, EXCLUDE, FOLDERS, GROUP_OF, GROUPS, HELD, NO_OLD, OLD, all_leaves, leaf_of, slug_leaf)
 
 V4 = PROCESSED / "v4"
 OUT = SPLITS / "v4"
@@ -45,9 +45,7 @@ def old_rows() -> list[dict]:
     for r in m[m.source != "scin"].itertuples():
         if r.source in ("pacificrm", "mgmitesh"):
             slug = slug_of(r.path)
-            leaf = leaf_of(slug) if not slug[:4].isdigit() and not slug.startswith(("image", "isic", "img")) else None
-            if leaf is None:
-                leaf = FOLDERS[r.source].get(r.source_label.strip(), EXCLUDE)
+            leaf = slug_leaf(slug, r.source, r.source_label)
         else:
             src = {"ACK": "actinic keratosis", "BCC": "basal cell carcinoma", "SEK": "seborrheic keratosis", "NEV": "nevus", "MEL": "melanoma",
                    "SCC": "squamous cell carcinoma"}.get(r.source_label, r.source_label.split(" (")[0])

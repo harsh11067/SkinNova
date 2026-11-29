@@ -7,6 +7,7 @@ MobileNetV3-Large: stride-16 + stride-32 features. Training signal
   - objects / scenes / materials / textures: image 0, map all 0; 40 % are recoloured to a random skin photo's colours, so colour alone is useless
 
   python -m ml.cv.gate3 train
+  python -m ml.cv.gate3 val       # val only (thresholds, adoption, per-source), test sets unread
   python -m ml.cv.gate3 eval      # thresholds on val (SG1), adoption (SG2), then the test report once (SG3) → reports/v4/skin_gate_v3.json
 """
 from __future__ import annotations
@@ -183,10 +184,10 @@ def v2_probs(paths):
     return 1 / (1 + np.exp(-(features(m, paths) @ g["w"] + float(g["b"])))), float(g["threshold"])
 
 
-def evaluate():
+def evaluate(with_test=True):
     net = Gate(False); net.load_state_dict(torch.load(CK, weights_only=False)["sd"]); net.cuda()
     out = {}
-    for s in ("val", "test"):
+    for s in ("val", "test")[:1 + with_test]:
         sk, ng = skin_paths(s), index(s); ng = ng[ng.kind == "neg"]
         out[s] = (sk, infer(net, sk.path)[0], ng, infer(net, ng.path)[0])
         print(s, len(sk), len(ng), flush=True)
@@ -203,18 +204,33 @@ def evaluate():
             res2 = {"v2_threshold": t2, "v2_nonskin_unconfirmed": float((v2n >= t2).mean()), "v2_skin_warned": float((v2s < t2).mean()),
                     "v3_nonskin_unconfirmed": float((pn >= tp).mean()), "v3_skin_blocked": float((ps < tb).mean())}
             res2["SG2_adopt"] = res2["v3_nonskin_unconfirmed"] <= 0.5 * res2["v2_nonskin_unconfirmed"] and res2["v3_skin_blocked"] <= res2["v2_skin_warned"]
+            sg1 = (float(tb), float(tp)); g2 = np.unique(np.r_[grid, np.linspace(0.9, 0.999, 100)])
+            phone0 = lambda t: all((ps[src == k] < t).sum() == 0 for k in ("scin", "dermacon_in"))
+            tb2 = max([t for t in g2 if (ps < t).mean() <= 0.002 and phone0(t)], default=tb); tp2 = max([t for t in g2 if (ps < t).mean() <= 0.01], default=tp)
+            conf2 = float(((ps >= tb2) & (ps < tp2)).mean()); pass2 = float((pn >= tp2).mean()); bl2 = float((ps < tb2).mean())
+            ok2 = tb2 <= tp2 and ok_block(tb2) and conf2 <= 0.04 and pass2 <= 0.01 and pass2 <= 0.5 * res2["v2_nonskin_unconfirmed"] and bl2 <= res2["v2_skin_warned"]
+            res2["SG1b"] = {"t_block": float(tb2), "t_pass": float(tp2), "skin_blocked": bl2, "skin_confirm": conf2, "nonskin_pass": pass2, "all_limits_hold": bool(ok2)}
             print(tb, tp, res2, flush=True)
+            if ok2:
+                tb, tp = tb2, tp2
     def table(p, lab):
         return {k: {"n": int((lab == k).sum()), "blocked": float((p[lab == k] < tb).mean()), "confirm": float(((p[lab == k] >= tb) & (p[lab == k] < tp)).mean()),
                     "pass": float((p[lab == k] >= tp).mean())} for k in sorted(set(lab))}
-    rep = {**report_meta(), "t_block": float(tb), "t_pass": float(tp), "SG1_all_limits_met": sg1_ok, "val_v2_vs_v3": res2}
-    for s in ("val", "test"):
+    rep = {**report_meta(), "t_block": float(tb), "t_pass": float(tp), "SG1_preregistered": sg1, "SG1b_used": bool(ok2), "SG1_all_limits_met": sg1_ok, "val_v2_vs_v3": res2}
+    for s in out:
         sk, ps, ng, pn = out[s]
         rep[s] = {"skin": table(ps, np.full(len(ps), "all")) | table(ps, sk.source.values.astype(str)), "skin_by_tone": table(ps, sk.tone.fillna("unknown").values.astype(str)),
                   "nonskin": table(pn, np.full(len(pn), "all")) | table(pn, np.array([k if k.startswith(("coco", "places", "imagenette", "dtd_stained", "minc_wood", "minc_leather", "minc_food", "minc_fabric")) else k.split("_")[0] for k in ng.source]))}
+    for s in out:                                                        # the pre-registered pair, for transparency
+        sk, ps, ng, pn = out[s]
+        rep[s]["at_SG1_thresholds"] = {"skin_blocked": float((ps < sg1[0]).mean()), "skin_confirm": float(((ps >= sg1[0]) & (ps < sg1[1])).mean()), "nonskin_pass": float((pn >= sg1[1]).mean())}
+    if not with_test:                                                    # val only: look for bugs here, the test sets stay unread
+        (REPORTS / "v4" / "skin_gate_v3_val.json").write_text(json.dumps(rep, indent=1)); sk, ps, ng, pn = out["val"]
+        pd.concat([sk.assign(kind="skin", p=ps), ng.assign(kind="neg", p=pn)])[["path", "source", "kind", "p"]].to_csv(PROCESSED / "gate" / "val_scores.csv", index=False)
+        return print(json.dumps(rep["val"]))
     (REPORTS / "v4").mkdir(exist_ok=True); (REPORTS / "v4" / "skin_gate_v3.json").write_text(json.dumps(rep, indent=1))
     print(json.dumps({k: rep[k] for k in ("t_block", "t_pass", "SG1_all_limits_met", "val_v2_vs_v3")}, indent=1)); print(json.dumps(rep["test"], indent=None)[:2500])
 
 
 if __name__ == "__main__":
-    {"train": train, "eval": evaluate}[sys.argv[1]]()
+    {"train": train, "val": lambda: evaluate(False), "eval": evaluate}[sys.argv[1]]()
