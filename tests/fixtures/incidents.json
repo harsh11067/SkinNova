@@ -1,0 +1,1 @@
+{"schema": 1, "note": "Permanent regression set (plan_v5 §5). One entry per confirmed field incident on an URGENT/HIGH case; run by ml/tests/test_incidents.py. No patient data, no photos. Empty until the first field use.", "incidents": []}

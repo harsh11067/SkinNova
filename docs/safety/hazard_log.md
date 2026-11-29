@@ -1,0 +1,31 @@
+# SkinNova hazard log
+
+Status: DRAFT by engineering, 2026-11-30. Not reviewed by a clinician. Reviewed every release (plan_v5 §5); "residual risk" is an engineering opinion until a dermatologist signs.
+Control status: **tested** = an automated test exists and passes; **built** = code exists, not proven on a phone; **missing** = not built.
+
+| ID | Hazard | Cause | Control | Status | Evidence | Residual risk | Owner |
+|---|---|---|---|---|---|---|---|
+| H1 | Missed melanoma / skin cancer | model gives low probability | R4 (p ≥ 0.15 → HIGH), R2 changing lesion, R3 persistent bleeding, class floor | tested (rules) | v2 recall at 0.15 on val 92.4 % (n 1,003, `reports/v4/compare_v2_base.json`): **about 1 in 13 is not flagged by the image alone** | HIGH | model |
+| H2 | Suspicious lesion on Indian skin unmeasured | DermaCon-IN validation split has 0 suspicious lesions | none yet: needs partner-clinic data | missing | `compare_v2_base.json` suspicious_n = 0 | HIGH | data |
+| H3 | Missed severe drug reaction (SJS/TEN, DRESS) | blisters after new medicine not asked | R9 + safety card | tested (rules), wording unsigned | `redflag_v2_cases.json` | MEDIUM | rules |
+| H4 | Missed meningococcal / sepsis rash | non-fading rash + fever | R10 | tested (rules), wording unsigned | same | MEDIUM | rules |
+| H5 | Missed anaphylaxis | hives + swelling / breathing | R11 (breathing trouble alone also fires) | tested (rules), wording unsigned | same | LOW-MEDIUM | rules |
+| H6 | Missed eye shingles / cellulitis / eczema herpeticum / sick infant | | R12–R15 | tested (rules), wording unsigned | same | MEDIUM | rules |
+| H7 | Missed leprosy sign | patch with lost feeling not tested | leprosy check | tested (rules), wording unsigned | `leprosy_cases.json` | MEDIUM | rules |
+| H8 | Skin result for a non-skin photo | no real skin detector | gate v3: block / confirm / pass | tested on PC, not on a phone | test: 0.29 % of 14,951 pass, stained surfaces 3.9 % | LOW | model |
+| H9 | Real skin photo blocked | detector too strict | t_block for ≤ 0.2 % on val; retake path | tested on PC | test: 0.10 % of 6,156; DermaCon-IN and SCIN 0 | LOW | model |
+| H10 | False reassurance from "LOW" | tier LOW read as "safe" | tiers only rise; uncertainty shown; "see a doctor if…" | tested (monotone) / built (UI) | property tests | MEDIUM | product |
+| H11 | Confident wrong answer (look-alikes) | weak ranking on phone photos | selective answers (leaf / group / can't tell) | scorecard tested; not in the app | v2 names the right condition first in 24 % of Indian photos it could name | HIGH | model |
+| H12 | Worse on darker skin | training data mix | tone-weighted sampling, per-tone ladder item | tested (ladder) | v2 india_val top-3: FST III–IV 68.5 %, V–VI 58.0 % | HIGH | model |
+| H13 | Automation bias: user follows a wrong result | trust in the app | never one bold diagnosis; reader study measures harm | built; study missing | none | UNKNOWN | study |
+| H14 | Wrong or misleading translation | machine or unreviewed text | native-speaker review before shipping a language | missing for Kannada, partial for Hindi | none | MEDIUM | languages |
+| H15 | Privacy leak through shared photos or bundles | names, EXIF location | bundle refuses identifying fields and photo metadata; offline flavor has no INTERNET | tested | `test_case_bundle.py`; APK 2026-11-30: 0 INTERNET permissions | LOW | app |
+| H16 | Data used for training without consent | care consent treated as research consent | separate consent + doctor reply required | tested | `usable_for_training` | LOW | data |
+| H17 | A new model silently weakens rules | rules read the old 10 class keys; 35 classes dilute probabilities | map leaves → old keys before the rules; rerun all safety fixtures at adoption | **missing: must be done before any v4 model enters the app** | this log | HIGH if skipped | model + rules |
+| H18 | Wrong training labels teach wrong answers | folder / file-name labels | taxonomy tests, label audit | tested (one bug fixed: stock photos labelled photodermatitis) | `test_taxonomy_v3.py` | MEDIUM | data |
+| H19 | Inflated accuracy claims | leakage, tuning on test, small sets | copy + patient leak checks, rules in git, patient-bootstrap CIs | tested | `docs/rules.md`, `test_scorecard.py` | LOW-MEDIUM | model |
+| H20 | Outdated or tampered model pack | sideloading | manifest hash + ladder proof + rollback | missing | none | MEDIUM | app |
+
+Field incidents: `tests/fixtures/incidents.json` (empty; runner `ml/tests/test_incidents.py`). Every URGENT/HIGH case that SkinNova rated too low is added, root-caused within 7 days, and stays there forever.
+
+Sign-off: dermatologist ______________  date ________  release ________ (none yet)
