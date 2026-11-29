@@ -1,0 +1,207 @@
+{
+ "git_sha": "36a6174",
+ "dataset_rev": "",
+ "model_sha": "",
+ "created_at": "2026-11-29T19:39:45+00:00",
+ "rule": "V5-con",
+ "images": {
+  "train": 3595,
+  "india_val": 763
+ },
+ "counts_train_val": {
+  "abscess": [
+   57,
+   10
+  ],
+  "acuminate": [
+   12,
+   2
+  ],
+  "atrophy": [
+   95,
+   18
+  ],
+  "bulla": [
+   58,
+   14
+  ],
+  "burrow": [
+   33,
+   3
+  ],
+  "comedo": [
+   127,
+   25
+  ],
+  "crust": [
+   132,
+   20
+  ],
+  "cyst": [
+   33,
+   6
+  ],
+  "discoloured_nail": [
+   39,
+   7
+  ],
+  "edema": [
+   36,
+   3
+  ],
+  "erosion": [
+   257,
+   45
+  ],
+  "excoriation": [
+   52,
+   18
+  ],
+  "exophytic_fungating": [
+   8,
+   0
+  ],
+  "exudate": [
+   52,
+   15
+  ],
+  "fissure": [
+   74,
+   12
+  ],
+  "flat_topped": [
+   2,
+   0
+  ],
+  "gray": [
+   1,
+   0
+  ],
+  "hair_patch": [
+   103,
+   13
+  ],
+  "hyperpigmented": [
+   1243,
+   291
+  ],
+  "hypopigmented": [
+   548,
+   141
+  ],
+  "induration": [
+   11,
+   3
+  ],
+  "lichenification": [
+   87,
+   17
+  ],
+  "macule": [
+   160,
+   33
+  ],
+  "nodule": [
+   132,
+   17
+  ],
+  "papule": [
+   745,
+   124
+  ],
+  "patch": [
+   788,
+   194
+  ],
+  "pedunculated": [
+   23,
+   7
+  ],
+  "plaque": [
+   1429,
+   338
+  ],
+  "poikiloderma": [
+   1,
+   0
+  ],
+  "purpura": [
+   9,
+   4
+  ],
+  "pustule": [
+   120,
+   20
+  ],
+  "redness": [
+   1019,
+   240
+  ],
+  "salmon": [
+   4,
+   0
+  ],
+  "scale": [
+   967,
+   193
+  ],
+  "scar": [
+   65,
+   16
+  ],
+  "striae": [
+   14,
+   9
+  ],
+  "telangiectasia": [
+   6,
+   4
+  ],
+  "thick_scale": [
+   80,
+   11
+  ],
+  "ulcer": [
+   14,
+   4
+  ],
+  "vesicle": [
+   142,
+   29
+  ],
+  "warty": [
+   39,
+   3
+  ],
+  "wheal": [
+   26,
+   7
+  ],
+  "xerosis": [
+   56,
+   9
+  ],
+  "yellow": [
+   1,
+   0
+  ]
+ },
+ "eligible": [
+  "comedo",
+  "crust",
+  "erosion",
+  "hyperpigmented",
+  "hypopigmented",
+  "macule",
+  "papule",
+  "patch",
+  "plaque",
+  "pustule",
+  "redness",
+  "scale",
+  "vesicle"
+ ],
+ "no_label_in_dermacon": [
+  "ring/annular"
+ ]
+}

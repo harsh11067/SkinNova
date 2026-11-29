@@ -1,0 +1,126 @@
+{
+ "git_sha": "36a6174",
+ "dataset_rev": "",
+ "model_sha": "",
+ "created_at": "2026-11-29T19:40:49+00:00",
+ "note": "exploratory frozen-feature probe; the shipping gate is on the attached heads",
+ "concepts": {
+  "comedo": {
+   "n_pos": 25,
+   "auroc": 0.9534417344173441,
+   "ci95": [
+    0.9182948306032365,
+    0.9857451376777127
+   ],
+   "meets_V5_con_numbers": true
+  },
+  "crust": {
+   "n_pos": 20,
+   "auroc": 0.8705248990578734,
+   "ci95": [
+    0.7268546067150063,
+    0.959727674850714
+   ],
+   "meets_V5_con_numbers": false
+  },
+  "erosion": {
+   "n_pos": 45,
+   "auroc": 0.8992262457443516,
+   "ci95": [
+    0.8522519426668408,
+    0.9373819480503425
+   ],
+   "meets_V5_con_numbers": true
+  },
+  "hyperpigmented": {
+   "n_pos": 291,
+   "auroc": 0.7940910944143514,
+   "ci95": [
+    0.761343525403435,
+    0.8316246197874149
+   ],
+   "meets_V5_con_numbers": false
+  },
+  "hypopigmented": {
+   "n_pos": 141,
+   "auroc": 0.9031150942965953,
+   "ci95": [
+    0.8600705707998191,
+    0.9402473413272439
+   ],
+   "meets_V5_con_numbers": true
+  },
+  "macule": {
+   "n_pos": 33,
+   "auroc": 0.747156496471565,
+   "ci95": [
+    0.6198453831479998,
+    0.828717414460609
+   ],
+   "meets_V5_con_numbers": false
+  },
+  "papule": {
+   "n_pos": 124,
+   "auroc": 0.8833863395426321,
+   "ci95": [
+    0.8429579604864894,
+    0.9211701307625594
+   ],
+   "meets_V5_con_numbers": true
+  },
+  "patch": {
+   "n_pos": 194,
+   "auroc": 0.8130016487598065,
+   "ci95": [
+    0.7656392094062755,
+    0.8557008600443065
+   ],
+   "meets_V5_con_numbers": true
+  },
+  "plaque": {
+   "n_pos": 338,
+   "auroc": 0.8002227636616777,
+   "ci95": [
+    0.7553598963310528,
+    0.8387366840127072
+   ],
+   "meets_V5_con_numbers": true
+  },
+  "pustule": {
+   "n_pos": 20,
+   "auroc": 0.8144010767160161,
+   "ci95": [
+    0.6734872353499805,
+    0.9197539472550128
+   ],
+   "meets_V5_con_numbers": false
+  },
+  "redness": {
+   "n_pos": 240,
+   "auroc": 0.8183954748247291,
+   "ci95": [
+    0.7836274479349196,
+    0.8571157428122363
+   ],
+   "meets_V5_con_numbers": true
+  },
+  "scale": {
+   "n_pos": 193,
+   "auroc": 0.8432233433324243,
+   "ci95": [
+    0.8045571877169773,
+    0.8801434104536081
+   ],
+   "meets_V5_con_numbers": true
+  },
+  "vesicle": {
+   "n_pos": 29,
+   "auroc": 0.7607347552381847,
+   "ci95": [
+    0.6416259159563332,
+    0.8659001956947162
+   ],
+   "meets_V5_con_numbers": false
+  }
+ }
+}
