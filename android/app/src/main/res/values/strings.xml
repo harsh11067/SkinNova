@@ -592,4 +592,12 @@
     <string name="v4_group">The photo fits one family best: %1$s. The exact type is unclear.</string>
     <string name="v4_unsure">The photo alone is not enough to tell. The answers you gave and the advice level above matter more.</string>
     <string name="v4_limit">Tested mostly on clinics like those in our training photos. Expect more mistakes elsewhere.</string>
+    <string name="qr_title">Show a doctor</string>
+    <string name="qr_body">A QR code with your answers and the advice level. Any phone can read it without internet. It has no photo and no name.</string>
+    <string name="qr_show">Show QR code</string>
+    <string name="qr_hide">Hide QR code</string>
+    <string name="qr_desc">QR code with the text summary below</string>
+    <string name="private_note">Private area: this photo will not be saved in your history. Only the text result is.</string>
+    <string name="setup_rec_lite">Suggested for this phone: continue without the language model. Results, safety checks and history all work; only written explanations and Ask SkinNova need it.</string>
+    <string name="setup_rec_full">This phone has enough memory and space for the full language model.</string>
 </resources>

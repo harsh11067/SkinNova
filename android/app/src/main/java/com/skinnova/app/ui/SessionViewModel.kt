@@ -265,7 +265,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     /** Forget the current photo, answers, result and chat (PIN reset / delete everything). */
     fun clearSession() {
         job?.cancel(); chatJob?.cancel()
-        _photo.value = null; _result.value = null; _cv.value = emptyList(); _chat.value = emptyList(); _draft.value = Draft()
+        _photo.value = null; _result.value = null; _cv.value = emptyList(); leaves = emptyList(); _chat.value = emptyList(); _draft.value = Draft()
         _quality.value = null; _state.value = AnalysisState.Idle; savedId = null; _early.value = null
     }
 
@@ -293,7 +293,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         if (savedId != null) return
         val id = UUID.randomUUID().toString(); savedId = id
         viewModelScope.launch {
-            val ref = c.images.save(bmp)
+            val ref = if (com.skinnova.app.share.Privacy.keepPhoto(res.answers.bodySite)) c.images.save(bmp) else ""      // private sites: text only
             c.db.dao().put(AnalysisEntity(id, res.createdAt, ref, SnJson.encodeToString(FinalResult.serializer(), res),
                 res.output.possibleCategories.first().key, res.finalTier, res.mode.name))
         }

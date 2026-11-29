@@ -115,14 +115,15 @@ class ImageStore(ctx: Context) {
     }
 
     suspend fun load(ref: String): Bitmap? = withContext(Dispatchers.IO) {
-        val f = File(dir, ref); if (!f.exists()) return@withContext null
+        if (ref.isEmpty()) return@withContext null                     // private mode: the result was saved without its photo
+        val f = File(dir, ref); if (!f.isFile) return@withContext null
         val all = f.readBytes()
         val c = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, all, 0, 12)) }
         val raw = c.doFinal(all, 12, all.size - 12)
         BitmapFactory.decodeByteArray(raw, 0, raw.size)
     }
 
-    fun delete(ref: String) { File(dir, ref).delete() }
+    fun delete(ref: String) { if (ref.isNotEmpty()) File(dir, ref).delete() }
     fun deleteAll() { dir.listFiles()?.forEach { it.delete() } }
     fun count() = dir.listFiles()?.size ?: 0
     fun rawFile(ref: String) = File(dir, ref)

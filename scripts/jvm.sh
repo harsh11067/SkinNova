@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# JVM tests + offline APK; old results are removed first so a failed build can never show an earlier run's numbers.
+cd "$(dirname "$0")/../android" || exit 1; rm -rf app/build/test-results app/build/qr
+JAVA_HOME=~/android/jdk ANDROID_HOME=~/android/sdk ./gradlew -q --no-daemon --offline -Dorg.gradle.jvmargs="-Xmx2048m -Dfile.encoding=UTF-8" :app:testOfflineDebugUnitTest "$@" > ../logs/jvm.log 2>&1; rc=$?
+echo "GRADLE_EXIT $rc"; [ $rc = 0 ] || grep -vE '^$|^\s+at ' ../logs/jvm.log | head -14 | cut -c1-260
+python3 - <<'P'
+import glob,xml.etree.ElementTree as ET
+t=f=0
+for p in sorted(glob.glob('app/build/test-results/testOfflineDebugUnitTest/*.xml')):
+    r=ET.parse(p).getroot(); t+=int(r.get('tests')); f+=int(r.get('failures'))+int(r.get('errors'))
+    for c in r.iter('testcase'):
+        for x in c.findall('failure'): print(' FAIL', c.get('name'), (x.get('message') or '')[:300])
+print('JVM tests', t, 'failed', f)
+P
+exit $rc

@@ -7,6 +7,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
@@ -287,6 +288,8 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         // 6c Ask SkinNova: follow-up questions, answered on the phone by Gemma (guarded)
         if (!pending) AskCard(vm, tts, lang)
         Spacer(Modifier.height(12.dp))
+        if (!pending) { DoctorQrCard(r); Spacer(Modifier.height(12.dp)) }
+        if (!com.skinnova.app.share.Privacy.keepPhoto(r.answers.bodySite)) { Text(stringResource(R.string.private_note), style = SnType.caption, color = sn.mut); Spacer(Modifier.height(12.dp)) }
         Disclaimer()
         Spacer(Modifier.height(16.dp))
         if (uncertain) {   // the honest way to a surer answer: a better photo (a 2nd photo of the same spot added < 2 pts top-3 on val)
@@ -315,6 +318,31 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         text = { Text(stringResource(R.string.res_save_body)) },
         confirmButton = { TextButton({ askSave = false; vm.c.settings.setHistory(true); vm.save(); saved = true }) { Text(stringResource(R.string.res_save_ok)) } },
         dismissButton = { TextButton({ askSave = false }) { Text(stringResource(R.string.cancel)) } })
+}
+
+/** A doctor reads the summary from the screen with any phone: no internet, no account, no photo, no name. */
+@Composable
+private fun DoctorQrCard(r: FinalResult) {
+    val sn = LocalSn.current
+    var open by remember(r.createdAt) { mutableStateOf(false) }
+    val text = remember(r) { com.skinnova.app.share.CaseSummary.text(r) }
+    SnCard(framed = false) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.qr_title), style = SnType.title, color = sn.ink)
+            Text(stringResource(R.string.qr_body), style = SnType.caption, color = sn.mut)
+            if (!open) OutlineButton(stringResource(R.string.qr_show), Modifier.fillMaxWidth()) { open = true }
+            else {
+                val m = remember(text) { runCatching { com.skinnova.app.share.Qr.encode(text) }.getOrNull() }
+                val desc = stringResource(R.string.qr_desc)
+                if (m != null) androidx.compose.foundation.Canvas(Modifier.fillMaxWidth().heightIn(max = 360.dp).aspectRatio(1f).background(androidx.compose.ui.graphics.Color.White).semantics { contentDescription = desc }) {
+                    val n = m.size + 8; val c = kotlin.math.floor(size.minDimension / n); val o = (size.minDimension - c * n) / 2 + 4 * c      // 4 quiet modules on every side; whole pixels
+                    for (y in m.indices) for (x in m.indices) if (m[y][x]) drawRect(androidx.compose.ui.graphics.Color.Black, androidx.compose.ui.geometry.Offset(o + x * c, o + y * c), androidx.compose.ui.geometry.Size(c, c))
+                }
+                Text(text, style = SnType.micro, color = sn.mut)
+                OutlineButton(stringResource(R.string.qr_hide), Modifier.fillMaxWidth()) { open = false }
+            }
+        }
+    }
 }
 
 /** v4 selective answer: up to three names, a family, or "not enough to tell". Never one headline diagnosis; the tier is untouched by this card. */

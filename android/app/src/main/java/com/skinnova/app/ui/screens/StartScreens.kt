@@ -221,6 +221,11 @@ fun SetupScreen(c: AppContainer, onDone: () -> Unit) {
         Text(stringResource(R.string.setup_title), style = SnType.headline, color = sn.ink)
         Spacer(Modifier.height(10.dp))
         Text(stringResource(R.string.setup_body, Formatter.formatShortFileSize(ctx, c.models.modelBytes)), style = SnType.bodyL, color = sn.mut)
+        Spacer(Modifier.height(12.dp))
+        // which set-up suits this phone (plan_v4 §B1); Lite is complete: the result never waits for the language model
+        val tierRec = remember { val mi = android.app.ActivityManager.MemoryInfo(); (ctx.getSystemService(android.content.Context.ACTIVITY_SERVICE) as android.app.ActivityManager).getMemoryInfo(mi)
+            com.skinnova.app.setup.ModelTier.recommend(mi.totalMem, c.models.freeBytes(), android.os.Build.VERSION.SDK_INT, standardAvailable = false) }
+        Text(stringResource(if (tierRec == com.skinnova.app.setup.ModelTier.FULL) R.string.setup_rec_full else R.string.setup_rec_lite), style = SnType.body, color = sn.accT)
         Spacer(Modifier.height(18.dp))
         SnCard {
             Column {

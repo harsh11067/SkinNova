@@ -115,6 +115,16 @@ Verified on disk 2026-11-30 00:33; nothing pushed, nothing run on a phone.
 - Written, NOT compiled yet (no Gradle beside training): `V4View.kt` + fixture test, SMS button. Compile, then commit.
 - Facts that changed the plan: DermaCon-IN `Gradability` is constant, certainty is 5 for 96 %, no device field; ICMR STS 2026 call is closed and bars clinical trials.
 
+## v4 B0 adopted and in the app (2026-11-30)
+- CV2 PASS (`reports/v4/compare_v4b0.json`): india_val old-10 top-1 38.6 → 65.8, top-3 66.2 → 87.7; nameable conditions (n 505) top-1 24.0 → 59.6, top-3 52.7 → 82.2; 35-class top-1 52.4,
+  top-3 69.3, group 61.1 (target 85 not met). Full-val named top-1 fell 77.4 → 74.0. india_test NOT run (kept for the v0.4 release candidate).
+- CV5 open-set REJECTED (AUROC 0.66), CV6 zoom crops REJECTED (~0). Selective answers (cross-fitted): leaf 23 % of photos at 85 %, family 10 % at 83 %, "can't tell" 67 %.
+- App: v4 tflite + V4View, selective card, QR summary (bit-identical to python-qrcode, ZXing 42/42), SMS, private mode, set-up recommendation. JVM 51/51, APK 104.6 MB, no INTERNET. Not run on a phone.
+- Automatic error audit: unexplained 38 %, look-alike 25 %, outside the list +14 pts excess, quality +1 pt → next: teachers + unlabelled distillation.
+- Kaggle (private): dataset skinnova-v4-teacher-pack; kernels skinnova-v4-teacher-{dinov2b,monet} running, eva02b prepared (max 2 at once). Outputs: best_t_*.pt, teacher_logits_t_*.npz.
+- DDI: only a citation arrived (Redivis), no images; scorer ready (`ml/eval/ddi.py`, data/raw/ddi). PASSION: waiting for access, local only.
+- Push: `scripts/push_checked.sh` (Harsh's standing OK). JVM: `scripts/jvm.sh`.
+
 ## In progress
 Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). Cleanup 2026-10-07 freed ~3 GB
 (regenerable XNNPack caches of v1, duplicate Kaggle downloads, finished training resume states).
