@@ -25,7 +25,7 @@ def main():
     m, k = load_v4(a.tag); cl = k["classes"]; get = lambda s: pd.read_csv(OUT / f"{s}.csv", low_memory=False); lg = lambda d: logits(m, d, k["size"], mean=k["mean"], std=k["std"], views=V)
     va = get("val"); Lv = lg(va); T = fit_T(Lv, [cl.index(c) for c in va.cls]); d = PROCESSED / "v5" / "preds" / a.tag.strip("_"); d.mkdir(parents=True, exist_ok=True)
     def write(name, df, L):
-        o = pd.DataFrame((L / T).softmax(1).numpy(), columns=[f"p_{c}" for c in cl]).assign(case_id=df.group_id.values, y=df.cls.values, tone=tones(df), certainty=df.certainty.values if "certainty" in df else 5, source=df.source.values, body_part=df.body_part.values, img=df.img.values)
+        o = pd.DataFrame((L / T).softmax(1).numpy(), columns=[f"p_{c}" for c in cl]).assign(case_id=df.group_id.values, y=df.cls.values, tone=tones(df), certainty=df.certainty.values if "certainty" in df else 5, source=df.source.values, body_part=df.body_part.values, img=df.img.values, **{c: df[c].values for c in ("age", "descriptors") if c in df})
         o.to_csv(d / f"{name}.csv", index=False); print(name, len(o))
     if a.test:
         t = get("india_test"); write("india_test", t, lg(t)); return
@@ -33,7 +33,8 @@ def main():
     for n in ("india_val", "fitz_val"):
         t = get(n)
         if n == "india_val":
-            md = pd.read_csv(RAW / "dermacon_in" / "Skin_Metadata.csv"); c = dict(zip(md.Image_name.str.rsplit(".", n=1).str[0], md.Confidence)); t["certainty"] = [c[Path(p).stem] for p in t.path]
+            md = pd.read_csv(RAW / "dermacon_in" / "Skin_Metadata.csv"); md = md.assign(stem=md.Image_name.str.rsplit(".", n=1).str[0]).set_index("stem"); st = [Path(p).stem for p in t.path]
+            t["certainty"], t["age"], t["descriptors"] = md.Confidence[st].values, md.Age[st].values, md.Descriptors[st].values
         write(n, t, lg(t))
 
 

@@ -11,22 +11,17 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from ml.study.actions import FILE, approved, dermacon_facts, load, reference
+
 HERE = Path(__file__).parent
 
 
-def actions():
-    t = json.loads((HERE / "action_table.json").read_text()); a = {}
-    for k in ("urgent", "soon", "home"):
-        for c in t[k]:
-            if c in a: raise ValueError(f"{c} is in two actions")
-            a[c] = k
-    return a, t
-
-
-def draw(d: pd.DataFrame, n: int, seed: int, share=(("urgent", .25), ("soon", .45), ("home", .30))) -> pd.DataFrame:
+def draw(d: pd.DataFrame, n: int, seed: int, share=(("urgent", .20), ("soon", .25), ("routine", .30), ("home", .25))) -> pd.DataFrame:
     """One photo per patient; inside each action, labels and tones take turns so that tinea does not fill the set. Never reads a p_ column."""
-    a, _ = actions(); d = d[[c for c in d if not c.startswith("p_")]].copy(); d["action"] = d.y.map(a)
-    if d.action.isna().any(): raise ValueError(f"no action for {sorted(d.y[d.action.isna()].unique())}")
+    a, _ = load(); d = d[[c for c in d if not c.startswith("p_")]].copy(); miss = sorted(set(d.y) - set(a))
+    if miss: raise ValueError(f"no action for {miss}")
+    col = lambda n: d[n] if n in d else pd.Series("", index=d.index)
+    ref = [reference(y, dermacon_facts(g, b, t), a) for y, g, b, t in zip(d.y, col("age"), col("body_part"), col("descriptors"))]; d["action"] = [r["action"] for r in ref]; d["ref"] = [json.dumps(r) for r in ref]
     d = d.sample(frac=1, random_state=seed); used, out = set(), []
     for k, s in share:
         want = int(round(n * s)); g = d[d.action == k]; q = {c: list(x.index) for c, x in g.groupby(["y", "tone"], sort=True)}; order = list(q); np.random.default_rng(seed).shuffle(order); got = 0
@@ -53,7 +48,7 @@ def build(csv, out, n, seed, classes_json, repo):
     for k, i in enumerate(np.random.default_rng(seed + 1).permutation(pick.index)):
         r = d.loc[i]; im = Image.open(r.img if str(r.img).startswith("/") else Path(repo) / r.img).convert("RGB"); im.thumbnail((1000, 1000)); im.save(out / "img" / f"c{k:03d}.jpg", quality=90)
         cases.append({"id": f"c{k:03d}", "body": str(r.get("body_part", "")), "ai": screen(r, c["classes"], c["group"])})
-        a = pick.action[i]; top = [x["name"].replace(" ", "_") for x in cases[-1]["ai"]]; key.append({"id": f"c{k:03d}", "truth": r.y, "group": c["group"][r.y], "action": a, "tone": r.tone, "ai_top1_right": top[0] == r.y, "ai_top3_right": r.y in top})
+        a = pick.action[i]; top = [x["name"].replace(" ", "_") for x in cases[-1]["ai"]]; key.append({"id": f"c{k:03d}", "truth": r.y, "group": c["group"][r.y], "action": a, "auto_reference": pick.ref[i], "confirmed_action": "", "confirmed_by": "", "tone": r.tone, "ai_top1_right": top[0] == r.y, "ai_top3_right": r.y in top})
     names = [{"key": k, "name": k.replace("_", " ")} for k in c["classes"]]
     (out / "reader.html").write_text((HERE / "reader_template.html").read_text().replace("__CASES__", json.dumps(cases).replace("</", "<\\/")).replace("__NAMES__", json.dumps(names)).replace("__SET__", f"{out.name}-{seed}"))
     pd.DataFrame(key).to_csv(out.parent / f"{out.name}_key.csv", index=False); print(f"{len(cases)} cases → {out/'reader.html'}; key (analyst only) → {out.parent / (out.name + '_key.csv')}"); return cases, key
@@ -62,5 +57,6 @@ def build(csv, out, n, seed, classes_json, repo):
 if __name__ == "__main__":
     from ml.common.paths import PROCESSED, REPO, SPLITS
     ap = argparse.ArgumentParser(); ap.add_argument("preds"); ap.add_argument("out"); ap.add_argument("--n", type=int, default=20); ap.add_argument("--seed", type=int, default=3407); a = ap.parse_args()
-    if "india_test" in a.preds and json.loads((HERE / "action_table.json").read_text())["version"] < 1: raise SystemExit("main study needs a clinician-approved action table (version ≥ 1) and CV9 done; use india_val for the pilot")
+    if "india_val" not in a.preds and not approved(load(FILE)[1]): raise SystemExit("main study: the action table is not approved (approved_by, approved_on, sources_complete). Only the india_val pilot can be built.")
+    if "ddi" in a.preds.lower(): raise SystemExit("DDI images may not be shown to readers: the Research Use Agreement forbids distribution without Stanford's written permission")
     build(a.preds, a.out, a.n, a.seed, SPLITS / "v4" / "classes.json", REPO)

@@ -10,7 +10,14 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-RANK = {"home": 0, "soon": 1, "urgent": 2}
+from ml.study.actions import RANK
+
+
+def confirm(key: pd.DataFrame, pilot: bool) -> pd.DataFrame:
+    """Main study: every case needs the co-investigator's confirmed action. The pilot may use the automatic draft, and says so."""
+    c = key.confirmed_action.fillna("").astype(str) if "confirmed_action" in key else pd.Series("", index=key.index); by = key.confirmed_by.fillna("").astype(str) if "confirmed_by" in key else pd.Series("", index=key.index)
+    if not pilot and (not c.isin(list(RANK)).all() or (by == "").any()): raise ValueError("main study: confirmed_action and confirmed_by are missing for some cases")
+    return key.assign(action=c.where(c.isin(list(RANK)), key.action))
 
 
 def table(key: pd.DataFrame, files: list[dict]) -> pd.DataFrame:
@@ -70,4 +77,4 @@ def power():
 if __name__ == "__main__":
     if sys.argv[1] == "power": power()
     else:
-        k, d, o = sys.argv[2:5]; r = analyse(table(pd.read_csv(k), [json.loads(p.read_text()) for p in sorted(Path(d).glob("*.json"))])); Path(o).write_text(json.dumps(r, indent=1)); print(json.dumps(r["all"], indent=1))
+        k, d, o = sys.argv[2:5]; r = analyse(table(confirm(pd.read_csv(k), "--pilot" in sys.argv), [json.loads(p.read_text()) for p in sorted(Path(d).glob("*.json"))])); Path(o).write_text(json.dumps(r, indent=1)); print(json.dumps(r["all"], indent=1))

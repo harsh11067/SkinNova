@@ -1,4 +1,18 @@
-{"status": "ENGINEERING DRAFT, not approved by a clinician (rule ND-e3). A faculty co-investigator must approve or change it before any reading.", "version": 0,
- "urgent": ["drug_eruption", "bullous", "vasculitis_purpura"],
- "soon": ["suspicious_lesion", "scabies", "psoriasis", "lichen_planus", "vitiligo", "granulomatous", "other_autoimmune", "other_bacterial", "folliculitis_boils", "candidiasis", "photodermatitis", "other_pigmentary", "other_papulosquamous", "other_reactive", "other_growths", "tinea", "other_fungal", "other_viral", "other_appendages", "lichen_simplex_prurigo", "urticaria", "other_eczema", "other_skin"],
- "home": ["acne", "eczema_atopic", "contact_dermatitis", "insect_bite", "keratosis_xerosis", "rosacea", "warts", "benign_lesion", "normal_skin"]}
+{"status": "ENGINEERING DRAFT v1, not approved (rule ND-e3). The faculty co-investigator approves the table AND confirms the reference action for every study case.",
+ "version": 1, "approved_by": null, "approved_on": null,
+ "levels": {"urgent": "today", "soon": "within days, at most 2 weeks", "routine": "non-urgent appointment", "home": "self-care first; see a doctor if not better in 2 weeks or if a return sign appears"},
+ "base": {
+  "soon": ["suspicious_lesion","drug_eruption","bullous","vasculitis_purpura","other_bacterial","folliculitis_boils","other_viral","scabies","granulomatous","photodermatitis"],
+  "routine": ["psoriasis","lichen_planus","vitiligo","other_autoimmune","other_pigmentary","other_papulosquamous","lichen_simplex_prurigo","other_growths","other_appendages","rosacea","tinea","other_fungal","candidiasis","other_eczema","other_reactive","urticaria","other_skin"],
+  "home": ["acne","eczema_atopic","contact_dermatitis","insect_bite","keratosis_xerosis","warts","benign_lesion","normal_skin"]},
+ "modifiers_raise_only": [
+  {"id": "M1", "if": "blisters or mucosal sores with drug_eruption/bullous", "to": "urgent"},
+  {"id": "M2", "if": "fever or unwell with vasculitis_purpura/other_bacterial/folliculitis_boils", "to": "urgent"},
+  {"id": "M3", "if": "vesicles on forehead/eyelid/nose tip (other_viral)", "to": "urgent"},
+  {"id": "M4", "if": "age < 3 months with fever", "to": "urgent"},
+  {"id": "M5", "if": "age < 12 with an infection group", "to": "at least soon"},
+  {"id": "M6", "if": "face/eyelid swelling (contact_dermatitis) or infant/infected/widespread eczema", "to": "at least soon"},
+  {"id": "M7", "if": "new or changing lesion (benign_lesion)", "to": "at least soon"},
+  {"id": "M8", "if": "any R1–R15 red flag present in the case", "to": "that rule's level"}],
+ "open_questions_for_approver": ["fungal group: routine or home?", "urticaria without swelling: home or routine?", "vasculitis_purpura without fever: soon or urgent?"],
+ "sources": "one citation per entry (NHS/NICE, AAD, DermNet)", "sources_complete": false}

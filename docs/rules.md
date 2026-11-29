@@ -82,3 +82,13 @@ Source: docs/plan_v5.md. Where the plan's wording could not be computed on the d
 | ND-e4 | Treating-doctor labels: training only, never eval, weight 0.5 of a dermatologist label; the photo of a prescription is never stored, only the diagnosis text the user confirms. |
 | ND-h17 | The emergency rules, class floor and LLM prompt keep reading the OLD keys: v4 leaf probabilities are summed into them (one model, two views). A v4 model enters the app only if every safety fixture passes unchanged, the mapping is exact on fixtures Python ≡ Kotlin, and CV2 (b) holds. |
 | V5-tone fix | `ladder()` compared tone bins that do not exist in our CSVs (`fitz_3`); item 3 could only return "not measured". india_val predictions now carry FST III / IV / V–VI from the metadata. Fixed before any ladder run. |
+
+---
+
+# DDI, PASSION, action table (2026-11-30, before any DDI or PASSION image was available and before the CV2 comparison; the training log's per-epoch validation numbers had been seen)
+
+| ID | Rule |
+|---|---|
+| ND-ddi | DDI: evaluation only, one run per release candidate, local copy. Endpoint: share of biopsy-malignant images with p(suspicious_lesion) ≥ 0.15 (rule R4's cut, not re-tuned), overall and by tone I-II / III-IV / V-VI, with intervals; flagged benign and AUROC alongside. Not used for training, thresholds, selection, or the reader study (Research Use Agreement: no distribution, no derivative works, no use in diagnosis or care). It is a lesion set from one US centre: it does not measure rashes. |
+| ND-passion | PASSION (if access is granted): local only, trained on the RTX 3050, never uploaded, including to private Kaggle (licence: no reposting on any other hosting platform). Split by patient 70/15/15 (seed 3407) before any use; `passion_test` once per candidate; models trained with it are marked. Both licences are silent on model training: the publication and release of weights trained on PASSION is Harsh's decision after reading the licence, and is not assumed. Because PASSION is added after the v4 teachers were planned, a Kaggle-trained teacher never sees it. |
+| ND-act | `ml/study/action_table.json` v1 (Harsh, 2026-11-30) replaces v0: four levels, raise-only modifiers. Not approved: the main study cannot be built until approved_by, approved_on and sources_complete are set, and every case has a confirmed action with a name. A modifier whose facts are not on the record is "unknown", never "absent". Pilot shares: urgent 20 %, soon 25 %, routine 30 %, home 25 %. |
