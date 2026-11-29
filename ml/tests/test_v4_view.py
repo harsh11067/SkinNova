@@ -3,13 +3,13 @@ import json
 import numpy as np
 import pytest
 
-from ml.common.paths import SPLITS
+from ml.common.paths import REPORTS
 from ml.common.schema import TIER_RANK
 from ml.common.v4_view import check_map, old_scores
 from ml.eval.redflags import class_floor, evaluate
 from ml.tests.test_safety import KEYS, LABELS
 
-F = SPLITS / "v4" / "classes.json"
+F = REPORTS / "v4" / "classes_v4b0.json"
 C = json.loads(F.read_text()) if F.exists() else None
 need = pytest.mark.skipif(C is None, reason="split not built")
 

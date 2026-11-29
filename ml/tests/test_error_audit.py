@@ -5,7 +5,7 @@ import pandas as pd
 import pytest
 from PIL import Image
 
-from ml.common.paths import REPO, SPLITS
+from ml.common.paths import REPO, REPORTS
 from ml.eval import error_audit as ea
 from ml.eval.error_audit import LOOKALIKE, audit, bad_quality, cause
 
@@ -26,7 +26,7 @@ def test_lookalike_list_is_the_committed_one():
 
 
 def test_every_lookalike_class_exists():
-    f = SPLITS / "v4" / "classes.json"
+    f = REPORTS / "v4" / "classes_v4b0.json"
     if not f.exists(): pytest.skip("split not built")
     cl = set(json.loads(f.read_text())["classes"]); assert all(p <= cl for p in LOOKALIKE), [p - cl for p in LOOKALIKE if not p <= cl]
 

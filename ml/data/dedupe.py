@@ -63,7 +63,22 @@ class UF:
         return np.array([self.find(i) for i in range(len(self.p))])
 
 
-def near_pairs(h: np.ndarray, t: int, chunk: int = 256):
+def near_pairs(h: np.ndarray, t: int, chunk: int = 2048):
+    """All pairs i < j with Hamming distance ≤ t. GPU path: bits as ±1, dot = 64 − 2·distance (exact: small integers in float32); same pairs, same order as the CPU path."""
+    try:
+        import torch
+        gpu = torch.cuda.is_available() and len(h) > 4096
+    except ImportError:
+        gpu = False
+    if not gpu:
+        yield from near_pairs_cpu(h, t); return
+    B = torch.from_numpy(np.unpackbits(h.astype("<u8").view(np.uint8).reshape(len(h), 8), axis=1).astype(np.float32) * 2 - 1).cuda()
+    for s in range(0, len(h), chunk):
+        ii, jj = torch.nonzero(B[s:s + chunk] @ B.T >= 64 - 2 * t - 0.5, as_tuple=True); ii = ii + s; m = jj > ii
+        yield from zip(ii[m].cpu().tolist(), jj[m].cpu().tolist())
+
+
+def near_pairs_cpu(h: np.ndarray, t: int, chunk: int = 256):
     n = len(h)
     for s in range(0, n, chunk):
         blk = h[s:s + chunk]

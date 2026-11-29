@@ -103,3 +103,6 @@ Source: docs/plan_v5.md. Where the plan's wording could not be computed on the d
 | V5-ladder-map | A wider model is compared with the champion on the champion's 35 classes: its probabilities are summed by `to_champion`. The ladder's items are computed there; the wider model's own-class numbers are reported beside it. |
 | V5-isic | ISIC clinical: MILK10k + Buenos Aires only (the MSKCC subset has 376 dark-skin photos, all benign). Split 15/15 % by patient or lesion. DDI stays external: it is never used to choose data, thresholds or models; each adopted candidate is scored on it once. |
 | V5-lesion | After the v4 ladder items, a candidate trained on the enlarged data must also not lower AUROC (malignant vs benign growth) on isic_val and on val by tone group where n ≥ 50 per class. |
+
+**V5-train (2026-11-30, before training `_v5b0`):** EfficientNet-B0@384 on the 50,524-image, 48-class set; 14 epochs; CutMix/MixUp on 60 % of batches; stochastic depth 0.2; last-epoch EMA, no epoch picked on val. Reason: in `_v4b0`
+india_val top-3 peaked at epoch 4 and fell while the loss kept falling. Judged by the ladder (V5-L, V5-ladder-map) and V5-lesion. fitz_test is pinned to its original 1,143 images (the rebuild had let 3 in).

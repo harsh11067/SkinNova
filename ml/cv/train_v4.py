@@ -104,7 +104,7 @@ def main():
     a.add_argument("--bs", type=int, default=32); a.add_argument("--lr", type=float, default=4e-4); a.add_argument("--wd", type=float, default=2e-2)
     a.add_argument("--layer-decay", type=float, default=1.0); a.add_argument("--drop", type=float, default=0.3); a.add_argument("--workers", type=int, default=4)
     a.add_argument("--per-epoch", type=int, default=0); a.add_argument("--kd", default=""); a.add_argument("--alpha", type=float, default=0.7); a.add_argument("--tag", required=True)
-    a.add_argument("--seed", type=int, default=3407); a.add_argument("--limit", type=int, default=0); a.add_argument("--ckpt-blocks", action="store_true"); a.add_argument("--resume", action="store_true"); a = a.parse_args()
+    a.add_argument("--seed", type=int, default=3407); a.add_argument("--mix", type=float, default=0.0); a.add_argument("--drop-path", type=float, default=0.0); a.add_argument("--limit", type=int, default=0); a.add_argument("--ckpt-blocks", action="store_true"); a.add_argument("--resume", action="store_true"); a = a.parse_args()
     torch.manual_seed(a.seed); np.random.seed(a.seed); torch.backends.cudnn.benchmark = True
     c, classes, groups, G = spec(); G = G.cuda()
     tr = pd.read_csv(OUT / "train.csv", low_memory=False); iv = pd.read_csv(OUT / "india_val.csv", low_memory=False); va = pd.read_csv(OUT / "val.csv", low_memory=False)
@@ -118,7 +118,7 @@ def main():
         from ml.cv.monet_timm import build
         model = build(len(classes), a.size, a.drop).cuda(); mean, std = (0.48145466, 0.4578275, 0.40821073), (0.26862954, 0.26130258, 0.27577711)
     else:
-        model = timm.create_model(a.arch, pretrained=True, num_classes=len(classes), drop_rate=a.drop, **({"img_size": a.size} if "vit" in a.arch or "eva" in a.arch else {})).cuda()
+        model = timm.create_model(a.arch, pretrained=True, num_classes=len(classes), drop_rate=a.drop, **({"drop_path_rate": a.drop_path} if a.drop_path else {}), **({"img_size": a.size} if "vit" in a.arch or "eva" in a.arch else {})).cuda()
         cfg = timm.data.resolve_data_config({}, model=model); mean, std = cfg["mean"], cfg["std"]
     if a.ckpt_blocks: model.set_grad_checkpointing(True)
     ds = DS(tr, classes, tf_train(a.size, mean, std), kd)
@@ -147,6 +147,14 @@ def main():
                 g["lr"] = b * f
             x, y, tl = x.cuda(non_blocking=True), y.cuda(non_blocking=True), tl.cuda(non_blocking=True)
             y = 0.95 * y + 0.05 / y.shape[1]
+            if a.mix > 0 and kd is None and np.random.rand() < a.mix:            # CutMix / MixUp, half each: the target is mixed by the true area / weight
+                pm = torch.randperm(len(x), device=x.device)
+                if np.random.rand() < 0.5:
+                    lam = float(np.random.beta(1.0, 1.0)); H, W = x.shape[-2:]; rh, rw = int(H * (1 - lam) ** .5), int(W * (1 - lam) ** .5); cy, cx = np.random.randint(H), np.random.randint(W)
+                    y0, y1, x0, x1 = max(cy - rh // 2, 0), min(cy + rh // 2, H), max(cx - rw // 2, 0), min(cx + rw // 2, W); x[:, :, y0:y1, x0:x1] = x[pm][:, :, y0:y1, x0:x1]; lam = 1 - (y1 - y0) * (x1 - x0) / (H * W)
+                else:
+                    lam = float(np.random.beta(0.2, 0.2)); x = lam * x + (1 - lam) * x[pm]
+                y = lam * y + (1 - lam) * y[pm]
             with torch.autocast("cuda", dtype=torch.float16):
                 o = model(x)
             o = o.float(); lp = o.log_softmax(1)

@@ -1,5 +1,37 @@
 source,source_label,leaf,n
-dermacon_in,Acanthosis nigricans,other_skin,7
+atlas31,Actinic Keratosis,suspicious_lesion,26
+atlas31,Actinic keratosis,suspicious_lesion,104
+atlas31,Basal Cell Carcinoma,suspicious_lesion,418
+atlas31,Darier_s Disease,keratosis_xerosis,96
+atlas31,Dermatofibroma,benign_lesion,111
+atlas31,Epidermolysis Bullosa Pruriginosa,bullous,96
+atlas31,Hailey-Hailey Disease,bullous,145
+atlas31,Herpes Simplex,herpes_simplex,88
+atlas31,Impetigo,impetigo,109
+atlas31,Larva Migrans,larva_migrans,140
+atlas31,Leprosy Borderline,leprosy,145
+atlas31,Leprosy Lepromatous,leprosy,293
+atlas31,Leprosy Tuberculoid,leprosy,234
+atlas31,Lichen Planus,lichen_planus,132
+atlas31,Lupus Erythematosus Chronicus Discoides,lupus,115
+atlas31,Melanoma,suspicious_lesion,126
+atlas31,Molluscum Contagiosum,molluscum,134
+atlas31,Mycosis Fungoides,suspicious_lesion,116
+atlas31,Neurofibromatosis,benign_lesion,86
+atlas31,Nevus,benign_lesion,373
+atlas31,Papilomatosis Confluentes And Reticulate,other_skin,90
+atlas31,Pediculosis Capitis,pediculosis,82
+atlas31,Pigmented Benign Keratosis,benign_lesion,478
+atlas31,Pityriasis Rosea,pityriasis_rosea,129
+atlas31,Porokeratosis Actinic,benign_lesion,127
+atlas31,Psoriasis,psoriasis,132
+atlas31,Seborrheic keratosis,benign_lesion,80
+atlas31,Squamous cell carcinoma,suspicious_lesion,197
+atlas31,Tinea Corporis,tinea,114
+atlas31,Tinea Nigra,tinea,118
+atlas31,Tungiasis,HELD_OUT,133
+atlas31,Vascular lesion,benign_lesion,142
+dermacon_in,Acanthosis nigricans,acanthosis_nigricans,7
 dermacon_in,Acne,acne,180
 dermacon_in,Acne,normal_skin,1
 dermacon_in,Acne Conglobata,acne,76
@@ -40,7 +72,7 @@ dermacon_in,Corn,benign_lesion,2
 dermacon_in,Crusted eczematous dermatitis,eczema_atopic,2
 dermacon_in,Cutaneous Anthrax,other_skin,1
 dermacon_in,Cutaneous amyloidosis,other_skin,6
-dermacon_in,Cutaneous larva migrans,other_skin,1
+dermacon_in,Cutaneous larva migrans,larva_migrans,1
 dermacon_in,Cutaneous sarcoidosis,granulomatous,3
 dermacon_in,Cyst,benign_lesion,1
 dermacon_in,Darier's disease,keratosis_xerosis,5
@@ -80,7 +112,7 @@ dermacon_in,Granuloma pyogenic,benign_lesion,4
 dermacon_in,Guttate Psoriasis,psoriasis,22
 dermacon_in,Gutted Lichen Planus,lichen_planus,1
 dermacon_in,Haemorrhoids,EXCLUDE,1
-dermacon_in,Hansen's disease,other_skin,11
+dermacon_in,Hansen's disease,leprosy,11
 dermacon_in,Hemangioma,benign_lesion,12
 dermacon_in,Herpes Labialis,herpes_simplex,3
 dermacon_in,Herpes Zoster,herpes_zoster,33
@@ -116,7 +148,7 @@ dermacon_in,Lichen Planus pigmentosus,post_inflammatory,21
 dermacon_in,Lichen Simplex Chronicus,lichen_simplex_prurigo,29
 dermacon_in,Lichen nitidus,other_skin,14
 dermacon_in,Lichen planopilaris,alopecia,5
-dermacon_in,Lichen sclerosus,other_skin,6
+dermacon_in,Lichen sclerosus,lichen_sclerosus,6
 dermacon_in,Lichen simplex,lichen_simplex_prurigo,1
 dermacon_in,Lichen spinulosus,other_skin,2
 dermacon_in,Lichen striatus,other_skin,3
@@ -132,13 +164,13 @@ dermacon_in,Milia,benign_lesion,11
 dermacon_in,Miliaria,miliaria,1
 dermacon_in,Molluscum Contagiosum,molluscum,14
 dermacon_in,Mongolian spot,benign_lesion,1
-dermacon_in,Morphea,other_skin,1
+dermacon_in,Morphea,scleroderma,1
 dermacon_in,Mucosal Ulcer or Cyst,EXCLUDE,3
 dermacon_in,Mucus Cyst,benign_lesion,1
 dermacon_in,Mycetoma,other_skin,7
 dermacon_in,Mycosis fungoides,suspicious_lesion,4
 dermacon_in,Myxoid Cyst,benign_lesion,1
-dermacon_in,Nail dystrophy,other_skin,2
+dermacon_in,Nail dystrophy,nail_disorder,2
 dermacon_in,Necrotizing Fasciitis,cellulitis,2
 dermacon_in,Neurofibroma,benign_lesion,2
 dermacon_in,Nevocytic nevus,benign_lesion,17
@@ -157,7 +189,7 @@ dermacon_in,Oral Candidiasis,candidiasis,5
 dermacon_in,Paederus dermatitis,insect_bite,7
 dermacon_in,Palmar psoriasis,psoriasis,3
 dermacon_in,Palmoplantar Keratoderma,keratoderma,41
-dermacon_in,Paronychia,other_skin,3
+dermacon_in,Paronychia,nail_disorder,3
 dermacon_in,Pellagra dermatitis,HELD_OUT,7
 dermacon_in,Pemphigus foliaceus,bullous,1
 dermacon_in,Pemphigus vulgaris,bullous,39
@@ -190,14 +222,14 @@ dermacon_in,Purpuric Dermatoses,vasculitis_purpura,1
 dermacon_in,Pustular Scabies,scabies,10
 dermacon_in,Pustular psoriasis,psoriasis,1
 dermacon_in,Pyoderma,impetigo,45
-dermacon_in,Pyoderma gangrenosum,other_skin,2
+dermacon_in,Pyoderma gangrenosum,neutrophilic,2
 dermacon_in,Reticulate acropigmentation of Dohi,other_skin,3
 dermacon_in,Rosacea,rosacea,3
 dermacon_in,SLE - Systemic lupus erythematosus-related syndrome,lupus,1
 dermacon_in,Scabies,scabies,183
 dermacon_in,Scabies Infected,scabies,32
 dermacon_in,Scar Condition,EXCLUDE,13
-dermacon_in,Scleroderma,other_skin,7
+dermacon_in,Scleroderma,scleroderma,7
 dermacon_in,Scrotal Dermatitis,eczema_atopic,54
 dermacon_in,Sebaceous Cyst,benign_lesion,12
 dermacon_in,Seborrheic Dermatitis,normal_skin,2
@@ -250,7 +282,154 @@ dermacon_in,Xanthoma,HELD_OUT,1
 dermacon_in,Xerosis,keratosis_xerosis,48
 dermacon_in,Xerosis vulgaris,keratosis_xerosis,7
 dermacon_in,Zoon's Balanitis,other_skin,2
-fitzpatrick17k,acanthosis nigricans,other_skin,92
+dermnet,Acne and Rosacea Photos,EXCLUDE,66
+dermnet,Acne and Rosacea Photos,acne,473
+dermnet,Acne and Rosacea Photos,benign_lesion,27
+dermnet,Acne and Rosacea Photos,candidiasis,1
+dermnet,Acne and Rosacea Photos,folliculitis_boils,1
+dermnet,Acne and Rosacea Photos,hidradenitis,135
+dermnet,Acne and Rosacea Photos,rosacea,449
+dermnet,Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions,EXCLUDE,110
+dermnet,Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions,HELD_OUT,5
+dermnet,Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions,suspicious_lesion,1319
+dermnet,Actinic Keratosis Basal Cell Carcinoma and other Malignant Lesions,warts,3
+dermnet,Atopic Dermatitis Photos,EXCLUDE,337
+dermnet,Atopic Dermatitis Photos,diaper_dermatitis,1
+dermnet,Atopic Dermatitis Photos,eczema_atopic,255
+dermnet,Atopic Dermatitis Photos,keratosis_xerosis,19
+dermnet,Bullous Disease Photos,EXCLUDE,59
+dermnet,Bullous Disease Photos,bullous,437
+dermnet,Bullous Disease Photos,keratosis_xerosis,65
+dermnet,Cellulitis Impetigo and other Bacterial Infections,EXCLUDE,69
+dermnet,Cellulitis Impetigo and other Bacterial Infections,HELD_OUT,2
+dermnet,Cellulitis Impetigo and other Bacterial Infections,cellulitis,60
+dermnet,Cellulitis Impetigo and other Bacterial Infections,diaper_dermatitis,2
+dermnet,Cellulitis Impetigo and other Bacterial Infections,eczema_atopic,4
+dermnet,Cellulitis Impetigo and other Bacterial Infections,folliculitis_boils,109
+dermnet,Cellulitis Impetigo and other Bacterial Infections,impetigo,74
+dermnet,Cellulitis Impetigo and other Bacterial Infections,leprosy,19
+dermnet,Cellulitis Impetigo and other Bacterial Infections,other_skin,22
+dermnet,Eczema Photos,EXCLUDE,216
+dermnet,Eczema Photos,benign_lesion,1
+dermnet,Eczema Photos,diaper_dermatitis,2
+dermnet,Eczema Photos,eczema_atopic,963
+dermnet,Eczema Photos,keratoderma,51
+dermnet,Eczema Photos,keratosis_xerosis,5
+dermnet,Eczema Photos,lichen_simplex_prurigo,180
+dermnet,Eczema Photos,stasis_dermatitis,126
+dermnet,Exanthems and Drug Eruptions,EXCLUDE,192
+dermnet,Exanthems and Drug Eruptions,drug_eruption,197
+dermnet,Exanthems and Drug Eruptions,hand_foot_mouth,12
+dermnet,Exanthems and Drug Eruptions,viral_exanthem,104
+dermnet,Hair Loss Photos Alopecia and other Hair Diseases,EXCLUDE,126
+dermnet,Hair Loss Photos Alopecia and other Hair Diseases,alopecia,129
+dermnet,Hair Loss Photos Alopecia and other Hair Diseases,cellulitis,13
+dermnet,Hair Loss Photos Alopecia and other Hair Diseases,folliculitis_boils,29
+dermnet,Hair Loss Photos Alopecia and other Hair Diseases,lupus,2
+dermnet,Herpes HPV and other STDs Photos,EXCLUDE,90
+dermnet,Herpes HPV and other STDs Photos,granulomatous,3
+dermnet,Herpes HPV and other STDs Photos,herpes_simplex,120
+dermnet,Herpes HPV and other STDs Photos,molluscum,121
+dermnet,Herpes HPV and other STDs Photos,other_skin,21
+dermnet,Herpes HPV and other STDs Photos,suspicious_lesion,7
+dermnet,Herpes HPV and other STDs Photos,warts,145
+dermnet,Light Diseases and Disorders of Pigmentation,EXCLUDE,98
+dermnet,Light Diseases and Disorders of Pigmentation,HELD_OUT,86
+dermnet,Light Diseases and Disorders of Pigmentation,benign_lesion,132
+dermnet,Light Diseases and Disorders of Pigmentation,granulomatous,5
+dermnet,Light Diseases and Disorders of Pigmentation,melasma,35
+dermnet,Light Diseases and Disorders of Pigmentation,other_skin,16
+dermnet,Light Diseases and Disorders of Pigmentation,photodermatitis,281
+dermnet,Light Diseases and Disorders of Pigmentation,post_inflammatory,6
+dermnet,Light Diseases and Disorders of Pigmentation,vitiligo,52
+dermnet,Lupus and other Connective Tissue diseases,EXCLUDE,119
+dermnet,Lupus and other Connective Tissue diseases,HELD_OUT,65
+dermnet,Lupus and other Connective Tissue diseases,lupus,203
+dermnet,Lupus and other Connective Tissue diseases,scleroderma,138
+dermnet,Melanoma Skin Cancer Nevi and Moles,EXCLUDE,121
+dermnet,Melanoma Skin Cancer Nevi and Moles,benign_lesion,299
+dermnet,Melanoma Skin Cancer Nevi and Moles,suspicious_lesion,159
+dermnet,Nail Fungus and other Nail Disease,EXCLUDE,305
+dermnet,Nail Fungus and other Nail Disease,alopecia,104
+dermnet,Nail Fungus and other Nail Disease,benign_lesion,110
+dermnet,Nail Fungus and other Nail Disease,eczema_atopic,26
+dermnet,Nail Fungus and other Nail Disease,folliculitis_boils,18
+dermnet,Nail Fungus and other Nail Disease,insect_bite,20
+dermnet,Nail Fungus and other Nail Disease,keratosis_xerosis,1
+dermnet,Nail Fungus and other Nail Disease,lichen_planus,123
+dermnet,Nail Fungus and other Nail Disease,nail_disorder,258
+dermnet,Nail Fungus and other Nail Disease,onychomycosis,154
+dermnet,Nail Fungus and other Nail Disease,other_skin,40
+dermnet,Nail Fungus and other Nail Disease,psoriasis,123
+dermnet,Nail Fungus and other Nail Disease,suspicious_lesion,5
+dermnet,Nail Fungus and other Nail Disease,warts,14
+dermnet,Poison Ivy Photos and other Contact Dermatitis,EXCLUDE,52
+dermnet,Poison Ivy Photos and other Contact Dermatitis,contact_dermatitis,216
+dermnet,Poison Ivy Photos and other Contact Dermatitis,insect_bite,57
+dermnet,Psoriasis pictures Lichen Planus and related diseases,EXCLUDE,79
+dermnet,Psoriasis pictures Lichen Planus and related diseases,candidiasis,2
+dermnet,Psoriasis pictures Lichen Planus and related diseases,eczema_atopic,1
+dermnet,Psoriasis pictures Lichen Planus and related diseases,insect_bite,3
+dermnet,Psoriasis pictures Lichen Planus and related diseases,keratoderma,6
+dermnet,Psoriasis pictures Lichen Planus and related diseases,lichen_planus,284
+dermnet,Psoriasis pictures Lichen Planus and related diseases,lichen_sclerosus,200
+dermnet,Psoriasis pictures Lichen Planus and related diseases,nail_disorder,3
+dermnet,Psoriasis pictures Lichen Planus and related diseases,other_skin,20
+dermnet,Psoriasis pictures Lichen Planus and related diseases,pityriasis_rosea,129
+dermnet,Psoriasis pictures Lichen Planus and related diseases,pityriasis_rubra_pilaris,67
+dermnet,Psoriasis pictures Lichen Planus and related diseases,psoriasis,845
+dermnet,Psoriasis pictures Lichen Planus and related diseases,rosacea,1
+dermnet,Psoriasis pictures Lichen Planus and related diseases,seborrheic_dermatitis,117
+dermnet,Scabies Lyme Disease and other Infestations and Bites,EXCLUDE,36
+dermnet,Scabies Lyme Disease and other Infestations and Bites,HELD_OUT,12
+dermnet,Scabies Lyme Disease and other Infestations and Bites,granulomatous,2
+dermnet,Scabies Lyme Disease and other Infestations and Bites,insect_bite,219
+dermnet,Scabies Lyme Disease and other Infestations and Bites,larva_migrans,48
+dermnet,Scabies Lyme Disease and other Infestations and Bites,other_skin,32
+dermnet,Scabies Lyme Disease and other Infestations and Bites,pediculosis,61
+dermnet,Scabies Lyme Disease and other Infestations and Bites,scabies,129
+dermnet,Seborrheic Keratoses and other Benign Tumors,EXCLUDE,74
+dermnet,Seborrheic Keratoses and other Benign Tumors,HELD_OUT,7
+dermnet,Seborrheic Keratoses and other Benign Tumors,acne,1
+dermnet,Seborrheic Keratoses and other Benign Tumors,benign_lesion,1406
+dermnet,Seborrheic Keratoses and other Benign Tumors,granulomatous,7
+dermnet,Seborrheic Keratoses and other Benign Tumors,keloid,77
+dermnet,Seborrheic Keratoses and other Benign Tumors,keratoderma,7
+dermnet,Seborrheic Keratoses and other Benign Tumors,other_skin,2
+dermnet,Seborrheic Keratoses and other Benign Tumors,suspicious_lesion,133
+dermnet,Systemic Disease,EXCLUDE,127
+dermnet,Systemic Disease,HELD_OUT,163
+dermnet,Systemic Disease,acanthosis_nigricans,63
+dermnet,Systemic Disease,benign_lesion,83
+dermnet,Systemic Disease,granulomatous,242
+dermnet,Systemic Disease,other_skin,80
+dermnet,Tinea Ringworm Candidiasis and other Fungal Infections,EXCLUDE,123
+dermnet,Tinea Ringworm Candidiasis and other Fungal Infections,candidiasis,450
+dermnet,Tinea Ringworm Candidiasis and other Fungal Infections,other_skin,40
+dermnet,Tinea Ringworm Candidiasis and other Fungal Infections,pityriasis_versicolor,137
+dermnet,Tinea Ringworm Candidiasis and other Fungal Infections,tinea,811
+dermnet,Tinea Ringworm Candidiasis and other Fungal Infections,tinea_incognito,64
+dermnet,Urticaria Hives,EXCLUDE,106
+dermnet,Urticaria Hives,urticaria,159
+dermnet,Vascular Tumors,EXCLUDE,153
+dermnet,Vascular Tumors,benign_lesion,405
+dermnet,Vascular Tumors,suspicious_lesion,42
+dermnet,Vascular Tumors,vasculitis_purpura,3
+dermnet,Vasculitis Photos,EXCLUDE,54
+dermnet,Vasculitis Photos,erythema_multiforme,143
+dermnet,Vasculitis Photos,granulomatous,25
+dermnet,Vasculitis Photos,neutrophilic,38
+dermnet,Vasculitis Photos,vasculitis_purpura,261
+dermnet,Warts Molluscum and other Viral Infections,EXCLUDE,46
+dermnet,Warts Molluscum and other Viral Infections,benign_lesion,38
+dermnet,Warts Molluscum and other Viral Infections,eczema_atopic,2
+dermnet,Warts Molluscum and other Viral Infections,hand_foot_mouth,18
+dermnet,Warts Molluscum and other Viral Infections,herpes_simplex,442
+dermnet,Warts Molluscum and other Viral Infections,herpes_zoster,132
+dermnet,Warts Molluscum and other Viral Infections,molluscum,121
+dermnet,Warts Molluscum and other Viral Infections,varicella,64
+dermnet,Warts Molluscum and other Viral Infections,warts,495
+fitzpatrick17k,acanthosis nigricans,acanthosis_nigricans,92
 fitzpatrick17k,acne,acne,181
 fitzpatrick17k,acne vulgaris,acne,335
 fitzpatrick17k,acquired autoimmune bullous diseaseherpes gestationis,bullous,67
@@ -314,15 +493,15 @@ fitzpatrick17k,mycosis fungoides,suspicious_lesion,180
 fitzpatrick17k,myiasis,HELD_OUT,67
 fitzpatrick17k,naevus comedonicus,benign_lesion,73
 fitzpatrick17k,necrobiosis lipoidica,granulomatous,123
-fitzpatrick17k,nematode infection,other_skin,260
+fitzpatrick17k,nematode infection,larva_migrans,260
 fitzpatrick17k,neurodermatitis,lichen_simplex_prurigo,69
 fitzpatrick17k,neurofibromatosis,benign_lesion,188
 fitzpatrick17k,neurotic excoriations,EXCLUDE,73
-fitzpatrick17k,neutrophilic dermatoses,other_skin,358
+fitzpatrick17k,neutrophilic dermatoses,neutrophilic,358
 fitzpatrick17k,nevocytic nevus,benign_lesion,86
 fitzpatrick17k,nevus sebaceous of jadassohn,benign_lesion,95
 fitzpatrick17k,papilomatosis confluentes and reticulate,other_skin,150
-fitzpatrick17k,paronychia,other_skin,59
+fitzpatrick17k,paronychia,nail_disorder,59
 fitzpatrick17k,pediculosis lids,pediculosis,151
 fitzpatrick17k,perioral dermatitis,rosacea,61
 fitzpatrick17k,photodermatoses,photodermatitis,341
@@ -330,7 +509,7 @@ fitzpatrick17k,pilar cyst,benign_lesion,93
 fitzpatrick17k,pilomatricoma,benign_lesion,53
 fitzpatrick17k,pityriasis lichenoides chronica,lichen_planus,71
 fitzpatrick17k,pityriasis rosea,pityriasis_rosea,191
-fitzpatrick17k,pityriasis rubra pilaris,other_skin,275
+fitzpatrick17k,pityriasis rubra pilaris,pityriasis_rubra_pilaris,275
 fitzpatrick17k,porokeratosis actinic,benign_lesion,183
 fitzpatrick17k,porokeratosis of mibelli,benign_lesion,78
 fitzpatrick17k,porphyria,HELD_OUT,127
@@ -343,7 +522,7 @@ fitzpatrick17k,rhinophyma,rosacea,91
 fitzpatrick17k,rosacea,rosacea,102
 fitzpatrick17k,sarcoidosis,granulomatous,344
 fitzpatrick17k,scabies,scabies,337
-fitzpatrick17k,scleroderma,other_skin,308
+fitzpatrick17k,scleroderma,scleroderma,308
 fitzpatrick17k,scleromyxedema,HELD_OUT,108
 fitzpatrick17k,seborrheic dermatitis,seborrheic_dermatitis,124
 fitzpatrick17k,seborrheic keratosis,benign_lesion,68
@@ -364,6 +543,38 @@ fitzpatrick17k,urticaria pigmentosa,other_skin,110
 fitzpatrick17k,vitiligo,vitiligo,165
 fitzpatrick17k,xanthomas,HELD_OUT,53
 fitzpatrick17k,xeroderma pigmentosum,HELD_OUT,80
+isic_clinical,Angiokeratoma,benign_lesion,7
+isic_clinical,Basal cell carcinoma,suspicious_lesion,2636
+isic_clinical,Benign,EXCLUDE,80
+isic_clinical,Clear cell acanthoma,benign_lesion,4
+isic_clinical,Dermatofibroma,benign_lesion,74
+isic_clinical,Hemangioma,benign_lesion,34
+isic_clinical,Infundibular or epidermal cyst,benign_lesion,2
+isic_clinical,Ink-spot lentigo,benign_lesion,2
+isic_clinical,Juvenile xanthogranuloma,EXCLUDE,3
+isic_clinical,Keratoacanthoma,suspicious_lesion,162
+isic_clinical,Lichen planus like keratosis,benign_lesion,136
+isic_clinical,Malignant,suspicious_lesion,9
+isic_clinical,Mastocytosis,EXCLUDE,2
+isic_clinical,Melanoma Invasive,suspicious_lesion,255
+isic_clinical,Melanoma in situ,suspicious_lesion,181
+isic_clinical,Melanoma metastasis,suspicious_lesion,14
+isic_clinical,"Melanoma, NOS",suspicious_lesion,65
+isic_clinical,Molluscum,EXCLUDE,1
+isic_clinical,Mucosal melanotic macule,benign_lesion,7
+isic_clinical,Nevus,benign_lesion,799
+isic_clinical,None,EXCLUDE,479
+isic_clinical,Porokeratosis,benign_lesion,3
+isic_clinical,Pyogenic granuloma,benign_lesion,6
+isic_clinical,Sebaceous hyperplasia,benign_lesion,2
+isic_clinical,Seborrheic keratosis,benign_lesion,361
+isic_clinical,Solar lentigo,benign_lesion,67
+isic_clinical,Solar or actinic keratosis,suspicious_lesion,140
+isic_clinical,Squamous cell carcinoma in situ,suspicious_lesion,180
+isic_clinical,"Squamous cell carcinoma, Invasive",suspicious_lesion,311
+isic_clinical,"Squamous cell carcinoma, NOS",suspicious_lesion,48
+isic_clinical,Supernumerary nipple,EXCLUDE,1
+isic_clinical,Trichoblastoma,benign_lesion,3
 mgmitesh,Acne,acne,585
 mgmitesh,Acne,hidradenitis,31
 mgmitesh,Acne,rosacea,109
@@ -391,7 +602,7 @@ msldv2,Cowpox,other_skin,330
 msldv2,HFMD,hand_foot_mouth,805
 msldv2,Healthy,normal_skin,570
 msldv2,Measles,viral_exanthem,275
-msldv2,Monkeypox,other_skin,1420
+msldv2,Monkeypox,mpox,1420
 msldv2,x,other_skin,1
 pacificrm,Acne,acne,646
 pacificrm,Actinic_Keratosis,benign_lesion,6
@@ -418,13 +629,15 @@ pacificrm,Eczema,eczema_atopic,1109
 pacificrm,Infestations_Bites,EXCLUDE,1
 pacificrm,Infestations_Bites,HELD_OUT,12
 pacificrm,Infestations_Bites,insect_bite,175
-pacificrm,Infestations_Bites,other_skin,74
+pacificrm,Infestations_Bites,larva_migrans,49
+pacificrm,Infestations_Bites,other_skin,25
 pacificrm,Infestations_Bites,pediculosis,42
 pacificrm,Infestations_Bites,scabies,149
 pacificrm,Lichen,EXCLUDE,26
 pacificrm,Lichen,herpes_zoster,1
 pacificrm,Lichen,lichen_planus,367
-pacificrm,Lichen,other_skin,217
+pacificrm,Lichen,lichen_sclerosus,197
+pacificrm,Lichen,other_skin,20
 pacificrm,Lichen,post_inflammatory,3
 pacificrm,Lupus,lupus,344
 pacificrm,Lupus,vasculitis_purpura,1
@@ -432,7 +645,8 @@ pacificrm,Moles,benign_lesion,287
 pacificrm,Moles,suspicious_lesion,23
 pacificrm,Psoriasis,EXCLUDE,3
 pacificrm,Psoriasis,candidiasis,2
-pacificrm,Psoriasis,psoriasis,903
+pacificrm,Psoriasis,nail_disorder,3
+pacificrm,Psoriasis,psoriasis,900
 pacificrm,Rosacea,rosacea,281
 pacificrm,Seborrh_Keratoses,benign_lesion,506
 pacificrm,SkinCancer,suspicious_lesion,746
@@ -448,7 +662,8 @@ pacificrm,Vascular_Tumors,benign_lesion,382
 pacificrm,Vascular_Tumors,suspicious_lesion,42
 pacificrm,Vasculitis,erythema_multiforme,142
 pacificrm,Vasculitis,granulomatous,25
-pacificrm,Vasculitis,vasculitis_purpura,346
+pacificrm,Vasculitis,neutrophilic,38
+pacificrm,Vasculitis,vasculitis_purpura,308
 pacificrm,Vitiligo,vitiligo,795
 pacificrm,Warts,warts,644
 pad_ufes20,ACK,suspicious_lesion,730
@@ -458,6 +673,7 @@ pad_ufes20,NEV,benign_lesion,244
 pad_ufes20,SCC,suspicious_lesion,192
 pad_ufes20,SEK,benign_lesion,235
 scin,HELD_OUT,HELD_OUT,1
+scin,acanthosis_nigricans,acanthosis_nigricans,9
 scin,acne,acne,119
 scin,alopecia,alopecia,2
 scin,benign_lesion,benign_lesion,104
@@ -468,7 +684,7 @@ scin,contact_dermatitis,contact_dermatitis,911
 scin,drug_eruption,drug_eruption,133
 scin,eczema_atopic,eczema_atopic,1063
 scin,erythema_multiforme,erythema_multiforme,16
-scin,folliculitis_boils,folliculitis_boils,338
+scin,folliculitis_boils,folliculitis_boils,341
 scin,granulomatous,granulomatous,78
 scin,hand_foot_mouth,hand_foot_mouth,2
 scin,herpes_simplex,herpes_simplex,109
@@ -478,31 +694,235 @@ scin,impetigo,impetigo,152
 scin,insect_bite,insect_bite,396
 scin,keratoderma,keratoderma,4
 scin,keratosis_xerosis,keratosis_xerosis,108
+scin,larva_migrans,larva_migrans,9
 scin,lichen_planus,lichen_planus,82
+scin,lichen_sclerosus,lichen_sclerosus,2
 scin,lichen_simplex_prurigo,lichen_simplex_prurigo,118
 scin,lupus,lupus,13
 scin,melasma,melasma,9
 scin,miliaria,miliaria,30
 scin,molluscum,molluscum,30
+scin,nail_disorder,nail_disorder,11
+scin,neutrophilic,neutrophilic,3
 scin,onychomycosis,onychomycosis,12
-scin,other_skin,other_skin,217
+scin,other_skin,other_skin,167
 scin,photodermatitis,photodermatitis,45
 scin,pityriasis_rosea,pityriasis_rosea,96
+scin,pityriasis_rubra_pilaris,pityriasis_rubra_pilaris,2
 scin,pityriasis_versicolor,pityriasis_versicolor,70
 scin,post_inflammatory,post_inflammatory,25
 scin,psoriasis,psoriasis,235
 scin,rosacea,rosacea,92
 scin,scabies,scabies,45
+scin,scleroderma,scleroderma,8
 scin,seborrheic_dermatitis,seborrheic_dermatitis,31
 scin,stasis_dermatitis,stasis_dermatitis,64
 scin,suspicious_lesion,suspicious_lesion,80
 scin,tinea,tinea,206
 scin,urticaria,urticaria,442
 scin,varicella,varicella,1
-scin,vasculitis_purpura,vasculitis_purpura,251
+scin,vasculitis_purpura,vasculitis_purpura,254
 scin,viral_exanthem,viral_exanthem,55
 scin,vitiligo,vitiligo,4
 scin,warts,warts,50
+sd198,Acne Keloidalis Nuchae,EXCLUDE,44
+sd198,Acne Vulgaris,acne,60
+sd198,Acrokeratosis Verruciformis,other_skin,10
+sd198,Actinic solar Damage(Actinic Cheilitis),suspicious_lesion,14
+sd198,Actinic solar Damage(Actinic Keratosis),suspicious_lesion,60
+sd198,Actinic solar Damage(Cutis Rhomboidalis Nuchae),other_skin,20
+sd198,Actinic solar Damage(Pigmentation),other_skin,60
+sd198,Actinic solar Damage(Solar Elastosis),other_skin,60
+sd198,Actinic solar Damage(Solar Purpura),vasculitis_purpura,21
+sd198,Actinic solar Damage(Telangiectasia),other_skin,45
+sd198,Acute Eczema,eczema_atopic,14
+sd198,Allergic Contact Dermatitis,contact_dermatitis,60
+sd198,Alopecia Areata,alopecia,60
+sd198,Androgenetic Alopecia,alopecia,41
+sd198,Angioma,benign_lesion,55
+sd198,Angular Cheilitis,other_skin,44
+sd198,Aphthous Ulcer,EXCLUDE,13
+sd198,Apocrine Hydrocystoma,benign_lesion,43
+sd198,Arsenical Keratosis,suspicious_lesion,16
+sd198,Balanitis Xerotica Obliterans,other_skin,11
+sd198,Basal Cell Carcinoma,suspicious_lesion,60
+sd198,Beau's Lines,nail_disorder,34
+sd198,Becker's Nevus,benign_lesion,17
+sd198,Behcet's Syndrome,HELD_OUT,13
+sd198,Benign Keratosis,benign_lesion,59
+sd198,Blue Nevus,benign_lesion,60
+sd198,Bowen's Disease,suspicious_lesion,59
+sd198,Bowenoid Papulosis,suspicious_lesion,17
+sd198,Cafe Au Lait Macule,other_skin,14
+sd198,Callus,other_skin,23
+sd198,Candidiasis,candidiasis,55
+sd198,Cellulitis,cellulitis,35
+sd198,Chalazion,other_skin,16
+sd198,Clubbing of Fingers,other_skin,33
+sd198,Compound Nevus,benign_lesion,60
+sd198,Congenital Nevus,benign_lesion,60
+sd198,Crowe's Sign,other_skin,20
+sd198,Cutanea Larva Migrans,larva_migrans,16
+sd198,Cutaneous Horn,other_skin,60
+sd198,Cutaneous T-Cell Lymphoma,suspicious_lesion,17
+sd198,Cutis Marmorata,other_skin,12
+sd198,Darier-White Disease,keratosis_xerosis,31
+sd198,Dermatofibroma,benign_lesion,60
+sd198,Dermatosis Papulosa Nigra,benign_lesion,28
+sd198,Desquamation,other_skin,21
+sd198,Digital Fibroma,benign_lesion,20
+sd198,Dilated Pore of Winer,other_skin,25
+sd198,Discoid Lupus Erythematosus,lupus,15
+sd198,Disseminated Actinic Porokeratosis,benign_lesion,30
+sd198,Drug Eruption,drug_eruption,58
+sd198,Dry Skin Eczema,eczema_atopic,53
+sd198,Dyshidrosiform Eczema,eczema_atopic,60
+sd198,Dysplastic Nevus,benign_lesion,60
+sd198,Eccrine Poroma,other_skin,14
+sd198,Eczema,eczema_atopic,60
+sd198,Epidermal Nevus,benign_lesion,28
+sd198,Epidermoid Cyst,benign_lesion,60
+sd198,Epithelioma Adenoides Cysticum,other_skin,15
+sd198,Erythema Ab Igne,other_skin,18
+sd198,Erythema Annulare Centrifigum,other_skin,11
+sd198,Erythema Craquele,other_skin,31
+sd198,Erythema Multiforme,erythema_multiforme,24
+sd198,Exfoliative Erythroderma,other_skin,29
+sd198,Factitial Dermatitis,EXCLUDE,60
+sd198,Favre Racouchot,other_skin,59
+sd198,Fibroma,benign_lesion,17
+sd198,Fibroma Molle,benign_lesion,56
+sd198,Fixed Drug Eruption,drug_eruption,38
+sd198,Follicular Mucinosis,HELD_OUT,26
+sd198,Follicular Retention Cyst,benign_lesion,10
+sd198,Fordyce Spots,EXCLUDE,18
+sd198,Frictional Lichenoid Dermatitis,lichen_planus,12
+sd198,Ganglion,other_skin,11
+sd198,Geographic Tongue,EXCLUDE,17
+sd198,Granulation Tissue,other_skin,20
+sd198,Granuloma Annulare,granulomatous,25
+sd198,Green Nail,other_skin,19
+sd198,Guttate Psoriasis,psoriasis,22
+sd198,Hailey Hailey Disease,bullous,12
+sd198,Half and Half Nail,nail_disorder,14
+sd198,Halo Nevus,benign_lesion,52
+sd198,Herpes Simplex Virus,herpes_simplex,24
+sd198,Herpes Zoster,herpes_zoster,24
+sd198,Hidradenitis Suppurativa,hidradenitis,29
+sd198,Histiocytosis X,other_skin,11
+sd198,Hyperkeratosis Palmaris Et Plantaris,keratosis_xerosis,40
+sd198,Hypertrichosis,other_skin,37
+sd198,Ichthyosis,keratosis_xerosis,60
+sd198,Impetigo,impetigo,16
+sd198,Infantile Atopic Dermatitis,eczema_atopic,27
+sd198,Inverse Psoriasis,psoriasis,60
+sd198,Junction Nevus,benign_lesion,34
+sd198,Keloid,keloid,49
+sd198,Keratoacanthoma,suspicious_lesion,60
+sd198,Keratolysis Exfoliativa of Wende,keratoderma,21
+sd198,Keratosis Pilaris,keratosis_xerosis,47
+sd198,Kerion,tinea,38
+sd198,Koilonychia,nail_disorder,20
+sd198,Kyrle's Disease,other_skin,14
+sd198,Leiomyoma,benign_lesion,15
+sd198,Lentigo Maligna Melanoma,suspicious_lesion,53
+sd198,Leukocytoclastic Vasculitis,vasculitis_purpura,20
+sd198,Leukonychia,other_skin,31
+sd198,Lichen Planus,lichen_planus,52
+sd198,Lichen Sclerosis Et Atrophicus,lichen_sclerosus,56
+sd198,Lichen Simplex Chronicus,lichen_simplex_prurigo,30
+sd198,Lichen Spinulosis,other_skin,11
+sd198,Linear Epidermal Nevus,benign_lesion,11
+sd198,Lipoma,benign_lesion,20
+sd198,Livedo Reticularis,vasculitis_purpura,37
+sd198,Lymphangioma Circumscriptum,benign_lesion,11
+sd198,Lymphocytic Infiltrate of Jessner,other_skin,51
+sd198,Lymphomatoid Papulosis,suspicious_lesion,19
+sd198,Mal Perforans,other_skin,14
+sd198,Malignant Melanoma,suspicious_lesion,60
+sd198,Median Nail Dystrophy,nail_disorder,23
+sd198,Melasma,melasma,11
+sd198,Metastatic Carcinoma,suspicious_lesion,27
+sd198,Milia,benign_lesion,44
+sd198,Molluscum Contagiosum,molluscum,19
+sd198,Morphea,scleroderma,18
+sd198,Mucha Habermann Disease,other_skin,11
+sd198,Mucous Membrane Psoriasis,psoriasis,14
+sd198,Myxoid Cyst,benign_lesion,57
+sd198,Nail Dystrophy,nail_disorder,40
+sd198,Nail Nevus,benign_lesion,14
+sd198,Nail Psoriasis,psoriasis,58
+sd198,Nail Ridging,other_skin,13
+sd198,Neurodermatitis,lichen_simplex_prurigo,21
+sd198,Neurofibroma,benign_lesion,55
+sd198,Neurotic Excoriations,EXCLUDE,12
+sd198,Nevus Comedonicus,benign_lesion,10
+sd198,Nevus Incipiens,benign_lesion,60
+sd198,Nevus Sebaceous of Jadassohn,benign_lesion,43
+sd198,Nevus Spilus,benign_lesion,26
+sd198,Nummular Eczema,eczema_atopic,44
+sd198,Onychogryphosis,nail_disorder,15
+sd198,Onycholysis,nail_disorder,50
+sd198,Onychomycosis,onychomycosis,60
+sd198,Onychoschizia,nail_disorder,25
+sd198,Paronychia,nail_disorder,24
+sd198,Pearl Penile Papules,other_skin,12
+sd198,Perioral Dermatitis,rosacea,60
+sd198,Pincer Nail Syndrome,other_skin,14
+sd198,Pitted Keratolysis,EXCLUDE,24
+sd198,Pityriasis Alba,post_inflammatory,11
+sd198,Pityriasis Rosea,pityriasis_rosea,34
+sd198,Pityrosporum Folliculitis,pityriasis_versicolor,60
+sd198,Poikiloderma Atrophicans Vasculare,other_skin,14
+sd198,Pomade Acne,acne,11
+sd198,Pseudofolliculitis Barbae,folliculitis_boils,25
+sd198,Pseudorhinophyma,rosacea,23
+sd198,Psoriasis,psoriasis,60
+sd198,Pustular Psoriasis,psoriasis,53
+sd198,Pyoderma Gangrenosum,neutrophilic,17
+sd198,Pyogenic Granuloma,benign_lesion,60
+sd198,Racquet Nail,other_skin,15
+sd198,Radiodermatitis,other_skin,37
+sd198,Rhinophyma,rosacea,60
+sd198,Rosacea,rosacea,60
+sd198,Scalp Psoriasis,psoriasis,32
+sd198,Scar,EXCLUDE,58
+sd198,Scarring Alopecia,EXCLUDE,13
+sd198,Schamberg's Disease,vasculitis_purpura,14
+sd198,Sebaceous Gland Hyperplasia,other_skin,60
+sd198,Seborrheic Dermatitis,seborrheic_dermatitis,60
+sd198,Seborrheic Keratosis,benign_lesion,60
+sd198,Skin Tag,benign_lesion,60
+sd198,Solar Lentigo,benign_lesion,12
+sd198,Stasis Dermatitis,stasis_dermatitis,60
+sd198,Stasis Edema,stasis_dermatitis,60
+sd198,Stasis Ulcer,EXCLUDE,60
+sd198,Steroid Acne,acne,40
+sd198,Steroid Striae,EXCLUDE,14
+sd198,Steroid Use abusemisuse Dermatitis,other_skin,60
+sd198,Stomatitis,other_skin,10
+sd198,Strawberry Hemangioma,benign_lesion,11
+sd198,Striae,EXCLUDE,26
+sd198,Subungual Hematoma,EXCLUDE,17
+sd198,Syringoma,benign_lesion,49
+sd198,Terry's Nails,other_skin,10
+sd198,Tinea Corporis,tinea,60
+sd198,Tinea Cruris,tinea,30
+sd198,Tinea Faciale,tinea,60
+sd198,Tinea Manus,tinea,60
+sd198,Tinea Pedis,tinea,60
+sd198,Tinea Versicolor,pityriasis_versicolor,60
+sd198,Toe Deformity,EXCLUDE,17
+sd198,Trichilemmal Cyst,benign_lesion,14
+sd198,Trichofolliculoma,other_skin,18
+sd198,Trichostasis Spinulosa,stasis_dermatitis,12
+sd198,Ulcer,EXCLUDE,23
+sd198,Urticaria,urticaria,11
+sd198,Varicella,varicella,11
+sd198,Verruca Vulgaris,warts,23
+sd198,Vitiligo,vitiligo,12
+sd198,Wound Infection,EXCLUDE,13
+sd198,Xerosis,keratosis_xerosis,38
 skindiseasebd,Eczema,eczema_atopic,381
 skindiseasebd,Scabies,scabies,301
 skindiseasebd,Tinea Ringworm,tinea,316

@@ -6,7 +6,7 @@ import pandas as pd
 import pytest
 from PIL import Image
 
-from ml.common.paths import SPLITS
+from ml.common.paths import REPORTS
 from ml.study import analyse as an
 from ml.study.actions import FILE, RANK, approved, dermacon_facts, load, reference
 from ml.study.build import build, draw
@@ -20,7 +20,7 @@ def preds(n=900, seed=0):
 
 
 def test_action_table_covers_every_class_and_says_draft():
-    f = SPLITS / "v4" / "classes.json"; assert not approved(T) and T["version"] == 1 and len(A) == 35
+    f = REPORTS / "v4" / "classes_v4b0.json"; assert not approved(T) and T["version"] == 1 and len(A) == 35
     if f.exists(): assert set(json.loads(f.read_text())["classes"]) == set(A)
 
 
