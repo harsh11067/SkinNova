@@ -517,6 +517,7 @@
     <string name="care_maps">Open Maps</string>
     <string name="care_esanjeevani">eSanjeevani (free online doctor)</string>
     <string name="care_share">Share a summary</string>
+    <string name="care_sms">Send by SMS</string>
     <string name="care_noapp">No app on this phone can open that.</string>
     <string name="care_private">These buttons open other apps. SkinNova itself sends nothing.</string>
     <string name="care_q_skin">skin doctor near me</string>

@@ -108,6 +108,13 @@ Verified on disk 2026-11-30 00:33; nothing pushed, nothing run on a phone.
 - `scripts/fetch_scin_unlabelled.sh` running (3,889 CC BY phone photos, restart-safe).
 - BEFORE any v4 model enters the app: hazard H17 (rules R2/R4/floor read the old 10 keys; map leaves → old keys, rerun every safety fixture).
 
+## No-dermatologist route (2026-11-30, docs/no_dermatologist_route.md)
+- Pushed to GitHub main with Harsh's OK: up to 8007e04. Later commits are local.
+- Done: rules ND-*, automatic error audit (needs the trained student), label conflicts (365 of 74,363 verified copy pairs; 131 are benign/suspicious), LOSO probe (Indian top-3 falls
+  25–28 pts without DermaCon-IN), E3 reading tool + analysis (browser-tested), `v4_view.py` (H17), revised outreach with checked claims. pytest 344.
+- Written, NOT compiled yet (no Gradle beside training): `V4View.kt` + fixture test, SMS button. Compile, then commit.
+- Facts that changed the plan: DermaCon-IN `Gradability` is constant, certainty is 5 for 96 %, no device field; ICMR STS 2026 call is closed and bars clinical trials.
+
 ## In progress
 Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). Cleanup 2026-10-07 freed ~3 GB
 (regenerable XNNPack caches of v1, duplicate Kaggle downloads, finished training resume states).

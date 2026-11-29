@@ -494,6 +494,7 @@
     <string name="care_maps">मैप्स खोलें</string>
     <string name="care_esanjeevani">ई-संजीवनी (मुफ़्त ऑनलाइन डॉक्टर)</string>
     <string name="care_share">सारांश शेयर करें</string>
+    <string name="care_sms">SMS से भेजें</string>
     <string name="care_noapp">इस फ़ोन का कोई ऐप इसे नहीं खोल सकता।</string>
     <string name="care_private">ये बटन दूसरे ऐप खोलते हैं। SkinNova खुद कुछ नहीं भेजता।</string>
     <string name="care_q_skin">मेरे पास त्वचा के डॉक्टर</string>

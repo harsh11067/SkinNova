@@ -1,0 +1,83 @@
+{
+ "git_sha": "62cf130",
+ "dataset_rev": "",
+ "model_sha": "",
+ "created_at": "2026-11-29T21:29:44+00:00",
+ "rule": "ND-audit",
+ "tag": "v4b0",
+ "n": 763,
+ "patients": 411,
+ "errors": 363,
+ "correct": 400,
+ "first_cause": {
+  "U": 20,
+  "T": 87,
+  "Q": 26,
+  "A-list": 81,
+  "A-group": 11,
+  "X": 138
+ },
+ "first_cause_share": {
+  "U": 0.05509641873278237,
+  "T": 0.2396694214876033,
+  "Q": 0.07162534435261708,
+  "A-list": 0.2231404958677686,
+  "A-group": 0.030303030303030304,
+  "X": 0.38016528925619836
+ },
+ "feature_vs_correct": {
+  "U": {
+   "share_of_errors": 0.05509641873278237,
+   "share_of_correct": 0.03,
+   "excess": 0.025096418732782372
+  },
+  "T": {
+   "share_of_errors": 0.2534435261707989,
+   "share_of_correct": 0.1125,
+   "excess": 0.14094352617079892
+  },
+  "Q": {
+   "share_of_errors": 0.09641873278236915,
+   "share_of_correct": 0.085,
+   "excess": 0.011418732782369143
+  }
+ },
+ "strength": {
+  "T": 0.14094352617079892,
+  "Q": 0.011418732782369143,
+  "A": 0.2534435261707989,
+  "X": 0.38016528925619836
+ },
+ "biggest": "X",
+ "next_investment": "data and model: teacher ensemble, unlabelled distillation",
+ "common_pairs": {
+  "tinea \u2192 eczema_atopic": 8,
+  "tinea \u2192 contact_dermatitis": 8,
+  "tinea \u2192 candidiasis": 7,
+  "photodermatitis \u2192 tinea": 7,
+  "photodermatitis \u2192 contact_dermatitis": 6,
+  "eczema_atopic \u2192 other_skin": 5,
+  "tinea \u2192 other_appendages": 5,
+  "tinea \u2192 other_fungal": 5,
+  "acne \u2192 other_pigmentary": 5,
+  "lichen_planus \u2192 eczema_atopic": 4,
+  "psoriasis \u2192 eczema_atopic": 4,
+  "tinea \u2192 other_pigmentary": 3,
+  "tinea \u2192 other_bacterial": 3,
+  "benign_lesion \u2192 tinea": 3,
+  "candidiasis \u2192 tinea": 3
+ },
+ "D": "not measurable: DermaCon-IN has no device field",
+ "L": "not separable from X without a human reader",
+ "S_error_rate_FST_V-VI_minus_III": {
+  "diff": 0.030315224681421837,
+  "ci95": [
+   -0.07716063118774573,
+   0.14014575640070465
+  ],
+  "n": [
+   175,
+   213
+  ]
+ }
+}

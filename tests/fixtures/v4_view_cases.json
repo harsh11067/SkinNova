@@ -1,0 +1,3164 @@
+{
+"classes": [
+"candidiasis",
+"other_fungal",
+"tinea",
+"folliculitis_boils",
+"other_bacterial",
+"other_viral",
+"warts",
+"insect_bite",
+"scabies",
+"contact_dermatitis",
+"eczema_atopic",
+"lichen_simplex_prurigo",
+"other_eczema",
+"photodermatitis",
+"lichen_planus",
+"other_papulosquamous",
+"psoriasis",
+"other_pigmentary",
+"vitiligo",
+"drug_eruption",
+"other_reactive",
+"urticaria",
+"vasculitis_purpura",
+"bullous",
+"granulomatous",
+"other_autoimmune",
+"acne",
+"other_appendages",
+"rosacea",
+"keratosis_xerosis",
+"benign_lesion",
+"other_growths",
+"suspicious_lesion",
+"normal_skin",
+"other_skin"
+],
+"old": {
+"candidiasis": "other",
+"other_fungal": "other",
+"tinea": "tinea",
+"folliculitis_boils": "other",
+"other_bacterial": "other",
+"other_viral": "other",
+"warts": "other",
+"insect_bite": "other",
+"scabies": "scabies",
+"contact_dermatitis": "contact_dermatitis",
+"eczema_atopic": "eczema_atopic",
+"lichen_simplex_prurigo": "other",
+"other_eczema": "other",
+"photodermatitis": "other",
+"lichen_planus": "other",
+"other_papulosquamous": "other",
+"psoriasis": "psoriasis",
+"other_pigmentary": "other",
+"vitiligo": "vitiligo",
+"drug_eruption": "other",
+"other_reactive": "other",
+"urticaria": "other",
+"vasculitis_purpura": "other",
+"bullous": "other",
+"granulomatous": "other",
+"other_autoimmune": "other",
+"acne": "acne",
+"other_appendages": "other",
+"rosacea": "other",
+"keratosis_xerosis": "other",
+"benign_lesion": "benign_lesion",
+"other_growths": "other",
+"suspicious_lesion": "suspicious_lesion",
+"normal_skin": "other",
+"other_skin": "other"
+},
+"old_keys": [
+"eczema_atopic",
+"contact_dermatitis",
+"seborrheic_dermatitis",
+"tinea",
+"scabies",
+"acne",
+"psoriasis",
+"vitiligo",
+"benign_lesion",
+"suspicious_lesion",
+"other"
+],
+"cases": [
+{
+"leaf": {
+"candidiasis": 2.3399218674059583e-19,
+"other_fungal": 2.3045643083096894e-18,
+"tinea": 5.546384277370016e-07,
+"folliculitis_boils": 6.273368259995693e-09,
+"other_bacterial": 2.18161431076711e-37,
+"other_viral": 2.7692549566134846e-16,
+"warts": 1.5494331514330566e-06,
+"insect_bite": 0.07487379739771224,
+"scabies": 0.0014816954314454285,
+"contact_dermatitis": 1.0751707569415954e-13,
+"eczema_atopic": 0.0019143289758837892,
+"lichen_simplex_prurigo": 0.06650493326556632,
+"other_eczema": 1.2097106228504999e-06,
+"photodermatitis": 0.008179259685764849,
+"lichen_planus": 1.3540406783635467e-12,
+"other_papulosquamous": 0.0005499649701745283,
+"psoriasis": 0.13857356178875618,
+"other_pigmentary": 0.006277720619735035,
+"vitiligo": 6.603072976699149e-17,
+"drug_eruption": 7.993970636614305e-08,
+"other_reactive": 2.3886885928806523e-06,
+"urticaria": 4.041321203740229e-46,
+"vasculitis_purpura": 1.430244527646119e-16,
+"bullous": 0.0012554679700484694,
+"granulomatous": 1.9592142850667352e-05,
+"other_autoimmune": 1.9940375331479124e-15,
+"acne": 0.638378158624659,
+"other_appendages": 0.005797130643178859,
+"rosacea": 4.3904664959272534e-12,
+"keratosis_xerosis": 4.4321495518213637e-07,
+"benign_lesion": 6.671550825151805e-05,
+"other_growths": 9.520525681030776e-20,
+"suspicious_lesion": 1.9946419668586334e-06,
+"normal_skin": 0.05611942350505495,
+"other_skin": 2.292427195796671e-08
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.0019143289758837892
+},
+{
+"key": "contact_dermatitis",
+"p": 1.0751707569415954e-13
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 5.546384277370016e-07
+},
+{
+"key": "scabies",
+"p": 0.0014816954314454285
+},
+{
+"key": "acne",
+"p": 0.638378158624659
+},
+{
+"key": "psoriasis",
+"p": 0.13857356178875618
+},
+{
+"key": "vitiligo",
+"p": 6.603072976699149e-17
+},
+{
+"key": "benign_lesion",
+"p": 6.671550825151805e-05
+},
+{
+"key": "suspicious_lesion",
+"p": 1.9946419668586334e-06
+},
+{
+"key": "other",
+"p": 0.21958299039050172
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 5.845535416992525e-20,
+"other_fungal": 9.941263418456373e-08,
+"tinea": 8.727414057243274e-35,
+"folliculitis_boils": 0.023198926632584757,
+"other_bacterial": 0.8804442317226955,
+"other_viral": 5.57730473116681e-11,
+"warts": 0.005743309883159004,
+"insect_bite": 0.0619041657443739,
+"scabies": 8.543300338719076e-20,
+"contact_dermatitis": 0.00023983570505939776,
+"eczema_atopic": 0.008330580353435889,
+"lichen_simplex_prurigo": 7.757149185652958e-08,
+"other_eczema": 0.0012820166034135812,
+"photodermatitis": 5.339860943707932e-31,
+"lichen_planus": 1.915148947705155e-05,
+"other_papulosquamous": 5.126190080895811e-15,
+"psoriasis": 0.0001999450418958697,
+"other_pigmentary": 1.5989812414509573e-06,
+"vitiligo": 0.0012755683472553386,
+"drug_eruption": 0.006718737175507369,
+"other_reactive": 2.957528819104583e-05,
+"urticaria": 1.3469029883362875e-06,
+"vasculitis_purpura": 1.846212881090147e-23,
+"bullous": 1.3737601389850067e-07,
+"granulomatous": 1.662636337251578e-05,
+"other_autoimmune": 8.97850873139518e-19,
+"acne": 1.5490563554159487e-28,
+"other_appendages": 0.010569391821923055,
+"rosacea": 9.30251533160586e-27,
+"keratosis_xerosis": 9.738492695808459e-06,
+"benign_lesion": 1.2913624121299838e-05,
+"other_growths": 1.6038955002960754e-12,
+"suspicious_lesion": 5.278851577898067e-07,
+"normal_skin": 1.4975222697953477e-06,
+"other_skin": 1.6591275710500044e-12
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.008330580353435889
+},
+{
+"key": "contact_dermatitis",
+"p": 0.00023983570505939776
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 8.727414057243274e-35
+},
+{
+"key": "scabies",
+"p": 8.543300338719076e-20
+},
+{
+"key": "acne",
+"p": 1.5490563554159487e-28
+},
+{
+"key": "psoriasis",
+"p": 0.0001999450418958697
+},
+{
+"key": "vitiligo",
+"p": 0.0012755683472553386
+},
+{
+"key": "benign_lesion",
+"p": 1.2913624121299838e-05
+},
+{
+"key": "suspicious_lesion",
+"p": 5.278851577898067e-07
+},
+{
+"key": "other",
+"p": 0.9899406290430742
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.01464245051639449,
+"other_fungal": 8.238503051770602e-05,
+"tinea": 4.9275737528878025e-21,
+"folliculitis_boils": 3.250187494805177e-09,
+"other_bacterial": 0.20419050522017065,
+"other_viral": 8.324716570307043e-29,
+"warts": 2.9704728819420914e-13,
+"insect_bite": 0.03838427080418648,
+"scabies": 5.047657750662278e-16,
+"contact_dermatitis": 5.8490556740491434e-05,
+"eczema_atopic": 1.905966377191481e-06,
+"lichen_simplex_prurigo": 3.473930248992252e-06,
+"other_eczema": 0.0020577879739395767,
+"photodermatitis": 0.04555634734662394,
+"lichen_planus": 7.790197088977998e-10,
+"other_papulosquamous": 3.3074055448216904e-11,
+"psoriasis": 2.1942922913976447e-06,
+"other_pigmentary": 0.00463782506124107,
+"vitiligo": 4.3312880261875695e-12,
+"drug_eruption": 1.893228378534776e-06,
+"other_reactive": 5.593570558054381e-11,
+"urticaria": 0.0001715819816997203,
+"vasculitis_purpura": 1.2861283019895042e-06,
+"bullous": 5.984133309216474e-31,
+"granulomatous": 6.134086537024762e-06,
+"other_autoimmune": 0.00017971973879769192,
+"acne": 0.05671538318345042,
+"other_appendages": 8.82989122623602e-12,
+"rosacea": 2.5825353890010093e-24,
+"keratosis_xerosis": 0.5305160150994777,
+"benign_lesion": 0.10261460658896829,
+"other_growths": 0.00017516478523536437,
+"suspicious_lesion": 5.4499705947679685e-17,
+"normal_skin": 5.742954731722329e-07,
+"other_skin": 5.327221942405542e-11
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 1.905966377191481e-06
+},
+{
+"key": "contact_dermatitis",
+"p": 5.8490556740491434e-05
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 4.9275737528878025e-21
+},
+{
+"key": "scabies",
+"p": 5.047657750662278e-16
+},
+{
+"key": "acne",
+"p": 0.05671538318345042
+},
+{
+"key": "psoriasis",
+"p": 2.1942922913976447e-06
+},
+{
+"key": "vitiligo",
+"p": 4.3312880261875695e-12
+},
+{
+"key": "benign_lesion",
+"p": 0.10261460658896829
+},
+{
+"key": "suspicious_lesion",
+"p": 5.4499705947679685e-17
+},
+{
+"key": "other",
+"p": 0.84060741940784
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.06209883821978587,
+"other_fungal": 0.002937029730979837,
+"tinea": 2.9821160358385362e-15,
+"folliculitis_boils": 4.838065909100078e-09,
+"other_bacterial": 6.0762258305932875e-05,
+"other_viral": 5.513199582433436e-07,
+"warts": 1.9166389647768167e-20,
+"insect_bite": 2.118290669473143e-21,
+"scabies": 2.4769792186224435e-21,
+"contact_dermatitis": 1.7778274016188011e-06,
+"eczema_atopic": 0.0043617811410610295,
+"lichen_simplex_prurigo": 0.001924810197564612,
+"other_eczema": 0.0001258977424042206,
+"photodermatitis": 0.0005101928701183993,
+"lichen_planus": 4.137509432709351e-09,
+"other_papulosquamous": 1.5065121879317814e-11,
+"psoriasis": 0.18677285921225267,
+"other_pigmentary": 0.0029131601162318862,
+"vitiligo": 3.5666864068788625e-25,
+"drug_eruption": 6.295371941283569e-27,
+"other_reactive": 0.00022101491529595107,
+"urticaria": 3.242799419340233e-22,
+"vasculitis_purpura": 8.710311293530368e-05,
+"bullous": 7.43841867020144e-24,
+"granulomatous": 0.011471880383091044,
+"other_autoimmune": 0.000694277797366125,
+"acne": 0.3826523239922153,
+"other_appendages": 0.011385487411132024,
+"rosacea": 2.133497741313734e-08,
+"keratosis_xerosis": 3.212619931939932e-15,
+"benign_lesion": 0.26813951413724496,
+"other_growths": 7.930334903833105e-08,
+"suspicious_lesion": 0.06362049105519355,
+"normal_skin": 6.048780093377789e-08,
+"other_skin": 2.007644268765407e-05
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.0043617811410610295
+},
+{
+"key": "contact_dermatitis",
+"p": 1.7778274016188011e-06
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 2.9821160358385362e-15
+},
+{
+"key": "scabies",
+"p": 2.4769792186224435e-21
+},
+{
+"key": "acne",
+"p": 0.3826523239922153
+},
+{
+"key": "psoriasis",
+"p": 0.18677285921225267
+},
+{
+"key": "vitiligo",
+"p": 3.5666864068788625e-25
+},
+{
+"key": "benign_lesion",
+"p": 0.26813951413724496
+},
+{
+"key": "suspicious_lesion",
+"p": 0.06362049105519355
+},
+{
+"key": "other",
+"p": 0.09445125263462817
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.025015267535430288,
+"other_fungal": 4.1086603080598094e-07,
+"tinea": 5.068385164430476e-14,
+"folliculitis_boils": 6.092090403261749e-32,
+"other_bacterial": 0.0003915587326601257,
+"other_viral": 0.0064484576199928135,
+"warts": 1.0873712100699834e-05,
+"insect_bite": 8.089037147610868e-08,
+"scabies": 4.4453036343463025e-06,
+"contact_dermatitis": 8.560437606817615e-13,
+"eczema_atopic": 0.47902641675095725,
+"lichen_simplex_prurigo": 0.0018669389959455366,
+"other_eczema": 1.9391318709435212e-13,
+"photodermatitis": 2.928828500935107e-06,
+"lichen_planus": 0.00023867190899870685,
+"other_papulosquamous": 0.07633794642602086,
+"psoriasis": 0.008800393877539104,
+"other_pigmentary": 2.257002022045055e-12,
+"vitiligo": 9.763752968238141e-19,
+"drug_eruption": 0.00017936849648046707,
+"other_reactive": 2.982553019398588e-22,
+"urticaria": 0.001457034689661034,
+"vasculitis_purpura": 5.263028997241488e-09,
+"bullous": 1.2857083768170403e-31,
+"granulomatous": 1.1079843119475933e-09,
+"other_autoimmune": 1.610534584271172e-17,
+"acne": 4.017591302983662e-05,
+"other_appendages": 9.254221930907187e-22,
+"rosacea": 0.021837070279695153,
+"keratosis_xerosis": 4.063258149071872e-14,
+"benign_lesion": 0.3568981583852813,
+"other_growths": 1.1233064006302593e-08,
+"suspicious_lesion": 1.2552300022039273e-25,
+"normal_skin": 0.019977896273852755,
+"other_skin": 0.0014658869063409647
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.47902641675095725
+},
+{
+"key": "contact_dermatitis",
+"p": 8.560437606817615e-13
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 5.068385164430476e-14
+},
+{
+"key": "scabies",
+"p": 4.4453036343463025e-06
+},
+{
+"key": "acne",
+"p": 4.017591302983662e-05
+},
+{
+"key": "psoriasis",
+"p": 0.008800393877539104
+},
+{
+"key": "vitiligo",
+"p": 9.763752968238141e-19
+},
+{
+"key": "benign_lesion",
+"p": 0.3568981583852813
+},
+{
+"key": "suspicious_lesion",
+"p": 1.2552300022039273e-25
+},
+{
+"key": "other",
+"p": 0.1552304097686515
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.21643719347736085,
+"other_fungal": 1.2514017938309554e-05,
+"tinea": 3.2464400989503347e-07,
+"folliculitis_boils": 2.0296819558529784e-11,
+"other_bacterial": 2.066726137441577e-28,
+"other_viral": 2.3063117644007723e-39,
+"warts": 7.537376802376405e-06,
+"insect_bite": 5.866132132871276e-14,
+"scabies": 3.1083884083809205e-44,
+"contact_dermatitis": 1.837035249789845e-13,
+"eczema_atopic": 0.0038656071101842737,
+"lichen_simplex_prurigo": 0.6735515126279633,
+"other_eczema": 1.7502216517002118e-16,
+"photodermatitis": 0.009447911095402904,
+"lichen_planus": 0.0018440201608282286,
+"other_papulosquamous": 0.011767037122359495,
+"psoriasis": 6.934853800095004e-13,
+"other_pigmentary": 6.369588418935322e-29,
+"vitiligo": 1.2847895863340315e-08,
+"drug_eruption": 1.5026706002542254e-06,
+"other_reactive": 8.83176953207656e-14,
+"urticaria": 0.01454958007040082,
+"vasculitis_purpura": 0.06841524042586741,
+"bullous": 6.502824106792679e-11,
+"granulomatous": 3.697323021087163e-05,
+"other_autoimmune": 2.469724108902454e-07,
+"acne": 1.9849282793624785e-06,
+"other_appendages": 2.853224954174694e-07,
+"rosacea": 5.559205625106217e-06,
+"keratosis_xerosis": 4.019882200000153e-05,
+"benign_lesion": 9.957683391314453e-10,
+"other_growths": 2.0816855949423505e-08,
+"suspicious_lesion": 7.782486101629666e-07,
+"normal_skin": 1.5772319593256876e-08,
+"other_skin": 1.3941951461030474e-05
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.0038656071101842737
+},
+{
+"key": "contact_dermatitis",
+"p": 1.837035249789845e-13
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 3.2464400989503347e-07
+},
+{
+"key": "scabies",
+"p": 3.1083884083809205e-44
+},
+{
+"key": "acne",
+"p": 1.9849282793624785e-06
+},
+{
+"key": "psoriasis",
+"p": 6.934853800095004e-13
+},
+{
+"key": "vitiligo",
+"p": 1.2847895863340315e-08
+},
+{
+"key": "benign_lesion",
+"p": 9.957683391314453e-10
+},
+{
+"key": "suspicious_lesion",
+"p": 7.782486101629666e-07
+},
+{
+"key": "other",
+"p": 0.9961312912243748
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 1.8040044343648915e-07,
+"other_fungal": 0.011129130854406772,
+"tinea": 0.009797395999632273,
+"folliculitis_boils": 0.18274384421118486,
+"other_bacterial": 8.0338948934296e-10,
+"other_viral": 1.4104121267799324e-08,
+"warts": 0.0010944189875075304,
+"insect_bite": 2.625266612397135e-07,
+"scabies": 0.020983477529688974,
+"contact_dermatitis": 0.14564389824174556,
+"eczema_atopic": 0.0007469816820241793,
+"lichen_simplex_prurigo": 0.0824977605936314,
+"other_eczema": 0.008210928235275222,
+"photodermatitis": 6.694735892481309e-09,
+"lichen_planus": 0.1522941384752728,
+"other_papulosquamous": 1.6723937229107508e-14,
+"psoriasis": 0.034095700415236824,
+"other_pigmentary": 4.585473352568476e-09,
+"vitiligo": 0.008826096637609734,
+"drug_eruption": 0.0070274191379492154,
+"other_reactive": 2.895385893102703e-10,
+"urticaria": 2.931664809439239e-05,
+"vasculitis_purpura": 6.929618253960575e-09,
+"bullous": 0.0012367165946641017,
+"granulomatous": 0.0003377132590988306,
+"other_autoimmune": 0.0028861210324850253,
+"acne": 9.668497025193158e-05,
+"other_appendages": 4.32962302156732e-14,
+"rosacea": 1.3037346838568476e-07,
+"keratosis_xerosis": 0.12254724052977997,
+"benign_lesion": 1.2535576318845998e-05,
+"other_growths": 7.702925155146987e-06,
+"suspicious_lesion": 3.6452804688207994e-06,
+"normal_skin": 0.20775052481603204,
+"other_skin": 6.589757784740215e-10
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.0007469816820241793
+},
+{
+"key": "contact_dermatitis",
+"p": 0.14564389824174556
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.009797395999632273
+},
+{
+"key": "scabies",
+"p": 0.020983477529688974
+},
+{
+"key": "acne",
+"p": 9.668497025193158e-05
+},
+{
+"key": "psoriasis",
+"p": 0.034095700415236824
+},
+{
+"key": "vitiligo",
+"p": 0.008826096637609734
+},
+{
+"key": "benign_lesion",
+"p": 1.2535576318845998e-05
+},
+{
+"key": "suspicious_lesion",
+"p": 3.6452804688207994e-06
+},
+{
+"key": "other",
+"p": 0.7797935836670231
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.0026817232197685107,
+"other_fungal": 2.432067544482282e-05,
+"tinea": 2.5090795078562414e-05,
+"folliculitis_boils": 1.1482128738273079e-13,
+"other_bacterial": 2.2231372095699758e-12,
+"other_viral": 3.151854419358898e-06,
+"warts": 5.457794259839493e-08,
+"insect_bite": 1.6972463006657857e-06,
+"scabies": 0.12526482504509276,
+"contact_dermatitis": 1.469777044054145e-06,
+"eczema_atopic": 0.0014761295829287284,
+"lichen_simplex_prurigo": 2.977510031546552e-05,
+"other_eczema": 0.005498738183624247,
+"photodermatitis": 8.599466060072938e-07,
+"lichen_planus": 0.00013944039422524588,
+"other_papulosquamous": 3.4234297097536756e-11,
+"psoriasis": 0.00025845581642463394,
+"other_pigmentary": 0.011602504443089915,
+"vitiligo": 0.3770534470861535,
+"drug_eruption": 8.533272413866986e-05,
+"other_reactive": 1.970244047126177e-07,
+"urticaria": 1.2361582159258311e-20,
+"vasculitis_purpura": 0.04614421722740484,
+"bullous": 0.0018737475550951758,
+"granulomatous": 0.1052261021632836,
+"other_autoimmune": 6.192997884719535e-05,
+"acne": 0.001744135196234013,
+"other_appendages": 0.0021884120401737305,
+"rosacea": 0.1985503776154927,
+"keratosis_xerosis": 0.009636153944530889,
+"benign_lesion": 2.3370441902689822e-07,
+"other_growths": 9.28049920615871e-09,
+"suspicious_lesion": 7.267334098945409e-19,
+"normal_skin": 5.6991929882440005e-09,
+"other_skin": 0.11042746206525159
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.0014761295829287284
+},
+{
+"key": "contact_dermatitis",
+"p": 1.469777044054145e-06
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 2.5090795078562414e-05
+},
+{
+"key": "scabies",
+"p": 0.12526482504509276
+},
+{
+"key": "acne",
+"p": 0.001744135196234013
+},
+{
+"key": "psoriasis",
+"p": 0.00025845581642463394
+},
+{
+"key": "vitiligo",
+"p": 0.3770534470861535
+},
+{
+"key": "benign_lesion",
+"p": 2.3370441902689822e-07
+},
+{
+"key": "suspicious_lesion",
+"p": 7.267334098945409e-19
+},
+{
+"key": "other",
+"p": 0.4941762129966244
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.09835357507164277,
+"other_fungal": 5.8725743424144456e-08,
+"tinea": 3.66095367486757e-05,
+"folliculitis_boils": 0.18838916746091158,
+"other_bacterial": 0.08777739287598813,
+"other_viral": 0.0004455768090126434,
+"warts": 0.004255869975235149,
+"insect_bite": 5.8345908520751936e-09,
+"scabies": 0.05395359058791403,
+"contact_dermatitis": 0.00988704190296293,
+"eczema_atopic": 1.0910391622014722e-10,
+"lichen_simplex_prurigo": 0.05532055848489236,
+"other_eczema": 0.0010259359778223033,
+"photodermatitis": 8.053622757583946e-05,
+"lichen_planus": 2.273288674373564e-09,
+"other_papulosquamous": 0.036692060453707834,
+"psoriasis": 9.031590230461715e-10,
+"other_pigmentary": 1.5949390932333512e-06,
+"vitiligo": 0.1646213349834891,
+"drug_eruption": 3.273960392220959e-06,
+"other_reactive": 2.7676184629361953e-06,
+"urticaria": 0.0012538307010840413,
+"vasculitis_purpura": 0.19115505701993607,
+"bullous": 3.347496333513704e-07,
+"granulomatous": 0.004636818709332762,
+"other_autoimmune": 5.132765110823053e-08,
+"acne": 0.01389782650820941,
+"other_appendages": 9.606737293321385e-20,
+"rosacea": 5.356964391020574e-12,
+"keratosis_xerosis": 0.009332125606850391,
+"benign_lesion": 7.954081945543594e-10,
+"other_growths": 0.07435972899747857,
+"suspicious_lesion": 5.714569033693643e-08,
+"normal_skin": 0.00451709079522579,
+"other_skin": 1.2292640539580593e-07
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 1.0910391622014722e-10
+},
+{
+"key": "contact_dermatitis",
+"p": 0.00988704190296293
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 3.66095367486757e-05
+},
+{
+"key": "scabies",
+"p": 0.05395359058791403
+},
+{
+"key": "acne",
+"p": 0.01389782650820941
+},
+{
+"key": "psoriasis",
+"p": 9.031590230461715e-10
+},
+{
+"key": "vitiligo",
+"p": 0.1646213349834891
+},
+{
+"key": "benign_lesion",
+"p": 7.954081945543594e-10
+},
+{
+"key": "suspicious_lesion",
+"p": 5.714569033693643e-08
+},
+{
+"key": "other",
+"p": 0.7576035375273144
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.03331575856991454,
+"other_fungal": 0.0007129325056882643,
+"tinea": 0.051164386749874086,
+"folliculitis_boils": 0.09785538530594556,
+"other_bacterial": 8.224806825849166e-06,
+"other_viral": 0.01694198418076107,
+"warts": 0.003266291924582993,
+"insect_bite": 1.9587732821293724e-08,
+"scabies": 6.091356362357319e-08,
+"contact_dermatitis": 3.304725310380907e-14,
+"eczema_atopic": 2.3696005440901857e-12,
+"lichen_simplex_prurigo": 9.393114196215738e-14,
+"other_eczema": 0.014952135377854479,
+"photodermatitis": 3.1418152054623996e-08,
+"lichen_planus": 0.0027136746956989834,
+"other_papulosquamous": 0.1121974408848388,
+"psoriasis": 1.2890206254587275e-14,
+"other_pigmentary": 7.901326873567304e-09,
+"vitiligo": 1.0072794484747584e-14,
+"drug_eruption": 5.293019244932995e-24,
+"other_reactive": 7.363433724653953e-06,
+"urticaria": 1.2395603457904657e-10,
+"vasculitis_purpura": 0.1930815223241934,
+"bullous": 1.0844074001887424e-05,
+"granulomatous": 0.00219660235519266,
+"other_autoimmune": 0.1557904365182788,
+"acne": 0.0002760608440785479,
+"other_appendages": 7.421220927837823e-13,
+"rosacea": 0.04092136327572827,
+"keratosis_xerosis": 0.2394674130965867,
+"benign_lesion": 0.03366658079818893,
+"other_growths": 0.001452803626641384,
+"suspicious_lesion": 6.73809851598538e-07,
+"normal_skin": 8.935556325703608e-10,
+"other_skin": 2.0877494912452455e-27
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 2.3696005440901857e-12
+},
+{
+"key": "contact_dermatitis",
+"p": 3.304725310380907e-14
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.051164386749874086
+},
+{
+"key": "scabies",
+"p": 6.091356362357319e-08
+},
+{
+"key": "acne",
+"p": 0.0002760608440785479
+},
+{
+"key": "psoriasis",
+"p": 1.2890206254587275e-14
+},
+{
+"key": "vitiligo",
+"p": 1.0072794484747584e-14
+},
+{
+"key": "benign_lesion",
+"p": 0.03366658079818893
+},
+{
+"key": "suspicious_lesion",
+"p": 6.73809851598538e-07
+},
+{
+"key": "other",
+"p": 0.9148922368820176
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.0015939356433077492,
+"other_fungal": 4.9120804990778555e-05,
+"tinea": 0.009647259880116625,
+"folliculitis_boils": 0.0013166591951687535,
+"other_bacterial": 0.48658624379742543,
+"other_viral": 3.170634594671229e-10,
+"warts": 0.00568630845548603,
+"insect_bite": 0.00629246424061623,
+"scabies": 1.3838007851628487e-18,
+"contact_dermatitis": 3.2805965311139672e-06,
+"eczema_atopic": 8.058272757126538e-05,
+"lichen_simplex_prurigo": 0.27740711298542614,
+"other_eczema": 0.030884137368750095,
+"photodermatitis": 2.252115459990474e-12,
+"lichen_planus": 8.072169131567995e-06,
+"other_papulosquamous": 2.1072528586009052e-16,
+"psoriasis": 0.0026384482425888564,
+"other_pigmentary": 3.2811411875506883e-07,
+"vitiligo": 7.977621432938865e-06,
+"drug_eruption": 0.004487064079130278,
+"other_reactive": 0.15417132016479793,
+"urticaria": 0.00017773842542209315,
+"vasculitis_purpura": 1.0475434982088622e-06,
+"bullous": 6.935663972044582e-08,
+"granulomatous": 0.00048432220858629914,
+"other_autoimmune": 0.00992337148147788,
+"acne": 5.619536532688741e-10,
+"other_appendages": 7.2295823628739275e-06,
+"rosacea": 0.004983771479090911,
+"keratosis_xerosis": 3.5927999346169243e-12,
+"benign_lesion": 0.0008418764566257321,
+"other_growths": 3.797669505241743e-08,
+"suspicious_lesion": 0.002720212454679194,
+"normal_skin": 6.063466190739293e-09,
+"other_skin": 3.1123896191808564e-15
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 8.058272757126538e-05
+},
+{
+"key": "contact_dermatitis",
+"p": 3.2805965311139672e-06
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.009647259880116625
+},
+{
+"key": "scabies",
+"p": 1.3838007851628487e-18
+},
+{
+"key": "acne",
+"p": 5.619536532688741e-10
+},
+{
+"key": "psoriasis",
+"p": 0.0026384482425888564
+},
+{
+"key": "vitiligo",
+"p": 7.977621432938865e-06
+},
+{
+"key": "benign_lesion",
+"p": 0.0008418764566257321
+},
+{
+"key": "suspicious_lesion",
+"p": 0.002720212454679194
+},
+{
+"key": "other",
+"p": 0.9840603614585007
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 1.3286366092419139e-05,
+"other_fungal": 0.0008034198635521129,
+"tinea": 1.705838016511199e-12,
+"folliculitis_boils": 0.0068784152087038196,
+"other_bacterial": 1.1506603010362435e-08,
+"other_viral": 0.04241078424380861,
+"warts": 1.3895804755795343e-05,
+"insect_bite": 0.04501449114891562,
+"scabies": 3.971810153118658e-05,
+"contact_dermatitis": 0.03822332242650604,
+"eczema_atopic": 1.706061754687379e-10,
+"lichen_simplex_prurigo": 1.1700082132431289e-08,
+"other_eczema": 9.910283570684875e-32,
+"photodermatitis": 8.801310996214817e-10,
+"lichen_planus": 0.00011444969270437761,
+"other_papulosquamous": 4.937188987058524e-07,
+"psoriasis": 0.03913860056971091,
+"other_pigmentary": 7.243164335081664e-07,
+"vitiligo": 9.838564386938258e-08,
+"drug_eruption": 2.331424859001649e-06,
+"other_reactive": 0.35694827833670056,
+"urticaria": 0.0055094040649271685,
+"vasculitis_purpura": 2.5650503996289284e-08,
+"bullous": 0.020729370189820844,
+"granulomatous": 7.485709798820846e-08,
+"other_autoimmune": 0.007245416563568317,
+"acne": 0.001954520931944615,
+"other_appendages": 0.1597689198217108,
+"rosacea": 3.968988879577925e-15,
+"keratosis_xerosis": 0.04047848614073314,
+"benign_lesion": 0.05862471683813337,
+"other_growths": 0.08602676719050677,
+"suspicious_lesion": 2.6562661005355575e-05,
+"normal_skin": 0.04923741174397106,
+"other_skin": 0.040795989478127716
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 1.706061754687379e-10
+},
+{
+"key": "contact_dermatitis",
+"p": 0.03822332242650604
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 1.705838016511199e-12
+},
+{
+"key": "scabies",
+"p": 3.971810153118658e-05
+},
+{
+"key": "acne",
+"p": 0.001954520931944615
+},
+{
+"key": "psoriasis",
+"p": 0.03913860056971091
+},
+{
+"key": "vitiligo",
+"p": 9.838564386938258e-08
+},
+{
+"key": "benign_lesion",
+"p": 0.05862471683813337
+},
+{
+"key": "suspicious_lesion",
+"p": 2.6562661005355575e-05
+},
+{
+"key": "other",
+"p": 0.8619924599132124
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.004707021967410848,
+"other_fungal": 0.0004949199681088825,
+"tinea": 0.0014258913587635786,
+"folliculitis_boils": 0.004965407061498473,
+"other_bacterial": 0.0010754883761559403,
+"other_viral": 0.0017068555368942768,
+"warts": 0.055739130323628434,
+"insect_bite": 0.11953586902205919,
+"scabies": 0.022445650169767274,
+"contact_dermatitis": 0.02478417806017181,
+"eczema_atopic": 0.00280701921353151,
+"lichen_simplex_prurigo": 0.005483083533372339,
+"other_eczema": 0.0002814559904001383,
+"photodermatitis": 0.03585343708183699,
+"lichen_planus": 1.970636475219968e-06,
+"other_papulosquamous": 4.7588089678298e-05,
+"psoriasis": 2.5478789072213097e-05,
+"other_pigmentary": 0.0041479125871658785,
+"vitiligo": 0.2845523283737849,
+"drug_eruption": 0.0011597613748279467,
+"other_reactive": 0.039385043758479836,
+"urticaria": 4.197612229871886e-05,
+"vasculitis_purpura": 0.003610682635522871,
+"bullous": 0.0008333353260916351,
+"granulomatous": 0.10757447464475375,
+"other_autoimmune": 0.019975124943734792,
+"acne": 0.00027374262857449144,
+"other_appendages": 0.06923543847251452,
+"rosacea": 0.015747852374490216,
+"keratosis_xerosis": 1.2419798618408975e-06,
+"benign_lesion": 0.028401086702544747,
+"other_growths": 0.06818058684637163,
+"suspicious_lesion": 0.0007685177040115387,
+"normal_skin": 0.06460145855623457,
+"other_skin": 0.010128989789910753
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.00280701921353151
+},
+{
+"key": "contact_dermatitis",
+"p": 0.02478417806017181
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.0014258913587635786
+},
+{
+"key": "scabies",
+"p": 0.022445650169767274
+},
+{
+"key": "acne",
+"p": 0.00027374262857449144
+},
+{
+"key": "psoriasis",
+"p": 2.5478789072213097e-05
+},
+{
+"key": "vitiligo",
+"p": 0.2845523283737849
+},
+{
+"key": "benign_lesion",
+"p": 0.028401086702544747
+},
+{
+"key": "suspicious_lesion",
+"p": 0.0007685177040115387
+},
+{
+"key": "other",
+"p": 0.634516106999778
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.014399062259001142,
+"other_fungal": 0.27228304490326255,
+"tinea": 0.014250715595997374,
+"folliculitis_boils": 0.05416110358721029,
+"other_bacterial": 0.0001296495535450429,
+"other_viral": 0.022211323670757368,
+"warts": 0.0011665806868237105,
+"insect_bite": 0.04092333171575092,
+"scabies": 3.4126787842774657e-07,
+"contact_dermatitis": 0.00086688583932784,
+"eczema_atopic": 5.45142894478777e-06,
+"lichen_simplex_prurigo": 0.0002810407001328501,
+"other_eczema": 0.0316982039794665,
+"photodermatitis": 0.0010874760354173268,
+"lichen_planus": 0.016344249024133766,
+"other_papulosquamous": 0.005954044223478328,
+"psoriasis": 0.009473411717003576,
+"other_pigmentary": 0.0005662444873026877,
+"vitiligo": 0.12888723032083682,
+"drug_eruption": 0.037764558134592376,
+"other_reactive": 0.007313253647004676,
+"urticaria": 0.06100118775739203,
+"vasculitis_purpura": 0.01078141247678915,
+"bullous": 0.011388895949894633,
+"granulomatous": 0.006903681005760937,
+"other_autoimmune": 0.0051463242600538655,
+"acne": 0.04660675030262384,
+"other_appendages": 0.1259794536540807,
+"rosacea": 0.00014293869008811714,
+"keratosis_xerosis": 0.002649018325007293,
+"benign_lesion": 0.0004991870966727036,
+"other_growths": 0.007779384715193578,
+"suspicious_lesion": 0.01703850105323975,
+"normal_skin": 0.028709269955688704,
+"other_skin": 0.015606791979646225
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 5.45142894478777e-06
+},
+{
+"key": "contact_dermatitis",
+"p": 0.00086688583932784
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.014250715595997374
+},
+{
+"key": "scabies",
+"p": 3.4126787842774657e-07
+},
+{
+"key": "acne",
+"p": 0.04660675030262384
+},
+{
+"key": "psoriasis",
+"p": 0.009473411717003576
+},
+{
+"key": "vitiligo",
+"p": 0.12888723032083682
+},
+{
+"key": "benign_lesion",
+"p": 0.0004991870966727036
+},
+{
+"key": "suspicious_lesion",
+"p": 0.01703850105323975
+},
+{
+"key": "other",
+"p": 0.7823715253774747
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.0022300314022955974,
+"other_fungal": 0.0008525541798514374,
+"tinea": 0.0011981038461868919,
+"folliculitis_boils": 2.1570494634402358e-05,
+"other_bacterial": 0.00971849049486076,
+"other_viral": 0.0680189369891328,
+"warts": 0.007372585367977914,
+"insect_bite": 4.984613277727918e-05,
+"scabies": 0.1167468776633094,
+"contact_dermatitis": 0.03548036613513416,
+"eczema_atopic": 0.0036056608375270027,
+"lichen_simplex_prurigo": 0.011923535893823401,
+"other_eczema": 2.5686952263343862e-08,
+"photodermatitis": 0.026066955786990784,
+"lichen_planus": 0.006491145167118529,
+"other_papulosquamous": 0.02043719840276102,
+"psoriasis": 0.10396576411869055,
+"other_pigmentary": 0.0763552390801767,
+"vitiligo": 0.003170365070409801,
+"drug_eruption": 7.780717443957266e-05,
+"other_reactive": 3.065559332225711e-08,
+"urticaria": 0.0016109282478001172,
+"vasculitis_purpura": 0.2191449689975039,
+"bullous": 0.0008596056534563949,
+"granulomatous": 0.0014028969872531875,
+"other_autoimmune": 0.001967055440536043,
+"acne": 0.12861623379228604,
+"other_appendages": 0.00037559613199662935,
+"rosacea": 8.30128898225401e-05,
+"keratosis_xerosis": 3.123898844705134e-08,
+"benign_lesion": 0.09573285612790083,
+"other_growths": 0.001056460937463501,
+"suspicious_lesion": 0.005162740847497067,
+"normal_skin": 0.009507517403315858,
+"other_skin": 0.04069700472353562
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.0036056608375270027
+},
+{
+"key": "contact_dermatitis",
+"p": 0.03548036613513416
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.0011981038461868919
+},
+{
+"key": "scabies",
+"p": 0.1167468776633094
+},
+{
+"key": "acne",
+"p": 0.12861623379228604
+},
+{
+"key": "psoriasis",
+"p": 0.10396576411869055
+},
+{
+"key": "vitiligo",
+"p": 0.003170365070409801
+},
+{
+"key": "benign_lesion",
+"p": 0.09573285612790083
+},
+{
+"key": "suspicious_lesion",
+"p": 0.005162740847497067
+},
+{
+"key": "other",
+"p": 0.506321031561058
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 5.137478021822691e-06,
+"other_fungal": 0.00047182804120082745,
+"tinea": 0.009485795656587172,
+"folliculitis_boils": 0.006132028473906504,
+"other_bacterial": 0.017215185482697563,
+"other_viral": 0.009765692789187623,
+"warts": 0.008666300766276582,
+"insect_bite": 0.020654587134681438,
+"scabies": 0.0015882271534007634,
+"contact_dermatitis": 0.0023772907065167264,
+"eczema_atopic": 0.06803293856724395,
+"lichen_simplex_prurigo": 0.02314322324118009,
+"other_eczema": 0.007323538590200731,
+"photodermatitis": 4.989439685990302e-07,
+"lichen_planus": 0.07944324372341985,
+"other_papulosquamous": 0.09989982387456511,
+"psoriasis": 0.23840098150075809,
+"other_pigmentary": 0.0005399878084189625,
+"vitiligo": 4.049652968249635e-07,
+"drug_eruption": 5.583108276131136e-05,
+"other_reactive": 0.023390808381045163,
+"urticaria": 0.06985151050895264,
+"vasculitis_purpura": 0.026193440407242675,
+"bullous": 0.017160599689266382,
+"granulomatous": 0.1386340998574188,
+"other_autoimmune": 0.03242582751761211,
+"acne": 0.0032893555229111704,
+"other_appendages": 0.0005945372224031138,
+"rosacea": 0.0009621455948596977,
+"keratosis_xerosis": 0.004421269170194328,
+"benign_lesion": 0.0003662236027673592,
+"other_growths": 0.026565266668126083,
+"suspicious_lesion": 0.004932387960001962,
+"normal_skin": 0.05317808078040922,
+"other_skin": 0.004831901136498782
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.06803293856724395
+},
+{
+"key": "contact_dermatitis",
+"p": 0.0023772907065167264
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.009485795656587172
+},
+{
+"key": "scabies",
+"p": 0.0015882271534007634
+},
+{
+"key": "acne",
+"p": 0.0032893555229111704
+},
+{
+"key": "psoriasis",
+"p": 0.23840098150075809
+},
+{
+"key": "vitiligo",
+"p": 4.049652968249635e-07
+},
+{
+"key": "benign_lesion",
+"p": 0.0003662236027673592
+},
+{
+"key": "suspicious_lesion",
+"p": 0.004932387960001962
+},
+{
+"key": "other",
+"p": 0.6715263943645161
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.0397768550623897,
+"other_fungal": 0.10797588279321227,
+"tinea": 0.0462938857969946,
+"folliculitis_boils": 2.7969144528433457e-05,
+"other_bacterial": 0.08426716578569704,
+"other_viral": 0.018708761985341226,
+"warts": 0.012442448742327842,
+"insect_bite": 0.0030534881127850955,
+"scabies": 0.01413686807108314,
+"contact_dermatitis": 0.15419662427644476,
+"eczema_atopic": 0.00021230909814832336,
+"lichen_simplex_prurigo": 0.004984251011288152,
+"other_eczema": 0.002895496173017374,
+"photodermatitis": 5.945896108695095e-09,
+"lichen_planus": 0.0012895957426488343,
+"other_papulosquamous": 0.002204033120860101,
+"psoriasis": 0.009326977968785826,
+"other_pigmentary": 0.0007854485120034012,
+"vitiligo": 7.231769707069357e-05,
+"drug_eruption": 0.0003527177883030219,
+"other_reactive": 6.0537795832818076e-05,
+"urticaria": 0.0001511520724204016,
+"vasculitis_purpura": 0.00402223879007215,
+"bullous": 0.006997767781718097,
+"granulomatous": 0.09695529039269855,
+"other_autoimmune": 0.0843524695241449,
+"acne": 0.00420233874267723,
+"other_appendages": 0.14679047099311926,
+"rosacea": 0.00025433290171409626,
+"keratosis_xerosis": 0.008158046577843194,
+"benign_lesion": 9.860009483201858e-06,
+"other_growths": 0.0012035366246819091,
+"suspicious_lesion": 0.004091628697157188,
+"normal_skin": 0.13744304084625017,
+"other_skin": 0.002304185421361065
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.00021230909814832336
+},
+{
+"key": "contact_dermatitis",
+"p": 0.15419662427644476
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.0462938857969946
+},
+{
+"key": "scabies",
+"p": 0.01413686807108314
+},
+{
+"key": "acne",
+"p": 0.00420233874267723
+},
+{
+"key": "psoriasis",
+"p": 0.009326977968785826
+},
+{
+"key": "vitiligo",
+"p": 7.231769707069357e-05
+},
+{
+"key": "benign_lesion",
+"p": 9.860009483201858e-06
+},
+{
+"key": "suspicious_lesion",
+"p": 0.004091628697157188
+},
+{
+"key": "other",
+"p": 0.767457189642155
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.055617087998685845,
+"other_fungal": 6.235713950065747e-06,
+"tinea": 0.07501721210679474,
+"folliculitis_boils": 0.2574701100727365,
+"other_bacterial": 0.0148599673830206,
+"other_viral": 3.858778058887301e-06,
+"warts": 0.0050751450595626375,
+"insect_bite": 9.884266064490856e-05,
+"scabies": 0.0042885453192383904,
+"contact_dermatitis": 0.024790955157770488,
+"eczema_atopic": 2.3126132614871492e-06,
+"lichen_simplex_prurigo": 0.049907398991257186,
+"other_eczema": 0.004302621342286788,
+"photodermatitis": 0.05386503823623298,
+"lichen_planus": 0.012322423982322655,
+"other_papulosquamous": 6.886359856876857e-07,
+"psoriasis": 0.129995237974809,
+"other_pigmentary": 0.00018495720535640416,
+"vitiligo": 0.0012610104280399068,
+"drug_eruption": 0.006632956451035343,
+"other_reactive": 0.022593567361816155,
+"urticaria": 0.00020532625119551115,
+"vasculitis_purpura": 0.08137677593488306,
+"bullous": 0.01843467629440133,
+"granulomatous": 0.010840769496410958,
+"other_autoimmune": 0.00411343611158542,
+"acne": 0.0001493316789103549,
+"other_appendages": 0.010239471941356564,
+"rosacea": 0.10351639522876263,
+"keratosis_xerosis": 0.037675689512355066,
+"benign_lesion": 0.011323829043774119,
+"other_growths": 9.888717204338987e-05,
+"suspicious_lesion": 0.0035594950761258922,
+"normal_skin": 9.05484279545842e-05,
+"other_skin": 7.919435737461902e-05
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 2.3126132614871492e-06
+},
+{
+"key": "contact_dermatitis",
+"p": 0.024790955157770488
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.07501721210679474
+},
+{
+"key": "scabies",
+"p": 0.0042885453192383904
+},
+{
+"key": "acne",
+"p": 0.0001493316789103549
+},
+{
+"key": "psoriasis",
+"p": 0.129995237974809
+},
+{
+"key": "vitiligo",
+"p": 0.0012610104280399068
+},
+{
+"key": "benign_lesion",
+"p": 0.011323829043774119
+},
+{
+"key": "suspicious_lesion",
+"p": 0.0035594950761258922
+},
+{
+"key": "other",
+"p": 0.7496120706012757
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.00901649003410903,
+"other_fungal": 0.0014812417704910372,
+"tinea": 0.02083764397935551,
+"folliculitis_boils": 0.0114157933201958,
+"other_bacterial": 0.07422765676440278,
+"other_viral": 0.07336683082930857,
+"warts": 0.05846098029919614,
+"insect_bite": 0.05015974274708573,
+"scabies": 0.05245868340377011,
+"contact_dermatitis": 0.05974084506855391,
+"eczema_atopic": 0.04780322146053583,
+"lichen_simplex_prurigo": 0.0050738134448709326,
+"other_eczema": 0.01619585558777512,
+"photodermatitis": 0.0031533152724201206,
+"lichen_planus": 0.04614260400230627,
+"other_papulosquamous": 0.013698210716821334,
+"psoriasis": 0.003947222898418414,
+"other_pigmentary": 0.07045497245752246,
+"vitiligo": 0.01384965476867484,
+"drug_eruption": 0.04545529319899846,
+"other_reactive": 0.012105162242364817,
+"urticaria": 0.014753546170209833,
+"vasculitis_purpura": 0.005886369052824023,
+"bullous": 0.0911195557769149,
+"granulomatous": 0.03480038234540077,
+"other_autoimmune": 0.05249684852433974,
+"acne": 0.031885424547525215,
+"other_appendages": 0.004721537548377075,
+"rosacea": 0.020395553213876084,
+"keratosis_xerosis": 0.004894019597066067,
+"benign_lesion": 0.03027908324159682,
+"other_growths": 0.00989995016889569,
+"suspicious_lesion": 0.0002929665920592434,
+"normal_skin": 0.008563846427303352,
+"other_skin": 0.0009656825264340883
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.04780322146053583
+},
+{
+"key": "contact_dermatitis",
+"p": 0.05974084506855391
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.02083764397935551
+},
+{
+"key": "scabies",
+"p": 0.05245868340377011
+},
+{
+"key": "acne",
+"p": 0.031885424547525215
+},
+{
+"key": "psoriasis",
+"p": 0.003947222898418414
+},
+{
+"key": "vitiligo",
+"p": 0.01384965476867484
+},
+{
+"key": "benign_lesion",
+"p": 0.03027908324159682
+},
+{
+"key": "suspicious_lesion",
+"p": 0.0002929665920592434
+},
+{
+"key": "other",
+"p": 0.7389052540395102
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.008143955335184357,
+"other_fungal": 0.004332680875711059,
+"tinea": 0.0669724771035714,
+"folliculitis_boils": 0.02640651542310827,
+"other_bacterial": 0.015449713022473856,
+"other_viral": 0.008345188034867475,
+"warts": 0.032054894642537406,
+"insect_bite": 0.06582037199203102,
+"scabies": 0.04525527337513252,
+"contact_dermatitis": 0.052792097533265726,
+"eczema_atopic": 0.02360065902916513,
+"lichen_simplex_prurigo": 0.028193998449423534,
+"other_eczema": 0.06840126170224829,
+"photodermatitis": 0.03738978384070639,
+"lichen_planus": 0.042202273719378305,
+"other_papulosquamous": 0.007659562022080477,
+"psoriasis": 0.04946842978579998,
+"other_pigmentary": 0.01922794996338035,
+"vitiligo": 0.05898933721263794,
+"drug_eruption": 0.05268455902201165,
+"other_reactive": 0.0006601037192845004,
+"urticaria": 0.002936249074276489,
+"vasculitis_purpura": 0.0016548404866891303,
+"bullous": 0.057690992841790696,
+"granulomatous": 0.04983659087777084,
+"other_autoimmune": 0.0013428141304684506,
+"acne": 0.0017378967923987409,
+"other_appendages": 0.023930133141099992,
+"rosacea": 0.010135378432091637,
+"keratosis_xerosis": 0.00020287336041288308,
+"benign_lesion": 0.04314760946991014,
+"other_growths": 0.001186555057015781,
+"suspicious_lesion": 0.040143577306370366,
+"normal_skin": 0.007264150027929626,
+"other_skin": 0.04473925319777588
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.02360065902916513
+},
+{
+"key": "contact_dermatitis",
+"p": 0.052792097533265726
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.0669724771035714
+},
+{
+"key": "scabies",
+"p": 0.04525527337513252
+},
+{
+"key": "acne",
+"p": 0.0017378967923987409
+},
+{
+"key": "psoriasis",
+"p": 0.04946842978579998
+},
+{
+"key": "vitiligo",
+"p": 0.05898933721263794
+},
+{
+"key": "benign_lesion",
+"p": 0.04314760946991014
+},
+{
+"key": "suspicious_lesion",
+"p": 0.040143577306370366
+},
+{
+"key": "other",
+"p": 0.6178926423917482
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.03851086538023741,
+"other_fungal": 0.02051899052052854,
+"tinea": 0.034447346387339504,
+"folliculitis_boils": 0.005753252051688841,
+"other_bacterial": 0.0027523833364155,
+"other_viral": 0.0637124567636188,
+"warts": 0.010437230077798256,
+"insect_bite": 0.030667503320602606,
+"scabies": 0.003243329887862152,
+"contact_dermatitis": 0.03508616742059673,
+"eczema_atopic": 0.04234329652770054,
+"lichen_simplex_prurigo": 0.013917505166628898,
+"other_eczema": 0.06293437312051856,
+"photodermatitis": 0.05055038159172822,
+"lichen_planus": 0.01198426815271343,
+"other_papulosquamous": 0.017350362690929436,
+"psoriasis": 0.007177976190898798,
+"other_pigmentary": 0.11424043358658187,
+"vitiligo": 0.004492177764362696,
+"drug_eruption": 0.008289761767728412,
+"other_reactive": 0.06702765370721767,
+"urticaria": 0.04361630673057614,
+"vasculitis_purpura": 0.05724942891668123,
+"bullous": 0.027394097160640674,
+"granulomatous": 0.0018395386514530457,
+"other_autoimmune": 0.00800161694296182,
+"acne": 0.013451303108610362,
+"other_appendages": 0.012566038696640112,
+"rosacea": 0.05070617454499344,
+"keratosis_xerosis": 0.010454056635523701,
+"benign_lesion": 0.0470341373382587,
+"other_growths": 0.045320407011741795,
+"suspicious_lesion": 0.0031427420288823757,
+"normal_skin": 0.019907505892691444,
+"other_skin": 0.013878930926648094
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.04234329652770054
+},
+{
+"key": "contact_dermatitis",
+"p": 0.03508616742059673
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.034447346387339504
+},
+{
+"key": "scabies",
+"p": 0.003243329887862152
+},
+{
+"key": "acne",
+"p": 0.013451303108610362
+},
+{
+"key": "psoriasis",
+"p": 0.007177976190898798
+},
+{
+"key": "vitiligo",
+"p": 0.004492177764362696
+},
+{
+"key": "benign_lesion",
+"p": 0.0470341373382587
+},
+{
+"key": "suspicious_lesion",
+"p": 0.0031427420288823757
+},
+{
+"key": "other",
+"p": 0.8095815233454878
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.02158267470797646,
+"other_fungal": 0.020238312683966957,
+"tinea": 0.006088408274041611,
+"folliculitis_boils": 0.04160538712881867,
+"other_bacterial": 0.006442900849832042,
+"other_viral": 0.006977267826106582,
+"warts": 0.04937578784019529,
+"insect_bite": 0.022836274581866184,
+"scabies": 0.06607342972500317,
+"contact_dermatitis": 0.02307752784333741,
+"eczema_atopic": 0.13414956679033083,
+"lichen_simplex_prurigo": 0.014939030855219535,
+"other_eczema": 0.04600098961393139,
+"photodermatitis": 0.007280004691936899,
+"lichen_planus": 0.007094393112969155,
+"other_papulosquamous": 0.022187202206897974,
+"psoriasis": 0.052614813643056604,
+"other_pigmentary": 0.03546021558036495,
+"vitiligo": 0.019463462640919176,
+"drug_eruption": 0.04939284247130402,
+"other_reactive": 0.07841400642450053,
+"urticaria": 0.013266233954756897,
+"vasculitis_purpura": 0.0617477741557824,
+"bullous": 0.0539227195824818,
+"granulomatous": 0.005581706934469259,
+"other_autoimmune": 0.03404751544789399,
+"acne": 0.012186845802494151,
+"other_appendages": 0.027847840980137532,
+"rosacea": 0.006321959083221506,
+"keratosis_xerosis": 0.015137822657859774,
+"benign_lesion": 0.008800167039036265,
+"other_growths": 0.0033344620205843934,
+"suspicious_lesion": 0.002029745583851345,
+"normal_skin": 0.019955633145327594,
+"other_skin": 0.004525074119527251
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.13414956679033083
+},
+{
+"key": "contact_dermatitis",
+"p": 0.02307752784333741
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.006088408274041611
+},
+{
+"key": "scabies",
+"p": 0.06607342972500317
+},
+{
+"key": "acne",
+"p": 0.012186845802494151
+},
+{
+"key": "psoriasis",
+"p": 0.052614813643056604
+},
+{
+"key": "vitiligo",
+"p": 0.019463462640919176
+},
+{
+"key": "benign_lesion",
+"p": 0.008800167039036265
+},
+{
+"key": "suspicious_lesion",
+"p": 0.002029745583851345
+},
+{
+"key": "other",
+"p": 0.675516032657929
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.017222046368012132,
+"other_fungal": 0.0685091129654473,
+"tinea": 0.04420088557904808,
+"folliculitis_boils": 0.04708219752856055,
+"other_bacterial": 0.07796697232329734,
+"other_viral": 0.0417710768018021,
+"warts": 0.007574995764308464,
+"insect_bite": 0.02538051196798248,
+"scabies": 0.00121997335809276,
+"contact_dermatitis": 0.0024917601793549545,
+"eczema_atopic": 0.0025626155049396767,
+"lichen_simplex_prurigo": 0.046669537621061435,
+"other_eczema": 0.024123208282293952,
+"photodermatitis": 0.0058110258387895405,
+"lichen_planus": 0.008351196861922138,
+"other_papulosquamous": 0.009046579804757827,
+"psoriasis": 0.006367004561657482,
+"other_pigmentary": 0.0957586159109385,
+"vitiligo": 0.019586232654877803,
+"drug_eruption": 0.07061883724826215,
+"other_reactive": 0.04335189090220344,
+"urticaria": 0.018227386145992844,
+"vasculitis_purpura": 0.010592709347414206,
+"bullous": 0.04573416081976126,
+"granulomatous": 0.0238865120844874,
+"other_autoimmune": 0.032953298964283013,
+"acne": 0.062257489174352726,
+"other_appendages": 0.017154127012314613,
+"rosacea": 0.0038242389319772005,
+"keratosis_xerosis": 0.022586702202914127,
+"benign_lesion": 0.007376116951230009,
+"other_growths": 0.009709883412076797,
+"suspicious_lesion": 0.012764083065597204,
+"normal_skin": 0.0018969007617972977,
+"other_skin": 0.06537011309819107
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.0025626155049396767
+},
+{
+"key": "contact_dermatitis",
+"p": 0.0024917601793549545
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.04420088557904808
+},
+{
+"key": "scabies",
+"p": 0.00121997335809276
+},
+{
+"key": "acne",
+"p": 0.062257489174352726
+},
+{
+"key": "psoriasis",
+"p": 0.006367004561657482
+},
+{
+"key": "vitiligo",
+"p": 0.019586232654877803
+},
+{
+"key": "benign_lesion",
+"p": 0.007376116951230009
+},
+{
+"key": "suspicious_lesion",
+"p": 0.012764083065597204
+},
+{
+"key": "other",
+"p": 0.8411738389708493
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.02587279386503991,
+"other_fungal": 0.022181913514450632,
+"tinea": 0.01159479048771159,
+"folliculitis_boils": 0.003166951922745871,
+"other_bacterial": 0.0057284070505895695,
+"other_viral": 0.002062001400698461,
+"warts": 0.026579803777895174,
+"insect_bite": 0.024785785948256978,
+"scabies": 0.07020446522185313,
+"contact_dermatitis": 0.03570813967168185,
+"eczema_atopic": 0.0034684876115642312,
+"lichen_simplex_prurigo": 0.03583667358303116,
+"other_eczema": 0.012829688886603938,
+"photodermatitis": 0.061574228608848695,
+"lichen_planus": 0.0279017023637487,
+"other_papulosquamous": 0.03303860649729989,
+"psoriasis": 0.030534545486144468,
+"other_pigmentary": 0.020703003234853197,
+"vitiligo": 0.07767633809651824,
+"drug_eruption": 0.02320523908907877,
+"other_reactive": 0.009704295920967922,
+"urticaria": 0.014175249995199268,
+"vasculitis_purpura": 0.12988850445920552,
+"bullous": 0.015385210623248683,
+"granulomatous": 0.056399986803677124,
+"other_autoimmune": 0.008551716907170987,
+"acne": 0.01387388274901905,
+"other_appendages": 0.05448148549979573,
+"rosacea": 0.017774506666777594,
+"keratosis_xerosis": 0.013857197127829858,
+"benign_lesion": 0.07863860351030402,
+"other_growths": 0.013006979457631953,
+"suspicious_lesion": 0.0014145755554284996,
+"normal_skin": 0.015933124220045176,
+"other_skin": 0.002261114185084242
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.0034684876115642312
+},
+{
+"key": "contact_dermatitis",
+"p": 0.03570813967168185
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.01159479048771159
+},
+{
+"key": "scabies",
+"p": 0.07020446522185313
+},
+{
+"key": "acne",
+"p": 0.01387388274901905
+},
+{
+"key": "psoriasis",
+"p": 0.030534545486144468
+},
+{
+"key": "vitiligo",
+"p": 0.07767633809651824
+},
+{
+"key": "benign_lesion",
+"p": 0.07863860351030402
+},
+{
+"key": "suspicious_lesion",
+"p": 0.0014145755554284996
+},
+{
+"key": "other",
+"p": 0.6768861716097749
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.006764245250466105,
+"other_fungal": 0.03907558069931309,
+"tinea": 0.008941626083622818,
+"folliculitis_boils": 0.04135390304221039,
+"other_bacterial": 0.013852199290552963,
+"other_viral": 0.015809077014197058,
+"warts": 0.040798430993508834,
+"insect_bite": 0.02704888733334345,
+"scabies": 0.018621390387490257,
+"contact_dermatitis": 0.01742046143873051,
+"eczema_atopic": 0.02608990234973269,
+"lichen_simplex_prurigo": 0.023989777871043463,
+"other_eczema": 0.018635100482470784,
+"photodermatitis": 0.02841913399006022,
+"lichen_planus": 0.04172670121464546,
+"other_papulosquamous": 0.020581501421040628,
+"psoriasis": 0.02847199543013565,
+"other_pigmentary": 0.031667098866794106,
+"vitiligo": 0.01995279507939259,
+"drug_eruption": 0.04209464633033328,
+"other_reactive": 0.06217803644519199,
+"urticaria": 0.03753412577748168,
+"vasculitis_purpura": 0.014335365966593005,
+"bullous": 0.02614423391766943,
+"granulomatous": 0.019903451048313803,
+"other_autoimmune": 0.024425411319379153,
+"acne": 0.031592424347373485,
+"other_appendages": 0.065102559903175,
+"rosacea": 0.029270549918924704,
+"keratosis_xerosis": 0.04480295084052882,
+"benign_lesion": 0.01618606054261587,
+"other_growths": 0.03252287050059232,
+"suspicious_lesion": 0.027181238263029147,
+"normal_skin": 0.029007709326756493,
+"other_skin": 0.028498557313290797
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.02608990234973269
+},
+{
+"key": "contact_dermatitis",
+"p": 0.01742046143873051
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.008941626083622818
+},
+{
+"key": "scabies",
+"p": 0.018621390387490257
+},
+{
+"key": "acne",
+"p": 0.031592424347373485
+},
+{
+"key": "psoriasis",
+"p": 0.02847199543013565
+},
+{
+"key": "vitiligo",
+"p": 0.01995279507939259
+},
+{
+"key": "benign_lesion",
+"p": 0.01618606054261587
+},
+{
+"key": "suspicious_lesion",
+"p": 0.027181238263029147
+},
+{
+"key": "other",
+"p": 0.805542106077877
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.017753304075353395,
+"other_fungal": 0.05642762835271203,
+"tinea": 0.027906299047770967,
+"folliculitis_boils": 0.0361284995365103,
+"other_bacterial": 0.02686141769600306,
+"other_viral": 0.04103625052509323,
+"warts": 0.019480925613730327,
+"insect_bite": 0.0370487203891071,
+"scabies": 0.01634724803598431,
+"contact_dermatitis": 0.028079612609370974,
+"eczema_atopic": 0.03518974905296701,
+"lichen_simplex_prurigo": 0.02324927908562728,
+"other_eczema": 0.029749159333166995,
+"photodermatitis": 0.034409892843305555,
+"lichen_planus": 0.027957377441305192,
+"other_papulosquamous": 0.05003588746014824,
+"psoriasis": 0.022549620020822912,
+"other_pigmentary": 0.0231106547938272,
+"vitiligo": 0.035403131181529976,
+"drug_eruption": 0.011910696711084235,
+"other_reactive": 0.0189189483624666,
+"urticaria": 0.04167387936857243,
+"vasculitis_purpura": 0.01808250282858569,
+"bullous": 0.04033521477949632,
+"granulomatous": 0.011489880645834774,
+"other_autoimmune": 0.045645788114852044,
+"acne": 0.034440850466712004,
+"other_appendages": 0.02551396993474615,
+"rosacea": 0.02544211125460946,
+"keratosis_xerosis": 0.02401530463108596,
+"benign_lesion": 0.008490448835294845,
+"other_growths": 0.0198284889376718,
+"suspicious_lesion": 0.015540852026625373,
+"normal_skin": 0.02694866389568545,
+"other_skin": 0.0429977421123408
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.03518974905296701
+},
+{
+"key": "contact_dermatitis",
+"p": 0.028079612609370974
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.027906299047770967
+},
+{
+"key": "scabies",
+"p": 0.01634724803598431
+},
+{
+"key": "acne",
+"p": 0.034440850466712004
+},
+{
+"key": "psoriasis",
+"p": 0.022549620020822912
+},
+{
+"key": "vitiligo",
+"p": 0.035403131181529976
+},
+{
+"key": "benign_lesion",
+"p": 0.008490448835294845
+},
+{
+"key": "suspicious_lesion",
+"p": 0.015540852026625373
+},
+{
+"key": "other",
+"p": 0.7760521887229216
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.03438936495914501,
+"other_fungal": 0.02058618660512377,
+"tinea": 0.037630385832804356,
+"folliculitis_boils": 0.04164623126969338,
+"other_bacterial": 0.017126029528349955,
+"other_viral": 0.037859429096569044,
+"warts": 0.023294374270734657,
+"insect_bite": 0.056605385216215116,
+"scabies": 0.028146483359219935,
+"contact_dermatitis": 0.04209905658963782,
+"eczema_atopic": 0.029756076505067276,
+"lichen_simplex_prurigo": 0.02214363925678377,
+"other_eczema": 0.02040495979474793,
+"photodermatitis": 0.024676095055635516,
+"lichen_planus": 0.027481648755347265,
+"other_papulosquamous": 0.02342801463610447,
+"psoriasis": 0.01421535153492984,
+"other_pigmentary": 0.012284157751066073,
+"vitiligo": 0.04923207070969309,
+"drug_eruption": 0.04011593405578221,
+"other_reactive": 0.02720058331493889,
+"urticaria": 0.02944768808971102,
+"vasculitis_purpura": 0.02500144190419029,
+"bullous": 0.008047086889178165,
+"granulomatous": 0.03479823034561772,
+"other_autoimmune": 0.016412950957841444,
+"acne": 0.02971974219379919,
+"other_appendages": 0.025475627976311834,
+"rosacea": 0.0413700426945403,
+"keratosis_xerosis": 0.022296613067007174,
+"benign_lesion": 0.010490074760409614,
+"other_growths": 0.02738284616934849,
+"suspicious_lesion": 0.02392661019914494,
+"normal_skin": 0.019543015277871428,
+"other_skin": 0.05576657137743907
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.029756076505067276
+},
+{
+"key": "contact_dermatitis",
+"p": 0.04209905658963782
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.037630385832804356
+},
+{
+"key": "scabies",
+"p": 0.028146483359219935
+},
+{
+"key": "acne",
+"p": 0.02971974219379919
+},
+{
+"key": "psoriasis",
+"p": 0.01421535153492984
+},
+{
+"key": "vitiligo",
+"p": 0.04923207070969309
+},
+{
+"key": "benign_lesion",
+"p": 0.010490074760409614
+},
+{
+"key": "suspicious_lesion",
+"p": 0.02392661019914494
+},
+{
+"key": "other",
+"p": 0.7347841483152939
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.03951561505844493,
+"other_fungal": 0.04387775885366709,
+"tinea": 0.021797358218020355,
+"folliculitis_boils": 0.02091787824304177,
+"other_bacterial": 0.02043844290886545,
+"other_viral": 0.028197773930999953,
+"warts": 0.025090222246149617,
+"insect_bite": 0.03129749744584337,
+"scabies": 0.03644329157952777,
+"contact_dermatitis": 0.03566021914544809,
+"eczema_atopic": 0.027448180839192635,
+"lichen_simplex_prurigo": 0.02436649324837039,
+"other_eczema": 0.04778226397947854,
+"photodermatitis": 0.02360738488213083,
+"lichen_planus": 0.024036972087015634,
+"other_papulosquamous": 0.0393544536326136,
+"psoriasis": 0.061775284316332654,
+"other_pigmentary": 0.023241073293988595,
+"vitiligo": 0.026823686211982743,
+"drug_eruption": 0.018509237269666818,
+"other_reactive": 0.02271571886585208,
+"urticaria": 0.01009464128729582,
+"vasculitis_purpura": 0.014843455881158164,
+"bullous": 0.02021000310005844,
+"granulomatous": 0.033891352455539356,
+"other_autoimmune": 0.028728758330483998,
+"acne": 0.04524395981174461,
+"other_appendages": 0.05542614702777009,
+"rosacea": 0.018019945921066385,
+"keratosis_xerosis": 0.018186143168229266,
+"benign_lesion": 0.015035485559190768,
+"other_growths": 0.020144415221925,
+"suspicious_lesion": 0.034484837839242846,
+"normal_skin": 0.029616824912620358,
+"other_skin": 0.01317722322704184
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.027448180839192635
+},
+{
+"key": "contact_dermatitis",
+"p": 0.03566021914544809
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.021797358218020355
+},
+{
+"key": "scabies",
+"p": 0.03644329157952777
+},
+{
+"key": "acne",
+"p": 0.04524395981174461
+},
+{
+"key": "psoriasis",
+"p": 0.061775284316332654
+},
+{
+"key": "vitiligo",
+"p": 0.026823686211982743
+},
+{
+"key": "benign_lesion",
+"p": 0.015035485559190768
+},
+{
+"key": "suspicious_lesion",
+"p": 0.034484837839242846
+},
+{
+"key": "other",
+"p": 0.6952876964793174
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.016814930554326094,
+"other_fungal": 0.03300010352227865,
+"tinea": 0.011014403055807535,
+"folliculitis_boils": 0.027895451907674833,
+"other_bacterial": 0.06256519145406064,
+"other_viral": 0.0208064868247148,
+"warts": 0.026451712838090856,
+"insect_bite": 0.045301246813196826,
+"scabies": 0.026655282854384815,
+"contact_dermatitis": 0.009961575824880818,
+"eczema_atopic": 0.026167545316818856,
+"lichen_simplex_prurigo": 0.01244331110238814,
+"other_eczema": 0.039503416120964814,
+"photodermatitis": 0.013549795288895826,
+"lichen_planus": 0.03334319943855377,
+"other_papulosquamous": 0.02882778998043137,
+"psoriasis": 0.02399300378153627,
+"other_pigmentary": 0.009731400149525109,
+"vitiligo": 0.009935388572683957,
+"drug_eruption": 0.013831453319696051,
+"other_reactive": 0.025196271290442086,
+"urticaria": 0.008814359436911608,
+"vasculitis_purpura": 0.021923683890824483,
+"bullous": 0.023507431870644278,
+"granulomatous": 0.018450436442694736,
+"other_autoimmune": 0.041705177073016284,
+"acne": 0.05202693059990306,
+"other_appendages": 0.05462590454881475,
+"rosacea": 0.04327769437744604,
+"keratosis_xerosis": 0.037646378524167516,
+"benign_lesion": 0.022716079838695634,
+"other_growths": 0.0449534075797782,
+"suspicious_lesion": 0.04458022393285723,
+"normal_skin": 0.042408282459287544,
+"other_skin": 0.02637504941360669
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.026167545316818856
+},
+{
+"key": "contact_dermatitis",
+"p": 0.009961575824880818
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.011014403055807535
+},
+{
+"key": "scabies",
+"p": 0.026655282854384815
+},
+{
+"key": "acne",
+"p": 0.05202693059990306
+},
+{
+"key": "psoriasis",
+"p": 0.02399300378153627
+},
+{
+"key": "vitiligo",
+"p": 0.009935388572683957
+},
+{
+"key": "benign_lesion",
+"p": 0.022716079838695634
+},
+{
+"key": "suspicious_lesion",
+"p": 0.04458022393285723
+},
+{
+"key": "other",
+"p": 0.772949566222432
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.01237571260148344,
+"other_fungal": 0.039099334142361476,
+"tinea": 0.018837901673026215,
+"folliculitis_boils": 0.02673082702880283,
+"other_bacterial": 0.0431836882437531,
+"other_viral": 0.05279810711423625,
+"warts": 0.030656023434561357,
+"insect_bite": 0.042903050326203146,
+"scabies": 0.009667174656428915,
+"contact_dermatitis": 0.013106477035241213,
+"eczema_atopic": 0.026253896784377378,
+"lichen_simplex_prurigo": 0.03193190068799866,
+"other_eczema": 0.0674343767786641,
+"photodermatitis": 0.019639427976125178,
+"lichen_planus": 0.024092993066825767,
+"other_papulosquamous": 0.021967365969657728,
+"psoriasis": 0.03662324618719648,
+"other_pigmentary": 0.02894605281711265,
+"vitiligo": 0.0039621306410372635,
+"drug_eruption": 0.010076536226813423,
+"other_reactive": 0.02077244943284363,
+"urticaria": 0.015915853172722077,
+"vasculitis_purpura": 0.013541545402964482,
+"bullous": 0.021647411515194833,
+"granulomatous": 0.029049824499700276,
+"other_autoimmune": 0.008002871648898634,
+"acne": 0.07866966851354061,
+"other_appendages": 0.013840067757223186,
+"rosacea": 0.030207827513466037,
+"keratosis_xerosis": 0.02754141193968698,
+"benign_lesion": 0.015579861478706117,
+"other_growths": 0.0592929712570137,
+"suspicious_lesion": 0.0356820633583353,
+"normal_skin": 0.019782979125159205,
+"other_skin": 0.050186969992638254
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.026253896784377378
+},
+{
+"key": "contact_dermatitis",
+"p": 0.013106477035241213
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.018837901673026215
+},
+{
+"key": "scabies",
+"p": 0.009667174656428915
+},
+{
+"key": "acne",
+"p": 0.07866966851354061
+},
+{
+"key": "psoriasis",
+"p": 0.03662324618719648
+},
+{
+"key": "vitiligo",
+"p": 0.0039621306410372635
+},
+{
+"key": "benign_lesion",
+"p": 0.015579861478706117
+},
+{
+"key": "suspicious_lesion",
+"p": 0.0356820633583353
+},
+{
+"key": "other",
+"p": 0.7616175796721105
+}
+]
+},
+{
+"leaf": {
+"suspicious_lesion": 0.149,
+"candidiasis": 0.025029411764705883,
+"other_fungal": 0.025029411764705883,
+"tinea": 0.025029411764705883,
+"folliculitis_boils": 0.025029411764705883,
+"other_bacterial": 0.025029411764705883,
+"other_viral": 0.025029411764705883,
+"warts": 0.025029411764705883,
+"insect_bite": 0.025029411764705883,
+"scabies": 0.025029411764705883,
+"contact_dermatitis": 0.025029411764705883,
+"eczema_atopic": 0.025029411764705883,
+"lichen_simplex_prurigo": 0.025029411764705883,
+"other_eczema": 0.025029411764705883,
+"photodermatitis": 0.025029411764705883,
+"lichen_planus": 0.025029411764705883,
+"other_papulosquamous": 0.025029411764705883,
+"psoriasis": 0.025029411764705883,
+"other_pigmentary": 0.025029411764705883,
+"vitiligo": 0.025029411764705883,
+"drug_eruption": 0.025029411764705883,
+"other_reactive": 0.025029411764705883,
+"urticaria": 0.025029411764705883,
+"vasculitis_purpura": 0.025029411764705883,
+"bullous": 0.025029411764705883,
+"granulomatous": 0.025029411764705883,
+"other_autoimmune": 0.025029411764705883,
+"acne": 0.025029411764705883,
+"other_appendages": 0.025029411764705883,
+"rosacea": 0.025029411764705883,
+"keratosis_xerosis": 0.025029411764705883,
+"benign_lesion": 0.025029411764705883,
+"other_growths": 0.025029411764705883,
+"normal_skin": 0.025029411764705883,
+"other_skin": 0.025029411764705883
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.025029411764705883
+},
+{
+"key": "contact_dermatitis",
+"p": 0.025029411764705883
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.025029411764705883
+},
+{
+"key": "scabies",
+"p": 0.025029411764705883
+},
+{
+"key": "acne",
+"p": 0.025029411764705883
+},
+{
+"key": "psoriasis",
+"p": 0.025029411764705883
+},
+{
+"key": "vitiligo",
+"p": 0.025029411764705883
+},
+{
+"key": "benign_lesion",
+"p": 0.025029411764705883
+},
+{
+"key": "suspicious_lesion",
+"p": 0.149
+},
+{
+"key": "other",
+"p": 0.6507647058823526
+}
+]
+},
+{
+"leaf": {
+"suspicious_lesion": 0.15,
+"candidiasis": 0.024999999999999998,
+"other_fungal": 0.024999999999999998,
+"tinea": 0.024999999999999998,
+"folliculitis_boils": 0.024999999999999998,
+"other_bacterial": 0.024999999999999998,
+"other_viral": 0.024999999999999998,
+"warts": 0.024999999999999998,
+"insect_bite": 0.024999999999999998,
+"scabies": 0.024999999999999998,
+"contact_dermatitis": 0.024999999999999998,
+"eczema_atopic": 0.024999999999999998,
+"lichen_simplex_prurigo": 0.024999999999999998,
+"other_eczema": 0.024999999999999998,
+"photodermatitis": 0.024999999999999998,
+"lichen_planus": 0.024999999999999998,
+"other_papulosquamous": 0.024999999999999998,
+"psoriasis": 0.024999999999999998,
+"other_pigmentary": 0.024999999999999998,
+"vitiligo": 0.024999999999999998,
+"drug_eruption": 0.024999999999999998,
+"other_reactive": 0.024999999999999998,
+"urticaria": 0.024999999999999998,
+"vasculitis_purpura": 0.024999999999999998,
+"bullous": 0.024999999999999998,
+"granulomatous": 0.024999999999999998,
+"other_autoimmune": 0.024999999999999998,
+"acne": 0.024999999999999998,
+"other_appendages": 0.024999999999999998,
+"rosacea": 0.024999999999999998,
+"keratosis_xerosis": 0.024999999999999998,
+"benign_lesion": 0.024999999999999998,
+"other_growths": 0.024999999999999998,
+"normal_skin": 0.024999999999999998,
+"other_skin": 0.024999999999999998
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.024999999999999998
+},
+{
+"key": "contact_dermatitis",
+"p": 0.024999999999999998
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.024999999999999998
+},
+{
+"key": "scabies",
+"p": 0.024999999999999998
+},
+{
+"key": "acne",
+"p": 0.024999999999999998
+},
+{
+"key": "psoriasis",
+"p": 0.024999999999999998
+},
+{
+"key": "vitiligo",
+"p": 0.024999999999999998
+},
+{
+"key": "benign_lesion",
+"p": 0.024999999999999998
+},
+{
+"key": "suspicious_lesion",
+"p": 0.15
+},
+{
+"key": "other",
+"p": 0.6500000000000002
+}
+]
+},
+{
+"leaf": {
+"suspicious_lesion": 0.151,
+"candidiasis": 0.024970588235294116,
+"other_fungal": 0.024970588235294116,
+"tinea": 0.024970588235294116,
+"folliculitis_boils": 0.024970588235294116,
+"other_bacterial": 0.024970588235294116,
+"other_viral": 0.024970588235294116,
+"warts": 0.024970588235294116,
+"insect_bite": 0.024970588235294116,
+"scabies": 0.024970588235294116,
+"contact_dermatitis": 0.024970588235294116,
+"eczema_atopic": 0.024970588235294116,
+"lichen_simplex_prurigo": 0.024970588235294116,
+"other_eczema": 0.024970588235294116,
+"photodermatitis": 0.024970588235294116,
+"lichen_planus": 0.024970588235294116,
+"other_papulosquamous": 0.024970588235294116,
+"psoriasis": 0.024970588235294116,
+"other_pigmentary": 0.024970588235294116,
+"vitiligo": 0.024970588235294116,
+"drug_eruption": 0.024970588235294116,
+"other_reactive": 0.024970588235294116,
+"urticaria": 0.024970588235294116,
+"vasculitis_purpura": 0.024970588235294116,
+"bullous": 0.024970588235294116,
+"granulomatous": 0.024970588235294116,
+"other_autoimmune": 0.024970588235294116,
+"acne": 0.024970588235294116,
+"other_appendages": 0.024970588235294116,
+"rosacea": 0.024970588235294116,
+"keratosis_xerosis": 0.024970588235294116,
+"benign_lesion": 0.024970588235294116,
+"other_growths": 0.024970588235294116,
+"normal_skin": 0.024970588235294116,
+"other_skin": 0.024970588235294116
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.024970588235294116
+},
+{
+"key": "contact_dermatitis",
+"p": 0.024970588235294116
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.024970588235294116
+},
+{
+"key": "scabies",
+"p": 0.024970588235294116
+},
+{
+"key": "acne",
+"p": 0.024970588235294116
+},
+{
+"key": "psoriasis",
+"p": 0.024970588235294116
+},
+{
+"key": "vitiligo",
+"p": 0.024970588235294116
+},
+{
+"key": "benign_lesion",
+"p": 0.024970588235294116
+},
+{
+"key": "suspicious_lesion",
+"p": 0.151
+},
+{
+"key": "other",
+"p": 0.6492352941176469
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.0,
+"other_fungal": 0.0,
+"tinea": 0.0,
+"folliculitis_boils": 0.0,
+"other_bacterial": 0.0,
+"other_viral": 0.0,
+"warts": 0.0,
+"insect_bite": 0.0,
+"scabies": 0.0,
+"contact_dermatitis": 0.0,
+"eczema_atopic": 0.0,
+"lichen_simplex_prurigo": 0.0,
+"other_eczema": 0.0,
+"photodermatitis": 0.0,
+"lichen_planus": 0.0,
+"other_papulosquamous": 0.0,
+"psoriasis": 0.0,
+"other_pigmentary": 0.0,
+"vitiligo": 0.0,
+"drug_eruption": 0.0,
+"other_reactive": 0.0,
+"urticaria": 0.0,
+"vasculitis_purpura": 0.0,
+"bullous": 0.0,
+"granulomatous": 0.0,
+"other_autoimmune": 0.0,
+"acne": 0.0,
+"other_appendages": 0.0,
+"rosacea": 0.0,
+"keratosis_xerosis": 0.0,
+"benign_lesion": 0.0,
+"other_growths": 0.0,
+"suspicious_lesion": 1.0,
+"normal_skin": 0.0,
+"other_skin": 0.0
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.0
+},
+{
+"key": "contact_dermatitis",
+"p": 0.0
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.0
+},
+{
+"key": "scabies",
+"p": 0.0
+},
+{
+"key": "acne",
+"p": 0.0
+},
+{
+"key": "psoriasis",
+"p": 0.0
+},
+{
+"key": "vitiligo",
+"p": 0.0
+},
+{
+"key": "benign_lesion",
+"p": 0.0
+},
+{
+"key": "suspicious_lesion",
+"p": 1.0
+},
+{
+"key": "other",
+"p": 0.0
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.0,
+"other_fungal": 0.0,
+"tinea": 1.0,
+"folliculitis_boils": 0.0,
+"other_bacterial": 0.0,
+"other_viral": 0.0,
+"warts": 0.0,
+"insect_bite": 0.0,
+"scabies": 0.0,
+"contact_dermatitis": 0.0,
+"eczema_atopic": 0.0,
+"lichen_simplex_prurigo": 0.0,
+"other_eczema": 0.0,
+"photodermatitis": 0.0,
+"lichen_planus": 0.0,
+"other_papulosquamous": 0.0,
+"psoriasis": 0.0,
+"other_pigmentary": 0.0,
+"vitiligo": 0.0,
+"drug_eruption": 0.0,
+"other_reactive": 0.0,
+"urticaria": 0.0,
+"vasculitis_purpura": 0.0,
+"bullous": 0.0,
+"granulomatous": 0.0,
+"other_autoimmune": 0.0,
+"acne": 0.0,
+"other_appendages": 0.0,
+"rosacea": 0.0,
+"keratosis_xerosis": 0.0,
+"benign_lesion": 0.0,
+"other_growths": 0.0,
+"suspicious_lesion": 0.0,
+"normal_skin": 0.0,
+"other_skin": 0.0
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.0
+},
+{
+"key": "contact_dermatitis",
+"p": 0.0
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 1.0
+},
+{
+"key": "scabies",
+"p": 0.0
+},
+{
+"key": "acne",
+"p": 0.0
+},
+{
+"key": "psoriasis",
+"p": 0.0
+},
+{
+"key": "vitiligo",
+"p": 0.0
+},
+{
+"key": "benign_lesion",
+"p": 0.0
+},
+{
+"key": "suspicious_lesion",
+"p": 0.0
+},
+{
+"key": "other",
+"p": 0.0
+}
+]
+},
+{
+"leaf": {
+"candidiasis": 0.0,
+"other_fungal": 1.0,
+"tinea": 0.0,
+"folliculitis_boils": 0.0,
+"other_bacterial": 0.0,
+"other_viral": 0.0,
+"warts": 0.0,
+"insect_bite": 0.0,
+"scabies": 0.0,
+"contact_dermatitis": 0.0,
+"eczema_atopic": 0.0,
+"lichen_simplex_prurigo": 0.0,
+"other_eczema": 0.0,
+"photodermatitis": 0.0,
+"lichen_planus": 0.0,
+"other_papulosquamous": 0.0,
+"psoriasis": 0.0,
+"other_pigmentary": 0.0,
+"vitiligo": 0.0,
+"drug_eruption": 0.0,
+"other_reactive": 0.0,
+"urticaria": 0.0,
+"vasculitis_purpura": 0.0,
+"bullous": 0.0,
+"granulomatous": 0.0,
+"other_autoimmune": 0.0,
+"acne": 0.0,
+"other_appendages": 0.0,
+"rosacea": 0.0,
+"keratosis_xerosis": 0.0,
+"benign_lesion": 0.0,
+"other_growths": 0.0,
+"suspicious_lesion": 0.0,
+"normal_skin": 0.0,
+"other_skin": 0.0
+},
+"expected": [
+{
+"key": "eczema_atopic",
+"p": 0.0
+},
+{
+"key": "contact_dermatitis",
+"p": 0.0
+},
+{
+"key": "seborrheic_dermatitis",
+"p": 0.0
+},
+{
+"key": "tinea",
+"p": 0.0
+},
+{
+"key": "scabies",
+"p": 0.0
+},
+{
+"key": "acne",
+"p": 0.0
+},
+{
+"key": "psoriasis",
+"p": 0.0
+},
+{
+"key": "vitiligo",
+"p": 0.0
+},
+{
+"key": "benign_lesion",
+"p": 0.0
+},
+{
+"key": "suspicious_lesion",
+"p": 0.0
+},
+{
+"key": "other",
+"p": 1.0
+}
+]
+}
+],
+"refused": [
+{},
+{
+"tinea": 0.5
+},
+{
+"tinea": 1.5,
+"acne": -0.5
+},
+{
+"new_leaf": 1.0
+}
+]
+}

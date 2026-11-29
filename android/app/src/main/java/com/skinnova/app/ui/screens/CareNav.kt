@@ -31,6 +31,7 @@ object CareIntents {
     fun dial(number: String): Intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$number"))     // opens the dialler, never calls by itself
     fun web(url: String): Intent = Intent(Intent.ACTION_VIEW, Uri.parse(url))
     fun share(text: String): Intent = Intent.createChooser(Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null)
+    fun sms(text: String): Intent = Intent(Intent.ACTION_SENDTO, Uri.parse("smsto:")).putExtra("sms_body", text)      // opens the SMS app; the person picks who gets it and presses send
     fun open(ctx: Context, i: Intent): Boolean = runCatching { ctx.startActivity(i) }.isSuccess
 }
 
@@ -52,6 +53,7 @@ fun CareNavCard(tier: Tier, summary: String) {
             OutlineButton(stringResource(R.string.care_maps), Modifier.fillMaxWidth()) { go(CareIntents.maps(query)) }
             OutlineButton(stringResource(R.string.care_esanjeevani), Modifier.fillMaxWidth()) { go(CareIntents.web("https://esanjeevani.mohfw.gov.in")) }
             OutlineButton(stringResource(R.string.care_share), Modifier.fillMaxWidth()) { go(CareIntents.share(summary)) }
+            OutlineButton(stringResource(R.string.care_sms), Modifier.fillMaxWidth()) { go(CareIntents.sms(summary)) }
             if (failed) Text(stringResource(R.string.care_noapp), style = SnType.caption, color = sn.moderate)
             Text(stringResource(R.string.care_private), style = SnType.micro, color = sn.mut)
         }

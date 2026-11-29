@@ -162,4 +162,21 @@ class SharedFixtureTest {
         }
     }
 
+
+    @Test fun v4ViewMatchesPythonAndRefusesBadInput() {
+        val f = SnJson.parseToJsonElement(javaClass.classLoader!!.getResource("v4_view_cases.json")!!.readText()).jsonObject
+        val keys = f["old_keys"]!!.jsonArray.map { it.jsonPrimitive.content }; val classes = f["classes"]!!.jsonArray.map { it.jsonPrimitive.content }
+        val old = f["old"]!!.jsonObject.mapValues { it.value.jsonPrimitive.content }
+        com.skinnova.app.ml.V4View.checkMap(old, classes, keys)
+        fun leaf(e: JsonElement) = e.jsonObject.mapValues { it.value.jsonPrimitive.doubleOrNull!! }
+        for (c in f["cases"]!!.jsonArray) {
+            val got = com.skinnova.app.ml.V4View.oldScores(leaf(c.jsonObject["leaf"]!!), old, keys); val want = c.jsonObject["expected"]!!.jsonArray
+            assertEquals(want.map { it.jsonObject["key"]!!.jsonPrimitive.content }, got.map { it.key })
+            want.zip(got).forEach { (w, g) -> assertEquals(w.jsonObject["p"]!!.jsonPrimitive.doubleOrNull!!, g.p, 1e-12) }
+        }
+        for (bad in f["refused"]!!.jsonArray) assertTrue(runCatching { com.skinnova.app.ml.V4View.oldScores(leaf(bad), old, keys) }.isFailure)
+        for (ch in listOf("tinea" to "tinnea", "suspicious_lesion" to "benign_lesion", "benign_lesion" to "suspicious_lesion"))
+            assertTrue(runCatching { com.skinnova.app.ml.V4View.checkMap(old + ch, classes, keys) }.isFailure)
+        assertTrue(runCatching { com.skinnova.app.ml.V4View.checkMap(old - "tinea", classes, keys) }.isFailure)
+    }
 }

@@ -1,0 +1,72 @@
+{
+ "git_sha": "62cf130",
+ "dataset_rev": "",
+ "model_sha": "",
+ "created_at": "2026-11-29T21:31:25+00:00",
+ "india_val": {
+  "n": 763,
+  "v2": {
+   "MODERATE": 0.7444,
+   "LOW": 0.1848,
+   "HIGH": 0.0708
+  },
+  "v4": {
+   "MODERATE": 0.7929,
+   "LOW": 0.1979,
+   "HIGH": 0.0092
+  },
+  "LOW_floor_conditions": {
+   "n": 314,
+   "v2": {
+    "MODERATE": 0.6465,
+    "LOW": 0.2962,
+    "HIGH": 0.0573
+   },
+   "v4": {
+    "MODERATE": 0.5828,
+    "LOW": 0.4076,
+    "HIGH": 0.0096
+   }
+  },
+  "suspicious_rated_HIGH_or_more": {
+   "n": 0,
+   "v2": null,
+   "v4": null,
+   "v2_high_v4_lower": 0,
+   "v4_high_v2_lower": 0
+  }
+ },
+ "val": {
+  "n": 4131,
+  "v2": {
+   "LOW": 0.3479,
+   "MODERATE": 0.3382,
+   "HIGH": 0.314
+  },
+  "v4": {
+   "MODERATE": 0.4091,
+   "HIGH": 0.322,
+   "LOW": 0.2689
+  },
+  "LOW_floor_conditions": {
+   "n": 1912,
+   "v2": {
+    "LOW": 0.6642,
+    "MODERATE": 0.1825,
+    "HIGH": 0.1532
+   },
+   "v4": {
+    "LOW": 0.5518,
+    "MODERATE": 0.2615,
+    "HIGH": 0.1867
+   }
+  },
+  "suspicious_rated_HIGH_or_more": {
+   "n": 1003,
+   "v2": 0.9242273180458624,
+   "v4": 0.9252243270189432,
+   "v2_high_v4_lower": 29,
+   "v4_high_v2_lower": 30
+  }
+ }
+}
