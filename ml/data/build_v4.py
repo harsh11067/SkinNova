@@ -12,6 +12,7 @@ from __future__ import annotations
 
 import ast
 import json
+import os
 import sys
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
@@ -27,7 +28,7 @@ V4 = PROCESSED / "v4"
 OUT = SPLITS / "v4"
 REP = REPORTS / "v4"
 LIC = {"dermacon_in": "CC BY-NC-SA 4.0", "fitzpatrick17k": "CC BY-NC-SA 3.0", "scin": "CC BY 4.0", "pad_ufes20": "CC BY 4.0", "mgmitesh": "CC BY 4.0 (page; mixed)",
-       "pacificrm": "DermNet NC", "dermnet": "DermNet NC", "skindisnet": "CC BY-NC 4.0", "skindiseasebd": "CC BY-NC 4.0", "atlas31": "unstated (atlas + ISIC)",
+       "pacificrm": "DermNet NC", "dermnet": "CC BY-NC-ND 4.0 (Kaggle page)", "sd198": "unknown (DermQuest)", "isic_clinical": "CC BY-NC / CC BY / CC0 (per image)", "skindisnet": "CC BY-NC 4.0", "skindiseasebd": "CC BY-NC 4.0", "atlas31": "unstated (atlas + ISIC)",
        "msldv2": "CC BY-NC 4.0"}
 PHONE = {"dermacon_in", "scin", "pad_ufes20", "skindisnet", "skindiseasebd", "passion"}
 MIN_LEAF, MIN_PHONE = 300, 60      # D-leaf (pre-registered)
@@ -166,7 +167,40 @@ def msld_rows() -> list[dict]:
     return rows
 
 
-NEW = {"scin": scin_rows, "dermacon_in": dermacon_rows, "fitzpatrick17k": fitz_rows, "dermnet": dermnet_rows, "atlas31": atlas_rows, "msldv2": msld_rows}
+ISIC_KEEP = {"MILK study team", "Hospital Italiano de Buenos Aires"}
+
+
+def isic_leaf(m: dict) -> str:
+    """Biopsy-led lesion archive. Malignant → suspicious; actinic keratosis (Indeterminate) → suspicious as everywhere else; named benign growths → benign_lesion; anything vague → EXCLUDE."""
+    d1, d2, d3 = m.get("diagnosis_1"), m.get("diagnosis_2") or "", m.get("diagnosis_3") or ""
+    if d1 == "Malignant": return "suspicious_lesion"
+    if d1 == "Indeterminate": return "suspicious_lesion" if "keratosis" in d3.lower() else EXCLUDE
+    if d1 == "Benign" and d3 and "nflammatory" not in d2 and "xogenous" not in d2 and d3 not in ("Scar", "Mastocytosis", "Supernumerary nipple", "Juvenile xanthogranuloma"): return "benign_lesion"
+    return EXCLUDE
+
+
+def isic_rows() -> list[dict]:
+    """MILK10k + Buenos Aires only. The MSKCC subset is left out on purpose: all 376 Fitzpatrick V–VI photos in it are benign and none malignant, so a model would learn
+    "dark skin = harmless"; the 100 "Anonymous" photos are all malignant. Both outcomes must come from the same source."""
+    rows = []
+    for l in (RAW / "isic_clinical" / "meta.jsonl").read_text().splitlines():
+        r = json.loads(l); m = r["metadata"]["clinical"]; p = RAW / "isic_clinical" / "img" / f"{r['isic_id']}.jpg"
+        if r["attribution"] not in ISIC_KEEP or not p.exists(): continue
+        f = m.get("fitzpatrick_skin_type"); leaf = isic_leaf(m); g = m.get("patient_id") or m.get("lesion_id") or r["isic_id"]
+        rows.append({"path": str(p), "source": "isic_clinical", "source_label": str(m.get("diagnosis_3") or m.get("diagnosis_1")), "group_id": f"isic_clinical:{g}", "leaf": leaf, "soft": one_hot(leaf),
+                     "tone": {"I": "fitz_1_2", "II": "fitz_1_2", "III": "fitz_3_4", "IV": "fitz_3_4", "V": "fitz_5_6", "VI": "fitz_5_6"}.get(f, "unknown"), "fst": f"FST{f}" if f else ""})
+    return rows
+
+
+def sd198_rows() -> list[dict]:
+    rows = []
+    for p in (RAW / "sd198").rglob("*"):
+        if p.suffix.lower() in EXT:
+            n = p.parent.name.replace("_", " "); leaf = leaf_of(n, "other_skin"); rows.append({"path": str(p), "source": "sd198", "source_label": n, "group_id": f"sd198:{p.stem}", "leaf": leaf, "soft": one_hot(leaf), "tone": "unknown"})
+    return rows
+
+
+NEW = {"isic_clinical": isic_rows, "sd198": sd198_rows, "scin": scin_rows, "dermacon_in": dermacon_rows, "fitzpatrick17k": fitz_rows, "dermnet": dermnet_rows, "atlas31": atlas_rows, "msldv2": msld_rows}
 
 
 def enumerate_():
@@ -227,7 +261,7 @@ def split():
     cp, pp = np.load(V4 / "copy_pairs.npy"), np.load(V4 / "phash_pairs.npy")
     df["dup"] = dup_clusters(df, cp, pp)
     uf = UF(len(df))
-    for keys in (df.dup, df.group_id.where(df.source.isin(["pad_ufes20", "skindisnet", "scin", "dermacon_in"]))):
+    for keys in (df.dup, df.group_id.where(df.source.isin(["pad_ufes20", "skindisnet", "scin", "dermacon_in", "isic_clinical"]))):
         for _, idx in df.groupby(keys).indices.items():
             for k in idx[1:]:
                 uf.union(int(idx[0]), int(k))
@@ -251,6 +285,11 @@ def split():
         pick(f, f.leaf, ["fitz_val", "fitz_test"], 10)
         pd.Series(ev).rename_axis("img").rename("split").to_csv(frozen)
     ev = pd.read_csv(frozen).set_index("img").split.to_dict()
+    if "isic_val" not in set(ev.values()) and (df.source == "isic_clinical").any():          # new source: its own 15/15 % patient/lesion split, appended; nothing already frozen moves
+        d = df[(df.source == "isic_clinical") & ~df.img.isin(ev)]; f = StratifiedGroupKFold(7, shuffle=True, random_state=SEED)
+        for k, (_, te) in enumerate(f.split(d, d.leaf, d.group)):
+            for i in d.img.values[te] if k < 2 else []: ev[i] = ("isic_val", "isic_test")[k]
+        pd.Series(ev).rename_axis("img").rename("split").to_csv(frozen)
     df["split"] = df.img.map(ev)
     df.loc[df.leaf == HELD, "split"] = "openset"
     n0 = len(df)
@@ -267,7 +306,7 @@ def split():
     dupe = df[df.split != "drop"].duplicated(["split", "dup"])
     keep = df[~dupe].copy()
     # eval sets must not share copies with each other either: the first in this order keeps the image
-    order = ["india_test", "india_val", "external_bd", "test", "val", "fitz_test", "fitz_val", "openset"]
+    order = ["india_test", "india_val", "external_bd", "test", "val", "fitz_test", "fitz_val", "isic_test", "isic_val", "openset"]
     seen: set = set(); cross = 0
     for s in order:
         m = keep.split == s
@@ -276,8 +315,10 @@ def split():
         seen |= set(keep.loc[m, "group"])
     # D-leaf
     use = keep[keep.split.isin(["train", "val", "india_val", "fitz_val"])]
-    cnt, ph = use.leaf.value_counts(), use[use.phone_photo].leaf.value_counts()
-    ship = {l: l for l in all_leaves() if l in ALWAYS_SHIP or (cnt.get(l, 0) >= MIN_LEAF and ph.get(l, 0) >= MIN_PHONE)}
+    cnt, ph = use.leaf.value_counts(), use[use.phone_photo].leaf.value_counts(); sc = use.groupby("leaf").source.value_counts()
+    nsrc = {l: int((sc[l] >= 20).sum()) if l in cnt else 0 for l in all_leaves()}
+    # D-leaf, or V5-wide: ≥ 300 distinct images from ≥ 3 sources with ≥ 20 each (look-independent evidence instead of phone photos); leprosy by exception (docs/rules.md)
+    ship = {l: l for l in all_leaves() if l in ALWAYS_SHIP or (cnt.get(l, 0) >= MIN_LEAF and (ph.get(l, 0) >= MIN_PHONE or nsrc[l] >= 3)) or (l == "leprosy" and cnt.get(l, 0) >= MIN_LEAF)}
     ship["other_skin"] = "other_skin"
     final = {}
     for l in all_leaves():
@@ -295,6 +336,9 @@ def split():
     for l, t in list(final.items()):                     # a tiny "other_<group>" bucket cannot be learnt either
         if t.startswith("other_") and t != "other_skin" and fold_n[t] < 100:
             final[l] = "other_skin"
+    keep_cls = OUT / "classes.json"                          # SKINNOVA_KEEP_CLASSES=1: same class list as the champion (ladder compares like with like; teachers stay usable)
+    if os.environ.get("SKINNOVA_KEEP_CLASSES") and keep_cls.exists():
+        final = {**json.loads(keep_cls.read_text())["leaf_to_class"]}; assert set(final) == set(all_leaves())
     classes = sorted(set(final.values()), key=lambda c: (list(GROUPS).index(GROUP_OF.get(c, c.replace("other_", "") if c != "other_skin" else "other")), c))
     grp = {c: GROUP_OF.get(c, c.replace("other_", "")) for c in classes}; grp["other_skin"] = "other"
     old = {c: OLD.get(c, "other") for c in classes}
@@ -317,11 +361,18 @@ def split():
             "body_part", "consensus", "path", "sha1"]
     for s in ["train"] + order:
         keep.loc[keep.split == s, cols].sort_values("img").to_csv(OUT / f"{s}.csv", index=False)
-    (OUT / "classes.json").write_text(json.dumps({"classes": classes, "group": grp, "old": old, "leaf_to_class": final}, indent=1))
+    # every class → its place in the champion's list, so a wider model is compared on the champion's own classes (ladder)
+    champ = REP / "classes_v4b0.json"
+    to = {}
+    if champ.exists():
+        cj = json.loads(champ.read_text()); pl = {l: cj["leaf_to_class"].get(l, "other_skin") for l in all_leaves()}
+        for c in classes:
+            ls = [l for l, t in final.items() if t == c]; par = {pl[l] for l in ls}; big = max(par, key=lambda q: sum(int(cnt.get(l, 0)) for l in ls if pl[l] == q)) if par else "other_skin"; to[c] = big
+    (OUT / "classes.json").write_text(json.dumps({"classes": classes, "group": grp, "old": old, "leaf_to_class": final, "to_champion": to}, indent=1))
     iv = keep[keep.split == "india_val"]
     named = {c for c in classes if not c.startswith("other_")}
     rep = {**report_meta(), "n_before": n0, "split_n": keep.split.value_counts().to_dict(), "classes": classes, "folded": {k: v for k, v in final.items() if k != v},
-           "leaf_counts": {l: [int(cnt.get(l, 0)), int(ph.get(l, 0))] for l in all_leaves()}, "cross_eval_dropped": cross,
+           "leaf_counts": {l: [int(cnt.get(l, 0)), int(ph.get(l, 0)), nsrc[l]] for l in all_leaves()}, "cross_eval_dropped": cross,
            "train_by_source": keep[keep.split == "train"].source.value_counts().to_dict(),
            "train_by_class": keep[keep.split == "train"].cls.value_counts().to_dict(),
            "train_phone_share": float(keep[keep.split == "train"].phone_photo.mean()),

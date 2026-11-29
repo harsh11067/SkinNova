@@ -27,7 +27,7 @@ def one(x):
     except Exception as e: return "err " + type(e).__name__
 from collections import Counter
 c = Counter()
-with ThreadPoolExecutor(8) as ex:
+with ThreadPoolExecutor(24) as ex:
     for i, r in enumerate(ex.map(one, todo)):
         c[r] += 1
         if i % 1000 == 0: print(i, dict(c), flush=True)

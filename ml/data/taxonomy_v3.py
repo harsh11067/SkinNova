@@ -12,16 +12,16 @@ EXCLUDE = "EXCLUDE"
 # group → candidate leaves (data_v4.md §2; normal_skin and other_skin added, see decisions 2026-11-29)
 GROUPS: dict[str, list[str]] = {
     "fungal": ["tinea", "tinea_incognito", "pityriasis_versicolor", "candidiasis", "onychomycosis"],
-    "bacterial": ["impetigo", "folliculitis_boils", "cellulitis"],
-    "viral": ["herpes_zoster", "herpes_simplex", "varicella", "warts", "molluscum", "hand_foot_mouth", "viral_exanthem"],
-    "parasitic": ["scabies", "insect_bite", "pediculosis"],
+    "bacterial": ["impetigo", "folliculitis_boils", "cellulitis", "leprosy"],
+    "viral": ["herpes_zoster", "herpes_simplex", "varicella", "warts", "molluscum", "hand_foot_mouth", "viral_exanthem", "mpox"],
+    "parasitic": ["scabies", "insect_bite", "pediculosis", "larva_migrans"],
     "eczema": ["eczema_atopic", "contact_dermatitis", "seborrheic_dermatitis", "diaper_dermatitis", "miliaria",
                "lichen_simplex_prurigo", "photodermatitis", "stasis_dermatitis"],
-    "papulosquamous": ["psoriasis", "lichen_planus", "pityriasis_rosea"],
-    "pigmentary": ["vitiligo", "melasma", "post_inflammatory"],
-    "reactive": ["urticaria", "drug_eruption", "erythema_multiforme", "vasculitis_purpura"],
-    "autoimmune": ["lupus", "bullous", "granulomatous"],
-    "appendages": ["acne", "rosacea", "alopecia", "hidradenitis"],
+    "papulosquamous": ["psoriasis", "lichen_planus", "pityriasis_rosea", "pityriasis_rubra_pilaris"],
+    "pigmentary": ["vitiligo", "melasma", "post_inflammatory", "acanthosis_nigricans"],
+    "reactive": ["urticaria", "drug_eruption", "erythema_multiforme", "vasculitis_purpura", "neutrophilic"],
+    "autoimmune": ["lupus", "bullous", "granulomatous", "lichen_sclerosus", "scleroderma"],
+    "appendages": ["acne", "rosacea", "alopecia", "hidradenitis", "nail_disorder"],
     "keratinisation": ["keratosis_xerosis", "keratoderma"],
     "growths": ["benign_lesion", "keloid", "suspicious_lesion"],
     "normal": ["normal_skin"],
@@ -43,6 +43,10 @@ RULES: list[tuple[str, str]] = [
     (r"hypertrophic scar|^keloid$|^keloids", "keloid"),
     (r"keloid milium", "other_skin"),
     (r"lichenified (eczema|eczematous)", "eczema_atopic"),
+    # --- wider coverage (rule V5-wide, 2026-11-30): named conditions that were buried in "other"
+    (r"lepro|hansen", "leprosy"), (r"monkeypox|\bmpox", "mpox"), (r"larva migrans|nematode infection|creeping eruption", "larva_migrans"), (r"rubra pilaris", "pityriasis_rubra_pilaris"),
+    (r"acanthosis nigricans", "acanthosis_nigricans"), (r"neutrophilic dermatos|pyoderma gangren|sweet'?s? s", "neutrophilic"), (r"lichen scleros", "lichen_sclerosus"), (r"scleroderma|morphea|morphoea", "scleroderma"),
+    (r"paronychia|onycholysis|nail dystroph|onychogryph|onychoschiz|trachyonych|beau'?s line|koilonych|median nail|half and half nail", "nail_disorder"),
     # --- not a diagnosis / ambiguous
     (r"no definite|^na$|remove from labeling|inflicted|neurotic excor|factitial|foreign body|abrasion|scrape|wound|superficial .*injur|\bburn|frostbite"
      r"|hematoma|blood blister|traumatic|koebner|dermatitis,? nos|acute dermatitis|chronic dermatitis|acute and chronic dermatitis|resolving dermatitis"

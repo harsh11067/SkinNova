@@ -92,3 +92,14 @@ Source: docs/plan_v5.md. Where the plan's wording could not be computed on the d
 | ND-ddi | DDI: evaluation only, one run per release candidate, local copy. Endpoint: share of biopsy-malignant images with p(suspicious_lesion) ≥ 0.15 (rule R4's cut, not re-tuned), overall and by tone I-II / III-IV / V-VI, with intervals; flagged benign and AUROC alongside. Not used for training, thresholds, selection, or the reader study (Research Use Agreement: no distribution, no derivative works, no use in diagnosis or care). It is a lesion set from one US centre: it does not measure rashes. |
 | ND-passion | PASSION (if access is granted): local only, trained on the RTX 3050, never uploaded, including to private Kaggle (licence: no reposting on any other hosting platform). Split by patient 70/15/15 (seed 3407) before any use; `passion_test` once per candidate; models trained with it are marked. Both licences are silent on model training: the publication and release of weights trained on PASSION is Harsh's decision after reading the licence, and is not assumed. Because PASSION is added after the v4 teachers were planned, a Kaggle-trained teacher never sees it. |
 | ND-act | `ml/study/action_table.json` v1 (Harsh, 2026-11-30) replaces v0: four levels, raise-only modifiers. Not approved: the main study cannot be built until approved_by, approved_on and sources_complete are set, and every case has a confirmed action with a name. A modifier whose facts are not on the record is "unknown", never "absent". Pilot shares: urgent 20 %, soon 25 %, routine 30 %, home 25 %. |
+
+---
+
+# Wider coverage (2026-11-30, before the enlarged data set was built)
+
+| ID | Rule |
+|---|---|
+| V5-wide | New leaves: leprosy, mpox, larva_migrans, pityriasis_rubra_pilaris, acanthosis_nigricans, neutrophilic, lichen_sclerosus, scleroderma, nail_disorder. A leaf ships iff ≥ 300 distinct images AND (≥ 60 phone/clinic photos, as D-leaf, OR ≥ 3 sources with ≥ 20 images each). Exception: leprosy ships with ≥ 300 images although 672 of 702 come from one atlas, because hiding it inside "other" is worse in India; its accuracy on other sources is reported separately and the deterministic leprosy sign check stays the safety net. |
+| V5-ladder-map | A wider model is compared with the champion on the champion's 35 classes: its probabilities are summed by `to_champion`. The ladder's items are computed there; the wider model's own-class numbers are reported beside it. |
+| V5-isic | ISIC clinical: MILK10k + Buenos Aires only (the MSKCC subset has 376 dark-skin photos, all benign). Split 15/15 % by patient or lesion. DDI stays external: it is never used to choose data, thresholds or models; each adopted candidate is scored on it once. |
+| V5-lesion | After the v4 ladder items, a candidate trained on the enlarged data must also not lower AUROC (malignant vs benign growth) on isic_val and on val by tone group where n ≥ 50 per class. |

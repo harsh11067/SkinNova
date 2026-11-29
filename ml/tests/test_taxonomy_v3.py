@@ -15,7 +15,7 @@ PINNED = {
     "Varicella Zoster": "herpes_zoster", "Chickenpox exanthem": "varicella", "Hand foot and mouth disease": "hand_foot_mouth",
     "Urticarial vasculitis": "other_skin", "urticaria pigmentosa": "other_skin", "Urticaria": "urticaria", "stevens johnson syndrome": "erythema_multiforme",
     "Miliaria": "miliaria", "Milia": "benign_lesion", "Infected Eczema": EXCLUDE, "dermatomyositis": HELD, "Lupus vulgaris": HELD, "Discoid Lupus Erythematosus": "lupus",
-    "Hansen's disease": "other_skin", "Pityriasis rosea": "pityriasis_rosea", "Vitiligo": "vitiligo", "Melasma": "melasma", "No Definite Diagnosis": EXCLUDE,
+    "Hansen's disease": "leprosy", "Pityriasis rosea": "pityriasis_rosea", "Vitiligo": "vitiligo", "Melasma": "melasma", "No Definite Diagnosis": EXCLUDE,
 }
 
 
@@ -44,6 +44,23 @@ def test_stock_photo_names_are_not_diagnoses():
     # real DermNet-style names still win over the folder
     assert slug_leaf("tinea-versicolor-92", "pacificrm", "Tinea") == "pityriasis_versicolor"
     assert slug_leaf("keratoacanthoma-185", "pacificrm", "Benign_tumors") == "suspicious_lesion"
-    assert slug_leaf("lichen-sclerosus-skin-94", "pacificrm", "Lichen") == "other_skin"
+    assert slug_leaf("lichen-sclerosus-skin-94", "pacificrm", "Lichen") == "lichen_sclerosus"
     assert slug_leaf("photosensitivity-12", "pacificrm", "Sun_Sunlight_Damage") == "photodermatitis"
     assert slug_leaf("rosacea-2-dr.-ben-barankin-4-e1417628132564-400x302", "mgmitesh", "Acne") == "rosacea"
+
+
+def test_isic_rules():
+    from ml.data.build_v4 import ISIC_KEEP, isic_leaf
+    f = lambda a, b=None, c=None: isic_leaf({"diagnosis_1": a, "diagnosis_2": b, "diagnosis_3": c})
+    assert f("Malignant") == f("Malignant", "x", "Basal cell carcinoma") == f("Indeterminate", "x", "Solar or actinic keratosis") == "suspicious_lesion"
+    assert f("Benign", "Benign epidermal proliferations", "Lichen planus like keratosis") == f("Benign", "Benign melanocytic proliferations", "Nevus") == "benign_lesion"
+    for x in (f("Benign"), f("Benign", "Benign - Other"), f(None), f("Benign", "Inflammatory or infectious diseases", "Molluscum"), f("Indeterminate", "x", "Atypical melanocytic neoplasm"), f("Benign", "Exogenous", "Tattoo")): assert x == "EXCLUDE"
+    assert "Memorial Sloan Kettering Cancer Center" not in ISIC_KEEP and "Anonymous" not in ISIC_KEEP       # tone / source decides the label there
+
+
+def test_wider_leaves_do_not_steal_neighbours():
+    from ml.data.taxonomy_v3 import leaf_of
+    for n, w in (("Leprosy Lepromatous", "leprosy"), ("Monkeypox", "mpox"), ("Cowpox", "other_skin"), ("cutaneous larva migrans", "larva_migrans"), ("pityriasis rubra pilaris", "pityriasis_rubra_pilaris"), ("acanthosis nigricans", "acanthosis_nigricans"),
+                 ("neutrophilic dermatoses", "neutrophilic"), ("Lichen Sclerosis Et Atrophicus", "lichen_sclerosus"), ("scleroderma", "scleroderma"), ("chronic paronychia", "nail_disorder"), ("lichen planus", "lichen_planus"), ("pityriasis rosea", "pityriasis_rosea"),
+                 ("psoriasis nail", "psoriasis"), ("onychomycosis", "onychomycosis"), ("nail fungus", "onychomycosis"), ("scleromyxedema", "HELD_OUT"), ("myiasis", "HELD_OUT"), ("lupus", "lupus"), ("morbilliform", "viral_exanthem"), ("lichen simplex", "lichen_simplex_prurigo")):
+        assert leaf_of(n) == w, (n, leaf_of(n))
