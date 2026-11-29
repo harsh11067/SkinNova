@@ -104,17 +104,23 @@ def main():
     a.add_argument("--bs", type=int, default=32); a.add_argument("--lr", type=float, default=4e-4); a.add_argument("--wd", type=float, default=2e-2)
     a.add_argument("--layer-decay", type=float, default=1.0); a.add_argument("--drop", type=float, default=0.3); a.add_argument("--workers", type=int, default=4)
     a.add_argument("--per-epoch", type=int, default=0); a.add_argument("--kd", default=""); a.add_argument("--alpha", type=float, default=0.7); a.add_argument("--tag", required=True)
-    a.add_argument("--seed", type=int, default=3407); a.add_argument("--resume", action="store_true"); a = a.parse_args()
+    a.add_argument("--seed", type=int, default=3407); a.add_argument("--limit", type=int, default=0); a.add_argument("--ckpt-blocks", action="store_true"); a.add_argument("--resume", action="store_true"); a = a.parse_args()
     torch.manual_seed(a.seed); np.random.seed(a.seed); torch.backends.cudnn.benchmark = True
     c, classes, groups, G = spec(); G = G.cuda()
     tr = pd.read_csv(OUT / "train.csv", low_memory=False); iv = pd.read_csv(OUT / "india_val.csv", low_memory=False); va = pd.read_csv(OUT / "val.csv", low_memory=False)
+    if a.limit: tr, iv, va = (d.sample(min(a.limit, len(d)), random_state=0).reset_index(drop=True) for d in (tr, iv, va))       # smoke test only
     kd = None
     if a.kd:
         z = np.load(a.kd, allow_pickle=True); assert list(z["classes"]) == classes
         ix = {p: i for i, p in enumerate(z["img"])}; kd = z["logits"][[ix[p] for p in tr.img]].astype(np.float32)
     w, ph = weights(tr); n = a.per_epoch or len(tr)
-    model = timm.create_model(a.arch, pretrained=True, num_classes=len(classes), drop_rate=a.drop, **({"img_size": a.size} if "vit" in a.arch or "eva" in a.arch else {})).cuda()
-    cfg = timm.data.resolve_data_config({}, model=model); mean, std = cfg["mean"], cfg["std"]
+    if a.arch == "monet":
+        from ml.cv.monet_timm import build
+        model = build(len(classes), a.size, a.drop).cuda(); mean, std = (0.48145466, 0.4578275, 0.40821073), (0.26862954, 0.26130258, 0.27577711)
+    else:
+        model = timm.create_model(a.arch, pretrained=True, num_classes=len(classes), drop_rate=a.drop, **({"img_size": a.size} if "vit" in a.arch or "eva" in a.arch else {})).cuda()
+        cfg = timm.data.resolve_data_config({}, model=model); mean, std = cfg["mean"], cfg["std"]
+    if a.ckpt_blocks: model.set_grad_checkpointing(True)
     ds = DS(tr, classes, tf_train(a.size, mean, std), kd)
     dl = DataLoader(ds, a.bs, sampler=WeightedRandomSampler(w, n, replacement=True), num_workers=a.workers, multiprocessing_context="forkserver", persistent_workers=True,
                     drop_last=True, pin_memory=True, prefetch_factor=2)

@@ -53,7 +53,9 @@ def blocks(P, df, oc):
 
 def load_v4(tag):
     k = torch.load(CK / f"best{tag}.pt", map_location="cpu", weights_only=False)
-    m = timm.create_model(k["arch"], pretrained=False, num_classes=len(k["classes"]), **({"img_size": k["size"]} if "vit" in k["arch"] or "eva" in k["arch"] else {}))
+    if k["arch"] == "monet":
+        m = timm.create_model("vit_large_patch14_clip_quickgelu_224", pretrained=False, num_classes=len(k["classes"]), img_size=k["size"])
+    else: m = timm.create_model(k["arch"], pretrained=False, num_classes=len(k["classes"]), **({"img_size": k["size"]} if "vit" in k["arch"] or "eva" in k["arch"] else {}))
     m.load_state_dict(k["state_dict"]); return m.cuda().eval(), k
 
 
