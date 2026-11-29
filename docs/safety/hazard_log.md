@@ -21,10 +21,13 @@ Control status: **tested** = an automated test exists and passes; **built** = co
 | H14 | Wrong or misleading translation | machine or unreviewed text | native-speaker review before shipping a language | missing for Kannada, partial for Hindi | none | MEDIUM | languages |
 | H15 | Privacy leak through shared photos or bundles | names, EXIF location | bundle refuses identifying fields and photo metadata; offline flavor has no INTERNET | tested | `test_case_bundle.py`; APK 2026-11-30: 0 INTERNET permissions | LOW | app |
 | H16 | Data used for training without consent | care consent treated as research consent | separate consent + doctor reply required | tested | `usable_for_training` | LOW | data |
-| H17 | A new model silently weakens rules | rules read the old 10 class keys; 35 classes dilute probabilities | map leaves → old keys before the rules; rerun all safety fixtures at adoption | **missing: must be done before any v4 model enters the app** | this log | HIGH if skipped | model + rules |
+| H17 | A new model silently weakens rules | rules read the old 10 class keys; 35 classes dilute probabilities | map leaves → old keys before the rules; rerun all safety fixtures at adoption | Python mapping tested (`test_v4_view.py`); **Kotlin twin and app wiring missing: required before any v4 model enters the app** | this log | HIGH if skipped | model + rules |
 | H18 | Wrong training labels teach wrong answers | folder / file-name labels | taxonomy tests, label audit | tested (one bug fixed: stock photos labelled photodermatitis) | `test_taxonomy_v3.py` | MEDIUM | data |
 | H19 | Inflated accuracy claims | leakage, tuning on test, small sets | copy + patient leak checks, rules in git, patient-bootstrap CIs | tested | `docs/rules.md`, `test_scorecard.py` | LOW-MEDIUM | model |
 | H20 | Outdated or tampered model pack | sideloading | manifest hash + ladder proof + rollback | missing | none | MEDIUM | app |
+
+| H21 | Accuracy claim does not transfer to a new clinic | training and validation share sources | leave-one-source-out reported next to every accuracy number | tested | `reports/v5/loso_*.json`: top-3 falls 25–28 pts on Indian photos when DermaCon-IN is left out | HIGH | model |
+| H22 | Over-triage: 26 of 35 leaves become old `other` (floor MODERATE) | old keys kept for the rules | measured at adoption; not yet | **missing** | `v4_view.py` | UNKNOWN | rules |
 
 Field incidents: `tests/fixtures/incidents.json` (empty; runner `ml/tests/test_incidents.py`). Every URGENT/HIGH case that SkinNova rated too low is added, root-caused within 7 days, and stays there forever.
 

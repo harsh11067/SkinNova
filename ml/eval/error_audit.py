@@ -1,87 +1,80 @@
-"""Error audit (plan_v5 §2.1, rule V5-audit).
-  python -m ml.eval.error_audit make  data/processed/v5/preds/v4b0/india_val.csv v4b0 [--n 300]   → data/processed/v5/audit_<tag>/index.html (local; photos never leave the PC)
-  open the page, tag with keys L T Q A S D M, export, then:
-  python -m ml.eval.error_audit report audit_tags.json v4b0                                      → reports/v5/error_audit_<tag>.json (counts only)
-Only T (true class outside the named leaves) and Q (measured blur / exposure / size) are suggested. The tag is a person's; untagged stays untagged."""
-import argparse
-import html
+"""Automatic error audit (rule ND-audit, docs/rules.md): causes come from expert metadata and measurements only; no human and no AI looks at a case.
+  python -m ml.eval.error_audit data/processed/v5/preds/v4b0/india_val.csv v4b0      → reports/v5/error_audit_<tag>.json (counts only)"""
+from __future__ import annotations
+
 import json
-from pathlib import Path
+import sys
 
 import numpy as np
 import pandas as pd
 
-from ml.common.paths import PROCESSED, REPO, REPORTS, SEED, report_meta
+from ml.common.paths import REPO, REPORTS, report_meta
 
-CAUSES = {"L": "label looks wrong", "T": "outside the list of conditions", "Q": "photo quality", "A": "look-alike confusion", "S": "skin-tone related", "D": "atlas vs phone look", "M": "none of these (model)"}
-INVEST = {"L": "label review sprint (§2.3)", "T": "add leaves / open-set threshold (§2.2)", "Q": "capture guidance, burst, crop (§2.5)", "A": "hard pairs + concepts + follow-up questions (§2.4, §2.6)",
-          "S": "tone-stratified data", "D": "more phone data, unlabelled distillation", "M": "stronger teacher / student / ensemble (§2.4)"}
-BLUR, DARK, BRIGHT, SMALL = 25.0, 50, 215, 300
+_L = """tinea: eczema_atopic contact_dermatitis psoriasis lichen_simplex_prurigo granulomatous candidiasis photodermatitis other_papulosquamous other_eczema other_fungal
+psoriasis: eczema_atopic lichen_planus lichen_simplex_prurigo other_papulosquamous other_eczema keratosis_xerosis
+vitiligo: other_pigmentary other_fungal other_eczema
+scabies: eczema_atopic insect_bite lichen_simplex_prurigo folliculitis_boils contact_dermatitis
+acne: rosacea folliculitis_boils other_appendages warts
+urticaria: insect_bite drug_eruption other_reactive
+bullous: drug_eruption other_bacterial other_viral contact_dermatitis insect_bite
+benign_lesion: suspicious_lesion warts other_growths keratosis_xerosis
+candidiasis: contact_dermatitis psoriasis other_eczema
+lichen_planus: drug_eruption lichen_simplex_prurigo other_pigmentary
+photodermatitis: other_autoimmune contact_dermatitis eczema_atopic other_pigmentary"""
+LOOKALIKE = {frozenset((a.split(":")[0], b)) for a in _L.splitlines() for b in a.split(":")[1].split()}
+BLUR_MIN, LUMA_MIN, LUMA_MAX, MIN_SIDE = 34.8, 41.0, 227.5, 224
+INVEST = {"T": "add leaves / groups + open-set threshold", "Q": "capture guidance, burst, crop", "A": "hard pairs, concept heads, follow-up questions", "X": "data and model: teacher ensemble, unlabelled distillation"}
 
 
-def quality(p):
+def bad_quality(path) -> bool:
     from PIL import Image
-    im = Image.open(p).convert("L"); side = min(im.size); im.thumbnail((512, 512)); g = np.asarray(im, np.float32)
-    lap = (-4 * g[1:-1, 1:-1] + g[:-2, 1:-1] + g[2:, 1:-1] + g[1:-1, :-2] + g[1:-1, 2:]).var(); m = float(g.mean())
-    return [w for w, b in (("blurred", lap < BLUR), ("dark", m < DARK), ("overexposed", m > BRIGHT), ("tiny", side < SMALL)) if b]
+    from ml.eval.quality_gate import measures
+    im = np.asarray(Image.open(path if str(path).startswith("/") else REPO / path).convert("RGB")); m = measures(im)
+    return bool(m["blur"] < BLUR_MIN or m["luma"] < LUMA_MIN or m["luma"] > LUMA_MAX or min(im.shape[:2]) < MIN_SIDE)
 
 
-def errors(d, n, seed=SEED):
-    P = d[[c for c in d if c.startswith("p_")]]; said = P.values.argmax(1); d = d.assign(said=[P.columns[k][2:] for k in said], p_said=P.values.max(1), rank=(-P.values).argsort(1, kind="stable").tolist())
-    d["top3"] = [[P.columns[k][2:] for k in r[:3]] for r in d["rank"]]; e = d[d.said != d.y]
-    return e.sample(min(n, len(e)), random_state=seed).reset_index(drop=True)
+def cause(y, said, certainty, bad_q, group) -> str:
+    if certainty <= 4: return "U"
+    if y.startswith("other_"): return "T"
+    if bad_q: return "Q"
+    if frozenset((y, said)) in LOOKALIKE: return "A-list"
+    if group[y] == group[said]: return "A-group"
+    return "X"
 
 
-def make(csv, tag, n):
-    e = errors(pd.read_csv(csv, low_memory=False), n); out = PROCESSED / "v5" / f"audit_{tag}"; (out / "img").mkdir(parents=True, exist_ok=True); rows = []
-    from PIL import Image
-    for i, r in e.iterrows():
-        p = Path(r.img if str(r.img).startswith("/") else REPO / r.img); im = Image.open(p).convert("RGB"); im.thumbnail((900, 900)); im.save(out / "img" / f"{i:03d}.jpg", quality=88); q = quality(p)
-        rows.append({"id": i, "img": r.img, "y": r.y, "top3": r.top3, "p": round(float(r.p_said), 3), "tone": str(r.tone), "body": str(r.body_part), "q": q, "hint": "T" if r.y.startswith("other_") else "Q" if q else ""})
-    (out / "items.json").write_text(json.dumps(rows))
-    (out / "index.html").write_text(PAGE.replace("__DATA__", json.dumps(rows).replace("</", "<\\/")).replace("__CAUSES__", json.dumps(CAUSES)).replace("__TAG__", html.escape(tag)))
-    print(f"{len(rows)} errors → {out / 'index.html'}")
+def _ci(a, b, case, n=2000, seed=3407):
+    """Difference in error rate between boolean groups a and b (err, mask) with a patient bootstrap."""
+    err, ma, mb = a, *b; G = case.max() + 1; k = np.random.default_rng(seed).integers(0, G, (n, G)); s = lambda v: np.bincount(case, v.astype(float), G)
+    ea, na, eb, nb = s(err & ma), s(ma), s(err & mb), s(mb)
+    with np.errstate(invalid="ignore", divide="ignore"):
+        d = ea[k].sum(1) / na[k].sum(1) - eb[k].sum(1) / nb[k].sum(1)
+    return {"diff": float(err[ma].mean() - err[mb].mean()), "ci95": [float(x) for x in np.nanquantile(d, [.025, .975])], "n": [int(ma.sum()), int(mb.sum())]}
 
 
-def report(tags_file, tag):
-    t = json.loads(Path(tags_file).read_text()); items = {r["id"]: r for r in json.loads((PROCESSED / "v5" / f"audit_{tag}" / "items.json").read_text())}; r = summarise(t, items)
-    (REPORTS / "v5" / f"error_audit_{tag}.json").write_text(json.dumps({**report_meta(), "release": tag, **r}, indent=1)); print(json.dumps(r, indent=1))
+def audit(d: pd.DataFrame, group: dict, bad: np.ndarray) -> dict:
+    P = d[[c for c in d if c.startswith("p_")]]; said = [P.columns[k][2:] for k in P.values.argmax(1)]; y = d.y.tolist(); err = np.array([a != b for a, b in zip(y, said)]); case = pd.factorize(d.case_id.astype(str))[0]
+    c = np.array([cause(a, b, t, q, group) if a != b else "" for a, b, t, q in zip(y, said, d.certainty, bad)]); E = int(err.sum()); C = int((~err).sum())
+    flag = {"U": (d.certainty <= 4).values, "T": np.array([k.startswith("other_") for k in y]), "Q": np.asarray(bad)}
+    comp = {k: {"share_of_errors": float(v[err].mean()), "share_of_correct": float(v[~err].mean()), "excess": float(v[err].mean() - v[~err].mean())} for k, v in flag.items()}
+    cnt = {k: int((c == k).sum()) for k in ("U", "T", "Q", "A-list", "A-group", "X")}; A = (cnt["A-list"] + cnt["A-group"]) / E; X = cnt["X"] / E       # A and X exist only for errors: their excess is their share
+    strength = {"T": comp["T"]["excess"], "Q": comp["Q"]["excess"], "A": A, "X": X}; top = max(strength, key=strength.get)
+    pairs: dict = {}
+    for a, b, k in zip(y, said, c):
+        if k.startswith("A") or k == "X":
+            pairs[f"{a} → {b}"] = pairs.get(f"{a} → {b}", 0) + 1
+    r = {"n": len(d), "patients": int(case.max() + 1), "errors": E, "correct": C, "first_cause": cnt, "first_cause_share": {k: v / E for k, v in cnt.items()}, "feature_vs_correct": comp, "strength": strength, "biggest": top,
+         "next_investment": INVEST[top], "common_pairs": dict(sorted(pairs.items(), key=lambda t: -t[1])[:15]), "D": "not measurable: DermaCon-IN has no device field", "L": "not separable from X without a human reader"}
+    t = d.tone.astype(str).values
+    if (t == "fitz_3").sum() >= 10 and (t == "fitz_5_6").sum() >= 10:
+        r["S_error_rate_FST_V-VI_minus_III"] = _ci(err, (t == "fitz_5_6", t == "fitz_3"), case)
+    return r
 
 
-def summarise(t, items):
-    role = t.get("labeller_role", "")
-    if role not in ("dermatologist", "doctor", "team + reference atlas"):
-        raise ValueError("labeller_role missing: the report must say who tagged")
-    g = {int(k): v for k, v in t["tags"].items()}
-    bad = [k for k, v in g.items() if v not in CAUSES or k not in items]
-    if bad:
-        raise ValueError(f"invalid tags for items {bad[:5]}")
-    c = {k: sum(v == k for v in g.values()) for k in CAUSES}; rank = sorted((k for k in c if c[k]), key=lambda k: -c[k]); n = len(g); tie = len(rank) > 1 and c[rank[0]] == c[rank[1]]
-    pairs = {}
-    for k, v in g.items():
-        if v == "A":
-            p = f"{items[k]['y']} → {items[k]['top3'][0]}"; pairs[p] = pairs.get(p, 0) + 1
-    return {"labeller_role": role, "errors_sampled": len(items), "tagged": n, "untagged": len(items) - n, "complete": n == len(items), "counts": c, "ranked": rank, "tie_for_first": tie,
-            "next_investment": INVEST[rank[0]] if rank and n == len(items) and not tie else None, "look_alike_pairs": dict(sorted(pairs.items(), key=lambda t: -t[1])[:15])}
-
-
-PAGE = """<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Error audit __TAG__</title><style>
-:root{--bg:#f5f6f4;--ink:#1d2421;--mut:#5a655f;--line:#cfd6d1;--acc:#165534;--card:#fff}@media(prefers-color-scheme:dark){:root{--bg:#141816;--ink:#e6ebe8;--mut:#9aa69f;--line:#333b37;--acc:#7cc79a;--card:#1c211f}}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui;display:grid;grid-template-columns:minmax(0,1fr) 380px;min-height:100vh}@media(max-width:820px){body{display:block}}
-#p{display:flex;align-items:center;justify-content:center;padding:16px;background:#000}#p img{max-width:100%;max-height:92vh}aside{padding:20px;background:var(--card);border-left:1px solid var(--line)}h1{font-size:17px;margin:0 0 4px}
-.m{color:var(--mut);font-size:14px}button,select{font:inherit;min-height:44px;border:1px solid var(--line);background:transparent;color:inherit;border-radius:8px;padding:6px 12px;text-align:left}button.c{display:block;width:100%;margin:6px 0}button.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc);font-weight:600}
-b{font-weight:600}.row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.hint{color:var(--acc)}progress{width:100%}</style><div id=p><img id=im alt="error photo"></div><aside><h1>Error audit __TAG__</h1><div class=m id=n></div><progress id=pr></progress>
-<p>Recorded: <b id=y></b><br>Model said: <b id=t></b><br><span class=m id=x></span><br><span class=hint id=h></span></p><div id=b></div><div class=row><button id=prev>← Back</button><button id=next>Next →</button></div>
-<div class=row><select id=role aria-label="Who is tagging"><option value="">Who is tagging?</option><option>dermatologist</option><option>doctor</option><option>team + reference atlas</option></select><button id=ex>Export tags</button></div><p class=m>One main cause per photo. Photos stay on this computer.</p></aside><script>
-const D=__DATA__,C=__CAUSES__,K="audit___TAG__";let S={tags:{},role:""},i=0;try{S=JSON.parse(localStorage.getItem(K))||S}catch(e){}const $=q=>document.getElementById(q);const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
-for(const k in C){const b=document.createElement("button");b.className="c";b.dataset.k=k;b.textContent=k+"  "+C[k];b.onclick=()=>tag(k);$("b").append(b)}
-function show(){const r=D[i];$("im").src="img/"+String(r.id).padStart(3,"0")+".jpg";$("n").textContent=(i+1)+" of "+D.length+" · tagged "+Object.keys(S.tags).length;$("pr").max=D.length;$("pr").value=Object.keys(S.tags).length;$("y").textContent=r.y;$("t").textContent=r.top3.join(", ")+" ("+r.p+")";$("x").textContent=r.tone+" · "+r.body+(r.q.length?" · "+r.q.join(", "):"");$("h").textContent=r.hint?"Suggested: "+r.hint+" ("+C[r.hint]+"), check it":"";document.querySelectorAll(".c").forEach(b=>b.classList.toggle("on",S.tags[r.id]===b.dataset.k))}
-function tag(k){S.tags[D[i].id]=k;save();if(i<D.length-1)i++;show()}$("prev").onclick=()=>{if(i)i--;show()};$("next").onclick=()=>{if(i<D.length-1)i++;show()};$("role").value=S.role;$("role").onchange=e=>{S.role=e.target.value;save()};
-$("ex").onclick=()=>{if(!S.role){alert("Choose who is tagging first.");return}const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({labeller_role:S.role,tags:S.tags})]));a.download="audit_tags.json";a.click()};
-onkeydown=e=>{if(e.ctrlKey||e.metaKey||e.target.tagName==="SELECT")return;const k=e.key.toUpperCase();if(C[k])tag(k);else if(e.key==="ArrowLeft")$("prev").click();else if(e.key==="ArrowRight")$("next").click()};show()</script>"""
+def main(csv, tag):
+    from ml.common.paths import SPLITS
+    d = pd.read_csv(csv, low_memory=False); g = json.loads((SPLITS / "v4" / "classes.json").read_text())["group"]; r = audit(d, g, np.array([bad_quality(p) for p in d.img]))
+    (REPORTS / "v5" / f"error_audit_{tag}.json").write_text(json.dumps({**report_meta(), "rule": "ND-audit", "tag": tag, **r}, indent=1)); print(json.dumps(r, indent=1))
 
 
 if __name__ == "__main__":
-    ap = argparse.ArgumentParser(); sp = ap.add_subparsers(dest="c", required=True); a = sp.add_parser("make"); a.add_argument("csv"); a.add_argument("tag"); a.add_argument("--n", type=int, default=300)
-    b = sp.add_parser("report"); b.add_argument("tags"); b.add_argument("tag"); x = ap.parse_args()
-    make(x.csv, x.tag, x.n) if x.c == "make" else report(x.tags, x.tag)
+    main(*sys.argv[1:3])

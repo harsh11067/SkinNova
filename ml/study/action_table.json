@@ -1,0 +1,4 @@
+{"status": "ENGINEERING DRAFT, not approved by a clinician (rule ND-e3). A faculty co-investigator must approve or change it before any reading.", "version": 0,
+ "urgent": ["drug_eruption", "bullous", "vasculitis_purpura"],
+ "soon": ["suspicious_lesion", "scabies", "psoriasis", "lichen_planus", "vitiligo", "granulomatous", "other_autoimmune", "other_bacterial", "folliculitis_boils", "candidiasis", "photodermatitis", "other_pigmentary", "other_papulosquamous", "other_reactive", "other_growths", "tinea", "other_fungal", "other_viral", "other_appendages", "lichen_simplex_prurigo", "urticaria", "other_eczema", "other_skin"],
+ "home": ["acne", "eczema_atopic", "contact_dermatitis", "insect_bite", "keratosis_xerosis", "rosacea", "warts", "benign_lesion", "normal_skin"]}

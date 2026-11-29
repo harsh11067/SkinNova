@@ -1,0 +1,75 @@
+{
+ "git_sha": "924cee9",
+ "dataset_rev": "",
+ "model_sha": "",
+ "created_at": "2026-11-29T20:26:33+00:00",
+ "rule": "ND-loso",
+ "features": "monet",
+ "note": "frozen features + linear head; some teachers may have seen public web images of these sources",
+ "sources": {
+  "scin": {
+   "n_val": 603,
+   "patients": 288,
+   "n_train_of_source": 4729,
+   "top3_with": 0.5621890547263682,
+   "top3_without": 0.2835820895522388,
+   "top1_with": 0.2752902155887231,
+   "top1_without": 0.1310116086235489,
+   "top3_drop": {
+    "value": 0.27860696517412936,
+    "ci95": [
+     0.22811449890936042,
+     0.3310583102035613
+    ]
+   }
+  },
+  "dermacon_in": {
+   "n_val": 763,
+   "patients": 411,
+   "n_train_of_source": 3595,
+   "top3_with": 0.6867627785058977,
+   "top3_without": 0.41022280471821754,
+   "top1_with": 0.5032765399737876,
+   "top1_without": 0.2214941022280472,
+   "top3_drop": {
+    "value": 0.2765399737876802,
+    "ci95": [
+     0.23441037633493242,
+     0.31756740729343463
+    ]
+   }
+  },
+  "pad_ufes20": {
+   "n_val": 297,
+   "patients": 196,
+   "n_train_of_source": 1582,
+   "top3_with": 0.9595959595959596,
+   "top3_without": 0.6936026936026936,
+   "top1_with": 0.8518518518518519,
+   "top1_without": 0.468013468013468,
+   "top3_drop": {
+    "value": 0.265993265993266,
+    "ci95": [
+     0.21260932345655825,
+     0.320636288998358
+    ]
+   }
+  },
+  "skindisnet": {
+   "n_val": 137,
+   "patients": 61,
+   "n_train_of_source": 650,
+   "top3_with": 0.7591240875912408,
+   "top3_without": 0.27007299270072993,
+   "top1_with": 0.29927007299270075,
+   "top1_without": 0.11678832116788321,
+   "top3_drop": {
+    "value": 0.48905109489051096,
+    "ci95": [
+     0.37403009952652433,
+     0.6032162058371733
+    ]
+   }
+  }
+ }
+}

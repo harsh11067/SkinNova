@@ -1,0 +1,43 @@
+{
+ "git_sha": "924cee9",
+ "dataset_rev": "",
+ "model_sha": "",
+ "created_at": "2026-11-29T20:22:27+00:00",
+ "rule": "ND-conflict",
+ "verified_copy_pairs": 74363,
+ "conflicting_pairs": 365,
+ "different_group": 174,
+ "cross_source_pairs": 2600,
+ "cross_source_conflicts": 102,
+ "most_common": {
+  "benign_lesion / suspicious_lesion": 131,
+  "candidiasis / tinea": 25,
+  "drug_eruption / photodermatitis": 20,
+  "other_skin / vasculitis_purpura": 14,
+  "candidiasis / other_skin": 10,
+  "granulomatous / lupus": 7,
+  "bullous / keratosis_xerosis": 6,
+  "other_skin / psoriasis": 5,
+  "lichen_planus / lupus": 5,
+  "contact_dermatitis / photodermatitis": 5,
+  "acne / benign_lesion": 4,
+  "folliculitis_boils / pityriasis_versicolor": 4
+ },
+ "by_source_pair": {
+  "mgmitesh + mgmitesh": 113,
+  "fitzpatrick17k + fitzpatrick17k": 79,
+  "fitzpatrick17k + pacificrm": 57,
+  "pacificrm + pacificrm": 42,
+  "mgmitesh + pacificrm": 24,
+  "dermacon_in + dermacon_in": 22,
+  "fitzpatrick17k + mgmitesh": 18,
+  "scin + scin": 5,
+  "msldv2 + pacificrm": 2,
+  "skindisnet + skindisnet": 1
+ },
+ "images_in_a_conflict": 649,
+ "dermacon_same_patient_same_body_part": {
+  "multi_photo": 722,
+  "different_leaf": 63
+ }
+}

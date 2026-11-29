@@ -1,4 +1,10 @@
-# Reader study protocol: DRAFT v0.1 (2026-11-30)
+# Reader study protocol: DRAFT v0.2 (2026-11-30)
+
+> **E3 design (no-dermatologist route) overrides where different:** readers = medical, pharmacy and frontline/nursing (8–10 each); 120 cases from `india_test` after its single run (PASSION, DDI only if their terms are accepted); reference = the dataset's dermatologist label + an action table approved by the faculty co-investigator (`ml/study/action_table.json`, currently an engineering DRAFT); tone × aid is a pre-specified secondary endpoint. Tool: `ml/study/` (reading page, counterbalancing, analysis; tested). The 20-case pilot uses `india_val` and is never pooled.
+>
+> **Size (simulated, two-way reader × case bootstrap; optimistic, because it has no reader-specific benefit from aid):** one group of 8 readers × 120 cases detects a 10-point gain with about 70 % power and a 5-point gain with about 14 %; 10 readers 83 % / 17 %; all 24 readers together about 100 % / 54 %. **A per-group claim needs a gain of about 15 points with 8 readers.** The under-referral check has far fewer cases (about 30 urgent) and will have a wide interval.
+>
+> **Limit:** the reference is one hospital network's label read from a photo set; it is not biopsy or an independent clinical diagnosis.
 
 Prepared by the engineering team. **Needs a dermatologist, a biostatistician and the IEC before use.** Items in [brackets] are decisions for the partner. No partner, site or approval exists yet.
 
