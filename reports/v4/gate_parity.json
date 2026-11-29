@@ -1,0 +1,12 @@
+{
+ "git_sha": "f0a96f7",
+ "dataset_rev": "",
+ "model_sha": "ee59ba261e97dcc2",
+ "created_at": "2026-11-29T18:27:28+00:00",
+ "n": 400,
+ "max_abs_dp": 3.0994415283203125e-06,
+ "max_abs_dmap": 1.0222196578979492e-05,
+ "same_verdict": 1.0,
+ "bytes": 12413764,
+ "C3_pass": true
+}
