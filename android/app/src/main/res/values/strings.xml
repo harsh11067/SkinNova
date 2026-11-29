@@ -600,4 +600,6 @@
     <string name="private_note">Private area: this photo will not be saved in your history. Only the text result is.</string>
     <string name="setup_rec_lite">Suggested for this phone: continue without the language model. Results, safety checks and history all work; only written explanations and Ask SkinNova need it.</string>
     <string name="setup_rec_full">This phone has enough memory and space for the full language model.</string>
+    <string name="growth_title">About this spot</string>
+    <string name="growth_body">A photo cannot rule out skin cancer. If the spot is new, changing, bleeding or not healing, show it to a doctor.</string>
 </resources>

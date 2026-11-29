@@ -32,5 +32,6 @@ kg asosenge/fitzpatrick17k fitzpatrick17k 512
 kg joydippaul/mpox-skin-lesion-dataset-version-20-msld-v20 msldv2 512 - aug
 kg shubhamgoel27/dermnet dermnet 512
 kg kelixo25/31-classes-of-skin-disease atlas31 512
+kg tiulongchau/sd-198 sd198 1024
 echo KG_DONE
 fi

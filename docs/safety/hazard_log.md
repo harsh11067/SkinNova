@@ -32,6 +32,8 @@ Control status: **tested** = an automated test exists and passes; **built** = co
 | H24 | Not-in-list conditions answered with confidence | open-set score too weak | selective answers; "conditions not on this list" class | **failed gate** | `cv56_v4b0.json`: AUROC 0.66 (needs 0.80) | HIGH | model |
 | H25 | Mild fungal / eczema confusion and skindisnet-type photos got worse | data mix | ladder continuity | measured | `compare_v4b0.json`: SkinDisNet top-3 74.5 → 70.8 %; FST V–VI on the mixed val (n 56) 87.5 → 83.9 % | MEDIUM | model |
 
+| H26 | **Skin cancer missed, independent biopsy-proven test** | training cancers come from dermoscopy and web sets | one specific notice (growth leads and no red flag yet), R2/R3/R4, class floor | **measured: poor** | `ddi_v4b0.json`: 72 % of 171 cancers flagged (old model 56 %), 58 % of benign flagged too, AUROC 0.61; Fitzpatrick V–VI 46 %, AUROC 0.51 (chance). The 92 % on `val` is in-domain only | **HIGH** | model + data |
+
 Field incidents: `tests/fixtures/incidents.json` (empty; runner `ml/tests/test_incidents.py`). Every URGENT/HIGH case that SkinNova rated too low is added, root-caused within 7 days, and stays there forever.
 
 Sign-off: dermatologist ______________  date ________  release ________ (none yet)

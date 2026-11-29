@@ -35,4 +35,17 @@ object V4View {
         val best = g.maxByOrNull { it.value }!!
         return if (tGroup != null && best.value >= tGroup) Answer(Kind.GROUP, listOf(best.key)) else Answer(Kind.UNSURE, emptyList())
     }
+
+    private val GROWTH = setOf("benign_lesion", "suspicious_lesion", "other_growths")
+    private val CHANGES = setOf("growing", "changing_color", "changing_shape")
+
+    /** Shown only in one serious situation (Harsh, 2026-11-30: no warnings everywhere): the app would otherwise reassure (LOW or MODERATE, so no red banner about the spot)
+     *  although a growth leads the photo model's answer, or is plausible (≥ 15 %) and the answers say it changes or bleeds. External biopsy test: reports/v5/ddi_v4b0.json. */
+    fun growthWarning(tier: com.skinnova.app.model.Tier, old: List<CvScore>, leaves: List<CvScore>, a: com.skinnova.app.model.QuestionnaireAnswers): Boolean {
+        if (tier >= com.skinnova.app.model.Tier.HIGH) return false
+        val lists = listOf(old, leaves).filter { it.isNotEmpty() }
+        val leads = lists.any { it.maxByOrNull { s -> s.p }!!.key in GROWTH }
+        val plausible = lists.any { l -> l.any { it.key in GROWTH && it.p >= 0.15 } }
+        return leads || (plausible && (a.changing in CHANGES || a.bleedingOrCrusting))
+    }
 }

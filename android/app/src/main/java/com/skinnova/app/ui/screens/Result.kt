@@ -229,6 +229,15 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
             }
         }
         Spacer(Modifier.height(12.dp))
+        if (com.skinnova.app.ml.V4View.growthWarning(tier, r.cvTop3, r.leaves, r.answers)) {
+            SnCard(framed = false, border = sn.moderate) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stringResource(R.string.growth_title), style = SnType.title, color = sn.ink)
+                    Text(stringResource(R.string.growth_body), style = SnType.body, color = sn.ink)
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+        }
         PhotoOnlyCard(r, vm.c.cv.pre)
         // 4 uncertainty
         val lvl = r.output.uncertainty.level
@@ -363,7 +372,6 @@ private fun PhotoOnlyCard(r: FinalResult, pre: com.skinnova.app.ml.CvPreprocess?
                     Text(stringResource(R.string.v4_group, stringResource(com.skinnova.app.ui.components.groupNameRes(a.keys.first()) ?: R.string.grp_other)), style = SnType.body, color = sn.ink)
                 com.skinnova.app.ml.V4View.Kind.UNSURE -> Text(stringResource(R.string.v4_unsure), style = SnType.body, color = sn.ink)
             }
-            Text(stringResource(R.string.v4_limit), style = SnType.micro, color = sn.mut)
         }
     }
     Spacer(Modifier.height(12.dp))

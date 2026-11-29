@@ -1,0 +1,484 @@
+{
+ "status": "ENGINEERING DRAFT: sources collected for the approver. Not a clinical decision. Every quote below was read on the cited page (2026-11-30).",
+ "how_to_read": {
+  "signal_mapping": "NHS 'Immediate action: call 999 / go to A&E' -> urgent; NHS 'Urgent advice: urgent GP appointment or NHS 111' -> urgent or soon (approver decides); NHS 'Non-urgent advice: see a GP' -> routine; NHS 'a pharmacist can help' -> home (self-care with a pharmacist).",
+  "caveat": "NHS advice is written for the UK system (pharmacist first, GP as gatekeeper). The approver adapts it to Indian access and practice; the Indian sources (ECTODERM, IADVL INTACT) are cited where Indian practice clearly differs (fungal infections)."
+ },
+ "entries": {
+  "drug_eruption": {
+   "draft_base": "soon",
+   "sources": [
+    {
+     "title": "Antibiotics: side effects (NHS)",
+     "url": "https://www.nhs.uk/medicines/antibiotics/side-effects/",
+     "quote": "These mild to moderate allergic reactions can usually be successfully treated by taking antihistamines.",
+     "supports": "base"
+    },
+    {
+     "title": "Stevens-Johnson syndrome (NHS)",
+     "url": "https://www.nhs.uk/conditions/stevens-johnson-syndrome/",
+     "quote": "Call 999 or go to A&E if you or your child: ... have a rash and the skin is itchy or painful, red, swollen, blistered or peeling",
+     "supports": "modifier -> urgent"
+    }
+   ]
+  },
+  "bullous": {
+   "draft_base": "soon",
+   "sources": [
+    {
+     "title": "Bullous pemphigoid (NHS)",
+     "url": "https://www.nhs.uk/conditions/bullous-pemphigoid/",
+     "quote": "you have lots of blisters or big, painful blisters · ... you have blisters in your mouth and are finding it difficult to swallow",
+     "supports": "base (see a GP)"
+    },
+    {
+     "title": "Pemphigus vulgaris (NHS 111 Wales)",
+     "url": "https://111.wales.nhs.uk/encyclopaedia/p/article/pemphigusvulgaris",
+     "quote": "Ask for an urgent GP appointment ... if: your blisters or sore patches are very painful or feel hot",
+     "supports": "modifier"
+    }
+   ]
+  },
+  "vasculitis_purpura": {
+   "draft_base": "soon",
+   "approver_flag": "NHS says urgent GP the same way even when the person feels well; consider base = urgent.",
+   "sources": [
+    {
+     "title": "Henoch-Schönlein purpura (NHS)",
+     "url": "https://www.nhs.uk/conditions/henoch-schonlein-purpura-hsp/",
+     "quote": "Ask for an urgent GP appointment or get help from NHS 111 if: you or your child have a rash that does not fade when a glass is pressed against it but you do not feel unwell",
+     "supports": "base"
+    },
+    {
+     "title": "Henoch-Schönlein purpura (NHS)",
+     "url": "https://www.nhs.uk/conditions/henoch-schonlein-purpura-hsp/",
+     "quote": "Call 999 or go to A&E if: a rash does not fade when a glass is pressed against it and you feel very unwell",
+     "supports": "modifier -> urgent"
+    }
+   ]
+  },
+  "suspicious_lesion": {
+   "draft_base": "soon (<= 2 weeks)",
+   "sources": [
+    {
+     "title": "Symptoms of melanoma skin cancer (NHS)",
+     "url": "https://www.nhs.uk/conditions/melanoma-skin-cancer/symptoms/",
+     "quote": "See a GP if: you have a mole that's changed size, shape or colour",
+     "supports": "patient-level signal"
+    },
+    {
+     "title": "Dermatology / skin lesions referral guidance (NHS HWE)",
+     "url": "https://www.hweclinicalguidance.nhs.uk/all-clinical-areas-documents/dermatology/dermatology-skin-lesions-skin-health-for-adults-over-16-years-old/",
+     "quote": "In case of diagnostic uncertainty and/or cannot exclude malignancy refer under 2WW rule.",
+     "supports": "clinician pathway: seen within 2 weeks"
+    }
+   ]
+  },
+  "scabies": {
+   "draft_base": "soon",
+   "approver_flag": "UK route is pharmacist treatment (home level); decide for India.",
+   "sources": [
+    {
+     "title": "Scabies (NHS)",
+     "url": "https://www.nhs.uk/conditions/scabies/",
+     "quote": "Everyone in your home needs to be treated at the same time, even if they do not have symptoms. But do not use pharmacy treatments on children under 2 years old, they will need to see a GP.",
+     "supports": "base + child modifier"
+    }
+   ]
+  },
+  "psoriasis": {
+   "draft_base": "routine",
+   "sources": [
+    {
+     "title": "Psoriasis (NHS)",
+     "url": "https://www.nhs.uk/conditions/psoriasis/",
+     "quote": "Non-urgent advice: See a GP if: you have symptoms of psoriasis",
+     "supports": "routine"
+    }
+   ]
+  },
+  "lichen_planus": {
+   "draft_base": "routine",
+   "sources": [
+    {
+     "title": "Lichen planus (NHS)",
+     "url": "https://www.nhs.uk/conditions/lichen-planus/",
+     "quote": "See a GP if you think you might have it.",
+     "supports": "routine"
+    }
+   ]
+  },
+  "vitiligo": {
+   "draft_base": "routine",
+   "sources": [
+    {
+     "title": "Vitiligo pathway (NHS Scotland Right Decisions)",
+     "url": "https://www.rightdecisions.scot.nhs.uk/dermatology-pathways/vitiligo/",
+     "quote": "Referral management: there is diagnostic uncertainty · the condition has a significant psychosocial impact · the condition is not responding to topical treatment.",
+     "supports": "routine"
+    }
+   ]
+  },
+  "granulomatous": {
+   "draft_base": "soon",
+   "approver_flag": "Source covers leprosy only; other granulomatous conditions in this group need their own source.",
+   "sources": [
+    {
+     "title": "Leprosy fact sheet (WHO)",
+     "url": "https://www.who.int/news-room/fact-sheets/detail/leprosy",
+     "quote": "definite loss of sensation in a pale (hypopigmented) or reddish skin patch ... WHO has been providing MDT free of cost.",
+     "supports": "refer; free treatment wording"
+    }
+   ]
+  },
+  "other_autoimmune": {
+   "draft_base": "routine",
+   "sources": [
+    {
+     "title": "Lupus (NHS 111 Wales)",
+     "url": "https://111.wales.nhs.uk/encyclopaedia/l/article/lupus",
+     "quote": "See a GP if: you often get symptoms of lupus",
+     "supports": "routine"
+    }
+   ]
+  },
+  "other_bacterial": {
+   "draft_base": "soon",
+   "sources": [
+    {
+     "title": "Impetigo (NHS 111 Wales)",
+     "url": "https://111.wales.nhs.uk/encyclopaedia/i/article/impetigo",
+     "quote": "See a pharmacist if: you have symptoms of impetigo",
+     "supports": "impetigo part"
+    },
+    {
+     "title": "Cellulitis (NHS)",
+     "url": "https://www.nhs.uk/conditions/cellulitis/",
+     "quote": "Ask for an urgent GP appointment or get help from NHS 111 if: your skin is painful, hot and swollen",
+     "supports": "cellulitis part; 999 list on the same page -> urgent modifier"
+    }
+   ]
+  },
+  "folliculitis_boils": {
+   "draft_base": "soon",
+   "approver_flag": "NHS: most boils settle alone; consider base = home with return signs.",
+   "sources": [
+    {
+     "title": "Boils (NHS)",
+     "url": "https://www.nhs.uk/conditions/boils/",
+     "quote": "Most boils go away on their own. See a GP if you keep getting them. ... Ask for an urgent GP appointment or get help from NHS 111 if you have a boil and: it is on your face",
+     "supports": "base + face/fever/immunity modifiers"
+    }
+   ]
+  },
+  "candidiasis": {
+   "draft_base": "routine",
+   "sources": [
+    {
+     "title": "Antifungal medicines (NHS)",
+     "url": "https://www.nhs.uk/medicines/antifungal-medicines/",
+     "quote": "See a pharmacist or GP if you think you have a fungal infection.",
+     "supports": "home/routine"
+    }
+   ]
+  },
+  "photodermatitis": {
+   "draft_base": "soon",
+   "approver_flag": "NHS wording suggests routine unless worsening; consider routine.",
+   "sources": [
+    {
+     "title": "Polymorphic light eruption (NHS)",
+     "url": "https://www.nhs.uk/conditions/polymorphic-light-eruption/",
+     "quote": "the rash is getting worse or has not got better after 1 week · the rash is swollen",
+     "supports": "when to get help"
+    }
+   ]
+  },
+  "other_pigmentary": {
+   "draft_base": "routine",
+   "sources": [
+    {
+     "title": "Pityriasis versicolor (NHS)",
+     "url": "https://www.nhs.uk/conditions/pityriasis-versicolor/",
+     "quote": "Non-urgent advice: See a GP if: patches of your skin have changed colour",
+     "supports": "routine"
+    }
+   ]
+  },
+  "other_papulosquamous": {
+   "draft_base": "routine",
+   "sources": [
+    {
+     "title": "Pityriasis rosea (NHS)",
+     "url": "https://www.nhs.uk/conditions/pityriasis-rosea/",
+     "quote": "Non-urgent advice: See a GP if: you have a rash that's still itchy after trying pharmacy treatments like emollients or antihistamines",
+     "supports": "routine"
+    },
+    {
+     "title": "Pityriasis rosea (NHS BNSSG Remedy)",
+     "url": "https://remedy.bnssg.icb.nhs.uk/adults/dermatology/pityriasis-rosea/",
+     "quote": "Pityriasis Rosea in the first 15 weeks of pregnancy has been associated with adverse outcomes",
+     "supports": "pregnancy modifier"
+    }
+   ]
+  },
+  "other_reactive": {
+   "draft_base": "routine",
+   "sources": [
+    {
+     "title": "Erythema multiforme (NHS)",
+     "url": "https://www.nhs.uk/conditions/erythema-multiforme/",
+     "quote": "Ask for an urgent GP appointment or get help from NHS 111 if: ... the rash is inside your mouth, or on your lips, eyes, anus or genitals",
+     "supports": "base routine (see a GP) + mucosal modifier"
+    }
+   ]
+  },
+  "other_growths": {
+   "draft_base": "routine",
+   "sources": [
+    {
+     "title": "Skin tags (NHS)",
+     "url": "https://www.nhs.uk/conditions/skin-tags/",
+     "quote": "Non-urgent advice: See a GP if: You have a skin tag that: gets bigger · becomes painful · starts bleeding",
+     "supports": "routine; growing/bleeding -> at least soon"
+    }
+   ]
+  },
+  "tinea": {
+   "draft_base": "routine",
+   "approver_flag": "UK: pharmacist first. India: steroid-combination misuse; Indian consensus discourages topical steroids, so the app should push people toward correct treatment.",
+   "sources": [
+    {
+     "title": "Ringworm (NHS)",
+     "url": "https://www.nhs.uk/conditions/ringworm/",
+     "quote": "Speak to a pharmacist first if you think you have ringworm.",
+     "supports": "UK baseline"
+    },
+    {
+     "title": "ECTODERM India consensus (BMC Dermatology 2018)",
+     "url": "https://link.springer.com/article/10.1186/s12895-018-0073-1",
+     "quote": "Topical corticosteroid use in the clinical practice of tinea management was strongly discouraged.",
+     "supports": "Indian practice; cream-check rule"
+    },
+    {
+     "title": "IADVL ITART consensus (INTACT)",
+     "url": "https://pubmed.ncbi.nlm.nih.gov/32832435/",
+     "quote": "unprecedented increase in the number of patients affected by recurrent, chronic, recalcitrant and steroid modified dermatophytosis",
+     "supports": "Indian context"
+    }
+   ]
+  },
+  "other_fungal": {
+   "draft_base": "routine",
+   "sources": [
+    {
+     "title": "Pityriasis versicolor (NHS)",
+     "url": "https://www.nhs.uk/conditions/pityriasis-versicolor/",
+     "quote": "A GP or pharmacist can prescribe treatment for pityriasis versicolor or tell you which antifungal medicines to buy.",
+     "supports": "home/routine"
+    }
+   ]
+  },
+  "other_viral": {
+   "draft_base": "soon",
+   "sources": [
+    {
+     "title": "Shingles (NHS)",
+     "url": "https://www.nhs.uk/conditions/shingles/",
+     "quote": "Ask for an urgent GP appointment or get help from NHS 111 if: You have symptoms of shingles and: ... the rash is on your eye or nose",
+     "supports": "eye/nose modifier"
+    },
+    {
+     "title": "Shingles (NHS 111 Wales)",
+     "url": "https://111.wales.nhs.uk/encyclopaedia/s/article/shingles/",
+     "quote": "This works best if you start taking it within 3 days of the shingles rash appearing.",
+     "supports": "soon = within 3 days for shingles"
+    },
+    {
+     "title": "Chickenpox and pregnancy (NHS)",
+     "url": "https://www.nhs.uk/common-health-questions/pregnancy/how-is-chickenpox-treated-during-pregnancy/",
+     "quote": "If you develop a chickenpox rash in pregnancy, you should avoid contact with other pregnant women and new babies and get in touch with your GP urgently to be seen in person.",
+     "supports": "pregnancy modifier"
+    }
+   ]
+  },
+  "other_appendages": {
+   "draft_base": "routine",
+   "sources": [
+    {
+     "title": "Alopecia (NHS BNSSG Remedy, clinician guidance)",
+     "url": "https://remedy.bnssg.icb.nhs.uk/adults/dermatology/alopecia/",
+     "quote": "Patients with non-scarring alopecia may also need referring as follows: Diagnostic uncertainty · Some cases of alopecia areata",
+     "supports": "routine"
+    }
+   ]
+  },
+  "lichen_simplex_prurigo": {
+   "draft_base": "routine",
+   "approver_flag": "Source describes the condition but gives no urgency; weak citation.",
+   "sources": [
+    {
+     "title": "Lichen simplex (DermNet)",
+     "url": "https://dermnetnz.org/topics/lichen-simplex",
+     "quote": "Lichen simplex is a chronic itchy skin disorder",
+     "supports": "chronic -> routine (inferred)"
+    }
+   ]
+  },
+  "urticaria": {
+   "draft_base": "routine",
+   "approver_flag": "NHS: self-care first, urgent GP if not better after 2 days; consider base = home with a 2-day return sign.",
+   "sources": [
+    {
+     "title": "Hives (NHS)",
+     "url": "https://www.nhs.uk/conditions/hives/",
+     "quote": "Ask for an urgent GP appointment or get help from NHS 111 if: symptoms of hives do not improve after 2 days",
+     "supports": "return sign"
+    },
+    {
+     "title": "Hives (NHS)",
+     "url": "https://www.nhs.uk/conditions/hives/",
+     "quote": "Call 999 if: your lips, mouth, throat or tongue suddenly become swollen",
+     "supports": "modifier -> urgent (R11)"
+    }
+   ]
+  },
+  "other_eczema": {
+   "draft_base": "routine",
+   "approver_flag": "Only a child red flag found; no patient-level source for the base.",
+   "sources": [
+    {
+     "title": "Seborrhoeic dermatitis (NHS BNSSG Remedy, clinician guidance)",
+     "url": "https://remedy.bnssg.icb.nhs.uk/adults/dermatology/seborrhoeic-dermatitis/",
+     "quote": "If a child has a severe or widespread seborrhoeic dermatitis, this should be discussed urgently",
+     "supports": "child modifier"
+    }
+   ]
+  },
+  "other_skin": {
+   "draft_base": "routine",
+   "sources": [],
+   "approver_flag": "NO SOURCE: catch-all group; the approver sets it directly and it is reported as a clinician decision."
+  },
+  "acne": {
+   "draft_base": "home",
+   "sources": [
+    {
+     "title": "Acne: diagnosis (NHS)",
+     "url": "https://www.nhs.uk/conditions/acne/diagnosis/",
+     "quote": "For mild acne, you should speak to a pharmacist for advice. For moderate or severe acne, speak to a GP.",
+     "supports": "home; moderate/severe -> routine"
+    },
+    {
+     "title": "Acne (NHS)",
+     "url": "https://www.nhs.uk/conditions/acne/",
+     "quote": "you have lots of spots, or the spots are deep, painful or causing scars",
+     "supports": "modifier -> routine"
+    }
+   ]
+  },
+  "eczema_atopic": {
+   "draft_base": "home",
+   "sources": [
+    {
+     "title": "Atopic eczema (NHS)",
+     "url": "https://www.nhs.uk/conditions/atopic-eczema/",
+     "quote": "A pharmacist can give advice and recommend some treatments if you have small areas of eczema that are dry and slightly itchy.",
+     "supports": "home"
+    },
+    {
+     "title": "Atopic eczema (NHS)",
+     "url": "https://www.nhs.uk/conditions/atopic-eczema/",
+     "quote": "it's blistered, crusty, leaking fluid or has spots filled with pus · it's painful, swollen or feels warm",
+     "supports": "modifier (urgent GP)"
+    }
+   ]
+  },
+  "contact_dermatitis": {
+   "draft_base": "home",
+   "sources": [
+    {
+     "title": "Contact dermatitis (NHS 111 Wales)",
+     "url": "https://111.wales.nhs.uk/contactdermatitis/",
+     "quote": "See a GP if you have persistent, recurrent or severe symptoms of contact dermatitis.",
+     "supports": "home; persistent/severe -> routine"
+    }
+   ]
+  },
+  "insect_bite": {
+   "draft_base": "home",
+   "sources": [
+    {
+     "title": "Insect bites and stings (NHS content, GP practice copy)",
+     "url": "https://www.elthampalacesurgery.nhs.uk/conditions/insect-bites-and-stings/",
+     "quote": "you were stung in your mouth or throat, or near your eyes ... a large area around the bite or sting becomes red and swollen ... you have a high temperature and swollen glands",
+     "supports": "modifiers (urgent GP)"
+    },
+    {
+     "title": "Insect bites and stings (NHS 111 Wales)",
+     "url": "https://111.wales.nhs.uk/insectbitesandstings/",
+     "quote": "Call 999 if: your skin, tongue or lips turn blue, grey or pale",
+     "supports": "modifier -> urgent"
+    }
+   ]
+  },
+  "keratosis_xerosis": {
+   "draft_base": "home",
+   "approver_flag": "Source covers seborrhoeic keratosis only; NO SOURCE found for dry skin (xerosis).",
+   "sources": [
+    {
+     "title": "Seborrhoeic keratoses (Torbay and South Devon NHS leaflet)",
+     "url": "https://www.torbayandsouthdevon.nhs.uk/uploads/23742.pdf",
+     "quote": "They are not infectious and they do not become malignant",
+     "supports": "home (keratosis part)"
+    }
+   ]
+  },
+  "rosacea": {
+   "draft_base": "home",
+   "approver_flag": "NHS says see a GP for rosacea symptoms; consider routine.",
+   "sources": [
+    {
+     "title": "Rosacea (NHS)",
+     "url": "https://www.nhs.uk/conditions/rosacea/",
+     "quote": "Non-urgent advice: See a GP if: you have symptoms of rosacea",
+     "supports": "routine"
+    },
+    {
+     "title": "Rosacea (NHS)",
+     "url": "https://www.nhs.uk/conditions/rosacea/",
+     "quote": "your eye is painful · your vision is blurred ... These could be signs of keratitis, which can be serious if not treated urgently.",
+     "supports": "eye modifier -> urgent"
+    }
+   ]
+  },
+  "warts": {
+   "draft_base": "home",
+   "sources": [
+    {
+     "title": "Warts and verrucas (NHS)",
+     "url": "https://www.nhs.uk/conditions/warts-and-verrucas/",
+     "quote": "Non-urgent advice: See a GP if: ... you have a wart that bleeds or changes in how it looks · you have a wart on your face or genitals",
+     "supports": "home; modifiers -> routine"
+    }
+   ]
+  },
+  "benign_lesion": {
+   "draft_base": "home",
+   "sources": [
+    {
+     "title": "Moles (NHS)",
+     "url": "https://www.nhs.uk/conditions/moles/",
+     "quote": "you have a mole that's changed size, shape or colour · you have a mole that's painful or itchy · you have a mole that's inflamed, bleeding or crusty",
+     "supports": "home; change -> at least soon"
+    }
+   ]
+  },
+  "normal_skin": {
+   "draft_base": "home",
+   "sources": [],
+   "approver_flag": "No source needed (no condition)."
+  }
+ },
+ "checked_by_engineering": "Quotes and links are as supplied by Harsh on 2026-11-30; SkinNova engineering has not re-read the pages."
+}

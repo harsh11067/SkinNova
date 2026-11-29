@@ -39,4 +39,15 @@ class ShareTest {
         val texts = (1..20).flatMap { v -> listOf(Qr.capacity(v), (if (v == 1) 0 else Qr.capacity(v - 1)) + 1).distinct().map { n -> "v%02d_%03d".format(v, n) to (1..n).joinToString("") { i -> abc[(i * 7 + v) % abc.length].toString() } } } + ("summary" to CaseSummary.text(res())) + ("hindi" to "डॉक्टर को दिखाएँ")
         texts.forEach { (n, t) -> val m = Qr.encode(t); File(d, "$n.txt").writeText(t); File(d, "$n.qr").writeText(m.joinToString("\n") { r -> r.joinToString("") { if (it) "1" else "0" } }) }
     }
+
+    @Test fun growthWarningOnlyInTheOneSeriousSituation() {
+        fun g(vararg x: Pair<String, Double>): List<CvScore> { return x.map { CvScore(it.first, it.second) } }
+        val v = com.skinnova.app.ml.V4View
+        val calm = ans.copy(changing = "no", bleedingOrCrusting = false); val mole = g("benign_lesion" to .9, "tinea" to .1); val rash = g("tinea" to .8, "acne" to .18, "benign_lesion" to .02)
+        assertTrue(v.growthWarning(Tier.LOW, mole, emptyList(), calm)); assertTrue(v.growthWarning(Tier.MODERATE, g("other" to .9), g("other_growths" to .6, "tinea" to .4), calm))
+        assertFalse(v.growthWarning(Tier.HIGH, mole, emptyList(), calm)); assertFalse(v.growthWarning(Tier.URGENT, mole, emptyList(), calm))      // the red banner already says it
+        assertFalse(v.growthWarning(Tier.LOW, rash, rash, calm)); assertFalse(v.growthWarning(Tier.LOW, rash, rash, calm.copy(changing = "growing")))          // a rash never gets a cancer warning
+        val half = g("tinea" to .6, "benign_lesion" to .2, "acne" to .2); assertFalse(v.growthWarning(Tier.LOW, half, emptyList(), calm))
+        assertTrue(v.growthWarning(Tier.LOW, half, emptyList(), calm.copy(changing = "growing"))); assertTrue(v.growthWarning(Tier.LOW, half, emptyList(), calm.copy(bleedingOrCrusting = true))); assertFalse(v.growthWarning(Tier.LOW, emptyList(), emptyList(), calm))
+    }
 }

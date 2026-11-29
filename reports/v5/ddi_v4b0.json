@@ -1,0 +1,65 @@
+{
+ "git_sha": "19b5685",
+ "dataset_rev": "",
+ "model_sha": "",
+ "created_at": "2026-11-29T22:41:04+00:00",
+ "rule": "ND-ddi",
+ "images": 656,
+ "complete_set": true,
+ "threshold": 0.15,
+ "all": {
+  "n": 656,
+  "malignant": 171,
+  "flagged_malignant": 0.7251461988304093,
+  "ci95_wilson": [
+   0.6538391520090502,
+   0.7865594716594587
+  ],
+  "missed_malignant": 47,
+  "flagged_benign": 0.5773195876288659,
+  "auroc": 0.607813347802496
+ },
+ "tone_I-II": {
+  "n": 208,
+  "malignant": 49,
+  "flagged_malignant": 0.8163265306122449,
+  "ci95_wilson": [
+   0.6864212843271743,
+   0.9002377116154164
+  ],
+  "missed_malignant": 9,
+  "flagged_benign": 0.7044025157232704,
+  "auroc": 0.574894108586831
+ },
+ "tone_III-IV": {
+  "n": 241,
+  "malignant": 74,
+  "flagged_malignant": 0.8378378378378378,
+  "ci95_wilson": [
+   0.7375997655871838,
+   0.904730299570778
+  ],
+  "missed_malignant": 12,
+  "flagged_benign": 0.6047904191616766,
+  "auroc": 0.7054539569509629
+ },
+ "tone_V-VI": {
+  "n": 207,
+  "malignant": 48,
+  "flagged_malignant": 0.4583333333333333,
+  "ci95_wilson": [
+   0.3257502185455351,
+   0.5970916690505266
+  ],
+  "missed_malignant": 26,
+  "flagged_benign": 0.42138364779874216,
+  "auroc": 0.513233752620545
+ },
+ "tone_gap_I-II_minus_V-VI": {
+  "diff": 0.3579931972789116,
+  "ci95": [
+   0.17548833312420267,
+   0.5375585873720201
+  ]
+ }
+}

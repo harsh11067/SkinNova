@@ -104,3 +104,9 @@ def test_main_study_needs_every_case_confirmed_by_a_named_person():
     k = KEY.assign(confirmed_action=["soon", ""], confirmed_by=["Dr X", ""])
     with pytest.raises(ValueError): an.confirm(k, pilot=False)
     assert list(an.confirm(k, pilot=True).action) == ["soon", "urgent"]; assert list(an.confirm(KEY.assign(confirmed_action=["home", "urgent"], confirmed_by="Dr X"), pilot=False).action) == ["home", "urgent"]
+
+
+def test_sources_file_matches_the_table_and_does_not_approve_it():
+    e = json.loads((FILE.parent / "action_sources.json").read_text())["entries"]; assert set(e) == set(A) and not approved(T)
+    assert {k for k, v in e.items() if not v["draft_base"].startswith(A[k])} == {"rosacea"}          # table: routine, sources file: home; NHS supports routine. The approver decides
+    assert {k for k, v in e.items() if not v["sources"]} == {"other_skin", "normal_skin"} and all(x["url"].startswith("https://") and x["quote"] for v in e.values() for x in v["sources"])
