@@ -509,4 +509,31 @@
     <string name="rf_r13">A hot, painful, spreading red area with fever can be a serious skin infection. Go to a doctor or hospital today.</string>
     <string name="rf_r14">Eczema with sudden clusters of painful sores and fever can be a serious infection. Go to a hospital today.</string>
     <string name="rf_r15">A baby under 3 months with fever and a rash needs a doctor now.</string>
+    <!-- v4: care navigation (B5) + leprosy sign check (B3, wording DRAFT until signed) -->
+    <string name="care_title">Where can I go?</string>
+    <string name="care_gov">A government health centre (PHC, CHC) or a district hospital skin clinic can see you. Government care is low-cost or free.</string>
+    <string name="care_call112">Call 112 (emergency)</string>
+    <string name="care_call108">Call 108 (ambulance)</string>
+    <string name="care_maps">Open Maps</string>
+    <string name="care_esanjeevani">eSanjeevani (free online doctor)</string>
+    <string name="care_share">Share a summary</string>
+    <string name="care_noapp">No app on this phone can open that.</string>
+    <string name="care_private">These buttons open other apps. SkinNova itself sends nothing.</string>
+    <string name="care_q_skin">skin doctor near me</string>
+    <string name="care_q_hospital">hospital near me</string>
+    <string name="care_summary">SkinNova summary (educational, not a diagnosis)\nAdvice: %1$s\nPossible categories: %2$s\nAnswers: %3$s</string>
+    <string name="lep_title">Check the feeling in a patch</string>
+    <string name="lep_intro">A pale or reddish patch that cannot feel touch should be checked for leprosy. This takes one minute and works without the camera.</string>
+    <string name="lep_start">Start the touch test</string>
+    <string name="lep_patch">Is there a pale or reddish patch on the skin?</string>
+    <string name="lep_how">Close the eyes. Ask someone to touch normal skin, then the patch, lightly with cotton or a pen tip, a few times. How does the patch feel?</string>
+    <string name="lep_same">The same as normal skin</string>
+    <string name="lep_reduced">Clearly less, or nothing</string>
+    <string name="lep_unsure">Not sure</string>
+    <string name="lep_nerve">Any numbness, tingling or weakness in the hands or feet?</string>
+    <string name="lep_check">See what this means</string>
+    <string name="lep_done">Added to your result</string>
+    <string name="lep_ok">No sign found with this test. It cannot rule anything out; show a doctor if the patch stays or changes.</string>
+    <string name="rf_l1">Some skin patches with reduced feeling need checking for leprosy. Diagnosis and treatment are free at government health centres.</string>
+    <string name="rf_l2">Numbness, weakness or an unclear touch test should be checked by a health worker or doctor.</string>
 </resources>

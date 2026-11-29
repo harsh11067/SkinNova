@@ -152,3 +152,13 @@ def resolve_tier(llm_tier: str | None, rule_tier: str, floor: str, timeline_tier
     """TierResolver: monotone max. The LLM can raise but never lower."""
     tiers = [rule_tier, floor] + [t for t in (llm_tier, timeline_tier) if t in TIER_RANK]
     return max_tier(*tiers)
+
+
+def leprosy_check(patch: bool, feeling: str, nerve: bool) -> tuple[str, str | None]:
+    """plan_v4 §B3 (WHO sign): a pale/reddish patch with definite loss of feeling → HIGH. Refer-only; no image is used.
+    feeling ∈ same | reduced | unsure. Nerve signs or an unclear test with a patch → MODERATE (a health worker should repeat it)."""
+    if patch and feeling == "reduced":
+        return "HIGH", "rf_l1"
+    if nerve or (patch and feeling == "unsure"):
+        return "MODERATE", "rf_l2"
+    return "LOW", None

@@ -32,6 +32,13 @@ def test_redflag_v2_at_least_8_per_rule():
         assert sum(c["id"].startswith(f"r{k}_") for c in RF2) >= 8, k
 
 
+def test_leprosy_check():
+    cases = json.loads((FIXTURES / "leprosy_cases.json").read_text())
+    assert len(cases) == 12
+    for c in cases:
+        assert rf.leprosy_check(c["patch"], c["feeling"], c["nerve"]) == (c["tier"], c["message"]), c
+
+
 def test_fixture_size():
     assert len(RF) >= 60
 

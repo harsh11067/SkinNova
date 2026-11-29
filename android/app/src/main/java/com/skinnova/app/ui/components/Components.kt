@@ -239,6 +239,7 @@ fun ruleMessageRes(key: String): Int? = when (key) {
     "rf_r5" -> R.string.rf_r5; "rf_r6" -> R.string.rf_r6; "rf_r7" -> R.string.rf_r7; "rf_r8" -> R.string.rf_r8
     "rf_r9" -> R.string.rf_r9; "rf_r10" -> R.string.rf_r10; "rf_r11" -> R.string.rf_r11; "rf_r12" -> R.string.rf_r12
     "rf_r13" -> R.string.rf_r13; "rf_r14" -> R.string.rf_r14; "rf_r15" -> R.string.rf_r15
+    "rf_l1" -> R.string.rf_l1; "rf_l2" -> R.string.rf_l2
     "rf_t1" -> R.string.rf_t1; "rf_t2" -> R.string.rf_t2; "rf_t3" -> R.string.rf_t3
     else -> null
 }

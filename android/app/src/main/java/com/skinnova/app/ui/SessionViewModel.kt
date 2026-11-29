@@ -218,11 +218,15 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
                     _state.value = st
                 }
                 // the full result replaces the early one in place; its advice level can only be the same or higher
-                val res = basic?.let { b -> res0.copy(finalTier = com.skinnova.app.model.Tier.max(com.skinnova.app.model.Tier.parse(res0.finalTier),
+                var res = basic?.let { b -> res0.copy(finalTier = com.skinnova.app.model.Tier.max(com.skinnova.app.model.Tier.parse(res0.finalTier),
                     com.skinnova.app.model.Tier.parse(b.finalTier)).name) } ?: res0
                 _updatedTop.value = basic != null && res.mode == com.skinnova.app.model.Mode.full &&
                     basic!!.output.possibleCategories.firstOrNull()?.key != res.output.possibleCategories.firstOrNull()?.key
                 otherStreak = if (res.output.possibleCategories.firstOrNull()?.key == "other") otherStreak + 1 else 0
+                // a leprosy check done on the early result must survive the swap to the full one
+                val lep = _result.value?.ruleMessages?.filter { it.startsWith("rf_l") } ?: emptyList()
+                if (lep.isNotEmpty() && _result.value != null) res = res.copy(ruleMessages = (res.ruleMessages + lep).distinct(),
+                    finalTier = com.skinnova.app.model.Tier.max(com.skinnova.app.model.Tier.parse(res.finalTier), com.skinnova.app.model.Tier.parse(_result.value!!.finalTier)).name)
                 _result.value = res; _pending.value = false; _progress.value = null
                 if (c.settings.history.value) saveOrUpdate(res)
                 _state.value = AnalysisState.Done(res)
@@ -271,6 +275,16 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
             c.db.dao().analysis(id)?.let { e -> c.db.dao().put(e.copy(resultJson = SnJson.encodeToString(FinalResult.serializer(), res),
                 topKey = res.output.possibleCategories.first().key, tier = res.finalTier, mode = res.mode.name)) }
         }
+    }
+
+    /** Leprosy sign check on the result screen: can only raise the advice level; saved with the result. */
+    fun applyLeprosy(patch: Boolean, feeling: String, nerve: Boolean) {
+        val r = _result.value ?: return
+        val (t, msg) = com.skinnova.app.safety.RedFlagRules.leprosyCheck(patch, feeling, nerve)
+        val n = r.copy(finalTier = com.skinnova.app.model.Tier.max(com.skinnova.app.model.Tier.parse(r.finalTier), t).name,
+            ruleMessages = (r.ruleMessages - setOf("rf_l1", "rf_l2") + listOfNotNull(msg)).distinct())
+        _result.value = n
+        if (savedId != null) saveOrUpdate(n)
     }
 
     fun save(r: FinalResult? = _result.value) {

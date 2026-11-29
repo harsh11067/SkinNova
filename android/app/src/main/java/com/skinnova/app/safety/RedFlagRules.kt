@@ -83,6 +83,13 @@ object RedFlagRules {
         return r
     }
 
+    /** Leprosy sign check (plan_v4 §B3, WHO sign; refer-only, no image used). feeling: same | reduced | unsure. */
+    fun leprosyCheck(patch: Boolean, feeling: String, nerve: Boolean): Pair<Tier, String?> = when {
+        patch && feeling == "reduced" -> Tier.HIGH to "rf_l1"
+        nerve || (patch && feeling == "unsure") -> Tier.MODERATE to "rf_l2"
+        else -> Tier.LOW to null
+    }
+
     /** T1–T3. confidence=low disables T1/T2 (contracts §8); T3 still allowed. */
     fun applyTimeline(r0: RuleResult, t: TimelineRuleInput): RuleResult {
         if (!t.alignOk) return r0

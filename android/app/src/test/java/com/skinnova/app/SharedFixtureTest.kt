@@ -72,6 +72,16 @@ class SharedFixtureTest {
         }
     }
 
+    @Test fun leprosyCases() {   // SF6
+        val cases = fixture("leprosy_cases.json"); assertEquals(12, cases.size)
+        for (c in cases) {
+            val o = c.jsonObject
+            val (t, m) = RedFlagRules.leprosyCheck(o["patch"]!!.jsonPrimitive.booleanOrNull!!, o["feeling"]!!.jsonPrimitive.content, o["nerve"]!!.jsonPrimitive.booleanOrNull!!)
+            assertEquals(o.toString(), o["tier"]!!.jsonPrimitive.content, t.name)
+            assertEquals(o.toString(), (o["message"] as? JsonPrimitive)?.takeIf { it !is JsonNull }?.content, m)
+        }
+    }
+
     @Test fun tierCases() {
         for (c in fixture("tier_cases.json")) {
             val o = c.jsonObject

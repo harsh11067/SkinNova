@@ -179,6 +179,10 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
             }
             Spacer(Modifier.height(12.dp))
         }
+        // 2a where to go (MODERATE and above) and the touch test for pale / reddish patches
+        val careSummary = stringResource(R.string.care_summary, stringResource(tierRes(r.finalTier)),
+            r.output.possibleCategories.map { stringResource(categoryNameRes(it.key)) }.joinToString(", "), answerChips(r).joinToString(", "))
+        if (tier != Tier.LOW) { CareNavCard(tier, careSummary); Spacer(Modifier.height(12.dp)) }
         // 2b no clear match: "other" leads → say what that means and show the closest known conditions (never a dead end)
         if (topOther) {
             SnCard(framed = true) {
@@ -276,6 +280,8 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         Spacer(Modifier.height(12.dp))
         // 6b home care, food and pharmacy relief: curated + cited (assets/care/relief.json), never LLM text
         ReliefCard(vm, r, tier, tts, lang)
+        Spacer(Modifier.height(12.dp))
+        LeprosyCheckCard { p2, f, n -> vm.applyLeprosy(p2, f, n) }
         Spacer(Modifier.height(12.dp))
         // 6c Ask SkinNova: follow-up questions, answered on the phone by Gemma (guarded)
         if (!pending) AskCard(vm, tts, lang)

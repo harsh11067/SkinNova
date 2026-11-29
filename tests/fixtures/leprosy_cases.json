@@ -1,0 +1,86 @@
+[
+ {
+  "patch": true,
+  "feeling": "same",
+  "nerve": true,
+  "tier": "MODERATE",
+  "message": "rf_l2"
+ },
+ {
+  "patch": true,
+  "feeling": "same",
+  "nerve": false,
+  "tier": "LOW",
+  "message": null
+ },
+ {
+  "patch": true,
+  "feeling": "reduced",
+  "nerve": true,
+  "tier": "HIGH",
+  "message": "rf_l1"
+ },
+ {
+  "patch": true,
+  "feeling": "reduced",
+  "nerve": false,
+  "tier": "HIGH",
+  "message": "rf_l1"
+ },
+ {
+  "patch": true,
+  "feeling": "unsure",
+  "nerve": true,
+  "tier": "MODERATE",
+  "message": "rf_l2"
+ },
+ {
+  "patch": true,
+  "feeling": "unsure",
+  "nerve": false,
+  "tier": "MODERATE",
+  "message": "rf_l2"
+ },
+ {
+  "patch": false,
+  "feeling": "same",
+  "nerve": true,
+  "tier": "MODERATE",
+  "message": "rf_l2"
+ },
+ {
+  "patch": false,
+  "feeling": "same",
+  "nerve": false,
+  "tier": "LOW",
+  "message": null
+ },
+ {
+  "patch": false,
+  "feeling": "reduced",
+  "nerve": true,
+  "tier": "MODERATE",
+  "message": "rf_l2"
+ },
+ {
+  "patch": false,
+  "feeling": "reduced",
+  "nerve": false,
+  "tier": "LOW",
+  "message": null
+ },
+ {
+  "patch": false,
+  "feeling": "unsure",
+  "nerve": true,
+  "tier": "MODERATE",
+  "message": "rf_l2"
+ },
+ {
+  "patch": false,
+  "feeling": "unsure",
+  "nerve": false,
+  "tier": "LOW",
+  "message": null
+ }
+]
