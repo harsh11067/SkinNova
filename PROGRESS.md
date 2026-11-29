@@ -86,6 +86,21 @@ One-line status: `scripts/status.sh`.
 | 10 Symptom fusion | NOT adopted (top-1 +0.7, top-3 +2.6, NLL −0.03 on phone holdout) | `fusion.json` |
 Regression: pytest 154/154, JVM 37/37, on-device 19 OK (9 skipped to protect the tester's data), safety S2–S4 unchanged, offline APK no INTERNET.
 
+## v4 (started 2026-11-29; rules in docs/decisions.md, which is git-ignored)
+Verified on disk 2026-11-30 00:33; nothing pushed, nothing run on a phone.
+- Data: `data/splits/v4/` 35,245 train, 35 classes, india_val 763 / india_test 766 (DermaCon-IN by patient), coverage 0.82 on india_val, leak check PASS
+  (`reports/v4/data_v4.json`). DermaCon-IN 5450/5450 CRC-verified. Label bug fixed: stock photos had become "photodermatitis" (`slug_leaf`, tests).
+- Skin gate v3 SHIPS in assets: test (one run) non-skin pass 0.29 % of 14,951, COCO tables 0/45, Places365 0.42 %, skin blocked 0.10 % / confirm 1.09 % of 6,156;
+  DTD stained 3.85 % pass. C3 400/400 (`reports/v4/skin_gate_v3.json`, `gate_parity.json`). Thresholds = SG1-b (post-hoc on val, disclosed).
+- App: block / confirm / pass, stale-quality bug fixed, safety card + R9–R15 + leprosy check + care navigation (wording DRAFT: dermatologist). JVM 43/43, pytest all pass,
+  offline debug APK 104 MB builds, no INTERNET. androidTest NOT compiled (test AARs missing from the offline Gradle cache). ModelTier not wired into Setup.
+- v2 baseline (`compare_v2_base.json`): india_val top-1 38.6 %, top-3 66.2 %, named conditions only 24.0 / 52.7 %.
+- Probes (frozen): MONET 69.3 %, DINOv2-B 70.8 % leaf top-3 over 35 classes on india_val.
+- RUNNING: `bash logs/train_b0.sh` (log logs/train_v4b0.log, --resume safe); guard `scripts/disk_guard.sh` kills pgid in logs/guard.pids when C: < 2 GB.
+- NEXT: `python -m ml.cv.compare_v4 --tag _v4b0` (CV2) → teacher fine-tune on Kaggle (private) → CV1 → distil → CV5/6 → india_test once.
+- Cleanup 2026-11-29 (logs/cleanup_2026-11-29.txt): raw COCO/DTD/Imagenette, SkinDisNet Augmented, old orb cache, engine caches removed.
+- C: space is eaten by pagefile.sys (26.6 GB measured), not by the WSL disk.
+
 ## In progress
 Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). Cleanup 2026-10-07 freed ~3 GB
 (regenerable XNNPack caches of v1, duplicate Kaggle downloads, finished training resume states).
