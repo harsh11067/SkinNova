@@ -1,0 +1,522 @@
+source,source_label,leaf,n
+dermacon_in,Acanthosis nigricans,other_skin,7
+dermacon_in,Acne,acne,180
+dermacon_in,Acne,normal_skin,1
+dermacon_in,Acne Conglobata,acne,76
+dermacon_in,Acne Keloidalis,EXCLUDE,3
+dermacon_in,Acne Scars,EXCLUDE,20
+dermacon_in,Acrochordon,benign_lesion,21
+dermacon_in,Actinic Dermatitis,photodermatitis,16
+dermacon_in,Allergic Contact Dermatitis,contact_dermatitis,32
+dermacon_in,Alopecia Areata,alopecia,83
+dermacon_in,Androgenic Alopecia,alopecia,26
+dermacon_in,Anetoderma,other_skin,2
+dermacon_in,Angioedema,urticaria,2
+dermacon_in,Atopic Dermatitis,eczema_atopic,30
+dermacon_in,Balanitis,other_skin,1
+dermacon_in,Basal Cell Carcinoma,suspicious_lesion,10
+dermacon_in,Becker nevus,benign_lesion,1
+dermacon_in,Bowen's Metastasis,suspicious_lesion,1
+dermacon_in,Bullous Fixed Drug Eruption,drug_eruption,1
+dermacon_in,Bullous Pemphigoid,bullous,3
+dermacon_in,Burn of skin,EXCLUDE,14
+dermacon_in,Candidal Balanoposthitis,candidiasis,42
+dermacon_in,Candidal Intertrigo,candidiasis,112
+dermacon_in,Candidal Vulvovaginitis,candidiasis,24
+dermacon_in,Cellulitis,cellulitis,1
+dermacon_in,Cheilitis,other_skin,20
+dermacon_in,Cherry Angioma,benign_lesion,7
+dermacon_in,Chickenpox exanthem,varicella,13
+dermacon_in,Chromoblastomycosis,HELD_OUT,8
+dermacon_in,Chronic Bullous Disease of Childhood,bullous,8
+dermacon_in,Chronic actinic dermatitis,photodermatitis,15
+dermacon_in,Chronic eczema with secondary infection,EXCLUDE,1
+dermacon_in,Chronic plaque psoriasis,psoriasis,33
+dermacon_in,Congenital Disease,other_skin,2
+dermacon_in,Contact Dermatitis,contact_dermatitis,141
+dermacon_in,Contact Dermatitis with secondary infection,EXCLUDE,2
+dermacon_in,Contact purpura,vasculitis_purpura,2
+dermacon_in,Corn,benign_lesion,2
+dermacon_in,Crusted eczematous dermatitis,eczema_atopic,2
+dermacon_in,Cutaneous Anthrax,other_skin,1
+dermacon_in,Cutaneous amyloidosis,other_skin,6
+dermacon_in,Cutaneous larva migrans,other_skin,1
+dermacon_in,Cutaneous sarcoidosis,granulomatous,3
+dermacon_in,Cyst,benign_lesion,1
+dermacon_in,Darier's disease,keratosis_xerosis,5
+dermacon_in,Demodicosis,other_skin,3
+dermacon_in,Dermatofibroma,benign_lesion,1
+dermacon_in,Dermatosis Papulosa Nigra,benign_lesion,17
+dermacon_in,Diabetic Ulcer,EXCLUDE,9
+dermacon_in,Diaper Dermatitis,diaper_dermatitis,6
+dermacon_in,Discoid Lupus Erythematosus,lupus,12
+dermacon_in,Disseminated Eczema,eczema_atopic,9
+dermacon_in,Drug Rash,drug_eruption,3
+dermacon_in,Drug eruption,drug_eruption,5
+dermacon_in,Dry Discoid Eczema,eczema_atopic,3
+dermacon_in,Dryness (xerosis),keratosis_xerosis,7
+dermacon_in,Ear Eczema,eczema_atopic,12
+dermacon_in,Ecchymosis,vasculitis_purpura,2
+dermacon_in,Ecthyma,impetigo,4
+dermacon_in,Eczema,eczema_atopic,156
+dermacon_in,Eczemated Tinea,EXCLUDE,1
+dermacon_in,Epidermal nevus,benign_lesion,10
+dermacon_in,Epidermodysplasia Verruciformis,warts,2
+dermacon_in,Epidermolysis Bullosa,bullous,7
+dermacon_in,Epidermolysis Bullosa Simplex,bullous,12
+dermacon_in,Erythema Annulare Centrifugum,other_skin,3
+dermacon_in,Erythema multiforme,erythema_multiforme,2
+dermacon_in,Erythrasma,other_skin,1
+dermacon_in,Facial hypermelanosis,melasma,3
+dermacon_in,Fissure Foot,EXCLUDE,9
+dermacon_in,Fixed Drug Eruption,drug_eruption,14
+dermacon_in,Folliculitis,folliculitis_boils,23
+dermacon_in,Folliculitis Decalvans,folliculitis_boils,7
+dermacon_in,Foot ulcer,EXCLUDE,2
+dermacon_in,Furuncle,folliculitis_boils,32
+dermacon_in,GeographicTongue,EXCLUDE,2
+dermacon_in,Granuloma annulare,granulomatous,2
+dermacon_in,Granuloma pyogenic,benign_lesion,4
+dermacon_in,Guttate Psoriasis,psoriasis,22
+dermacon_in,Gutted Lichen Planus,lichen_planus,1
+dermacon_in,Haemorrhoids,EXCLUDE,1
+dermacon_in,Hansen's disease,other_skin,11
+dermacon_in,Hemangioma,benign_lesion,12
+dermacon_in,Herpes Labialis,herpes_simplex,3
+dermacon_in,Herpes Zoster,herpes_zoster,33
+dermacon_in,Herpes genitalis,herpes_simplex,4
+dermacon_in,Hidradenitis,hidradenitis,14
+dermacon_in,Hyper Hydrosis,other_skin,1
+dermacon_in,Hyperpigmentation disorder,post_inflammatory,1
+dermacon_in,Hypertrophic Lichen Planus,lichen_planus,10
+dermacon_in,Hypertrophic Scar / Keloid,keloid,12
+dermacon_in,Idiopathic Guttate Hypomelanosis,other_skin,9
+dermacon_in,Impetigo,impetigo,24
+dermacon_in,Infected Eczema,EXCLUDE,73
+dermacon_in,Infected Keratoderma,keratoderma,6
+dermacon_in,Infected Nodule,EXCLUDE,1
+dermacon_in,Infected Tinea,EXCLUDE,5
+dermacon_in,Infection of toe web,EXCLUDE,1
+dermacon_in,Inflammatory Linear Verrucous Epidermal Nevus,benign_lesion,1
+dermacon_in,Insect Bite Reaction,insect_bite,37
+dermacon_in,Inverse psoriasis,psoriasis,1
+dermacon_in,Itchy skin eruption,EXCLUDE,2
+dermacon_in,Keloid,keloid,21
+dermacon_in,Keloid Milium,other_skin,5
+dermacon_in,Keratoacanthoma,suspicious_lesion,1
+dermacon_in,Keratoderma,keratoderma,10
+dermacon_in,Keratoderma with Secondary Infection,EXCLUDE,1
+dermacon_in,Keratolysis Exfoliativa,keratoderma,3
+dermacon_in,Keratosis pilaris,keratosis_xerosis,9
+dermacon_in,Kerion,tinea,1
+dermacon_in,Kumkum Dermatitis,contact_dermatitis,4
+dermacon_in,Kyrle���������s Disease,other_skin,1
+dermacon_in,Lichen Planus,lichen_planus,57
+dermacon_in,Lichen Planus pigmentosus,post_inflammatory,21
+dermacon_in,Lichen Simplex Chronicus,lichen_simplex_prurigo,29
+dermacon_in,Lichen nitidus,other_skin,14
+dermacon_in,Lichen planopilaris,alopecia,5
+dermacon_in,Lichen sclerosus,other_skin,6
+dermacon_in,Lichen simplex,lichen_simplex_prurigo,1
+dermacon_in,Lichen spinulosus,other_skin,2
+dermacon_in,Lichen striatus,other_skin,3
+dermacon_in,Lichenoid eruption,lichen_planus,4
+dermacon_in,Linear Lichen Planus,lichen_planus,2
+dermacon_in,Lipoma,benign_lesion,5
+dermacon_in,Lupus vulgaris,HELD_OUT,4
+dermacon_in,Maduromycosis,other_skin,3
+dermacon_in,Melanoma,suspicious_lesion,2
+dermacon_in,Melasma,melasma,79
+dermacon_in,Melasma,normal_skin,1
+dermacon_in,Milia,benign_lesion,11
+dermacon_in,Miliaria,miliaria,1
+dermacon_in,Molluscum Contagiosum,molluscum,14
+dermacon_in,Mongolian spot,benign_lesion,1
+dermacon_in,Morphea,other_skin,1
+dermacon_in,Mucosal Ulcer or Cyst,EXCLUDE,3
+dermacon_in,Mucus Cyst,benign_lesion,1
+dermacon_in,Mycetoma,other_skin,7
+dermacon_in,Mycosis fungoides,suspicious_lesion,4
+dermacon_in,Myxoid Cyst,benign_lesion,1
+dermacon_in,Nail dystrophy,other_skin,2
+dermacon_in,Necrotizing Fasciitis,cellulitis,2
+dermacon_in,Neurofibroma,benign_lesion,2
+dermacon_in,Nevocytic nevus,benign_lesion,17
+dermacon_in,Nevus Depigmentosis,benign_lesion,2
+dermacon_in,Nevus anemicus,benign_lesion,2
+dermacon_in,Nevus sebaceous,benign_lesion,1
+dermacon_in,No Definite Diagnosis,EXCLUDE,26
+dermacon_in,No Definite Diagnosis,normal_skin,11
+dermacon_in,Nodular Scabies,scabies,34
+dermacon_in,Nodular vasculitis,vasculitis_purpura,1
+dermacon_in,Nutritional Dermatitis,other_skin,1
+dermacon_in,Ochronosis,other_skin,1
+dermacon_in,Onychomycosis,onychomycosis,44
+dermacon_in,Ophiasis,alopecia,2
+dermacon_in,Oral Candidiasis,candidiasis,5
+dermacon_in,Paederus dermatitis,insect_bite,7
+dermacon_in,Palmar psoriasis,psoriasis,3
+dermacon_in,Palmoplantar Keratoderma,keratoderma,41
+dermacon_in,Paronychia,other_skin,3
+dermacon_in,Pellagra dermatitis,HELD_OUT,7
+dermacon_in,Pemphigus foliaceus,bullous,1
+dermacon_in,Pemphigus vulgaris,bullous,39
+dermacon_in,Perioral dermatitis,rosacea,1
+dermacon_in,Phimosis,EXCLUDE,4
+dermacon_in,Photodermatitis,photodermatitis,55
+dermacon_in,Phrynoderma,keratosis_xerosis,5
+dermacon_in,Phytophotodermatitis,photodermatitis,14
+dermacon_in,Pigmented purpuric eruption,vasculitis_purpura,1
+dermacon_in,Pityriasis Alba,post_inflammatory,27
+dermacon_in,Pityriasis lichenoides chronica,lichen_planus,8
+dermacon_in,Pityriasis rosea,pityriasis_rosea,9
+dermacon_in,Polymorphous Light Eruption,photodermatitis,33
+dermacon_in,Port wine stain,benign_lesion,8
+dermacon_in,Post-Inflammatory hyperpigmentation,post_inflammatory,54
+dermacon_in,Post-Inflammatory hypopigmentation,post_inflammatory,10
+dermacon_in,Prurigo,lichen_simplex_prurigo,5
+dermacon_in,Prurigo Simplex,lichen_simplex_prurigo,14
+dermacon_in,Prurigo nodularis,lichen_simplex_prurigo,34
+dermacon_in,Pruritic Urticarial Papules,insect_bite,48
+dermacon_in,Pruritic dermatitis,other_skin,7
+dermacon_in,Pseudo lymphoma,benign_lesion,1
+dermacon_in,Pseudoepitheliomatous keratotic & micaceous balanitis,other_skin,1
+dermacon_in,Pseudofolliculitis barbae,folliculitis_boils,1
+dermacon_in,Pseudolymphoma,benign_lesion,1
+dermacon_in,Pseudomonas,other_skin,2
+dermacon_in,Psoriasis,psoriasis,159
+dermacon_in,Psoriasis Vulgaris,psoriasis,8
+dermacon_in,Purpuric Dermatoses,vasculitis_purpura,1
+dermacon_in,Pustular Scabies,scabies,10
+dermacon_in,Pustular psoriasis,psoriasis,1
+dermacon_in,Pyoderma,impetigo,45
+dermacon_in,Pyoderma gangrenosum,other_skin,2
+dermacon_in,Reticulate acropigmentation of Dohi,other_skin,3
+dermacon_in,Rosacea,rosacea,3
+dermacon_in,SLE - Systemic lupus erythematosus-related syndrome,lupus,1
+dermacon_in,Scabies,scabies,183
+dermacon_in,Scabies Infected,scabies,32
+dermacon_in,Scar Condition,EXCLUDE,13
+dermacon_in,Scleroderma,other_skin,7
+dermacon_in,Scrotal Dermatitis,eczema_atopic,54
+dermacon_in,Sebaceous Cyst,benign_lesion,12
+dermacon_in,Seborrheic Dermatitis,normal_skin,2
+dermacon_in,Seborrheic Dermatitis,seborrheic_dermatitis,58
+dermacon_in,Seborrheic Keratosis,benign_lesion,7
+dermacon_in,Seborrheic Melanosis,melasma,3
+dermacon_in,Skin ulcer,EXCLUDE,3
+dermacon_in,Squamous Cell Carcinoma,suspicious_lesion,5
+dermacon_in,Staphylococcal Scalded Skin Syndrome,other_skin,2
+dermacon_in,Steatocystoma Multiplex,benign_lesion,1
+dermacon_in,Steroid Induced Facies,rosacea,8
+dermacon_in,Steroid Modified Tinea,tinea_incognito,114
+dermacon_in,Striae,EXCLUDE,5
+dermacon_in,Striae,normal_skin,2
+dermacon_in,Sun damaged skin,photodermatitis,4
+dermacon_in,Sunburn,photodermatitis,4
+dermacon_in,Sweat Dermatitis,miliaria,10
+dermacon_in,Syphilis,other_skin,3
+dermacon_in,Syringoma,benign_lesion,1
+dermacon_in,Textile Dermatitis,contact_dermatitis,15
+dermacon_in,Tick bite,insect_bite,1
+dermacon_in,Tinea,tinea,22
+dermacon_in,Tinea Capitis,tinea,32
+dermacon_in,Tinea Corporis,tinea,323
+dermacon_in,Tinea Cruris,normal_skin,2
+dermacon_in,Tinea Cruris,tinea,543
+dermacon_in,Tinea Faciei,tinea,137
+dermacon_in,Tinea Infected with secondary bacterial Infection,EXCLUDE,3
+dermacon_in,Tinea Manuum,tinea,17
+dermacon_in,Tinea Versicolor,pityriasis_versicolor,78
+dermacon_in,Tinea pedis,tinea,16
+dermacon_in,Topical Steroid Damaged Face,rosacea,64
+dermacon_in,Traction alopecia,alopecia,17
+dermacon_in,Trichoepithelioma,benign_lesion,5
+dermacon_in,Trophic Ulcer,EXCLUDE,1
+dermacon_in,Truncal Acne,acne,35
+dermacon_in,Ulcer,EXCLUDE,4
+dermacon_in,Urticaria,urticaria,52
+dermacon_in,Urticarial vasculitis,other_skin,4
+dermacon_in,Varicella Zoster,herpes_zoster,5
+dermacon_in,Varicose vein,EXCLUDE,3
+dermacon_in,Vasculitis,vasculitis_purpura,12
+dermacon_in,Verruca Vulgaris,warts,12
+dermacon_in,Viral exanthem,viral_exanthem,6
+dermacon_in,Vitiligo,vitiligo,601
+dermacon_in,Wart,warts,27
+dermacon_in,White piedra,tinea,1
+dermacon_in,Xanthelasma Palpebrarum,other_skin,1
+dermacon_in,Xanthoma,HELD_OUT,1
+dermacon_in,Xerosis,keratosis_xerosis,48
+dermacon_in,Xerosis vulgaris,keratosis_xerosis,7
+dermacon_in,Zoon's Balanitis,other_skin,2
+fitzpatrick17k,acanthosis nigricans,other_skin,92
+fitzpatrick17k,acne,acne,181
+fitzpatrick17k,acne vulgaris,acne,335
+fitzpatrick17k,acquired autoimmune bullous diseaseherpes gestationis,bullous,67
+fitzpatrick17k,acrodermatitis enteropathica,HELD_OUT,92
+fitzpatrick17k,actinic keratosis,suspicious_lesion,175
+fitzpatrick17k,allergic contact dermatitis,contact_dermatitis,419
+fitzpatrick17k,aplasia cutis,HELD_OUT,72
+fitzpatrick17k,basal cell carcinoma,suspicious_lesion,468
+fitzpatrick17k,basal cell carcinoma morpheiform,suspicious_lesion,62
+fitzpatrick17k,becker nevus,benign_lesion,63
+fitzpatrick17k,behcets disease,HELD_OUT,62
+fitzpatrick17k,calcinosis cutis,HELD_OUT,79
+fitzpatrick17k,cheilitis,other_skin,105
+fitzpatrick17k,congenital nevus,benign_lesion,68
+fitzpatrick17k,dariers disease,keratosis_xerosis,149
+fitzpatrick17k,dermatofibroma,benign_lesion,79
+fitzpatrick17k,dermatomyositis,HELD_OUT,150
+fitzpatrick17k,disseminated actinic porokeratosis,benign_lesion,60
+fitzpatrick17k,drug eruption,drug_eruption,193
+fitzpatrick17k,drug induced pigmentary changes,other_skin,68
+fitzpatrick17k,dyshidrotic eczema,eczema_atopic,83
+fitzpatrick17k,eczema,eczema_atopic,203
+fitzpatrick17k,ehlers danlos syndrome,HELD_OUT,126
+fitzpatrick17k,epidermal nevus,benign_lesion,91
+fitzpatrick17k,epidermolysis bullosa,bullous,69
+fitzpatrick17k,erythema annulare centrifigum,other_skin,88
+fitzpatrick17k,erythema elevatum diutinum,other_skin,55
+fitzpatrick17k,erythema multiforme,erythema_multiforme,234
+fitzpatrick17k,erythema nodosum,other_skin,81
+fitzpatrick17k,factitial dermatitis,EXCLUDE,64
+fitzpatrick17k,fixed eruptions,drug_eruption,125
+fitzpatrick17k,folliculitis,folliculitis_boils,338
+fitzpatrick17k,fordyce spots,EXCLUDE,100
+fitzpatrick17k,granuloma annulare,granulomatous,209
+fitzpatrick17k,granuloma pyogenic,benign_lesion,75
+fitzpatrick17k,hailey hailey disease,bullous,174
+fitzpatrick17k,halo nevus,benign_lesion,81
+fitzpatrick17k,hidradenitis,hidradenitis,90
+fitzpatrick17k,ichthyosis vulgaris,keratosis_xerosis,65
+fitzpatrick17k,incontinentia pigmenti,HELD_OUT,102
+fitzpatrick17k,juvenile xanthogranuloma,HELD_OUT,149
+fitzpatrick17k,kaposi sarcoma,suspicious_lesion,156
+fitzpatrick17k,keloid,keloid,156
+fitzpatrick17k,keratosis pilaris,keratosis_xerosis,78
+fitzpatrick17k,langerhans cell histiocytosis,HELD_OUT,58
+fitzpatrick17k,lentigo maligna,suspicious_lesion,83
+fitzpatrick17k,lichen amyloidosis,other_skin,77
+fitzpatrick17k,lichen planus,lichen_planus,488
+fitzpatrick17k,lichen simplex,lichen_simplex_prurigo,97
+fitzpatrick17k,livedo reticularis,vasculitis_purpura,60
+fitzpatrick17k,lupus erythematosus,lupus,409
+fitzpatrick17k,lupus subacute,lupus,108
+fitzpatrick17k,lyme disease,other_skin,128
+fitzpatrick17k,lymphangioma,benign_lesion,99
+fitzpatrick17k,malignant melanoma,suspicious_lesion,111
+fitzpatrick17k,melanoma,suspicious_lesion,261
+fitzpatrick17k,milia,benign_lesion,110
+fitzpatrick17k,mucinosis,HELD_OUT,90
+fitzpatrick17k,mucous cyst,benign_lesion,79
+fitzpatrick17k,mycosis fungoides,suspicious_lesion,180
+fitzpatrick17k,myiasis,HELD_OUT,67
+fitzpatrick17k,naevus comedonicus,benign_lesion,73
+fitzpatrick17k,necrobiosis lipoidica,granulomatous,123
+fitzpatrick17k,nematode infection,other_skin,260
+fitzpatrick17k,neurodermatitis,lichen_simplex_prurigo,69
+fitzpatrick17k,neurofibromatosis,benign_lesion,188
+fitzpatrick17k,neurotic excoriations,EXCLUDE,73
+fitzpatrick17k,neutrophilic dermatoses,other_skin,358
+fitzpatrick17k,nevocytic nevus,benign_lesion,86
+fitzpatrick17k,nevus sebaceous of jadassohn,benign_lesion,95
+fitzpatrick17k,papilomatosis confluentes and reticulate,other_skin,150
+fitzpatrick17k,paronychia,other_skin,59
+fitzpatrick17k,pediculosis lids,pediculosis,151
+fitzpatrick17k,perioral dermatitis,rosacea,61
+fitzpatrick17k,photodermatoses,photodermatitis,341
+fitzpatrick17k,pilar cyst,benign_lesion,93
+fitzpatrick17k,pilomatricoma,benign_lesion,53
+fitzpatrick17k,pityriasis lichenoides chronica,lichen_planus,71
+fitzpatrick17k,pityriasis rosea,pityriasis_rosea,191
+fitzpatrick17k,pityriasis rubra pilaris,other_skin,275
+fitzpatrick17k,porokeratosis actinic,benign_lesion,183
+fitzpatrick17k,porokeratosis of mibelli,benign_lesion,78
+fitzpatrick17k,porphyria,HELD_OUT,127
+fitzpatrick17k,port wine stain,benign_lesion,59
+fitzpatrick17k,prurigo nodularis,lichen_simplex_prurigo,169
+fitzpatrick17k,psoriasis,psoriasis,646
+fitzpatrick17k,pustular psoriasis,psoriasis,53
+fitzpatrick17k,pyogenic granuloma,benign_lesion,112
+fitzpatrick17k,rhinophyma,rosacea,91
+fitzpatrick17k,rosacea,rosacea,102
+fitzpatrick17k,sarcoidosis,granulomatous,344
+fitzpatrick17k,scabies,scabies,337
+fitzpatrick17k,scleroderma,other_skin,308
+fitzpatrick17k,scleromyxedema,HELD_OUT,108
+fitzpatrick17k,seborrheic dermatitis,seborrheic_dermatitis,124
+fitzpatrick17k,seborrheic keratosis,benign_lesion,68
+fitzpatrick17k,solid cystic basal cell carcinoma,suspicious_lesion,66
+fitzpatrick17k,squamous cell carcinoma,suspicious_lesion,579
+fitzpatrick17k,stasis edema,stasis_dermatitis,69
+fitzpatrick17k,stevens johnson syndrome,erythema_multiforme,112
+fitzpatrick17k,striae,EXCLUDE,66
+fitzpatrick17k,sun damaged skin,photodermatitis,64
+fitzpatrick17k,superficial spreading melanoma ssm,suspicious_lesion,118
+fitzpatrick17k,syringoma,benign_lesion,126
+fitzpatrick17k,telangiectases,other_skin,124
+fitzpatrick17k,tick bite,insect_bite,72
+fitzpatrick17k,tuberous sclerosis,HELD_OUT,141
+fitzpatrick17k,tungiasis,HELD_OUT,152
+fitzpatrick17k,urticaria,urticaria,151
+fitzpatrick17k,urticaria pigmentosa,other_skin,110
+fitzpatrick17k,vitiligo,vitiligo,165
+fitzpatrick17k,xanthomas,HELD_OUT,53
+fitzpatrick17k,xeroderma pigmentosum,HELD_OUT,80
+mgmitesh,Acne,acne,582
+mgmitesh,Acne,benign_lesion,1
+mgmitesh,Acne,hidradenitis,31
+mgmitesh,Acne,photodermatitis,2
+mgmitesh,Acne,rosacea,109
+mgmitesh,Acne,vasculitis_purpura,1
+mgmitesh,Actinic Keratosis,suspicious_lesion,3259
+mgmitesh,Basal Cell Carcinoma,suspicious_lesion,3119
+mgmitesh,Chickenpox,varicella,371
+mgmitesh,Dermato Fibroma,benign_lesion,3110
+mgmitesh,Dyshidrotic Eczema,EXCLUDE,18
+mgmitesh,Dyshidrotic Eczema,candidiasis,450
+mgmitesh,Dyshidrotic Eczema,other_skin,40
+mgmitesh,Dyshidrotic Eczema,pityriasis_versicolor,137
+mgmitesh,Dyshidrotic Eczema,tinea,811
+mgmitesh,Melanoma,suspicious_lesion,3210
+mgmitesh,Nail Fungus,onychomycosis,244
+mgmitesh,Nevus,benign_lesion,3978
+mgmitesh,Normal Skin,normal_skin,685
+mgmitesh,Pigmented Benign Keratosis,benign_lesion,3049
+mgmitesh,Ringworm,tinea,344
+mgmitesh,Seborrheic Keratosis,benign_lesion,80
+mgmitesh,Squamous Cell Carcinoma,suspicious_lesion,197
+mgmitesh,Vascular Lesion,benign_lesion,3093
+msldv2,Chickenpox,varicella,375
+msldv2,Cowpox,other_skin,330
+msldv2,HFMD,hand_foot_mouth,805
+msldv2,Healthy,normal_skin,570
+msldv2,Measles,viral_exanthem,275
+msldv2,Monkeypox,other_skin,1420
+msldv2,x,other_skin,1
+pacificrm,Acne,acne,646
+pacificrm,Actinic_Keratosis,benign_lesion,6
+pacificrm,Actinic_Keratosis,suspicious_lesion,824
+pacificrm,Benign_tumors,EXCLUDE,43
+pacificrm,Benign_tumors,HELD_OUT,7
+pacificrm,Benign_tumors,acne,1
+pacificrm,Benign_tumors,benign_lesion,938
+pacificrm,Benign_tumors,granulomatous,7
+pacificrm,Benign_tumors,keloid,76
+pacificrm,Benign_tumors,keratoderma,7
+pacificrm,Benign_tumors,other_skin,2
+pacificrm,Benign_tumors,suspicious_lesion,133
+pacificrm,Bullous,EXCLUDE,7
+pacificrm,Bullous,bullous,545
+pacificrm,Bullous,impetigo,3
+pacificrm,Bullous,photodermatitis,4
+pacificrm,Candidiasis,candidiasis,275
+pacificrm,DrugEruption,EXCLUDE,14
+pacificrm,DrugEruption,drug_eruption,577
+pacificrm,DrugEruption,insect_bite,1
+pacificrm,DrugEruption,lichen_planus,1
+pacificrm,DrugEruption,photodermatitis,5
+pacificrm,DrugEruption,suspicious_lesion,2
+pacificrm,DrugEruption,urticaria,6
+pacificrm,DrugEruption,viral_exanthem,1
+pacificrm,Eczema,eczema_atopic,1109
+pacificrm,Infestations_Bites,EXCLUDE,1
+pacificrm,Infestations_Bites,HELD_OUT,12
+pacificrm,Infestations_Bites,insect_bite,175
+pacificrm,Infestations_Bites,other_skin,74
+pacificrm,Infestations_Bites,pediculosis,42
+pacificrm,Infestations_Bites,scabies,149
+pacificrm,Lichen,EXCLUDE,26
+pacificrm,Lichen,herpes_zoster,1
+pacificrm,Lichen,lichen_planus,367
+pacificrm,Lichen,other_skin,217
+pacificrm,Lichen,post_inflammatory,3
+pacificrm,Lupus,lupus,344
+pacificrm,Lupus,vasculitis_purpura,1
+pacificrm,Moles,benign_lesion,287
+pacificrm,Moles,suspicious_lesion,23
+pacificrm,Psoriasis,EXCLUDE,3
+pacificrm,Psoriasis,candidiasis,2
+pacificrm,Psoriasis,psoriasis,903
+pacificrm,Rosacea,rosacea,281
+pacificrm,Seborrh_Keratoses,benign_lesion,506
+pacificrm,SkinCancer,suspicious_lesion,746
+pacificrm,Sun_Sunlight_Damage,EXCLUDE,15
+pacificrm,Sun_Sunlight_Damage,benign_lesion,86
+pacificrm,Sun_Sunlight_Damage,granulomatous,5
+pacificrm,Sun_Sunlight_Damage,photodermatitis,239
+pacificrm,Sun_Sunlight_Damage,vitiligo,1
+pacificrm,Tinea,pityriasis_versicolor,128
+pacificrm,Tinea,tinea,833
+pacificrm,Unknown_Normal,EXCLUDE,1738
+pacificrm,Unknown_Normal,photodermatitis,62
+pacificrm,Vascular_Tumors,benign_lesion,382
+pacificrm,Vascular_Tumors,suspicious_lesion,42
+pacificrm,Vasculitis,erythema_multiforme,142
+pacificrm,Vasculitis,granulomatous,25
+pacificrm,Vasculitis,vasculitis_purpura,346
+pacificrm,Vitiligo,vitiligo,795
+pacificrm,Warts,warts,644
+pad_ufes20,ACK,suspicious_lesion,730
+pad_ufes20,BCC,suspicious_lesion,845
+pad_ufes20,MEL,suspicious_lesion,52
+pad_ufes20,NEV,benign_lesion,244
+pad_ufes20,SCC,suspicious_lesion,192
+pad_ufes20,SEK,benign_lesion,235
+scin,HELD_OUT,HELD_OUT,1
+scin,acne,acne,119
+scin,alopecia,alopecia,2
+scin,benign_lesion,benign_lesion,104
+scin,bullous,bullous,17
+scin,candidiasis,candidiasis,55
+scin,cellulitis,cellulitis,43
+scin,contact_dermatitis,contact_dermatitis,911
+scin,drug_eruption,drug_eruption,133
+scin,eczema_atopic,eczema_atopic,1063
+scin,erythema_multiforme,erythema_multiforme,16
+scin,folliculitis_boils,folliculitis_boils,338
+scin,granulomatous,granulomatous,78
+scin,hand_foot_mouth,hand_foot_mouth,2
+scin,herpes_simplex,herpes_simplex,109
+scin,herpes_zoster,herpes_zoster,134
+scin,hidradenitis,hidradenitis,11
+scin,impetigo,impetigo,152
+scin,insect_bite,insect_bite,396
+scin,keratoderma,keratoderma,4
+scin,keratosis_xerosis,keratosis_xerosis,108
+scin,lichen_planus,lichen_planus,82
+scin,lichen_simplex_prurigo,lichen_simplex_prurigo,118
+scin,lupus,lupus,13
+scin,melasma,melasma,9
+scin,miliaria,miliaria,30
+scin,molluscum,molluscum,30
+scin,onychomycosis,onychomycosis,12
+scin,other_skin,other_skin,217
+scin,photodermatitis,photodermatitis,45
+scin,pityriasis_rosea,pityriasis_rosea,96
+scin,pityriasis_versicolor,pityriasis_versicolor,70
+scin,post_inflammatory,post_inflammatory,25
+scin,psoriasis,psoriasis,235
+scin,rosacea,rosacea,92
+scin,scabies,scabies,45
+scin,seborrheic_dermatitis,seborrheic_dermatitis,31
+scin,stasis_dermatitis,stasis_dermatitis,64
+scin,suspicious_lesion,suspicious_lesion,80
+scin,tinea,tinea,206
+scin,urticaria,urticaria,442
+scin,varicella,varicella,1
+scin,vasculitis_purpura,vasculitis_purpura,251
+scin,viral_exanthem,viral_exanthem,55
+scin,vitiligo,vitiligo,4
+scin,warts,warts,50
+skindiseasebd,Eczema,eczema_atopic,381
+skindiseasebd,Scabies,scabies,301
+skindiseasebd,Tinea Ringworm,tinea,316
+skindiseasebd,Vitiligo,vitiligo,312
+skindisnet,Atopic Dermatitis (AD),eczema_atopic,70
+skindisnet,Contact Dermatitis (CD),contact_dermatitis,477
+skindisnet,Eczema (EC),eczema_atopic,466
+skindisnet,Scabies (SC),scabies,343
+skindisnet,Seborrheic Dermatitis (SD),seborrheic_dermatitis,79
+skindisnet,Tinea Corporis (TC),tinea,275

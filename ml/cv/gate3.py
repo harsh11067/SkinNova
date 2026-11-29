@@ -135,7 +135,13 @@ def train():
     net = Gate().cuda(); opt = torch.optim.AdamW(net.parameters(), 6e-4, weight_decay=1e-2)
     sch = torch.optim.lr_scheduler.OneCycleLR(opt, 6e-4, total_steps=EPOCHS * len(dl), pct_start=0.1); sc = torch.amp.GradScaler()
     iv = index("val"); vs = skin_paths("val").sample(2500, random_state=SEED).path.tolist(); vn = iv[iv.kind == "neg"].sample(2500, random_state=SEED).path.tolist()
-    for ep in range(EPOCHS):
+    e0, rs = 0, CK.with_name("gate3_resume.pt")                          # restart-safe: full state after every epoch
+    if rs.exists():
+        z = torch.load(rs, weights_only=False)
+        for o, k in ((net, "net"), (opt, "opt"), (sch, "sch"), (sc, "sc")):
+            o.load_state_dict(z[k])
+        e0 = z["epoch"]; torch.manual_seed(SEED + e0); print("resume after epoch", e0, flush=True)
+    for ep in range(e0, EPOCHS):
         net.train(); tot = n = 0
         for x, mt, y, kind in dl:
             x, mt, y, kind = x.cuda(), mt.cuda(), y.cuda(), kind.cuda()
@@ -154,7 +160,9 @@ def train():
         ps, pn = infer(net, vs)[0], infer(net, vn)[0]
         print(json.dumps({"epoch": ep + 1, "loss": round(tot / n, 4), "val_skin_min1pct": float(np.quantile(ps, 0.01)), "val_neg_p99": float(np.quantile(pn, 0.99)),
                           "neg_pass@0.5": float((pn >= .5).mean()), "skin_block@0.5": float((ps < .5).mean())}), flush=True)
-        torch.save({"sd": net.state_dict(), "epoch": ep + 1}, CK)
+        for obj, f in (({"sd": net.state_dict(), "epoch": ep + 1}, CK), ({"net": net.state_dict(), "opt": opt.state_dict(), "sch": sch.state_dict(), "sc": sc.state_dict(), "epoch": ep + 1}, rs)):
+            t = f.with_suffix(".tmp"); torch.save(obj, t); os.replace(t, f)
+    rs.unlink()
     print("GATE3_TRAINED")
 
 
