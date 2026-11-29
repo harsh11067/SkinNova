@@ -130,6 +130,7 @@ def main():
     if a.resume and last.exists():
         k = torch.load(last, map_location="cuda", weights_only=False)
         model.load_state_dict(k["m"]); ema.module.load_state_dict(k["e"]); opt.load_state_dict(k["o"]); sc.load_state_dict(k["s"]); hist, start, step = k["h"], k["ep"], k["step"]
+        torch.manual_seed(a.seed + 1000 * start); np.random.seed(a.seed + start)      # a resumed run must not replay epoch 1's sampling order
         print("resumed", start, flush=True)
     print(json.dumps({"train": len(tr), "per_epoch": n, "phone_share_sampled": round(ph, 3), "classes": len(classes), "groups": len(groups)}), flush=True)
     for ep in range(start, a.epochs):
