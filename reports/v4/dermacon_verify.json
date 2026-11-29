@@ -1,0 +1,12 @@
+{
+ "git_sha": "f826d62",
+ "dataset_rev": "",
+ "model_sha": "",
+ "created_at": "2026-11-29T13:57:41+00:00",
+ "official_files": 5450,
+ "mirror_files": 5450,
+ "missing": 0,
+ "crc_mismatch": 0,
+ "verified": 5450,
+ "examples": []
+}

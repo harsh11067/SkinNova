@@ -292,7 +292,9 @@ fun ScanScreen(vm: SessionViewModel, onBack: () -> Unit, onPhotoAccepted: () -> 
                 Spacer(Modifier.height(12.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     OutlineButton(stringResource(R.string.qg_retake), Modifier.weight(1f)) { reviewing = false }
-                    OutlineButton(stringResource(R.string.qg_use_anyway), Modifier.weight(1f)) { vm.forceQuality(); onPhotoAccepted() }
+                    // clearly not skin → no way on; unsure → the user confirms and the result says it is very uncertain (R8)
+                    if (!q.blocked) OutlineButton(stringResource(if (Quality.Issue.MAYBE_SKIN in q.issues) R.string.qg_is_skin else R.string.qg_use_anyway),
+                        Modifier.weight(1f)) { vm.forceQuality(); onPhotoAccepted() }
                 }
             } else if (q != null) {
                 Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -319,7 +321,8 @@ fun hintText(q: Quality): Pair<String, Boolean> = when {
     Quality.Issue.DARK in q.issues -> stringResource(R.string.scan_hint_dark) to false
     Quality.Issue.BRIGHT in q.issues -> stringResource(R.string.scan_hint_bright) to false
     Quality.Issue.BLURRY in q.issues -> stringResource(R.string.scan_hint_blur) to false
-    Quality.Issue.NOT_SKIN in q.issues -> stringResource(R.string.qg_notskin) to false
+    Quality.Issue.NOT_SKIN in q.issues -> stringResource(R.string.scan_hint_point) to false
+    Quality.Issue.MAYBE_SKIN in q.issues -> stringResource(R.string.scan_hint_point) to false
     Quality.Issue.NO_SKIN in q.issues -> stringResource(R.string.scan_hint_close) to false
     else -> stringResource(R.string.scan_hint_ok) to true
 }
@@ -327,6 +330,7 @@ fun hintText(q: Quality): Pair<String, Boolean> = when {
 fun issueRes(i: Quality.Issue) = when (i) {
     Quality.Issue.BLURRY -> R.string.qg_blurry; Quality.Issue.DARK -> R.string.qg_dark; Quality.Issue.BRIGHT -> R.string.qg_bright
     Quality.Issue.SMALL -> R.string.qg_small; Quality.Issue.NO_SKIN -> R.string.qg_noskin; Quality.Issue.NOT_SKIN -> R.string.qg_notskin
+    Quality.Issue.MAYBE_SKIN -> R.string.qg_maybeskin
 }
 
 fun Bitmap.rotate(deg: Int): Bitmap = if (deg == 0) this else Bitmap.createBitmap(this, 0, 0, width, height, Matrix().apply { postRotate(deg.toFloat()) }, true)
@@ -354,7 +358,16 @@ fun CameraPreview(capture: ImageCapture, onFrame: (Quality) -> Unit, onCamera: (
                             last = now
                             val b = img.toBitmap().rotate(img.imageInfo.rotationDegrees)
                             val small = SessionViewModel.downscale(b, 320)
-                            val q = QualityGate.check(small.toRgb())
+                            val rgb = small.toRgb(); var q = QualityGate.check(rgb)
+                            // live skin detector: "point at the skin" before the shutter, not after
+                            (ctx.applicationContext as? com.skinnova.app.SkinNovaApp)?.container?.skinGate?.takeIf { it.available }?.let { g ->
+                                runCatching { g.look(rgb) }.getOrNull()?.let { l ->
+                                    q = q.copy(issues = q.issues - Quality.Issue.NO_SKIN + when (l.verdict) {
+                                        com.skinnova.app.ml.SkinVerdict.NOT_SKIN -> listOf(Quality.Issue.NOT_SKIN)
+                                        com.skinnova.app.ml.SkinVerdict.UNSURE -> listOf(Quality.Issue.MAYBE_SKIN)
+                                        else -> emptyList() })
+                                }
+                            }
                             ContextCompat.getMainExecutor(ctx).execute { onFrame(q) }
                             onBitmap?.invoke(small)
                         }

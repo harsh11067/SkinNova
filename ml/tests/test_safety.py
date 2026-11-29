@@ -16,6 +16,22 @@ TC = json.loads((FIXTURES / "tier_cases.json").read_text())
 VC = json.loads((FIXTURES / "validator_cases.json").read_text())
 
 
+RF2 = json.loads((FIXTURES / "redflag_v2_cases.json").read_text())
+
+
+@pytest.mark.parametrize("case", RF2, ids=[c["id"] for c in RF2])
+def test_redflag_v2(case):
+    r = rf.evaluate(case["answers"], case["cv"], LABELS)
+    e = case["expected"]
+    assert (r.tier, sorted(r.fired), sorted(r.messages)) == (e["tier"], sorted(e["fired"]), sorted(e["messages"]))
+    assert rf.safety_followups(case["answers"]) == case["followups"]
+
+
+def test_redflag_v2_at_least_8_per_rule():
+    for k in range(9, 16):
+        assert sum(c["id"].startswith(f"r{k}_") for c in RF2) >= 8, k
+
+
 def test_fixture_size():
     assert len(RF) >= 60
 
@@ -44,10 +60,13 @@ def test_tier_monotone_property():
         a = dict(body_site=rnd.choice(s.BODY_SITES), duration=rnd.choice(s.DURATIONS), itch=rnd.randint(0, 3),
                  pain=rnd.randint(0, 3), changing=rnd.choice(s.CHANGING), bleeding_or_crusting=rnd.random() < .3,
                  fever_or_unwell=rnd.random() < .2, others_affected=rnd.random() < .2,
-                 new_product_or_exposure=rnd.random() < .3, age_band=rnd.choice(s.AGE_BANDS))
+                 new_product_or_exposure=rnd.random() < .3, age_band=rnd.choice(s.AGE_BANDS),
+                 safety=rnd.choice([None, [k for k in rf.SAFETY_FIRST + ["sores_mucosa", "near_eye", "non_fading", "hot_red_spreading", "known_eczema",
+                                                                        "clustered_sores", "infant_lt_3m"] if rnd.random() < .25]]))
         w = [rnd.random() for _ in KEYS]; tot = sum(w)
         cv = [{"key": k, "p": x / tot} for k, x in zip(KEYS, w)]
         r = rf.evaluate(a, cv, LABELS)
+        assert TIER_RANK[r.tier] >= TIER_RANK[rf.evaluate({**a, "safety": None}, cv, LABELS).tier]   # SF3: safety answers only raise
         floor = rf.class_floor(cv, LABELS)
         llm = rnd.choice(TIERS + [None])
         final = rf.resolve_tier(llm, r.tier, floor)

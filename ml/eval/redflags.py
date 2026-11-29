@@ -9,6 +9,52 @@ from dataclasses import dataclass, field
 
 from ml.common.schema import TIER_RANK, max_tier
 
+# v4 (plan_v4 §B2): answers to the fixed safety questions, stored as answers["safety"] = list of keys answered "yes" (missing/None = not asked).
+SAFETY_FIRST = ["blisters", "hives", "face_swelling", "breathing_trouble", "new_medicine_8w"]          # always on the safety card
+
+
+def safety_followups(a: dict) -> list[str]:
+    """Extra safety questions opened by a cue (SF2). Order = display order; pure function, Kotlin twin RedFlagRules.safetyFollowups."""
+    s = set(a.get("safety") or [])
+    fever, infant_possible = bool(a.get("fever_or_unwell")), a.get("age_band") == "lt_12"
+    q = []
+    if s & {"blisters", "new_medicine_8w"}:
+        q.append("sores_mucosa")
+    if "blisters" in s:
+        q.append("near_eye")
+    if fever:
+        q += ["non_fading", "hot_red_spreading"]
+    if fever or "blisters" in s:
+        q += ["known_eczema", "clustered_sores"]
+    if fever and infant_possible:
+        q.append("infant_lt_3m")
+    return q
+
+
+def apply_safety(r: "RuleResult", a: dict) -> "RuleResult":
+    """R9–R15. Answers whose question is not (or no longer) shown are ignored, so a stale tick can never fire a rule."""
+    if a.get("safety") is None:
+        return r
+    shown = set(SAFETY_FIRST) | set(safety_followups(a))
+    s = {k for k in a["safety"] if k in shown}
+    fever = a["fever_or_unwell"]
+    if {"blisters", "sores_mucosa", "new_medicine_8w"} <= s:
+        r.raise_to("URGENT", "R9", "rf_r9")
+    if fever and "non_fading" in s:
+        r.raise_to("URGENT", "R10", "rf_r10")
+    if "breathing_trouble" in s or {"hives", "face_swelling"} <= s:      # trouble breathing alone is enough: never wait for hives
+        r.raise_to("URGENT", "R11", "rf_r11")
+    if {"blisters", "near_eye"} <= s and a["pain"] >= 1:
+        r.raise_to("URGENT", "R12", "rf_r12")
+    if fever and "hot_red_spreading" in s and a["pain"] >= 1:
+        r.raise_to("URGENT", "R13", "rf_r13")
+    if fever and {"known_eczema", "clustered_sores"} <= s:
+        r.raise_to("URGENT", "R14", "rf_r14")
+    if fever and "infant_lt_3m" in s:
+        r.raise_to("URGENT", "R15", "rf_r15")
+    return r
+
+
 LESION_CHANGES = {"growing", "changing_color", "changing_shape"}
 LONG_DURATIONS = {"1_4w", "1_6m", "gt_6m"}
 CLASS_FLOOR_P = 0.15
@@ -69,6 +115,7 @@ def evaluate(answers: dict, cv: list[dict], labels: dict, *, quality_forced: boo
         if "R8" not in r.fired:
             r.fired.append("R8")
             r.messages.append("rf_r8")
+    apply_safety(r, a)
     if timeline:
         apply_timeline(r, timeline)
     return r

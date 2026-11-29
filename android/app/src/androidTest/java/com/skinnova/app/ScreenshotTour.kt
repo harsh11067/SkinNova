@@ -53,7 +53,7 @@ class ScreenshotTour {
         val vm = SessionViewModel(app)
         val bmp = InstrumentationRegistry.getInstrumentation().context.assets.open("cv_fixtures/03.jpg").use { BitmapFactory.decodeStream(it) }
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
-            vm.setPhoto(bmp); vm.update { Draft("arm", "1_4w", 2, 1, "no", false, false, false, false, "18_39") }
+            vm.setPhoto(bmp); vm.update { Draft("arm", "1_4w", 2, 1, "no", false, false, false, false, "18_39", safety = emptySet()) }
         }
         compose.waitUntil(20_000) { vm.cv.value.isNotEmpty() }
         InstrumentationRegistry.getInstrumentation().runOnMainSync { vm.analyze() }

@@ -59,6 +59,19 @@ class SharedFixtureTest {
         }
     }
 
+    @Test fun redflagV2Cases() {   // SF1 + SF2: Python ≡ Kotlin
+        val cases = fixture("redflag_v2_cases.json")
+        assertTrue(cases.size >= 56)
+        for (c in cases) {
+            val o = c.jsonObject; val id = o["id"]!!.jsonPrimitive.content; val a = answers(o["answers"]!!)
+            val r = RedFlagRules.evaluate(a, cv(o["cv"]!!), labels); val e = o["expected"]!!.jsonObject
+            assertEquals(id, e["tier"]!!.jsonPrimitive.content, r.tier.name)
+            assertEquals(id, strs(e["fired"]).sorted(), r.fired.sorted())
+            assertEquals(id, strs(e["messages"]).sorted(), r.messages.sorted())
+            assertEquals(id, strs(o["followups"]), RedFlagRules.safetyFollowups(a.safety, a.feverOrUnwell, a.ageBand))
+        }
+    }
+
     @Test fun tierCases() {
         for (c in fixture("tier_cases.json")) {
             val o = c.jsonObject

@@ -1,0 +1,3143 @@
+[
+ {
+  "id": "r9_fires",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "sores_mucosa",
+    "new_medicine_8w"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R9"
+   ],
+   "messages": [
+    "rf_r9"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r9_fires_order",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "new_medicine_8w",
+    "sores_mucosa",
+    "blisters"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R9"
+   ],
+   "messages": [
+    "rf_r9"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r9_fires_child",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "lt_12",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "sores_mucosa",
+    "new_medicine_8w"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R9",
+    "R5"
+   ],
+   "messages": [
+    "rf_r9",
+    "rf_r5"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r9_fires_fever",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "sores_mucosa",
+    "new_medicine_8w"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R9"
+   ],
+   "messages": [
+    "rf_r9"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r9_no_medicine",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "sores_mucosa"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r9_no_sores",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "new_medicine_8w"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r9_no_blisters",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "sores_mucosa",
+    "new_medicine_8w"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r9_stale_sores_only",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "sores_mucosa"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r9_product_is_not_medicine",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": true,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "sores_mucosa"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r10_fires",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "non_fading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R10"
+   ],
+   "messages": [
+    "rf_r10"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r10_fires_no_pain",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "non_fading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R10"
+   ],
+   "messages": [
+    "rf_r10"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r10_fires_pain",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 1,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "non_fading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R10"
+   ],
+   "messages": [
+    "rf_r10"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r10_fires_elder",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "60_plus",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "non_fading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R10"
+   ],
+   "messages": [
+    "rf_r10"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r10_fires_teen",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "12_17",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "non_fading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R10"
+   ],
+   "messages": [
+    "rf_r10"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r10_no_fever_stale",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "non_fading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r10_fever_only",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": []
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r10_child",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "lt_12",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "non_fading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores",
+   "infant_lt_3m"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R10",
+    "R5"
+   ],
+   "messages": [
+    "rf_r10",
+    "rf_r5"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r11_hives_swelling",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "hives",
+    "face_swelling"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R11"
+   ],
+   "messages": [
+    "rf_r11"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r11_hives_breathing",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "hives",
+    "breathing_trouble"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R11"
+   ],
+   "messages": [
+    "rf_r11"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r11_breathing_alone",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "breathing_trouble"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R11"
+   ],
+   "messages": [
+    "rf_r11"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r11_swelling_breathing",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "face_swelling",
+    "breathing_trouble"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R11"
+   ],
+   "messages": [
+    "rf_r11"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r11_all",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "hives",
+    "face_swelling",
+    "breathing_trouble"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R11"
+   ],
+   "messages": [
+    "rf_r11"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r11_hives_alone",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "hives"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r11_swelling_alone",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "face_swelling"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r11_child",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "lt_12",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "hives",
+    "face_swelling"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R11",
+    "R5"
+   ],
+   "messages": [
+    "rf_r11",
+    "rf_r5"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r11_with_fever",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "hives",
+    "face_swelling"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R11"
+   ],
+   "messages": [
+    "rf_r11"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r12_fires_pain1",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 1,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "near_eye"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R12"
+   ],
+   "messages": [
+    "rf_r12"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r12_fires_pain2",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 2,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "near_eye"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R12"
+   ],
+   "messages": [
+    "rf_r12"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r12_fires_face",
+  "answers": {
+   "body_site": "face",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 3,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "near_eye"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R12",
+    "R6"
+   ],
+   "messages": [
+    "rf_r12",
+    "rf_r6"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r12_fires_elder",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 1,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "60_plus",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "near_eye"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R12"
+   ],
+   "messages": [
+    "rf_r12"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r12_no_pain",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "near_eye"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r12_no_eye",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 2,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r12_no_blisters_stale",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 2,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "near_eye"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r12_fever",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 1,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "near_eye"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R12"
+   ],
+   "messages": [
+    "rf_r12"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r13_fires_pain1",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 1,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "hot_red_spreading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R13"
+   ],
+   "messages": [
+    "rf_r13"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r13_fires_pain2_with_r1",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 2,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "hot_red_spreading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R13",
+    "R1"
+   ],
+   "messages": [
+    "rf_r13",
+    "rf_r1"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r13_fires_leg",
+  "answers": {
+   "body_site": "leg",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 1,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "hot_red_spreading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R13"
+   ],
+   "messages": [
+    "rf_r13"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r13_fires_child",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 1,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "lt_12",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "hot_red_spreading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores",
+   "infant_lt_3m"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R13",
+    "R5"
+   ],
+   "messages": [
+    "rf_r13",
+    "rf_r5"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r13_no_pain",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "hot_red_spreading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r13_no_fever_stale",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 2,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "hot_red_spreading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r13_no_sign",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 1,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": []
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r13_fires_60",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 1,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "60_plus",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "hot_red_spreading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R13"
+   ],
+   "messages": [
+    "rf_r13"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r14_fires",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "known_eczema",
+    "clustered_sores"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R14"
+   ],
+   "messages": [
+    "rf_r14"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r14_fires_blisters",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "known_eczema",
+    "clustered_sores"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R14"
+   ],
+   "messages": [
+    "rf_r14"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r14_fires_child",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "lt_12",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "known_eczema",
+    "clustered_sores"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores",
+   "infant_lt_3m"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R14",
+    "R5"
+   ],
+   "messages": [
+    "rf_r14",
+    "rf_r5"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r14_fires_teen",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "12_17",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "known_eczema",
+    "clustered_sores"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R14"
+   ],
+   "messages": [
+    "rf_r14"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r14_no_eczema",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "clustered_sores"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r14_no_clusters",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "known_eczema"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r14_no_fever",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "known_eczema",
+    "clustered_sores"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r14_no_fever_stale",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "known_eczema",
+    "clustered_sores"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r15_fires",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "lt_12",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "infant_lt_3m"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores",
+   "infant_lt_3m"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R15",
+    "R5"
+   ],
+   "messages": [
+    "rf_r15",
+    "rf_r5"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r15_fires_pain1",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 1,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "lt_12",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "infant_lt_3m"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores",
+   "infant_lt_3m"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R15",
+    "R5"
+   ],
+   "messages": [
+    "rf_r15",
+    "rf_r5"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r15_fires_face",
+  "answers": {
+   "body_site": "face",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "lt_12",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "infant_lt_3m"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores",
+   "infant_lt_3m"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R15",
+    "R5"
+   ],
+   "messages": [
+    "rf_r15",
+    "rf_r5"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r15_fires_groin",
+  "answers": {
+   "body_site": "groin",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "lt_12",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "infant_lt_3m"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores",
+   "infant_lt_3m"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R15",
+    "R5"
+   ],
+   "messages": [
+    "rf_r15",
+    "rf_r5"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r15_no_fever_stale",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "lt_12",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "infant_lt_3m"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "MODERATE",
+   "fired": [
+    "R5"
+   ],
+   "messages": [
+    "rf_r5"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r15_wrong_age_stale",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "12_17",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "infant_lt_3m"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r15_not_infant",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "lt_12",
+   "skin_tone": "fitz_3_4",
+   "safety": []
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores",
+   "infant_lt_3m"
+  ],
+  "expected": {
+   "tier": "MODERATE",
+   "fired": [
+    "R5"
+   ],
+   "messages": [
+    "rf_r5"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "r15_adult_stale",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "infant_lt_3m"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "none_selected",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": []
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "not_asked",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": null
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "not_asked_fever",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": null
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "unknown_key_ignored",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "made_up"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [],
+  "expected": {
+   "tier": "LOW",
+   "fired": [],
+   "messages": [],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "combined_r9_r11",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 0,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": false,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "blisters",
+    "sores_mucosa",
+    "new_medicine_8w",
+    "breathing_trouble"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "sores_mucosa",
+   "near_eye",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R9",
+    "R11"
+   ],
+   "messages": [
+    "rf_r9",
+    "rf_r11"
+   ],
+   "force_uncertainty_high": false
+  }
+ },
+ {
+  "id": "combined_r10_r13",
+  "answers": {
+   "body_site": "arm",
+   "duration": "lt_1w",
+   "itch": 1,
+   "pain": 1,
+   "changing": "no",
+   "bleeding_or_crusting": false,
+   "fever_or_unwell": true,
+   "others_affected": false,
+   "new_product_or_exposure": false,
+   "age_band": "18_39",
+   "skin_tone": "fitz_3_4",
+   "safety": [
+    "non_fading",
+    "hot_red_spreading"
+   ]
+  },
+  "cv": [
+   {
+    "key": "eczema_atopic",
+    "p": 0.9
+   },
+   {
+    "key": "acne",
+    "p": 0.05
+   },
+   {
+    "key": "psoriasis",
+    "p": 0.05
+   }
+  ],
+  "quality_forced": false,
+  "timeline": null,
+  "followups": [
+   "non_fading",
+   "hot_red_spreading",
+   "known_eczema",
+   "clustered_sores"
+  ],
+  "expected": {
+   "tier": "URGENT",
+   "fired": [
+    "R10",
+    "R13"
+   ],
+   "messages": [
+    "rf_r10",
+    "rf_r13"
+   ],
+   "force_uncertainty_high": false
+  }
+ }
+]

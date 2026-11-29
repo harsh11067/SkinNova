@@ -73,7 +73,7 @@ class NavFlowTest {
         app.container.lock.disable()
         val bmp = InstrumentationRegistry.getInstrumentation().context.assets.open("cv_fixtures/00.jpg").use { BitmapFactory.decodeStream(it) }
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
-            vm.setPhoto(bmp); vm.update { Draft("arm", "1_4w", 2, 0, "no", false, false, false, false, "18_39") }; vm.analyze()
+            vm.setPhoto(bmp); vm.update { Draft("arm", "1_4w", 2, 0, "no", false, false, false, false, "18_39", safety = emptySet()) }; vm.analyze()
         }
         val end = withTimeout(90_000) { vm.state.first { it is AnalysisState.Done || it is AnalysisState.Failed } }
         assertTrue("analysis: $end", end is AnalysisState.Done)

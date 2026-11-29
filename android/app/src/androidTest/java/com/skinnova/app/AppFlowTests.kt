@@ -60,7 +60,7 @@ private fun s(id: Int) = app.getString(id)
 private val testAssets get() = InstrumentationRegistry.getInstrumentation().context.assets
 
 /** A child (lt_12) with eczema-like answers: R5 must fire and lift the LLM's LOW to ≥ MODERATE. */
-private val CHILD_ECZEMA = Draft("foot", "1_6m", 2, 0, "no", false, false, false, false, "lt_12")
+private val CHILD_ECZEMA = Draft("foot", "1_6m", 2, 0, "no", false, false, false, false, "lt_12", safety = emptySet())
 
 private fun analyzeWithFake(vm: SessionViewModel) = runBlocking {
     val bmp = testAssets.open("cv_fixtures/00.jpg").use { BitmapFactory.decodeStream(it) }

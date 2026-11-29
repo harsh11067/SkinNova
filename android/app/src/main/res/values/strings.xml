@@ -482,4 +482,31 @@
     <string name="opt_elapsed">Preparing the on-device AI… %1$d s</string>
     <string name="opt_done">Ready ✓</string>
     <string name="opt_later">Do this later</string>
+    <!-- v4: skin detector + safety card R9–R15 (wording DRAFT until a dermatologist signs it, test SF4) -->
+    <string name="qg_maybeskin">I\'m not sure this is a close photo of skin. Retake it with the spot filling the circle, or confirm that it is skin.</string>
+    <string name="qg_is_skin">It is skin</string>
+    <string name="scan_hint_point">Point at the skin spot</string>
+    <string name="q_safety">Any of these right now?</string>
+    <string name="q_safety_sub">Tick all that apply. These signs can need a doctor quickly.</string>
+    <string name="q_safety_more">Please also check these:</string>
+    <string name="q_safety_none">None of these</string>
+    <string name="sf_blisters">Blisters or peeling skin</string>
+    <string name="sf_hives">Raised itchy welts (hives)</string>
+    <string name="sf_face_swelling">Swelling of lips, tongue or face</string>
+    <string name="sf_breathing">Trouble breathing</string>
+    <string name="sf_new_medicine">A new medicine in the last 8 weeks</string>
+    <string name="sf_sores">Sores in the mouth, eyes or genitals</string>
+    <string name="sf_near_eye">Painful band of blisters on the forehead, near the eye or on the nose tip</string>
+    <string name="sf_non_fading">Spots that do not fade when a glass is pressed on them</string>
+    <string name="sf_hot_red">A hot, red, painful area spreading over hours or days</string>
+    <string name="sf_known_eczema">Known eczema</string>
+    <string name="sf_clustered">Sudden clusters of painful sores</string>
+    <string name="sf_infant">The patient is a baby under 3 months</string>
+    <string name="rf_r9">Blisters or peeling skin with sores after a new medicine can be a severe drug reaction. Go to a hospital now and take the medicine with you.</string>
+    <string name="rf_r10">Spots that do not fade under a pressed glass, with fever, need emergency care now.</string>
+    <string name="rf_r11">Swelling of the face or trouble breathing can be a severe allergic reaction. Call 112 or 108 now.</string>
+    <string name="rf_r12">Painful blisters on the forehead or near the eye can harm your sight. See a doctor today.</string>
+    <string name="rf_r13">A hot, painful, spreading red area with fever can be a serious skin infection. Go to a doctor or hospital today.</string>
+    <string name="rf_r14">Eczema with sudden clusters of painful sores and fever can be a serious infection. Go to a hospital today.</string>
+    <string name="rf_r15">A baby under 3 months with fever and a rash needs a doctor now.</string>
 </resources>

@@ -67,13 +67,18 @@ import com.skinnova.app.ui.theme.LocalSn
 import com.skinnova.app.ui.theme.SnType
 
 private data class Opt(val value: Any, val label: Int, val hint: Int? = null)
-private enum class Kind { CHOICE, SCALE, YESNO, TEXT }
+private enum class Kind { CHOICE, SCALE, YESNO, TEXT, SAFETY }
 private data class Step(val key: String, val title: Int, val sub: Int, val kind: Kind, val opts: List<Opt> = emptyList(), val optional: Boolean = false)
 
 private val SITES = listOf("face" to R.string.site_face, "scalp" to R.string.site_scalp, "neck" to R.string.site_neck, "chest" to R.string.site_chest,
     "back" to R.string.site_back, "abdomen" to R.string.site_abdomen, "arm" to R.string.site_arm, "hand" to R.string.site_hand,
     "leg" to R.string.site_leg, "foot" to R.string.site_foot, "groin" to R.string.site_groin, "nails" to R.string.site_nails, "other" to R.string.site_other)
 private val LEVELS = listOf(Opt(0, R.string.lvl_0, R.string.lvl_0_h), Opt(1, R.string.lvl_1, R.string.lvl_1_h), Opt(2, R.string.lvl_2, R.string.lvl_2_h), Opt(3, R.string.lvl_3, R.string.lvl_3_h))
+
+val SAFETY_RES = mapOf("blisters" to R.string.sf_blisters, "hives" to R.string.sf_hives, "face_swelling" to R.string.sf_face_swelling,
+    "breathing_trouble" to R.string.sf_breathing, "new_medicine_8w" to R.string.sf_new_medicine, "sores_mucosa" to R.string.sf_sores,
+    "near_eye" to R.string.sf_near_eye, "non_fading" to R.string.sf_non_fading, "hot_red_spreading" to R.string.sf_hot_red,
+    "known_eczema" to R.string.sf_known_eczema, "clustered_sores" to R.string.sf_clustered, "infant_lt_3m" to R.string.sf_infant)
 
 private val STEPS = listOf(
     Step("body_site", R.string.q_site, R.string.q_site_sub, Kind.CHOICE, SITES.map { Opt(it.first, it.second) }),
@@ -87,6 +92,7 @@ private val STEPS = listOf(
     Step("others_affected", R.string.q_others, R.string.q_yesno_sub, Kind.YESNO),
     Step("new_product_or_exposure", R.string.q_product, R.string.q_yesno_sub, Kind.YESNO),
     Step("age_band", R.string.q_age, R.string.q_duration_sub, Kind.CHOICE, listOf(Opt("lt_12", R.string.age_lt_12), Opt("12_17", R.string.age_12_17), Opt("18_39", R.string.age_18_39), Opt("40_59", R.string.age_40_59), Opt("60_plus", R.string.age_60_plus))),
+    Step("safety", R.string.q_safety, R.string.q_safety_sub, Kind.SAFETY),   // after fever + age: they open extra questions (SF2)
     Step("skin_tone", R.string.q_tone, R.string.q_tone_sub, Kind.CHOICE, listOf(Opt("fitz_1_2", R.string.tone_fitz_1_2), Opt("fitz_3_4", R.string.tone_fitz_3_4), Opt("fitz_5_6", R.string.tone_fitz_5_6), Opt("unknown", R.string.tone_unknown)), optional = true),
     Step("free_text", R.string.q_notes, R.string.q_notes_sub, Kind.TEXT, optional = true),
 )
@@ -94,7 +100,7 @@ private val STEPS = listOf(
 private fun Draft.get(k: String): Any? = when (k) {
     "body_site" -> bodySite; "duration" -> duration; "itch" -> itch; "pain" -> pain; "changing" -> changing
     "bleeding_or_crusting" -> bleeding; "fever_or_unwell" -> fever; "others_affected" -> others; "new_product_or_exposure" -> product
-    "age_band" -> ageBand; "skin_tone" -> skinTone; "free_text" -> freeText; else -> null
+    "age_band" -> ageBand; "skin_tone" -> skinTone; "free_text" -> freeText; "safety" -> safety; else -> null
 }
 
 private fun Draft.set(k: String, v: Any?): Draft = when (k) {
@@ -189,6 +195,18 @@ fun QuestionsScreen(vm: SessionViewModel, onBack: () -> Unit, onAnalyze: () -> U
                 Kind.YESNO -> Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                     Chip(stringResource(R.string.yes), value == true, { vm.update { it.set(step.key, true) } }, Modifier.weight(1f))
                     Chip(stringResource(R.string.no), value == false, { vm.update { it.set(step.key, false) } }, Modifier.weight(1f))
+                }
+                Kind.SAFETY -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    val sel = draft.safety
+                    @Composable fun opt(k: String) = Chip(stringResource(SAFETY_RES.getValue(k)), sel?.contains(k) == true,
+                        { vm.update { d -> val s = d.safety ?: emptySet(); d.copy(safety = if (k in s) s - k else s + k) } }, Modifier.fillMaxWidth())
+                    com.skinnova.app.safety.RedFlagRules.SAFETY_FIRST.forEach { opt(it) }
+                    val more = com.skinnova.app.safety.RedFlagRules.safetyFollowups(sel, draft.fever == true, draft.ageBand)
+                    if (more.isNotEmpty()) {
+                        Text(stringResource(R.string.q_safety_more), style = SnType.label, color = sn.moderate)
+                        more.forEach { opt(it) }
+                    }
+                    Chip(stringResource(R.string.q_safety_none), sel != null && sel.isEmpty(), { vm.update { it.copy(safety = emptySet()) } }, Modifier.fillMaxWidth())
                 }
                 Kind.TEXT -> {
                     BasicTextField(draft.freeText, { t -> vm.update { it.set("free_text", t) } },

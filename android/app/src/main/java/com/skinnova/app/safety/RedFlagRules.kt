@@ -46,7 +46,40 @@ object RedFlagRules {
         if (a.bodySite in setOf("groin", "face") && a.pain >= 2) r = r.raiseTo(Tier.MODERATE, "R6", "rf_r6")
         if (a.othersAffected && a.itch >= 2) r = r.raiseTo(Tier.MODERATE, "R7", "rf_r7")
         if (qualityForced && "R8" !in r.fired) r = r.copy(forceUncertaintyHigh = true, fired = r.fired + "R8", messages = r.messages + "rf_r8")
+        r = applySafety(r, a)
         if (timeline != null) r = applyTimeline(r, timeline)
+        return r
+    }
+
+    /** v4 safety card (plan_v4 §B2): always-shown keys; answers are stored as the list of keys answered "yes". */
+    val SAFETY_FIRST = listOf("blisters", "hives", "face_swelling", "breathing_trouble", "new_medicine_8w")
+
+    /** Extra questions opened by a cue (SF2). Python twin: ml/eval/redflags.py safety_followups. */
+    fun safetyFollowups(safety: Collection<String>?, fever: Boolean, ageBand: String?): List<String> {
+        val s = safety?.toSet() ?: emptySet()
+        return buildList {
+            if ("blisters" in s || "new_medicine_8w" in s) add("sores_mucosa")
+            if ("blisters" in s) add("near_eye")
+            if (fever) { add("non_fading"); add("hot_red_spreading") }
+            if (fever || "blisters" in s) { add("known_eczema"); add("clustered_sores") }
+            if (fever && ageBand == "lt_12") add("infant_lt_3m")
+        }
+    }
+
+    /** R9–R15. Answers whose question is not shown (any more) are ignored, so a stale tick can never fire a rule. */
+    private fun applySafety(r0: RuleResult, a: QuestionnaireAnswers): RuleResult {
+        val given = a.safety ?: return r0
+        val shown = SAFETY_FIRST + safetyFollowups(given, a.feverOrUnwell, a.ageBand)
+        val s = given.filter { it in shown }.toSet()
+        var r = r0
+        if (s.containsAll(listOf("blisters", "sores_mucosa", "new_medicine_8w"))) r = r.raiseTo(Tier.URGENT, "R9", "rf_r9")
+        if (a.feverOrUnwell && "non_fading" in s) r = r.raiseTo(Tier.URGENT, "R10", "rf_r10")
+        // trouble breathing alone is enough: never wait for hives
+        if ("breathing_trouble" in s || s.containsAll(listOf("hives", "face_swelling"))) r = r.raiseTo(Tier.URGENT, "R11", "rf_r11")
+        if (s.containsAll(listOf("blisters", "near_eye")) && a.pain >= 1) r = r.raiseTo(Tier.URGENT, "R12", "rf_r12")
+        if (a.feverOrUnwell && "hot_red_spreading" in s && a.pain >= 1) r = r.raiseTo(Tier.URGENT, "R13", "rf_r13")
+        if (a.feverOrUnwell && s.containsAll(listOf("known_eczema", "clustered_sores"))) r = r.raiseTo(Tier.URGENT, "R14", "rf_r14")
+        if (a.feverOrUnwell && "infant_lt_3m" in s) r = r.raiseTo(Tier.URGENT, "R15", "rf_r15")
         return r
     }
 

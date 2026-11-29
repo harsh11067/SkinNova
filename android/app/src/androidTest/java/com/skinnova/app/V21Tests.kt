@@ -82,7 +82,7 @@ class ProgressiveResultTest {
             val vm = SessionViewModel(app)
             val bmp = InstrumentationRegistry.getInstrumentation().context.assets.open("cv_fixtures/00.jpg").use { BitmapFactory.decodeStream(it) }
             InstrumentationRegistry.getInstrumentation().runOnMainSync {
-                vm.setPhoto(bmp); vm.update { Draft("arm", "1_4w", 2, 0, "no", false, false, false, false, "18_39") }
+                vm.setPhoto(bmp); vm.update { Draft("arm", "1_4w", 2, 0, "no", false, false, false, false, "18_39", safety = emptySet()) }
             }
             withTimeout(20_000) { vm.cv.first { it.isNotEmpty() } }
             compose.setContent { SkinNovaTheme(c.settings.dark.value) { App(vm, TimelineViewModel(app), startRoute = Routes.ANALYZING) } }

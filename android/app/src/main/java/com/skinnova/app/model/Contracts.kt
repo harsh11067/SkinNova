@@ -40,6 +40,8 @@ data class QuestionnaireAnswers(
     @SerialName("skin_tone") val skinTone: String = "unknown",
     @SerialName("free_text") val freeText: String = "",
     val source: String = "tap",
+    /** v4 safety card: keys answered "yes" (RedFlagRules.SAFETY_FIRST + follow-ups); null = not asked. Never sent to the LLM. */
+    val safety: List<String>? = null,
 )
 
 @Serializable

@@ -34,6 +34,7 @@ class AppContainer(val ctx: Context) {
     val engineHolder = EngineHolder(ctx, models)
     var llm: Llm = GemmaEngine(engineHolder, models)
     val cv = CvClassifier(ctx, labels.keys)
+    val skinGate = com.skinnova.app.ml.SkinGateModel(ctx)
     val db by lazy { SnDb.build(ctx) }
     val images by lazy { ImageStore(ctx) }
 

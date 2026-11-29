@@ -175,3 +175,12 @@ class CoreTests {
     }
 
 }
+
+class SkinVerdictTest {
+    @org.junit.Test fun threeBands() {
+        val v = { p: Double -> com.skinnova.app.ml.SkinGateModel.verdict(p, 0.2, 0.6) }
+        org.junit.Assert.assertEquals(com.skinnova.app.ml.SkinVerdict.NOT_SKIN, v(0.19))
+        org.junit.Assert.assertEquals(com.skinnova.app.ml.SkinVerdict.UNSURE, v(0.2)); org.junit.Assert.assertEquals(com.skinnova.app.ml.SkinVerdict.UNSURE, v(0.59))
+        org.junit.Assert.assertEquals(com.skinnova.app.ml.SkinVerdict.SKIN, v(0.6))
+    }
+}

@@ -9,8 +9,10 @@ data class Quality(
     val blurVar: Double, val meanLuma: Double, val clippedDark: Double, val clippedBright: Double,
     val skinRatio: Double, val minSide: Int, val issues: List<Issue>,
 ) {
-    enum class Issue { BLURRY, DARK, BRIGHT, SMALL, NO_SKIN, NOT_SKIN }   // NOT_SKIN: image model's skin-photo gate
+    enum class Issue { BLURRY, DARK, BRIGHT, SMALL, NO_SKIN, NOT_SKIN, MAYBE_SKIN }   // NOT_SKIN / MAYBE_SKIN: skin detector (ml/SkinGate.kt)
     val ok get() = issues.isEmpty()
+    /** Clearly not skin: no result is produced for this photo (Harsh, 2026-11-29). */
+    val blocked get() = Issue.NOT_SKIN in issues
 }
 
 object QualityGate {

@@ -47,6 +47,8 @@ class QuestionnaireAnswers(BaseModel):
     skin_tone: Literal[tuple(SKIN_TONES)] = "unknown"  # type: ignore[valid-type]
     free_text: str = Field(default="", max_length=200)
     source: Literal["tap", "voice_confirmed"] = "tap"
+    safety: Optional[list[Literal["blisters", "hives", "face_swelling", "breathing_trouble", "new_medicine_8w", "sores_mucosa", "near_eye", "non_fading",
+                                  "hot_red_spreading", "known_eczema", "clustered_sores", "infant_lt_3m"]]] = None   # v4: keys answered yes; None = not asked
 
 
 class Category(BaseModel):
