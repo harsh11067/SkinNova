@@ -101,6 +101,13 @@ Verified on disk 2026-11-30 00:33; nothing pushed, nothing run on a phone.
 - Cleanup 2026-11-29 (logs/cleanup_2026-11-29.txt): raw COCO/DTD/Imagenette, SkinDisNet Augmented, old orb cache, engine caches removed.
 - C: space is eaten by pagefile.sys (26.6 GB measured), not by the WSL disk.
 
+## v5 (plan_v5.md, started 2026-11-30; rules in docs/rules.md, committed before any v5 result)
+- Built + tested (pytest 322): `ml/eval/scorecard.py` (standalone, ladder, selective thresholds), `ml/eval/error_audit.py`, `ml/common/case_bundle.py`,
+  incident runner, `ml/cv/concepts.py`, `ml/cv/dump_preds.py` (not run: needs the trained student), `docs/safety/hazard_log.md`, `docs/proof/*` drafts (nothing sent or submitted).
+- Concept probe (exploratory, frozen): 8 of 13 concepts meet V5-con numbers with DINOv2-B, 8 with MONET (`reports/v5/concept_probe_*.json`).
+- `scripts/fetch_scin_unlabelled.sh` running (3,889 CC BY phone photos, restart-safe).
+- BEFORE any v4 model enters the app: hazard H17 (rules R2/R4/floor read the old 10 keys; map leaves → old keys, rerun every safety fixture).
+
 ## In progress
 Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). Cleanup 2026-10-07 freed ~3 GB
 (regenerable XNNPack caches of v1, duplicate Kaggle downloads, finished training resume states).
