@@ -685,6 +685,9 @@
     <string name="cd_theme">ಬೆಳಕು ಅಥವಾ ಗಾಢ ಬಣ್ಣ ಬದಲಿಸಿ</string>
     <string name="cd_record">ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ</string>
     <string name="cd_delete">ಅಂಕಿ ಅಳಿಸಿ</string>
+    <string name="cmp_title">ಅಂದು ಮತ್ತು ಇಂದು</string>
+    <string name="cmp_desc">ಫೋಟೋ ಹೋಲಿಕೆ. ಎಡ %1$s, ಬಲ %2$s</string>
+    <string name="cmp_note">ಹೋಲಿಸಲು ಸರಿಸಿ. ಬೆಳಕು, ಕೋನ ಮತ್ತು ದೂರ ಬೇರೆಯಾಗಿರುತ್ತದೆ, ಆದ್ದರಿಂದ ಇಲ್ಲಿ ಕಾಣುವ ವ್ಯತ್ಯಾಸ ನಿಜವಾದ ಬದಲಾವಣೆ ಆಗಿಲ್ಲದಿರಬಹುದು.</string>
     <string-array name="tips">
         <item>ಪ್ರತಿದಿನ ಸನ್‌ಸ್ಕ್ರೀನ್ ಬಳಸಿ, ಕಿಟಕಿಯ ಬಳಿ ಒಳಗಿದ್ದರೂ.</item>
         <item>ಸ್ನಾನದ 3 ನಿಮಿಷದೊಳಗೆ ಮಾಯಿಶ್ಚರೈಸರ್ ಹಚ್ಚಿ, ತೇವ ಉಳಿಯುತ್ತದೆ.</item>

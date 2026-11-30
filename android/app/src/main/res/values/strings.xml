@@ -707,4 +707,7 @@
     <string name="cd_theme">Switch light or dark</string>
     <string name="cd_record">Start recording</string>
     <string name="cd_delete">Delete digit</string>
+    <string name="cmp_title">Then and now</string>
+    <string name="cmp_desc">Compare photos. Left %1$s, right %2$s</string>
+    <string name="cmp_note">Slide to compare. Light, angle and distance differ between photos, so a difference here may not be a real change.</string>
 </resources>

@@ -170,6 +170,22 @@ fun TimelineScreen(vm: SessionViewModel, tvm: TimelineViewModel, spotId: String,
             }
         }
         Spacer(Modifier.height(14.dp))
+        com.skinnova.app.ui.components.Compare.pair(caps, caps.find { it.id == s.baselineCaptureId })?.let { (a, b) ->
+            var two by remember(a.id, b.id) { mutableStateOf<Pair<Bitmap, Bitmap>?>(null) }
+            LaunchedEffect(a.id, b.id) { two = withContext(Dispatchers.IO) { val x = c.images.load(a.imageRef); val y = c.images.load(b.imageRef); if (x != null && y != null) SessionViewModel.downscale(x, 900) to SessionViewModel.downscale(y, 900) else null } }
+            two?.let { (x, y) ->
+                SnCard(framed = false) {
+                    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                        val d = DateFormat.getDateInstance(DateFormat.SHORT)
+                        Text(stringResource(R.string.cmp_title), style = SnType.title, color = sn.ink)
+                        com.skinnova.app.ui.components.CompareSlider(x, y, stringResource(R.string.cmp_desc, d.format(Date(a.takenAt)), d.format(Date(b.takenAt))))
+                        Row { Text(d.format(Date(a.takenAt)), style = SnType.caption, color = sn.mut, modifier = Modifier.weight(1f)); Text(d.format(Date(b.takenAt)), style = SnType.caption, color = sn.mut) }
+                        Text(stringResource(R.string.cmp_note), style = SnType.caption, color = sn.mut)
+                    }
+                }
+                Spacer(Modifier.height(12.dp))
+            }
+        }
         if (parsed.isNotEmpty()) {
             SnCard(framed = false) {
                 Column {

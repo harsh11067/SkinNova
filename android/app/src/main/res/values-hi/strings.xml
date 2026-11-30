@@ -684,4 +684,7 @@
     <string name="cd_theme">रोशनी या गहरा रंग बदलें</string>
     <string name="cd_record">रिकॉर्डिंग शुरू करें</string>
     <string name="cd_delete">अंक मिटाएँ</string>
+    <string name="cmp_title">तब और अब</string>
+    <string name="cmp_desc">फोटो की तुलना। बाएँ %1$s, दाएँ %2$s</string>
+    <string name="cmp_note">तुलना के लिए खिसकाएँ। रोशनी, कोण और दूरी अलग होती है, इसलिए यहाँ दिखा फर्क असली बदलाव न भी हो।</string>
 </resources>
