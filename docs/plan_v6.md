@@ -37,7 +37,7 @@ Targets, all on india_test once:
 3. **Targeted data** for tinea, other fungal, eczema, psoriasis, contact dermatitis, scabies, photodermatitis: only properly licensed Indian or brown-skin photos, checked for duplicates and source bias (LOSO) before training.
 4. **Selective answer** (target A): thresholds cross-fitted on patients, written to rules.md first; needs the ladder and safety rules unchanged.
 5. **Release candidate**: india_test once, DDI once. 13 new condition names in three languages before any 48-class model ships.
-Kaggle: 18.7 of 30 GPU h left at 09:04 (resets 5 Dec). Both old 35-class teachers started 03:26 and use 2 h per hour; if they run to the 12 h limit about 6 h remain, not enough for both 48-class teachers.
+Compute (decided 2026-11-30): the old 35-class teachers are to be stopped (the CLI cannot cancel a run; needs one click on the website). DINOv2-B (48 classes) trains on the local RTX 3050 (`scripts/chain_t5.sh`, V6-T); MONET (48 classes) goes to Kaggle once the slots are free. `logs/KAGGLE_HOLD` keeps the watcher from pushing by itself.
 
 ## 4. Phone test (first; test APK builds offline as of today)
 1 install offline debug + test APK; 2 all instrumentation tests; 3 C5 parity of v4b0 + sign head; 4 time per photo, one and two models; 5 real camera: 20 non-skin objects, 20 skin photos, 3 light levels; 6 TalkBack, large text, Hindi, Kannada, dark mode; 7 model pack install and rollback; 8 memory and heat over 10 checks. Nothing of v5 has run on a phone yet.

@@ -143,3 +143,8 @@ Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). 
 2. Voice recordings (d2y §8) → `ml/eval/eval_voice.py` → S10.
 3. GitHub push (d2y §10), optional kvm group for an emulator (d2y §11), hosting decision for the online flavor (d2y §12).
 4. The real S1 fix: consented phone photos of brown skin (teach.md §6).
+
+## 2026-11-30 10:40 state
+- Local teacher running: `logs/chain_t5.sh` (copy in scripts/), log `logs/train_t5.log`; after a restart run `scripts/resume_v5.sh`. v5c rejected. Kaggle watcher stopped on purpose (`logs/KAGGLE_HOLD`): do not restart it; push only v5-teacher-monet, by hand, after the two v4 teachers are cancelled on the website.
+- Phone (vivo V2059): tests and screen audit done, reports/device/v6. It holds real user data: never uninstall, never run tests that erase; force-stop/installs interrupt the user, so ask first.
+- Every push goes through `scripts/gate.sh`. Pack signing key: `~/.kaggle/skinnova_pack_key.pem`.
