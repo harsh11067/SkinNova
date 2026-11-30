@@ -11,6 +11,8 @@
 | Skin cancer on dark skin (DDI, biopsy) | AUROC 0.51 | no better than chance |
 Selective numbers: `reports/v6/selective.json`. india_val also chose epochs and models, so all of these are somewhat optimistic; india_test stays closed until the release candidate. 8-group rows: `reports/v6/groups8.json`.
 
+Teacher (2026-11-30, `reports/v6/teacher_v4_dinov2b.json`, 35 classes, same training data as the app model, validation, 2 views): India first guess 59.1 %, top 3 76.9 %, family 65.7 %; against v4b0 on the same photos +6.7 / +7.6 / +4.6 points (patient bootstrap, all intervals above 0); suspicious recall 92.8 % (v2: 92.4 %). Not in the app; tone gap and DDI not measured yet.
+
 ## 1. What "82 %" means here
 First guess among 35 conditions at 82 % is not a credible target. Google's 26-condition system (16,114 cases, several photos plus history): 71 % first guess, 93 % top 3; its dermatologists: 63 % / 75 % (arXiv 1909.05382; other data, so only a rough guide). DermaCon-IN's own best 8-group result is reported as about 70 % (table read second-hand, other split).
 Targets, all on india_test once:
