@@ -716,4 +716,11 @@
     <string name="why_ai">The writing model suggested this level. It can raise the level but never lower it.</string>
     <string name="why_later">Something added after the photo raised it.</string>
     <string name="why_nothing">Nothing in your answers or the photo asked for a higher level.</string>
+    <string name="med_title">Care reminder</string>
+    <string name="med_body">A daily reminder around the time you pick. It never says what it is for.</string>
+    <string name="med_morning">Morning, %1$d</string>
+    <string name="med_noon">Afternoon, %1$d</string>
+    <string name="med_night">Night, %1$d</string>
+    <string name="med_notif">A reminder you set.</string>
+    <string name="med_denied">Notifications are off for SkinNova, so it cannot remind you.</string>
 </resources>

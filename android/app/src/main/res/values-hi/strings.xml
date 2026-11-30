@@ -693,4 +693,11 @@
     <string name="why_ai">लिखने वाले मॉडल ने यह स्तर सुझाया। वह स्तर बढ़ा सकता है, घटा नहीं सकता।</string>
     <string name="why_later">फोटो के बाद जोड़ी गई किसी बात से यह बढ़ा।</string>
     <string name="why_nothing">आपके जवाबों या फोटो में ऊँचे स्तर की कोई बात नहीं मिली।</string>
+    <string name="med_title">देखभाल की याद</string>
+    <string name="med_body">चुने समय के आसपास रोज़ याद दिलाएगा। किसलिए है, यह नहीं बताएगा।</string>
+    <string name="med_morning">सुबह, %1$d</string>
+    <string name="med_noon">दोपहर, %1$d</string>
+    <string name="med_night">रात, %1$d</string>
+    <string name="med_notif">आपकी लगाई याद।</string>
+    <string name="med_denied">SkinNova की सूचनाएँ बंद हैं, इसलिए याद नहीं दिला सकता।</string>
 </resources>

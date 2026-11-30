@@ -151,6 +151,9 @@ class Settings(ctx: Context) {
     /** Low-storage mode: delete photos of saved results after this many days (0 = keep). Tracked spots are never touched. */
     private val _keepDays = state(p.getInt("keepDays", 0)); val keepDays: StateFlow<Int> = _keepDays
     fun setKeepDays(v: Int) { p.edit().putInt("keepDays", v).apply(); _keepDays.value = v }
+    /** Daily care reminder slots (reminders/MedReminder.kt). */
+    private val _medTimes = state(com.skinnova.app.reminders.MedReminder.parse(p.getString("medTimes", ""))); val medTimes: StateFlow<Set<String>> = _medTimes
+    fun setMedTimes(v: Set<String>) { p.edit().putString("medTimes", v.joinToString(",")).apply(); _medTimes.value = v }
     private val _bigText = state(p.getBoolean("bigText", false)); val bigText: StateFlow<Boolean> = _bigText
     fun setBigText(v: Boolean) { p.edit().putBoolean("bigText", v).apply(); _bigText.value = v }
     fun setOptimizedKey(v: String) { p.edit().putString("optimizedKey", v).apply(); _optimizedKey.value = v }

@@ -312,6 +312,7 @@ fun ProfileScreen(vm: SessionViewModel, onReplayIntro: () -> Unit, onSetup: () -
         }
         Overline(stringResource(R.string.sec_title))
         com.skinnova.app.ui.screens.SecuritySection(c.lock, onPin)
+        MedSection(c)
         Overline(stringResource(R.string.prof_appearance))
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Chip(stringResource(R.string.prof_dark), dark, { c.settings.setDark(true) }, Modifier.weight(1f))
@@ -407,6 +408,7 @@ suspend fun deleteEverything(vm: SessionViewModel, alsoModel: Boolean) {
         // personal temp files only; the AI engine's weight caches (cache/engine) are not personal and cost ~2 min to rebuild
         c.ctx.cacheDir.listFiles()?.filter { it.name != "engine" }?.forEach { it.deleteRecursively() }
         androidx.work.WorkManager.getInstance(c.ctx).cancelAllWorkByTag("spot_reminder")
+        c.settings.setMedTimes(emptySet()); c.settings.setVillage(""); com.skinnova.app.reminders.MedReminder.apply(c.ctx, emptySet())
         if (alsoModel) { c.engineHolder.release(); c.models.deleteModels() }
     }
     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) { vm.clearSession() }
@@ -450,4 +452,23 @@ private fun PackSection(c: com.skinnova.app.di.AppContainer) {
             msg?.let { Text(stringResource(it), style = SnType.caption, color = sn.accT) }
         }
     }
+}
+
+/** Daily care reminder: pick times, nothing else. The notification permission is asked for only when the first time is picked. */
+@Composable
+private fun MedSection(c: com.skinnova.app.di.AppContainer) {
+    val sn = LocalSn.current; val ctx = androidx.compose.ui.platform.LocalContext.current; val on by c.settings.medTimes.collectAsState(); var pending by remember { mutableStateOf<String?>(null) }; var denied by remember { mutableStateOf(false) }
+    fun set(v: Set<String>) { c.settings.setMedTimes(v); com.skinnova.app.reminders.MedReminder.apply(ctx, v) }
+    val ask = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.RequestPermission()) { ok -> denied = !ok; pending?.let { if (ok) set(c.settings.medTimes.value + it) }; pending = null }
+    Overline(stringResource(R.string.med_title))
+    Text(stringResource(R.string.med_body), style = SnType.caption, color = sn.mut)
+    Spacer(Modifier.height(8.dp))
+    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        com.skinnova.app.reminders.MedReminder.SLOTS.forEach { (k, h) ->
+            Chip(stringResource(when (k) { "morning" -> R.string.med_morning; "noon" -> R.string.med_noon; else -> R.string.med_night }, h % 12), k in on, {
+                val need = k !in on && android.os.Build.VERSION.SDK_INT >= 33 && androidx.core.content.ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED
+                if (need) { pending = k; ask.launch(android.Manifest.permission.POST_NOTIFICATIONS) } else { denied = false; set(if (k in on) on - k else on + k) } })
+        }
+    }
+    if (denied) Text(stringResource(R.string.med_denied), style = SnType.caption, color = sn.mut)
 }

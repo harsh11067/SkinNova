@@ -24,6 +24,10 @@ import java.util.concurrent.TimeUnit
 class ReminderWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result {
         if (inputData.getInt("checkin", 0) > 0) { notifyCheckIn(applicationContext, inputData.getString("id") ?: "", inputData.getInt("checkin", 0)); return Result.success() }
+        inputData.getString("med")?.let { k ->
+            if (k in MedReminder.parse(applicationContext.getSharedPreferences("settings", Context.MODE_PRIVATE).getString("medTimes", ""))) post(applicationContext, "med_$k", R.string.med_notif)      // switched off meanwhile → nothing
+            return Result.success()
+        }
         val name = inputData.getString("name") ?: return Result.success()
         notify(applicationContext, inputData.getString("spotId") ?: "", name)
         return Result.success()
@@ -45,12 +49,14 @@ class ReminderWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
             WorkManager.getInstance(ctx).enqueueUniqueWork("checkin_${id}_$day", androidx.work.ExistingWorkPolicy.KEEP, req)
         }
 
-        private fun notifyCheckIn(ctx: Context, id: String, day: Int) {
+        private fun notifyCheckIn(ctx: Context, id: String, day: Int) = post(ctx, id + day, R.string.ci_notif)
+
+        private fun post(ctx: Context, key: String, text: Int) {
             ctx.getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel(CHANNEL, "Re-check reminders", NotificationManager.IMPORTANCE_DEFAULT))
             if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED && android.os.Build.VERSION.SDK_INT >= 33) return
-            val pi = PendingIntent.getActivity(ctx, (id + day).hashCode(), Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
-            NotificationManagerCompat.from(ctx).notify((id + day).hashCode(), NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_launcher).setContentTitle(ctx.getString(R.string.app_name))
-                .setContentText(ctx.getString(R.string.ci_notif)).setContentIntent(pi).setAutoCancel(true).setVisibility(NotificationCompat.VISIBILITY_PRIVATE).build())
+            val pi = PendingIntent.getActivity(ctx, key.hashCode(), Intent(ctx, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+            NotificationManagerCompat.from(ctx).notify(key.hashCode(), NotificationCompat.Builder(ctx, CHANNEL).setSmallIcon(R.drawable.ic_launcher).setContentTitle(ctx.getString(R.string.app_name))
+                .setContentText(ctx.getString(text)).setContentIntent(pi).setAutoCancel(true).setVisibility(NotificationCompat.VISIBILITY_PRIVATE).build())
         }
 
         fun cancel(ctx: Context, spotId: String) = WorkManager.getInstance(ctx).cancelUniqueWork("reminder_$spotId")

@@ -9,14 +9,14 @@ A = REPO / "android/app/src"
 LIB = (A / "main/java/com/skinnova/app/ui/screens/Library.kt").read_text()
 GUARD = re.search(r"suspend fun requireNoPersonalData.*?\n}\n", (A / "androidTest/java/com/skinnova/app/NavFlowTests.kt").read_text(), re.S).group(0)
 # what deleteEverything erases -> what the guard must check
-COVER = {"clearMetrics": "captureRefs", "clearCaptures": "captureRefs", "clearSpots": "allSpots", "clearAnalyses": "analysisCount", "images.deleteAll": "images.count", "profiles.delete": "profile.enc", "FieldStore": "field_register.enc"}
+COVER = {"clearMetrics": "captureRefs", "clearCaptures": "captureRefs", "clearSpots": "allSpots", "clearAnalyses": "analysisCount", "images.deleteAll": "images.count", "profiles.delete": "profile.enc", "FieldStore": "field_register.enc", "setMedTimes": "settings.medTimes", "setVillage": "settings.village"}
 KNOWN_NOT_PERSONAL = {"cacheDir", "cancelAllWorkByTag", "deleteModels", "clearSession"}
 
 
 def body(): return re.search(r"suspend fun deleteEverything.*?\n}\n", LIB, re.S).group(0)
 
 
-def erases(b): return set(re.findall(r"\bd\.(clear\w+)\(", b)) | {m for m in re.findall(r"\bc\.(\w+\.delete\w*)\(", b)} | set(re.findall(r"features\.(\w+Store)\(", b))
+def erases(b): return set(re.findall(r"\bd\.(clear\w+)\(", b)) | {m for m in re.findall(r"\bc\.(\w+\.delete\w*)\(", b)} | set(re.findall(r"features\.(\w+Store)\(", b)) | set(re.findall(r"settings\.(set\w+)\(", b))
 
 
 def test_every_erased_thing_is_known_and_checked():
