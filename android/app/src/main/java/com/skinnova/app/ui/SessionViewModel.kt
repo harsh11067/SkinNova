@@ -125,11 +125,14 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         if (job?.isActive == true) { if (_pending.value) stopWriting(); job?.cancel(); _pending.value = false; _progress.value = null }
     }
 
+    /** Fixed when the check starts: switching person later never moves a running check to someone else. */
+    private var person = com.skinnova.app.data.People.ME
+
     fun setPhoto(bmp: Bitmap) {
         abandonRunning()
         val b = downscale(bmp, 1024)
         // profile pre-fills age band + skin tone (shown on the questions, the user can still change them)
-        val prof = c.profiles.profile.value
+        val prof = c.profiles.profile.value; person = c.profiles.people.value.active
         noPhoto.value = false; _photo.value = b; _quality.value = null; qualityForced = false;   // null: the last photo's verdict must never wave this one through
         _result.value = null; savedId = null; _cv.value = emptyList(); leaves = emptyList(); concepts = emptyList(); _chat.value = emptyList(); _early.value = null
         _draft.value = Draft(ageBand = prof.ageBand, skinTone = prof.skinTone)
@@ -202,8 +205,8 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
                 val res0 = c.pipeline().run(answers, cv, qualityForced, img, c.settings.lang.value, leaves, concepts) { st ->
                     when (st) {
                         is AnalysisState.Preliminary -> {   // result first: the screen switches to it now
-                            basic = st.result; _result.value = st.result; _pending.value = true; _updatedTop.value = false
-                            if (c.settings.history.value) saveOrUpdate(st.result)   // a kill no longer loses the result
+                            val early = st.result.copy(person = person); basic = early; _result.value = early; _pending.value = true; _updatedTop.value = false
+                            if (c.settings.history.value) saveOrUpdate(early)   // a kill no longer loses the result
                         }
                         AnalysisState.LoadingModel -> _progress.value = GenProgress(GenPhase.LOADING,
                             ((System.currentTimeMillis() - loadStart).toFloat() / expectLoad).coerceIn(0f, 0.95f), null)
@@ -222,6 +225,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
                 // the full result replaces the early one in place; its advice level can only be the same or higher
                 var res = basic?.let { b -> res0.copy(finalTier = com.skinnova.app.model.Tier.max(com.skinnova.app.model.Tier.parse(res0.finalTier),
                     com.skinnova.app.model.Tier.parse(b.finalTier)).name) } ?: res0
+                res = res.copy(person = person)
                 _updatedTop.value = basic != null && res.mode == com.skinnova.app.model.Mode.full &&
                     basic!!.output.possibleCategories.firstOrNull()?.key != res.output.possibleCategories.firstOrNull()?.key
                 otherStreak = if (res.output.possibleCategories.firstOrNull()?.key == "other") otherStreak + 1 else 0
@@ -297,7 +301,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Answers-only check (plan v5 §5): for places a photo cannot be taken. The safety rules run; no image class is invented, and the level is never below MODERATE. */
     fun startNoPhoto() {
-        abandonRunning(); val prof = c.profiles.profile.value
+        abandonRunning(); val prof = c.profiles.profile.value; person = c.profiles.people.value.active
         _photo.value = null; _quality.value = null; qualityForced = false; _result.value = null; savedId = null; _cv.value = emptyList(); leaves = emptyList(); concepts = emptyList(); _chat.value = emptyList(); _early.value = null
         _draft.value = Draft(ageBand = prof.ageBand, skinTone = prof.skinTone); noPhoto.value = true
     }
@@ -307,7 +311,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         val o = com.skinnova.app.ml.Fallback.build(a, emptyList(), c.prompts.cards, true, tier).copy(possibleCategories = listOf(com.skinnova.app.model.Category("other", "possible", app.getString(com.skinnova.app.R.string.np_why))),
             explanation = app.getString(com.skinnova.app.R.string.np_expl), whatWouldHelp = listOf(app.getString(com.skinnova.app.R.string.np_help)))
         _result.value = FinalResult(output = o, cvTop3 = emptyList(), ruleMessages = rules.messages, rulesFired = rules.fired, finalTier = tier.name, mode = com.skinnova.app.model.Mode.basic,
-            fallbackReason = com.skinnova.app.ml.AnalysisPipeline.NO_PHOTO, promptVersion = c.prompts.version, modelSha = "", lang = c.settings.lang.value, answers = a, noPhoto = true)
+            fallbackReason = com.skinnova.app.ml.AnalysisPipeline.NO_PHOTO, promptVersion = c.prompts.version, modelSha = "", lang = c.settings.lang.value, answers = a, noPhoto = true, person = person)
         onFinished(_result.value!!)
     }
 

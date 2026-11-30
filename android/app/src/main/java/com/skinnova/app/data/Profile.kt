@@ -44,7 +44,9 @@ data class Profile(
 class ProfileStore(ctx: Context) {
     private val file = File(ctx.filesDir, "profile.enc")
     private val alias = "skinnova_profile_v1"
-    private val _profile = MutableStateFlow(runCatching { load() }.getOrNull() ?: Profile()); val profile: StateFlow<Profile> = _profile
+    private val _people = MutableStateFlow(runCatching { load() }.getOrNull() ?: People()); val people: StateFlow<People> = _people
+    /** The person selected now. For a finished result use people.value.forResult(result.person). */
+    private val _profile = MutableStateFlow(_people.value.current); val profile: StateFlow<Profile> = _profile
 
     private fun key(): SecretKey {
         val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
@@ -55,21 +57,26 @@ class ProfileStore(ctx: Context) {
         return gen.generateKey()
     }
 
-    private fun load(): Profile? {
+    private fun load(): People? {
         if (!file.exists()) return null
         val all = file.readBytes()
         val c = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.DECRYPT_MODE, key(), GCMParameterSpec(128, all, 0, 12)) }
-        return SnJson.decodeFromString(Profile.serializer(), String(c.doFinal(all, 12, all.size - 12)))
+        return People.fromJson(String(c.doFinal(all, 12, all.size - 12)))
     }
 
-    fun save(p: Profile) {
+    fun save(p: Profile) = write(_people.value.save(p))
+    fun select(id: String) = write(_people.value.select(id))
+    fun add(p: Profile = Profile()) = write(_people.value.add(java.util.UUID.randomUUID().toString(), p))
+    fun remove(id: String) = write(_people.value.remove(id))
+
+    @Synchronized private fun write(p: People) {
         val c = Cipher.getInstance("AES/GCM/NoPadding").apply { init(Cipher.ENCRYPT_MODE, key()) }
-        val enc = c.doFinal(SnJson.encodeToString(Profile.serializer(), p).toByteArray())
+        val enc = c.doFinal(p.toJson().toByteArray())
         val tmp = File(file.path + ".tmp")
         tmp.outputStream().use { it.write(c.iv); it.write(enc) }
-        tmp.renameTo(file)
-        _profile.value = p
+        check(tmp.renameTo(file)) { "profile not saved" }
+        _people.value = p; _profile.value = p.current
     }
 
-    fun delete() { file.delete(); _profile.value = Profile() }
+    fun delete() { file.delete(); _people.value = People(); _profile.value = Profile() }
 }

@@ -724,4 +724,13 @@
     <string name="med_notif">A reminder you set.</string>
     <string name="med_denied">Notifications are off for SkinNova, so it cannot remind you.</string>
     <string name="card_draft">Draft translation, not yet reviewed.</string>
+    <string name="pp_title">Family</string>
+    <string name="pp_body">Each person keeps their own age, allergies and conditions. The profile you pick is used for the next check.</string>
+    <string name="pp_add">Add a person</string>
+    <string name="pp_remove">Remove %1$s</string>
+    <string name="pp_sure">Remove %1$s? Saved results stay. Tap again.</string>
+    <string name="pp_me">Me</string>
+    <string name="pp_noname">No name yet</string>
+    <string name="pp_removed">Removed person</string>
+    <string name="pp_for">This check is for</string>
 </resources>

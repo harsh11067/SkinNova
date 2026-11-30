@@ -702,6 +702,15 @@
     <string name="med_notif">ನೀವು ಇಟ್ಟ ನೆನಪು.</string>
     <string name="med_denied">SkinNova ಅಧಿಸೂಚನೆಗಳು ಆಫ್ ಆಗಿವೆ, ಆದ್ದರಿಂದ ನೆನಪಿಸಲಾಗದು.</string>
     <string name="card_draft">ಕರಡು ಅನುವಾದ, ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ.</string>
+    <string name="pp_title">ಕುಟುಂಬ</string>
+    <string name="pp_body">ಪ್ರತಿಯೊಬ್ಬರ ವಯಸ್ಸು, ಅಲರ್ಜಿ ಮತ್ತು ಕಾಯಿಲೆಗಳು ಪ್ರತ್ಯೇಕ. ಆರಿಸಿದ ಪ್ರೊಫೈಲ್ ಮುಂದಿನ ಪರೀಕ್ಷೆಗೆ ಬಳಸಲಾಗುತ್ತದೆ.</string>
+    <string name="pp_add">ವ್ಯಕ್ತಿ ಸೇರಿಸಿ</string>
+    <string name="pp_remove">%1$s ತೆಗೆದುಹಾಕಿ</string>
+    <string name="pp_sure">%1$s ತೆಗೆದುಹಾಕಬೇಕೇ? ಉಳಿಸಿದ ಫಲಿತಾಂಶ ಇರುತ್ತದೆ. ಮತ್ತೆ ಒತ್ತಿ.</string>
+    <string name="pp_me">ನಾನು</string>
+    <string name="pp_noname">ಇನ್ನೂ ಹೆಸರಿಲ್ಲ</string>
+    <string name="pp_removed">ತೆಗೆದ ವ್ಯಕ್ತಿ</string>
+    <string name="pp_for">ಈ ಪರೀಕ್ಷೆ ಯಾರಿಗೆ</string>
     <string-array name="tips">
         <item>ಪ್ರತಿದಿನ ಸನ್‌ಸ್ಕ್ರೀನ್ ಬಳಸಿ, ಕಿಟಕಿಯ ಬಳಿ ಒಳಗಿದ್ದರೂ.</item>
         <item>ಸ್ನಾನದ 3 ನಿಮಿಷದೊಳಗೆ ಮಾಯಿಶ್ಚರೈಸರ್ ಹಚ್ಚಿ, ತೇವ ಉಳಿಯುತ್ತದೆ.</item>

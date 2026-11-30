@@ -36,7 +36,7 @@ import com.skinnova.app.ui.theme.SnType
 @Composable
 fun ReliefCard(vm: SessionViewModel, r: FinalResult, tier: Tier, tts: Boolean, lang: String) {
     val sn = LocalSn.current
-    val profile by vm.c.profiles.profile.collectAsState()
+    val people by vm.c.profiles.people.collectAsState(); val profile = people.forResult(r.person)      // the person this result is about, not whoever is selected now
     val top = r.output.possibleCategories.firstOrNull() ?: return
     val plan = remember(r.createdAt, profile, tier) {
         runCatching {

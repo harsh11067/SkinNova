@@ -102,6 +102,8 @@ data class FinalResult(
     val concepts: List<String> = emptyList(),
     /** v6: the level each part asked for (rules, photo, ai), recorded when the result was made; shown as "why this advice level". Empty in older results. */
     val tierParts: Map<String, String> = emptyMap(),
+    /** v6: whose check this is (data/People.kt id, never a name). Empty = made before family profiles = the owner. */
+    val person: String = "",
     @SerialName("created_at") val createdAt: Long = System.currentTimeMillis(),
 )
 

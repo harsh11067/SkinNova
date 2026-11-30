@@ -265,6 +265,9 @@ private fun HistoryRow(vm: SessionViewModel, e: AnalysisEntity, onClick: () -> U
             Spacer(Modifier.width(14.dp))
             Column(Modifier.weight(1f)) {
                 Text(DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(Date(e.createdAt)), style = SnType.label, color = sn.ink)
+                val people by vm.c.profiles.people.collectAsState()
+                if (people.others.isNotEmpty()) { val who = remember(e.id, e.resultJson) { runCatching { com.skinnova.app.model.SnJson.decodeFromString(com.skinnova.app.model.FinalResult.serializer(), e.resultJson).person }.getOrDefault("") }
+                    Text(people.find(who)?.name?.ifBlank { null } ?: stringResource(if (people.find(who) == null) R.string.pp_removed else if (who.isEmpty() || who == com.skinnova.app.data.People.ME) R.string.pp_me else R.string.pp_noname), style = SnType.caption, color = sn.accT) }
                 Text(stringResource(R.string.hist_possible, stringResource(categoryNameRes(e.topKey))), style = SnType.caption, color = sn.mut)
                 Text(stringResource(tierRes(e.tier)), style = SnType.caption, color = sn.tier(com.skinnova.app.model.Tier.parse(e.tier) ?: com.skinnova.app.model.Tier.LOW))
             }
@@ -304,6 +307,7 @@ fun ProfileScreen(vm: SessionViewModel, onReplayIntro: () -> Unit, onSetup: () -
             }
             Text(stringResource(R.string.prof_edit), style = SnType.caption, color = sn.accT)
         }
+        PeopleSection(c)
         if (!prof.complete) {
             Spacer(Modifier.height(12.dp))
             SnCard(onClick = onEdit) {
@@ -475,4 +479,27 @@ private fun MedSection(c: com.skinnova.app.di.AppContainer) {
         }
     }
     if (denied) Text(stringResource(R.string.med_denied), style = SnType.caption, color = sn.mut)
+}
+
+/** Who a check is for. The owner's profile is always there; removing someone keeps their saved results. */
+@Composable
+internal fun PersonChips(c: com.skinnova.app.di.AppContainer) {
+    val people by c.profiles.people.collectAsState(); val scope = rememberCoroutineScope()
+    androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        people.all.forEach { p -> Chip(p.profile.name.ifBlank { stringResource(if (p.id == com.skinnova.app.data.People.ME) R.string.pp_me else R.string.pp_noname) }, people.active == p.id, { scope.launch { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.profiles.select(p.id) } } }) }
+    }
+}
+
+@Composable
+private fun PeopleSection(c: com.skinnova.app.di.AppContainer) {
+    val sn = LocalSn.current; val people by c.profiles.people.collectAsState(); val scope = rememberCoroutineScope(); var ask by remember { mutableStateOf(false) }
+    fun io(f: () -> Unit) { scope.launch { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { f() } } }
+    Overline(stringResource(R.string.pp_title))
+    Text(stringResource(R.string.pp_body), style = SnType.caption, color = sn.mut)
+    Spacer(Modifier.height(8.dp))
+    if (people.others.isNotEmpty()) { PersonChips(c); Spacer(Modifier.height(8.dp)) }
+    if (people.others.size < com.skinnova.app.data.People.MAX_OTHERS) com.skinnova.app.ui.components.OutlineButton(stringResource(R.string.pp_add), Modifier.fillMaxWidth()) { ask = false; io { c.profiles.add() } }
+    if (people.active != com.skinnova.app.data.People.ME) { Spacer(Modifier.height(8.dp))
+        com.skinnova.app.ui.components.OutlineButton(stringResource(if (ask) R.string.pp_sure else R.string.pp_remove, people.current.name.ifBlank { stringResource(R.string.pp_noname) }), Modifier.fillMaxWidth()) { if (ask) { val id = people.active; ask = false; io { c.profiles.remove(id) } } else ask = true } }
+    Spacer(Modifier.height(12.dp))
 }

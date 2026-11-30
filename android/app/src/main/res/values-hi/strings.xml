@@ -701,4 +701,13 @@
     <string name="med_notif">आपकी लगाई याद।</string>
     <string name="med_denied">SkinNova की सूचनाएँ बंद हैं, इसलिए याद नहीं दिला सकता।</string>
     <string name="card_draft">मसौदा अनुवाद, अभी जाँचा नहीं गया।</string>
+    <string name="pp_title">परिवार</string>
+    <string name="pp_body">हर व्यक्ति की उम्र, एलर्जी और बीमारियाँ अलग रहती हैं। चुनी हुई प्रोफ़ाइल अगली जाँच में इस्तेमाल होगी।</string>
+    <string name="pp_add">व्यक्ति जोड़ें</string>
+    <string name="pp_remove">%1$s को हटाएँ</string>
+    <string name="pp_sure">%1$s को हटाएँ? सहेजे नतीजे रहेंगे। फिर दबाएँ।</string>
+    <string name="pp_me">मैं</string>
+    <string name="pp_noname">अभी नाम नहीं</string>
+    <string name="pp_removed">हटाया गया व्यक्ति</string>
+    <string name="pp_for">यह जाँच किसके लिए</string>
 </resources>

@@ -115,6 +115,8 @@ fun HomeScreen(vm: SessionViewModel, onScan: () -> Unit, onHistory: () -> Unit, 
         Spacer(Modifier.height(16.dp))
         StatusPill(stringResource(if (modelReady) R.string.home_status_ready else R.string.home_status_basic), modelReady)
         Spacer(Modifier.height(16.dp))
+        val people by c.profiles.people.collectAsState()
+        if (people.others.isNotEmpty()) { Text(stringResource(R.string.pp_for), style = SnType.caption, color = sn.mut); Spacer(Modifier.height(6.dp)); PersonChips(c); Spacer(Modifier.height(12.dp)) }
         SnCard(onClick = onScan) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(76.dp).clip(RoundedCornerShape(20.dp)).background(sn.surf2), contentAlignment = Alignment.Center) {
