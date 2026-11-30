@@ -1,0 +1,216 @@
+{
+ "note": "information only: two views, val and india_val; items 4 (fitz), 5 and isic lesion are not measured",
+ "dinov2b": {
+  "items": {
+   "1_accuracy": true,
+   "2_safety": true,
+   "3_tone": false,
+   "4_continuity": true,
+   "5_device": null
+  },
+  "india_val_top3": {
+   "gain": 0.07601572739187418,
+   "ci95": [
+    0.045332602505509655,
+    0.10652987884007259
+   ],
+   "p_gain_gt_0": 1.0,
+   "ci_excludes_0": true
+  },
+  "india_val_group": {
+   "gain": 0.045871559633027525,
+   "ci95": [
+    0.01276723281819666,
+    0.07870009512713114
+   ],
+   "p_gain_gt_0": 0.9975,
+   "ci_excludes_0": true
+  },
+  "suspicious_recall_p15": [
+   0.9252243270189432,
+   0.9282153539381854
+  ],
+  "suspicious_newly_missed": 25,
+  "tone_gap_top3": {
+   "india_val": [
+    0.006063044936284401,
+    0.046492287055667325
+   ]
+  },
+  "continuity_top3": {
+   "val": 0.0365528927620431,
+   "scin_val": 0.10779436152570476
+  },
+  "lesion_val_unknown": {
+   "champion": {
+    "n_malignant": 822,
+    "n_benign": 1178,
+    "auroc": 0.9462665080407635,
+    "ci95": [
+     0.9374436422360807,
+     0.9548191765405918
+    ],
+    "flagged_p15_malignant": 0.9221411192214112,
+    "flagged_p15_benign": 0.28522920203735147
+   },
+   "challenger": {
+    "n_malignant": 822,
+    "n_benign": 1178,
+    "auroc": 0.9551458408205585,
+    "ci95": [
+     0.9473714166446192,
+     0.9626692557428284
+    ],
+    "flagged_p15_malignant": 0.9257907542579076,
+    "flagged_p15_benign": 0.21222410865874364
+   }
+  },
+  "newly_caught": 28,
+  "flagged_nonsuspicious_val": [
+   0.1285166240409207,
+   0.10070332480818414
+  ]
+ },
+ "monet": {
+  "items": {
+   "1_accuracy": true,
+   "2_safety": true,
+   "3_tone": true,
+   "4_continuity": true,
+   "5_device": null
+  },
+  "india_val_top3": {
+   "gain": 0.06815203145478375,
+   "ci95": [
+    0.03589836868139314,
+    0.1005159821453249
+   ],
+   "p_gain_gt_0": 1.0,
+   "ci_excludes_0": true
+  },
+  "india_val_group": {
+   "gain": 0.03014416775884666,
+   "ci95": [
+    -0.005429654236653722,
+    0.06631349531742264
+   ],
+   "p_gain_gt_0": 0.9475,
+   "ci_excludes_0": false
+  },
+  "suspicious_recall_p15": [
+   0.9252243270189432,
+   0.9292123629112662
+  ],
+  "suspicious_newly_missed": 23,
+  "tone_gap_top3": {
+   "india_val": [
+    0.006063044936284401,
+    -0.03678068410462776
+   ]
+  },
+  "continuity_top3": {
+   "val": 0.02638586298717016,
+   "scin_val": 0.06633499170812596
+  },
+  "lesion_val_unknown": {
+   "champion": {
+    "n_malignant": 822,
+    "n_benign": 1178,
+    "auroc": 0.9462665080407635,
+    "ci95": [
+     0.9374436422360807,
+     0.9548191765405918
+    ],
+    "flagged_p15_malignant": 0.9221411192214112,
+    "flagged_p15_benign": 0.28522920203735147
+   },
+   "challenger": {
+    "n_malignant": 822,
+    "n_benign": 1178,
+    "auroc": 0.9423091222286939,
+    "ci95": [
+     0.9329874204180441,
+     0.9510082642036626
+    ],
+    "flagged_p15_malignant": 0.927007299270073,
+    "flagged_p15_benign": 0.32088285229202035
+   }
+  },
+  "newly_caught": 27,
+  "flagged_nonsuspicious_val": [
+   0.1285166240409207,
+   0.14226342710997442
+  ]
+ },
+ "both": {
+  "items": {
+   "1_accuracy": true,
+   "2_safety": true,
+   "3_tone": true,
+   "4_continuity": true,
+   "5_device": null
+  },
+  "india_val_top3": {
+   "gain": 0.10484927916120576,
+   "ci95": [
+    0.07529303358635464,
+    0.13532214413549257
+   ],
+   "p_gain_gt_0": 1.0,
+   "ci_excludes_0": true
+  },
+  "india_val_group": {
+   "gain": 0.05242463958060288,
+   "ci95": [
+    0.021475072549706656,
+    0.08449018312050992
+   ],
+   "p_gain_gt_0": 0.999,
+   "ci_excludes_0": true
+  },
+  "suspicious_recall_p15": [
+   0.9252243270189432,
+   0.942173479561316
+  ],
+  "suspicious_newly_missed": 14,
+  "tone_gap_top3": {
+   "india_val": [
+    0.006063044936284401,
+    0.0034339369550637766
+   ]
+  },
+  "continuity_top3": {
+   "val": 0.043088840474461376,
+   "scin_val": 0.11940298507462677
+  },
+  "lesion_val_unknown": {
+   "champion": {
+    "n_malignant": 822,
+    "n_benign": 1178,
+    "auroc": 0.9462665080407635,
+    "ci95": [
+     0.9374436422360807,
+     0.9548191765405918
+    ],
+    "flagged_p15_malignant": 0.9221411192214112,
+    "flagged_p15_benign": 0.28522920203735147
+   },
+   "challenger": {
+    "n_malignant": 822,
+    "n_benign": 1178,
+    "auroc": 0.9554298390194936,
+    "ci95": [
+     0.9473695898782725,
+     0.9630034983284682
+    ],
+    "flagged_p15_malignant": 0.9428223844282239,
+    "flagged_p15_benign": 0.28777589134125636
+   }
+  },
+  "newly_caught": 31,
+  "flagged_nonsuspicious_val": [
+   0.1285166240409207,
+   0.13107416879795397
+  ]
+ }
+}
