@@ -125,6 +125,14 @@ Verified on disk 2026-11-30 00:33; nothing pushed, nothing run on a phone.
 - DDI: only a citation arrived (Redivis), no images; scorer ready (`ml/eval/ddi.py`, data/raw/ddi). PASSION: waiting for access, local only.
 - Push: `scripts/push_checked.sh` (Harsh's standing OK). JVM: `scripts/jvm.sh`.
 
+## v5 data + features (2026-11-30 morning)
+- Data: 50,524 train, 48 classes, India named coverage 0.91, 0 leaks (independent check). ISIC = MILK10k + Buenos Aires only (MSKCC excluded: all dark-skin photos benign). Leprosy: 598/624 from one atlas, unverifiable.
+- RUNNING: `logs/chain_v5b0.sh` (14 epochs → ladder → parity). After a restart: `scripts/resume_v5.sh`. Kaggle: v4 teachers running, v5 teachers (new data) queued by `logs/kaggle_watch5.sh`.
+- DDI (external, biopsy): AUROC 0.61, dark skin 0.51: cancer detection is NOT solved. One specific notice in the app.
+- Built + tested: household plan, cream check, check-ins + T4, doctor's words, answers-only check, lessons, health-worker mode, large text, low-storage. JVM 66/66, APK builds, no INTERNET. Nothing run on a phone.
+- REJECTED: photo averaging (+0.5 pt, needs +2), open-set, zoom crops.
+- NOT built: Kannada, tube OCR (needs a new library), reference photos in the result, body map, case-bundle export, model packs, concept chips (script ready: `ml/cv/concept_head.py`), Standard 1B tier, baseline profile, Lite < 40 MB.
+
 ## In progress
 Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). Cleanup 2026-10-07 freed ~3 GB
 (regenerable XNNPack caches of v1, duplicate Kaggle downloads, finished training resume states).
