@@ -297,6 +297,8 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         Spacer(Modifier.height(12.dp))
         if (!pending) { com.skinnova.app.features.CreamCard(vm, r); Spacer(Modifier.height(12.dp)) }
         if (!pending && vm.savedId != null) { com.skinnova.app.features.FollowUpCard(vm, r); Spacer(Modifier.height(12.dp)) }
+        if (!pending && !r.noPhoto) { com.skinnova.app.features.ExamplesCard(r); Spacer(Modifier.height(12.dp)) }
+        if (!pending && photo != null && com.skinnova.app.share.Privacy.keepPhoto(r.answers.bodySite)) { com.skinnova.app.features.ContributeCard(vm, r); Spacer(Modifier.height(12.dp)) }
         // 6c Ask SkinNova: follow-up questions, answered on the phone by Gemma (guarded)
         if (!pending) AskCard(vm, tts, lang)
         Spacer(Modifier.height(12.dp))

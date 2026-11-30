@@ -667,4 +667,16 @@
     <string name="prof_keep_all">Keep</string>
     <string name="prof_keep_30">30 days</string>
     <string name="prof_keep_90">90 days</string>
+    <string name="ex_title">Example photos</string>
+    <string name="ex_sub">Examples of the conditions listed above, on different people. They are not matches to your photo.</string>
+    <string name="ex_show">Show examples</string>
+    <string name="ct_title">Share this case</string>
+    <string name="ct_body">Makes a file with this photo, your answers and the result. No name and no note text. You choose who gets it.</string>
+    <string name="ct_open">Choose what to share</string>
+    <string name="ct_care">I agree to share it for my care</string>
+    <string name="ct_improve">It may also be used to improve the app (optional)</string>
+    <string name="ct_doctor">A doctor said this: %1$s</string>
+    <string name="ct_share">Make file and share</string>
+    <string name="ct_fail">The file could not be made or shared.</string>
+    <string name="ct_withdraw">You can ask whoever you sent it to to delete it. A model already trained cannot fully forget it.</string>
 </resources>

@@ -16,6 +16,14 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.skinnova.app.ui.components.categoryNameRes
+import com.skinnova.app.ui.components.Toggle
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import com.skinnova.app.R
@@ -116,3 +124,53 @@ fun FollowUpCard(vm: SessionViewModel, r: FinalResult) {
 }
 
 private fun ciRes(a: String) = when (a) { "better" -> R.string.ci_better; "same" -> R.string.ci_same; else -> R.string.ci_worse }
+
+/** Example photos of the categories already in this result (plan_v4 B10, FT7): redistributable CC BY 4.0 only (assets/library/credits.json). Examples, never "matches". */
+object Examples {
+    data class Photo(val res: String, val tone: String)
+    fun of(credits: JsonObject, key: String, tone: String): List<Photo> {
+        val l = credits["photos"]!!.jsonObject[key]?.jsonArray?.map { it.jsonObject }.orEmpty().filter { it["license"]?.jsonPrimitive?.content == "CC BY 4.0" }.map { Photo(it["res"]!!.jsonPrimitive.content, it["tone"]?.jsonPrimitive?.content ?: "unknown") }
+        return l.sortedBy { if (it.tone == tone) 0 else 1 }          // photos on the person's own skin tone first
+    }
+}
+
+@Composable
+fun ExamplesCard(r: FinalResult) {
+    val sn = LocalSn.current; val ctx = LocalContext.current
+    val credits = remember { SnJson.parseToJsonElement(ctx.assets.open("library/credits.json").bufferedReader().readText()).jsonObject }
+    val keys = r.output.possibleCategories.map { it.key }.filter { it != "other" }.distinct()
+    val rows = remember(r.createdAt, keys) { keys.map { k -> k to Examples.of(credits, k, r.answers.skinTone).map { ctx.resources.getIdentifier(it.res, "drawable", ctx.packageName) }.filter { it != 0 }.take(3) }.filter { it.second.isNotEmpty() } }
+    if (rows.isEmpty()) return
+    var open by rememberSaveable(r.createdAt) { mutableStateOf(false) }
+    SnCard(framed = false) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.ex_title), style = SnType.title, color = sn.ink); Text(stringResource(R.string.ex_sub), style = SnType.caption, color = sn.mut)
+            if (!open) OutlineButton(stringResource(R.string.ex_show), Modifier.fillMaxWidth()) { open = true }
+            else rows.forEach { (k, l) ->
+                val name = stringResource(categoryNameRes(k)); Text(name, style = SnType.label, color = sn.ink)
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { l.forEach { Image(painterResource(it), name, Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(14.dp)), contentScale = ContentScale.Crop) }; repeat(3 - l.size) { androidx.compose.foundation.layout.Spacer(Modifier.weight(1f)) } }
+            }
+        }
+    }
+}
+
+/** Two separate yes/no choices, then the system share sheet. Nothing is sent by the app itself. */
+@Composable
+fun ContributeCard(vm: SessionViewModel, r: FinalResult) {
+    val sn = LocalSn.current; val ctx = LocalContext.current
+    var open by rememberSaveable(r.createdAt) { mutableStateOf(false) }; var care by rememberSaveable(r.createdAt) { mutableStateOf(false) }; var improve by rememberSaveable(r.createdAt) { mutableStateOf(false) }; var seen by rememberSaveable(r.createdAt) { mutableStateOf(false) }; var fail by remember { mutableStateOf(false) }
+    SnCard(framed = false) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.ct_title), style = SnType.title, color = sn.ink); Text(stringResource(R.string.ct_body), style = SnType.caption, color = sn.mut)
+            if (!open) OutlineButton(stringResource(R.string.ct_open), Modifier.fillMaxWidth()) { open = true }
+            else {
+                Chip((if (care) "✓  " else "○  ") + stringResource(R.string.ct_care), care, { care = !care }, Modifier.fillMaxWidth())
+                Chip((if (improve) "✓  " else "○  ") + stringResource(R.string.ct_improve), improve, { improve = !improve }, Modifier.fillMaxWidth())
+                if (r.doctorSays != null) Chip((if (seen) "✓  " else "○  ") + stringResource(R.string.ct_doctor, r.doctorSays), seen, { seen = !seen }, Modifier.fillMaxWidth())
+                PrimaryButton(stringResource(R.string.ct_share), enabled = care) { vm.shareCase(improve, if (seen) "doctor" else null, ctx) { fail = true } }
+                if (fail) Text(stringResource(R.string.ct_fail), style = SnType.caption, color = sn.urgent)
+                Text(stringResource(R.string.ct_withdraw), style = SnType.micro, color = sn.mut)
+            }
+        }
+    }
+}

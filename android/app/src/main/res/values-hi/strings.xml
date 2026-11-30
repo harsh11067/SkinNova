@@ -644,4 +644,16 @@
     <string name="prof_keep_all">रखें</string>
     <string name="prof_keep_30">30 दिन</string>
     <string name="prof_keep_90">90 दिन</string>
+    <string name="ex_title">उदाहरण फोटो</string>
+    <string name="ex_sub">ऊपर लिखी समस्याओं के उदाहरण, अलग लोगों पर। ये आपकी फोटो से मिलान नहीं हैं।</string>
+    <string name="ex_show">उदाहरण दिखाएँ</string>
+    <string name="ct_title">यह मामला शेयर करें</string>
+    <string name="ct_body">इस फोटो, आपके जवाब और नतीजे की फाइल बनती है। नाम और लिखी टिप्पणी नहीं। किसे देना है, आप चुनें।</string>
+    <string name="ct_open">चुनें क्या शेयर करना है</string>
+    <string name="ct_care">मैं अपने इलाज के लिए शेयर करने को सहमत हूँ</string>
+    <string name="ct_improve">इसे ऐप सुधारने में भी इस्तेमाल किया जा सकता है (वैकल्पिक)</string>
+    <string name="ct_doctor">डॉक्टर ने यह कहा: %1$s</string>
+    <string name="ct_share">फाइल बनाकर शेयर करें</string>
+    <string name="ct_fail">फाइल नहीं बन सकी या शेयर नहीं हुई।</string>
+    <string name="ct_withdraw">जिसे भेजा, उससे मिटाने को कह सकते हैं। पहले से सीखा मॉडल इसे पूरी तरह नहीं भूल सकता।</string>
 </resources>

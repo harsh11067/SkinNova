@@ -62,4 +62,27 @@ class FeatureV5Test {
     }
     @Test fun retention() { val d = 86_400_000L; assertFalse(PhotoRetention.expired(0, 400 * d, 0)); assertFalse(PhotoRetention.expired(0, 30 * d, 30)); assertTrue(PhotoRetention.expired(0, 30 * d + 1, 30)) }
     @Test fun answersOnlyResultIsNeverLow() { assertEquals(Tier.MODERATE, Tier.max(Tier.LOW, Tier.MODERATE)); val f = File("src/main/java/com/skinnova/app/ui/SessionViewModel.kt").readText(); assertTrue("Tier.max(rules.tier, com.skinnova.app.model.Tier.MODERATE)" in f.substringAfter("fun analyzeNoPhoto")) }
+
+    // ---- case bundle: written here, read back by ml/tests/test_bundle_kotlin.py (the Python reader is the judge) ----
+    private fun jpeg(exif: Boolean): ByteArray {
+        val im = java.awt.image.BufferedImage(40, 30, java.awt.image.BufferedImage.TYPE_INT_RGB).apply { for (x in 0 until 40) for (y in 0 until 30) setRGB(x, y, 0x9A6E50 + x) }; val o = java.io.ByteArrayOutputStream(); javax.imageio.ImageIO.write(im, "jpg", o); val b = o.toByteArray()
+        if (!exif) return b
+        fun seg(m: Int, t: String): ByteArray { val d = t.toByteArray(); return byteArrayOf(0xFF.toByte(), m.toByte(), ((d.size + 2) shr 8).toByte(), (d.size + 2).toByte()) + d }
+        return b.copyOfRange(0, 2) + seg(0xE1, "Exif\u0000\u0000GPS 12.97N 77.59E") + seg(0xFE, "taken by Ramesh") + seg(0xED, "Photoshop") + b.copyOfRange(2, b.size)
+    }
+    @Test fun bundlesForThePythonReader() {
+        val d = File("build/bundle").apply { deleteRecursively(); mkdirs() }; val a = ans.copy(freeText = "I am Ramesh, 9876543210", safety = listOf("blisters")); val r = res("HIGH", leaves = listOf(CvScore("tinea", .61), CvScore("acne", .39))).copy(answers = a, rulesFired = listOf("R2"))
+        File(d, "ok_care.zip").writeBytes(CaseBundleW(r, false, null)); File(d, "ok_train.zip").writeBytes(CaseBundleW(r.copy(doctorSays = "Tinea corporis"), true, "doctor")); File(d, "ok_nodoctor.zip").writeBytes(CaseBundleW(r.copy(doctorSays = "my guess"), true, null)); File(d, "ok_nophoto_classes.zip").writeBytes(CaseBundleW(r.copy(leaves = emptyList(), cvTop3 = emptyList()), false, null))
+        val raw = String(CaseBundleW(r, true, null), Charsets.ISO_8859_1); val json = java.util.zip.ZipInputStream(CaseBundleW(r, true, null).inputStream()).let { it.nextEntry; String(it.readBytes()) }; assertFalse("Ramesh" in json || "98765" in json || "GPS" in raw)
+    }
+    private fun CaseBundleW(r: FinalResult, improve: Boolean, role: String?) = com.skinnova.app.share.CaseBundle.write(r, jpeg(true), "SN-ABCD2345", true, improve, 1_764_460_800_000L, role)
+    @Test fun noBundleWithoutConsentOrWithABadPhoto() {
+        val w = com.skinnova.app.share.CaseBundle; assertTrue(runCatching { w.write(res(), jpeg(false), "SN-1234", false, true, 0, null) }.isFailure); for (b in listOf(ByteArray(0), "not a jpeg at all".toByteArray(), jpeg(true).copyOf(30))) assertTrue(runCatching { w.write(res(), b, "SN-1234", true, false, 0, null) }.isFailure)
+        assertTrue(runCatching { w.write(res(), jpeg(false), "Ramesh K", true, false, 0, null) }.isFailure); repeat(200) { assertTrue(Regex("^SN-[A-Z2-9]{8}$").matches(w.newCode())) }; assertArrayEquals(jpeg(false), w.strip(jpeg(true)))
+    }
+    @Test fun examplesAreOnlyRedistributableAndOwnToneFirst() {
+        val c = SnJson.parseToJsonElement(File("src/main/assets/library/credits.json").readText()).jsonObject; var n = 0
+        for (k in c["photos"]!!.jsonObject.keys) for (t in listOf("fitz_1_2", "fitz_3_4", "fitz_5_6", "unknown")) { val l = Examples.of(c, k, t); n += l.size; l.forEach { assertTrue(it.res, File("src/main/res/drawable-nodpi/${it.res}.webp").exists()) }; val own = l.map { it.tone == t }; assertEquals(own.sortedDescending(), own) }
+        assertTrue(n > 0); val bad = JsonObject(mapOf("photos" to JsonObject(mapOf("x" to JsonArray(listOf(buildJsonObject { put("res", "a"); put("license", "CC BY-NC 4.0") }, buildJsonObject { put("res", "b") })))))); assertTrue(Examples.of(bad, "x", "unknown").isEmpty())
+    }
 }

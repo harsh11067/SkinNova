@@ -331,6 +331,18 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Consented case export (plan_v4 B11): builds the zip in the cache and opens the system share sheet. */
+    fun shareCase(improve: Boolean, doctorRole: String?, ctx: android.content.Context, onFail: () -> Unit) = viewModelScope.launch {
+        val r = _result.value ?: return@launch; val b = _photo.value ?: return@launch
+        val f = runCatching { withContext(Dispatchers.IO) {
+            val jpg = java.io.ByteArrayOutputStream().also { b.compress(Bitmap.CompressFormat.JPEG, 92, it) }.toByteArray(); val code = com.skinnova.app.share.CaseBundle.newCode()
+            val z = com.skinnova.app.share.CaseBundle.write(r, jpg, code, forCare = true, forImprovement = improve, consentAt = System.currentTimeMillis(), doctorRole = doctorRole)
+            java.io.File(java.io.File(ctx.cacheDir, "reports").apply { mkdirs() }, "$code.zip").apply { writeBytes(z) } } }.getOrNull()
+        if (f == null) { onFail(); return@launch }
+        val uri = androidx.core.content.FileProvider.getUriForFile(ctx, ctx.packageName + ".files", f)
+        if (!com.skinnova.app.ui.screens.CareIntents.open(ctx, android.content.Intent.createChooser(android.content.Intent(android.content.Intent.ACTION_SEND).setType("application/zip").putExtra(android.content.Intent.EXTRA_STREAM, uri).addFlags(android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION), null))) onFail()
+    }
+
     /** Low-storage mode: photos of old saved results are deleted, the text result stays; a tracked spot's photos are never touched. */
     fun applyRetention() = viewModelScope.launch(Dispatchers.IO) {
         val days = c.settings.keepDays.value; if (days <= 0) return@launch

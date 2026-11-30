@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # JVM tests + offline APK; old results are removed first so a failed build can never show an earlier run's numbers.
-cd "$(dirname "$0")/../android" || exit 1; rm -rf app/build/test-results app/build/qr
+cd "$(dirname "$0")/../android" || exit 1; rm -rf app/build/test-results app/build/qr app/build/bundle
 echo 1000 > /proc/self/oom_score_adj      # if memory runs short, Gradle dies first, never a training run
 JAVA_HOME=~/android/jdk ANDROID_HOME=~/android/sdk ./gradlew -q --no-daemon --offline -Dorg.gradle.jvmargs="-Xmx${JVM_HEAP:-2048m} -Dfile.encoding=UTF-8" :app:testOfflineDebugUnitTest "$@" > ../logs/jvm.log 2>&1; rc=$?
 echo "GRADLE_EXIT $rc"; [ $rc = 0 ] || grep -vE '^$|^\s+at ' ../logs/jvm.log | head -14 | cut -c1-260
