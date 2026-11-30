@@ -130,3 +130,9 @@ def test_cross_fit_commits_and_never_scores_a_patient_with_its_own_threshold():
     try: sc.select(l)
     finally: sc.pick_t = orig
     leaf_calls = [n for n in seen if n % 20 == 0 and n < 800]; assert len(leaf_calls) >= 5      # 40 patients × 20 photos: every fit uses whole patients
+
+
+def test_tone_rule_is_signed_as_written():
+    """rules.md V5-tone: gap = FST III minus V-VI. A model that gets better on dark skin passes; one that gets worse there fails."""
+    d = frame(acc=1.1, tone=["fitz_3" if k % 2 else "fitz_5_6" for k in range(400)]); ld = lambda x: sc.load(x, C); dark, light = list(range(0, 80, 2)), list(range(1, 81, 2)); base = {"india_val": ld(worse(d, range(0, 100))), "val": ld(d)}
+    assert sc.ladder(base, {**base, "india_val": ld(worse(d, light))}, **OK)["items"]["3_tone"] is True and sc.ladder(base, {**base, "india_val": ld(worse(d, dark))}, **OK)["items"]["3_tone"] is False

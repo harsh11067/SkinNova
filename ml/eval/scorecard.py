@@ -169,7 +169,7 @@ def ladder(old: dict, new: dict, gap_of: dict | None = None, fixtures_under_tria
             gaps[s] = [tone_gap(old[s], lt, dk), tone_gap(new[s], lt, dk)]
     got = [g for g in gaps.values() if None not in g]
     if got:
-        i3 = all(abs(b) <= abs(a) + eps for a, b in got)
+        i3 = all(b <= a + eps for a, b in got)          # V5-tone as committed: gap = light minus dark, signed; being better on dark skin is not a failure
     cont = {s: float(h3(new[s]).mean() - h3(old[s]).mean()) for s in old if s != "india_val"}; i4 = all(v >= -0.01 - eps for v in cont.values()) if cont else None
     i5 = None if parity_ok is None or latency_ok is None else bool(parity_ok and latency_ok)
     items = {"1_accuracy": bool(i1), "2_safety": i2, "3_tone": i3, "4_continuity": i4, "5_device": i5}

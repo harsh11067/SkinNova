@@ -25,11 +25,11 @@ class NHWC(torch.nn.Module):
 
 
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--tag", required=True); ap.add_argument("--parity-only", action="store_true", help="C3 check before the ladder decides; nothing is shipped"); a = ap.parse_args(); tag = a.tag
+    ap = argparse.ArgumentParser(); ap.add_argument("--tag", required=True); ap.add_argument("--parity-only", action="store_true", help="C3 check before the ladder decides; nothing is shipped"); args = ap.parse_args(); tag = args.tag
     import litert_torch
     from ai_edge_litert.interpreter import Interpreter
     cf = REPORTS / "v4" / f"compare{tag}.json"; cmp = json.loads(cf.read_text()) if cf.exists() else {"rule": {}, "temperature": json.loads((REPORTS / "v5" / f"ladder{tag}.json").read_text())["temperature"]}; lad = REPORTS / "v5" / f"ladder{tag}.json"
-    assert a.parity_only or cmp["rule"].get("CV2_adopt") or (lad.exists() and json.loads(lad.read_text())["replace_champion"]), "neither CV2 nor the ladder adopted this model"
+    assert args.parity_only or cmp["rule"].get("CV2_adopt") or (lad.exists() and json.loads(lad.read_text())["replace_champion"]), "neither CV2 nor the ladder adopted this model"
     k = torch.load(MODELS / "cv" / "ckpt" / f"best{tag}.pt", map_location="cpu", weights_only=False); cl, S = k["classes"], k["size"]; c = json.loads((SPLITS / "v4" / "classes.json").read_text()); assert cl == c["classes"]
     keys = [x["key"] for x in json.loads(LABELS.read_text())["classes"]]; check_map(c["old"], cl, keys); T = cmp["temperature"]; sel = json.loads((REPORTS / "v5" / f"scorecard{tag}_india_val.json").read_text())["selective"]
     m = timm.create_model(k["arch"], pretrained=False, num_classes=len(cl)); m.load_state_dict(k["state_dict"]); w = NHWC(m.eval()).eval(); mean, std = (np.array(k[n], np.float32) for n in ("mean", "std"))
@@ -46,7 +46,7 @@ def main():
         x = pre(p); a, b = probs(pt, x), probs(tf, x); md = max(md, float(np.abs(a - b).max())); same += a.argmax() == b.argmax(); oa, ob = (np.array([s["p"] for s in old_scores(dict(zip(cl, map(float, q))), c["old"], keys)]) for q in (a, b)); mo = max(mo, float(np.abs(oa - ob).max())); same_old += oa.argmax() == ob.argmax()
     sha = hashlib.sha256(out.read_bytes()).hexdigest(); rep = {**report_meta(model_sha=sha[:16]), "tag": tag, "n": len(imgs), "views": list(F), "max_abs_dprob_leaf": md, "max_abs_dprob_old": mo, "top1_agreement_leaf": same / len(imgs), "top1_agreement_old": same_old / len(imgs), "bytes": out.stat().st_size, "tflite_sha256": sha}
     rep["C3_pass"] = bool(md <= 0.01 and mo <= 0.01 and same / len(imgs) >= .995 and same_old / len(imgs) >= .995); (REPORTS / "v5" / f"cv_parity{tag}.json").write_text(json.dumps(rep, indent=1)); print(json.dumps(rep)); assert rep["C3_pass"]
-    if a.parity_only: return
+    if args.parity_only: return
     A = ANDROID_ASSETS / "cv"; shutil.copyfile(out, A / "skin_cls.tflite")
     (A / "preprocess.json").write_text(json.dumps({"size": S, "mean": mean.tolist(), "std": std.tolist(), "temperature": T, "classes": cl, "layout": "NHWC", "normalize_long_side": 512, "model_sha256": sha, "dataset_rev": "v4", "arch": k["arch"], "tta": list(F), "tta_mode": "logits",
                                                     "old": c["old"], "groups": c["group"], "t_leaf": sel["t_leaf"], "t_group": sel["t_group"]}, indent=1))

@@ -106,3 +106,8 @@ Source: docs/plan_v5.md. Where the plan's wording could not be computed on the d
 
 **V5-train (2026-11-30, before training `_v5b0`):** EfficientNet-B0@384 on the 50,524-image, 48-class set; 14 epochs; CutMix/MixUp on 60 % of batches; stochastic depth 0.2; last-epoch EMA, no epoch picked on val. Reason: in `_v4b0`
 india_val top-3 peaked at epoch 4 and fell while the loss kept falling. Judged by the ladder (V5-L, V5-ladder-map) and V5-lesion. fitz_test is pinned to its original 1,143 images (the rebuild had let 3 in).
+
+**2026-11-30, `_v5b0` result and next run (written before the run).** `_v5b0` is NOT adopted (safety, tone, continuity and lesion items fail; phone photos better, atlas photos worse: under-fitted by strong mixing over 14 epochs).
+Ensemble v4b0 + v5b0 (equal weights): accuracy, safety, continuity pass; V5-lesion fails by 0.001 on `val` unknown-tone; latency of two models is not measured; not adopted. Code fix found while reading it: `ladder()` used
+|gap| although V5-tone defines a signed gap (light minus dark); changed to the written rule. This was noticed because it blocked a good candidate, so it is stated here; no adoption depends on it.
+**V5-polish (`_v5c`):** from `_v5b0`'s weights, 10 epochs, no CutMix/MixUp, stochastic depth 0.1, lr 1.5e-4, same data and sampler, last-epoch EMA. Judged by the same ladder. If it fails too, the next step is teachers, not more variants of this recipe.
