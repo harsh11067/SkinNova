@@ -3,6 +3,7 @@
 # skipped, predictions continue where they stopped. The predictor leaves with 75 when a training starts or memory is low, and the step is tried again later. No GPU, Kaggle, phone, push or test set.
 # setsid nohup bash scripts/queue_v6.sh >> <main checkout>/logs/queue_v6.log 2>&1 < /dev/null &
 cd "$(dirname "$0")/.." || exit 1; M=$HOME/mini/SkinNova/skinnova; D=$HOME/skinnova-data; B=$D/kaggle_out/v6_big; Q=$D/data/processed/v6; export CUDA_VISIBLE_DEVICES=
+[ -f reports/v6/big_ladder.json ] && { echo "already judged: reports/v6/big_ladder.json is the reported result and is not rewritten"; exit 0; }
 exec 9> "$Q/queue.lock"; flock -n 9 || { echo "already queued"; exit 0; }
 room() { [ "$(df -BM --output=avail /mnt/c | tail -1 | tr -dc 0-9)" -ge 4000 ] && [ "$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)" -ge 2500 ] && ! pgrep -f 'python.* -m ml\.cv\.' > /dev/null && ! pgrep -f 'bash logs/chain_' > /dev/null; }
 wait_room() { room && return; echo "$(date +%T) waiting: training, memory or C:"; until room; do sleep 60 9>&-; done; }
