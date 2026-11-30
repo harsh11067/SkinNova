@@ -710,4 +710,10 @@
     <string name="cmp_title">Then and now</string>
     <string name="cmp_desc">Compare photos. Left %1$s, right %2$s</string>
     <string name="cmp_note">Slide to compare. Light, angle and distance differ between photos, so a difference here may not be a real change.</string>
+    <string name="why_title">Why this advice level</string>
+    <string name="why_rules">A safety rule: something you answered, or what the photo shows, always asks for at least this level.</string>
+    <string name="why_photo">One of the possible conditions always gets at least this level.</string>
+    <string name="why_ai">The writing model suggested this level. It can raise the level but never lower it.</string>
+    <string name="why_later">Something added after the photo raised it.</string>
+    <string name="why_nothing">Nothing in your answers or the photo asked for a higher level.</string>
 </resources>

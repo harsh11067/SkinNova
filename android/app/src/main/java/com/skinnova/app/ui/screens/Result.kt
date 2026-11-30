@@ -175,6 +175,7 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         if (msgs.isNotEmpty()) { RedFlagBanner(msgs); Spacer(Modifier.height(12.dp)) }
         // 2 triage
         TriageCard(tier)
+        WhyTierText(r)
         Spacer(Modifier.height(12.dp))
         if (r.mode == Mode.basic && !r.noPhoto && r.fallbackReason != com.skinnova.app.ml.AnalysisPipeline.PENDING) {
             Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(sn.surf2).padding(14.dp)) {
@@ -335,6 +336,18 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         text = { Text(stringResource(R.string.res_save_body)) },
         confirmButton = { TextButton({ askSave = false; vm.c.settings.setHistory(true); vm.save(); saved = true }) { Text(stringResource(R.string.res_save_ok)) } },
         dismissButton = { TextButton({ askSave = false }) { Text(stringResource(R.string.cancel)) } })
+}
+
+/** One tap under the advice level: which part really set it. */
+@Composable
+private fun WhyTierText(r: FinalResult) {
+    val sn = LocalSn.current; val why = remember(r) { com.skinnova.app.ml.WhyTier.sources(r) }; if (why.isEmpty()) return
+    var open by remember(r.createdAt) { mutableStateOf(false) }
+    Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button) { open = !open }.padding(horizontal = 6.dp), contentAlignment = Alignment.CenterStart) {
+        Text((if (open) "▾  " else "▸  ") + stringResource(R.string.why_title), style = SnType.label, color = sn.accT) }
+    if (open) Column(Modifier.padding(horizontal = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+        why.forEach { Text("• " + stringResource(when (it) { com.skinnova.app.ml.WhyTier.RULES -> R.string.why_rules; com.skinnova.app.ml.WhyTier.PHOTO -> R.string.why_photo; com.skinnova.app.ml.WhyTier.AI -> R.string.why_ai; com.skinnova.app.ml.WhyTier.LATER -> R.string.why_later; else -> R.string.why_nothing }), style = SnType.caption, color = sn.mut) }
+    }
 }
 
 /** One-page PDF for the doctor: share through any app, or print. Photo off unless ticked; never offered for private areas. */

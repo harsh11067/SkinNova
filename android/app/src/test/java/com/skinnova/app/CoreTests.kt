@@ -127,6 +127,22 @@ class CoreTests {
         assertTrue(parser.parse(SnJson.encodeToString(com.skinnova.app.model.AnalysisOutput.serializer(), pre.output)).ok)
     }
 
+    /** "Why this advice level" names exactly the parts that asked for the level shown, for every combination of the three. */
+    @Test fun whyTierIsExactlyTrue() = runTest {
+        val r = pipeline(FakeLlm(mutableListOf(valid))).run(answers, cv, false, null, "en") { if (it is AnalysisState.Preliminary) assertTrue(com.skinnova.app.ml.WhyTier.sources(it.result).isNotEmpty() && "ai" !in it.result.tierParts) }
+        assertEquals("MODERATE", r.finalTier); assertTrue("rules" in com.skinnova.app.ml.WhyTier.sources(r)); assertFalse("the model said LOW", "ai" in com.skinnova.app.ml.WhyTier.sources(r))
+        val T = com.skinnova.app.model.Tier.entries
+        for (a in T) for (b in T) for (l in T + null) {
+            val top = com.skinnova.app.model.Tier.max(a, b, l); val x = r.copy(tierParts = com.skinnova.app.ml.WhyTier.parts(a, b, l), finalTier = top.name); val want = buildSet { if (a == top) add("rules"); if (b == top) add("photo"); if (l == top) add("ai") }
+            assertEquals(if (top == T[0]) setOf("nothing") else want, com.skinnova.app.ml.WhyTier.sources(x).toSet())
+            for (up in T) if (up > top) assertEquals(listOf("later"), com.skinnova.app.ml.WhyTier.sources(x.copy(finalTier = up.name)))
+            for (down in T) if (down < top) assertTrue("never explain a level lower than a part asked for", com.skinnova.app.ml.WhyTier.sources(x.copy(finalTier = down.name)).isEmpty())
+        }
+        assertTrue(com.skinnova.app.ml.WhyTier.sources(r.copy(tierParts = emptyMap())).isEmpty())
+        val json = SnJson.encodeToString(com.skinnova.app.model.FinalResult.serializer(), r); assertEquals(r.tierParts, SnJson.decodeFromString(com.skinnova.app.model.FinalResult.serializer(), json).tierParts)
+        val old = kotlinx.serialization.json.JsonObject(SnJson.parseToJsonElement(json).jsonObject - "tierParts").toString(); assertTrue("results saved by older versions still open", SnJson.decodeFromString(com.skinnova.app.model.FinalResult.serializer(), old).tierParts.isEmpty())
+    }
+
     @Test fun noEarlyResultWithoutModel() = runTest {
         val states = mutableListOf<AnalysisState>()
         val noLlm = object : Llm { override val available = false

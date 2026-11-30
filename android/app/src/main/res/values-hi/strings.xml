@@ -687,4 +687,10 @@
     <string name="cmp_title">तब और अब</string>
     <string name="cmp_desc">फोटो की तुलना। बाएँ %1$s, दाएँ %2$s</string>
     <string name="cmp_note">तुलना के लिए खिसकाएँ। रोशनी, कोण और दूरी अलग होती है, इसलिए यहाँ दिखा फर्क असली बदलाव न भी हो।</string>
+    <string name="why_title">यह सलाह क्यों</string>
+    <string name="why_rules">सुरक्षा नियम: आपके किसी जवाब या फोटो में दिखी बात पर हमेशा कम से कम यही स्तर दिया जाता है।</string>
+    <string name="why_photo">संभावित समस्याओं में से एक को हमेशा कम से कम यही स्तर मिलता है।</string>
+    <string name="why_ai">लिखने वाले मॉडल ने यह स्तर सुझाया। वह स्तर बढ़ा सकता है, घटा नहीं सकता।</string>
+    <string name="why_later">फोटो के बाद जोड़ी गई किसी बात से यह बढ़ा।</string>
+    <string name="why_nothing">आपके जवाबों या फोटो में ऊँचे स्तर की कोई बात नहीं मिली।</string>
 </resources>
