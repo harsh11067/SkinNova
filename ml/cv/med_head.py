@@ -33,7 +33,7 @@ def fit(X, y, w, n, l2, steps=60, seed=3407):
 def main():
     from ml.cv.compare_v4 import fit_T
     from ml.eval.scorecard import ci
-    a = argparse.ArgumentParser(); a.add_argument("--dir", required=True); a = a.parse_args(); torch.set_num_threads(3); cj = json.loads((R / "data/splits/v4/classes.json").read_text()); cl = cj["classes"]; cc = json.loads((R / "reports/v4/classes_v4b0.json").read_text()); C = cc["classes"]
+    a = argparse.ArgumentParser(); a.add_argument("--dir", required=True); a.add_argument("--save", default=""); a.add_argument("--report", default=str(R / "reports/v6/med_head.json")); a = a.parse_args(); torch.set_num_threads(3); cj = json.loads((R / "data/splits/v4/classes.json").read_text()); cl = cj["classes"]; cc = json.loads((R / "reports/v4/classes_v4b0.json").read_text()); C = cc["classes"]
     open("/proc/self/oom_score_adj", "w").write("1000")      # dies first if memory runs short, never the training
     P, sha = load_parts(Path(a.dir).expanduser(), "id"); shah = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(Path(a.dir).expanduser().glob("med_h_*.npz"))}; get = lambda s: pd.read_csv(R / f"data/splits/v4/{s}.csv", low_memory=False); tr, va, iv = get("train"), get("val"), get("india_val")
     k, Xt = rows(tr, P["train"]); tr = tr[k].reset_index(drop=True); kv, Xv = rows(va, P["val"]); ki, Xi = rows(iv, P["india_val"]); assert kv.all() and ki.all(), "evaluation photos without features"
@@ -42,13 +42,15 @@ def main():
     for l2 in GRID: W, b = fit(Xt, y, w, len(cl), l2); L = Xv @ W + b; t = T(L); grid[l2] = float(torch.nn.functional.cross_entropy(L[ok] / t, yv[ok])); print(l2, round(grid[l2], 4), flush=True)
     l2 = min(grid, key=grid.get); W, b = fit(Xt, y, w, len(cl), l2, steps=150); t = T(Xv @ W + b); q = ((Xi @ W + b) / t).softmax(1).numpy().astype(float); M = np.zeros((len(cl), len(C)))
     for i, c in enumerate(cl): M[i, C.index(cj["to_champion"][c] if cj["to_champion"][c] in C else "other_skin")] = 1
-    q = q @ M; d = pd.read_csv(R / "data/processed/v5/preds/v4b0/india_val.csv", low_memory=False).set_index("img").loc[iv.img]; Y = np.array([C.index(c) for c in d.y]); case = pd.factorize(d.case_id)[0]; gs = sorted(set(cc["group"].values())); G = np.array([[cc["group"][x] == g for g in gs] for x in C], float); S = {"medsiglip": q, "v4b0": d[[f"p_{c}" for c in C]].values}
+    q = q @ M
+    if a.save: assert R not in Path(a.save).resolve().parents, "MedSigLIP outputs stay outside the repository (V6-MED)"; np.savez(a.save, img=np.array(iv.img.tolist(), dtype=str), P=q.astype(np.float32))
+    d = pd.read_csv(R / "data/processed/v5/preds/v4b0/india_val.csv", low_memory=False).set_index("img").loc[iv.img]; Y = np.array([C.index(c) for c in d.y]); case = pd.factorize(d.case_id)[0]; gs = sorted(set(cc["group"].values())); G = np.array([[cc["group"][x] == g for g in gs] for x in C], float); S = {"medsiglip": q, "v4b0": d[[f"p_{c}" for c in C]].values}
     v1 = pd.read_csv(R / "data/splits/v4_run1/val.csv", low_memory=False)
     for nme in ("dinov2b", "monet"):
         zz = np.load(Path.home() / f"skinnova-data/kaggle_out/v4_{nme}/teacher_logits_t_{nme}.npz", allow_pickle=False); tt = fit_T(torch.tensor(zz["L_val"].astype(np.float32)), [C.index(c) for c in v1.cls]); ix = {p: i for i, p in enumerate(zz["img_india_val"].tolist())}; S[nme] = (torch.tensor(zz["L_india_val"][[ix[p] for p in iv.img]].astype(np.float32)) / tt).softmax(1).numpy().astype(float)
     S["two"] = (S["dinov2b"] + S["monet"]) / 2; S["three"] = (S["dinov2b"] + S["monet"] + S["medsiglip"]) / 3; h = lambda p, k: (np.argsort(-p, 1)[:, :k] == Y[:, None]).any(1).astype(float); f = lambda p: ((p @ G).argmax(1) == G[Y].argmax(1)).astype(float)
     out = {"features": sha | shah, "n_train_with_features": len(tr), "n_train": int(len(k)), "views": "id", "l2": l2, "grid_val_nll_without_scin_pad": {str(x): v for x, v in grid.items()}, "temperature": t, "n_val_used_for_settings": int(ok.sum()), "india_val": {x: {"top1": float(h(p, 1).mean()), "top3": float(h(p, 3).mean()), "family": float(f(p).mean())} for x, p in S.items()}}
-    out["three_minus_two"] = {"top3": ci(h(S["three"], 3) - h(S["two"], 3), case), "top1": ci(h(S["three"], 1) - h(S["two"], 1), case)}; out["V6_MED_third_teacher"] = bool(out["three_minus_two"]["top3"]["value"] >= 0.01 - 1e-9); (R / "reports/v6/med_head.json").write_text(json.dumps(out, indent=1)); print(json.dumps(out["india_val"], indent=0), out["three_minus_two"], "third teacher:", out["V6_MED_third_teacher"])
+    out["three_minus_two"] = {"top3": ci(h(S["three"], 3) - h(S["two"], 3), case), "top1": ci(h(S["three"], 1) - h(S["two"], 1), case)}; out["V6_MED_third_teacher"] = bool(out["three_minus_two"]["top3"]["value"] >= 0.01 - 1e-9); Path(a.report).write_text(json.dumps(out, indent=1)); print(json.dumps(out["india_val"], indent=0), out["three_minus_two"], "third teacher:", out["V6_MED_third_teacher"])
 
 
 if __name__ == "__main__":

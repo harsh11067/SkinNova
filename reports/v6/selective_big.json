@@ -1,0 +1,214 @@
+{
+ "note": "validation, information only; india_val also chose epochs and models, so these figures are optimistic",
+ "target": 0.82,
+ "n": 763,
+ "patients": 411,
+ "v4b0|condition_top1": {
+  "overall": 0.5242463958060288,
+  "overall_ci95": [
+   0.47815082146028803,
+   0.567029063241256
+  ],
+  "coverage_at_target": 0.3439056356487549,
+  "held_out_accuracy": 0.8097863001929714,
+  "coverage_range": [
+   0.32765399737876805,
+   0.36435124508519
+  ]
+ },
+ "v4b0|family_top1": {
+  "overall": 0.6107470511140236,
+  "overall_ci95": [
+   0.5659132310642377,
+   0.654987828830523
+  ],
+  "coverage_at_target": 0.5264089121887287,
+  "held_out_accuracy": 0.8166680390588761,
+  "coverage_range": [
+   0.5124508519003932,
+   0.5373525557011796
+  ]
+ },
+ "v4b0|condition_top3": {
+  "overall": 0.6933158584534731,
+  "overall_ci95": [
+   0.6516677682308879,
+   0.7313098507252499
+  ],
+  "coverage_at_target": 0.6153997378768021,
+  "held_out_accuracy": 0.8150724994553327,
+  "coverage_range": [
+   0.601572739187418,
+   0.6251638269986893
+  ]
+ },
+ "v4b0|family_top3": {
+  "overall": 0.8112712975098296,
+  "overall_ci95": [
+   0.7792574473468998,
+   0.8450055518169582
+  ],
+  "coverage_at_target": 0.9699213630406291,
+  "held_out_accuracy": 0.8194848429771364,
+  "coverage_range": [
+   0.9580602883355177,
+   0.9829619921363041
+  ]
+ },
+ "dinov2b|condition_top1": {
+  "overall": 0.5910878112712975,
+  "overall_ci95": [
+   0.5475726269929551,
+   0.6351385478095747
+  ],
+  "coverage_at_target": 0.5163826998689385,
+  "held_out_accuracy": 0.8195673741385321,
+  "coverage_range": [
+   0.509829619921363,
+   0.526867627785059
+  ]
+ },
+ "dinov2b|family_top1": {
+  "overall": 0.6566186107470511,
+  "overall_ci95": [
+   0.613607175187464,
+   0.6984849251827404
+  ],
+  "coverage_at_target": 0.6408912188728701,
+  "held_out_accuracy": 0.8164847760003953,
+  "coverage_range": [
+   0.6277850589777195,
+   0.6526867627785059
+  ]
+ },
+ "dinov2b|condition_top3": {
+  "overall": 0.7693315858453473,
+  "overall_ci95": [
+   0.7320254901960784,
+   0.8050040322580646
+  ],
+  "coverage_at_target": 0.8681520314547836,
+  "held_out_accuracy": 0.8178702502017773,
+  "coverage_range": [
+   0.8584534731323722,
+   0.8754914809960681
+  ]
+ },
+ "dinov2b|family_top3": {
+  "overall": 0.8519003931847968,
+  "overall_ci95": [
+   0.8202964907786885,
+   0.8820625
+  ],
+  "coverage_at_target": 0.9979685452162517,
+  "held_out_accuracy": 0.8536356154694017,
+  "coverage_range": [
+   0.9947575360419397,
+   0.9986893840104849
+  ]
+ },
+ "monet|condition_top1": {
+  "overall": 0.564875491480996,
+  "overall_ci95": [
+   0.5200391520244461,
+   0.607602839864029
+  ],
+  "coverage_at_target": 0.48211009174311925,
+  "held_out_accuracy": 0.8185484119669819,
+  "coverage_range": [
+   0.47575360419397117,
+   0.4875491480996068
+  ]
+ },
+ "monet|family_top1": {
+  "overall": 0.6408912188728703,
+  "overall_ci95": [
+   0.5981072376126395,
+   0.6811052264300296
+  ],
+  "coverage_at_target": 0.6092398427260812,
+  "held_out_accuracy": 0.8171635661439964,
+  "coverage_range": [
+   0.601572739187418,
+   0.6159895150720839
+  ]
+ },
+ "monet|condition_top3": {
+  "overall": 0.7614678899082569,
+  "overall_ci95": [
+   0.7232584382726698,
+   0.7984852631324018
+  ],
+  "coverage_at_target": 0.8353211009174313,
+  "held_out_accuracy": 0.819338017741553,
+  "coverage_range": [
+   0.8243774574049804,
+   0.8479685452162516
+  ]
+ },
+ "monet|family_top3": {
+  "overall": 0.8479685452162516,
+  "overall_ci95": [
+   0.8174784844081815,
+   0.8777640552349673
+  ],
+  "coverage_at_target": 0.9984927916120577,
+  "held_out_accuracy": 0.8490516173980225,
+  "coverage_range": [
+   0.9973787680209698,
+   0.9986893840104849
+  ]
+ },
+ "dinov2b+monet|condition_top1": {
+  "overall": 0.5897771952817824,
+  "overall_ci95": [
+   0.5447097787710945,
+   0.6343848326037975
+  ],
+  "coverage_at_target": 0.5587155963302752,
+  "held_out_accuracy": 0.8195145054375527,
+  "coverage_range": [
+   0.5491480996068152,
+   0.5661861074705111
+  ]
+ },
+ "dinov2b+monet|family_top1": {
+  "overall": 0.6631716906946264,
+  "overall_ci95": [
+   0.6225870423844136,
+   0.7042258191056151
+  ],
+  "coverage_at_target": 0.6764744429882045,
+  "held_out_accuracy": 0.8169472040542297,
+  "coverage_range": [
+   0.6671035386631717,
+   0.6946264744429882
+  ]
+ },
+ "dinov2b+monet|condition_top3": {
+  "overall": 0.7981651376146789,
+  "overall_ci95": [
+   0.7625761812515792,
+   0.83244567979113
+  ],
+  "coverage_at_target": 0.92391874180865,
+  "held_out_accuracy": 0.819224441824395,
+  "coverage_range": [
+   0.9121887287024901,
+   0.9357798165137615
+  ]
+ },
+ "dinov2b+monet|family_top3": {
+  "overall": 0.8741808650065531,
+  "overall_ci95": [
+   0.8451585601478495,
+   0.9030658069476479
+  ],
+  "coverage_at_target": 0.9983617300131064,
+  "held_out_accuracy": 0.8752870842688685,
+  "coverage_range": [
+   0.9960681520314548,
+   0.9986893840104849
+  ]
+ }
+}
