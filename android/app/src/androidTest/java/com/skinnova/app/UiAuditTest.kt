@@ -59,7 +59,8 @@ class UiAuditTest {
         val screens: List<Pair<String, @androidx.compose.runtime.Composable () -> Unit>> = listOf(
             "onboarding" to { com.skinnova.app.ui.screens.OnboardingScreen(app.container) {} }, "setup" to { com.skinnova.app.ui.screens.SetupScreen(app.container) {} },
             "questions" to { com.skinnova.app.ui.screens.QuestionsScreen(vm, {}, {}) }, "result" to { com.skinnova.app.ui.screens.ResultScreen(vm, {}, {}, {}, {}) },
-            "library" to { com.skinnova.app.ui.screens.LibraryScreen(vm) {} }, "insights" to { com.skinnova.app.ui.screens.InsightsScreen(vm, "tinea") {} }, "learn" to { com.skinnova.app.features.LearnScreen(vm) {} })
+            "library" to { com.skinnova.app.ui.screens.LibraryScreen(vm) {} }, "insights" to { com.skinnova.app.ui.screens.InsightsScreen(vm, "tinea") {} }, "learn" to { com.skinnova.app.features.LearnScreen(vm) {} },
+            "compare" to { com.skinnova.app.ui.components.SnCard(framed = false) { com.skinnova.app.ui.components.CompareSlider(bmp, bmp, "compare") } })
         var cur by mutableStateOf(0); var lang by mutableStateOf("en"); var dark by mutableStateOf(false); var fs by mutableStateOf(1f)
         compose.setContent {
             val base = LocalContext.current; val cfg = Configuration(base.resources.configuration).apply { setLocale(java.util.Locale(lang)); fontScale = fs }; val d = LocalDensity.current

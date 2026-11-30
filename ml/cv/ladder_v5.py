@@ -29,14 +29,15 @@ def lesion(d, p, cl, case):
     bs = [x for x in bs if x is not None]; return {"n_malignant": int(y.sum()), "n_benign": int((~y).sum()), "auroc": auroc(y, r), "ci95": [float(v) for v in np.quantile(bs, [.025, .975])], "flagged_p15_malignant": float((p[m][y, cl.index(SUS)] >= .15).mean()), "flagged_p15_benign": float((p[m][~y, cl.index(SUS)] >= .15).mean())}
 
 
-def challenger(tag):
-    m, k = load_v4(tag); cl = k["classes"]; cj = json.loads((OUT / "classes.json").read_text()); assert cl == cj["classes"]; get = lambda s: pd.read_csv(OUT / f"{s}.csv", low_memory=False); lg = lambda d: logits(m, d, k["size"], mean=k["mean"], std=k["std"], views=V)
-    va = get("val"); Lv = lg(va); T = fit_T(Lv, [cl.index(c) for c in va.cls]); sets = {"val": (va, Lv), **{s: (get(s),) for s in ("india_val", "fitz_val", "isic_val")}}; out = {}
+def challenger(tag, cc):
+    """A challenger has either the current split's classes (48) or exactly the champion's (35, V6-KD35); then the labels are mapped to the champion's before the temperature is fitted."""
+    m, k = load_v4(tag); cl = k["classes"]; cj = json.loads((OUT / "classes.json").read_text()); same = cl == cc["classes"]; assert same or cl == cj["classes"]; to = (lambda v: [cj["to_champion"][c] if cj["to_champion"][c] in cl else "other_skin" for c in v]) if same else list; get = lambda s: pd.read_csv(OUT / f"{s}.csv", low_memory=False); lg = lambda d: logits(m, d, k["size"], mean=k["mean"], std=k["std"], views=V)
+    va = get("val"); Lv = lg(va); T = fit_T(Lv, [cl.index(c) for c in to(va.cls)]); sets = {"val": (va, Lv), **{s: (get(s),) for s in ("india_val", "fitz_val", "isic_val")}}; out = {}
     d = P / tag.strip("_"); d.mkdir(parents=True, exist_ok=True)
     for s, v in sets.items():
         x = v[0]; L = v[1] if len(v) > 1 else lg(x); p = (L / T).softmax(1).numpy().astype(np.float64); out[s] = (x, p)
-        pd.DataFrame(p, columns=[f"p_{c}" for c in cl]).assign(case_id=x.group_id.values, y=x.cls.values, tone=tones(x), source=x.source.values, img=x.img.values).to_csv(d / f"{s}.csv", index=False)
-    return out, cl, cj, T, k
+        pd.DataFrame(p, columns=[f"p_{c}" for c in cl]).assign(case_id=x.group_id.values, y=to(x.cls), tone=tones(x), source=x.source.values, img=x.img.values).to_csv(d / f"{s}.csv", index=False)
+    return out, cl, (cc if same else cj), T, k
 
 
 def champion_isic(champ, classes):
@@ -49,8 +50,10 @@ def champion_isic(champ, classes):
 
 def main():
     a = argparse.ArgumentParser(); a.add_argument("--tag", required=True); a.add_argument("--champion", default="v4b0"); a = a.parse_args(); cc = json.loads((REPORTS / "v4" / f"classes_{a.champion}.json").read_text()); C = cc["classes"]
-    out, cl, cj, T, k = challenger(a.tag); M = np.zeros((len(cl), len(C)))
-    for i, c in enumerate(cl): M[i, C.index(cj["to_champion"][c] if cj["to_champion"][c] in C else "other_skin")] = 1
+    out, cl, cj, T, k = challenger(a.tag, cc); M = np.zeros((len(cl), len(C)))
+    if cl == C: M = np.eye(len(C))
+    else:
+        for i, c in enumerate(cl): M[i, C.index(cj["to_champion"][c] if cj["to_champion"][c] in C else "other_skin")] = 1
     old, new = {}, {}
     for s in ("india_val", "val", "fitz_val"):
         d = pd.read_csv(P / a.champion / f"{s}.csv", low_memory=False).drop_duplicates("img").set_index("img"); x, p = out[s]; keep = [i for i, q in enumerate(x.img) if q in d.index]; o = d.loc[x.img.values[keep]].reset_index(); q = p[keep] @ M

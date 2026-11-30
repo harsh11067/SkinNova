@@ -221,7 +221,7 @@ fun ScanScreen(vm: SessionViewModel, onBack: () -> Unit, onPhotoAccepted: () -> 
     var gallery by remember { mutableStateOf(false) }
     var hint by remember { mutableStateOf<Quality?>(null) }
     var torch by remember { mutableStateOf(false) }
-    val capture = remember { ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY).build() }
+    val capture = remember { photoCapture() }
     var camera by remember { mutableStateOf<androidx.camera.core.Camera?>(null) }
     val photo by vm.photo.collectAsState()
     val quality by vm.quality.collectAsState()
@@ -402,6 +402,12 @@ fun CameraPreview(capture: ImageCapture, onFrame: (Quality) -> Unit, onCamera: (
 const val BURST = 3
 
 /** Takes [n] photos back to back and returns the sharpest (variance of Laplacian, QualityGate's own blur measure). */
+/** Photo settings for a check: the models see at most 1024 px, so the sensor's full size only costs time (three full-size shots took 3.4-4.7 s on a vivo V2059). */
+fun photoCapture(): ImageCapture = ImageCapture.Builder().setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+    .setResolutionSelector(androidx.camera.core.resolutionselector.ResolutionSelector.Builder()
+        .setResolutionStrategy(androidx.camera.core.resolutionselector.ResolutionStrategy(android.util.Size(2048, 1536), androidx.camera.core.resolutionselector.ResolutionStrategy.FALLBACK_RULE_CLOSEST_HIGHER_THEN_LOWER))
+        .setAspectRatioStrategy(androidx.camera.core.resolutionselector.AspectRatioStrategy.RATIO_4_3_FALLBACK_AUTO_STRATEGY).build()).build()
+
 fun captureBurst(capture: ImageCapture, ctx: android.content.Context, n: Int, done: (Bitmap?) -> Unit) {
     val shots = ArrayList<Pair<Double, Bitmap>>()
     fun next(i: Int) {

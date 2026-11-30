@@ -34,18 +34,18 @@ questions|kn|1.0|light|OK|21 texts
 questions|kn|1.0|dark|OK|21 texts
 questions|kn|1.5|light|OK|21 texts
 questions|kn|2.0|light|OK|21 texts
-result|en|1.0|light|OK|124 texts
-result|en|1.0|dark|OK|124 texts
-result|en|1.5|light|OK|124 texts
-result|en|2.0|light|OK|124 texts
-result|hi|1.0|light|OK|124 texts
-result|hi|1.0|dark|OK|124 texts
-result|hi|1.5|light|OK|124 texts
-result|hi|2.0|light|OK|124 texts
-result|kn|1.0|light|OK|124 texts
-result|kn|1.0|dark|OK|124 texts
-result|kn|1.5|light|OK|124 texts
-result|kn|2.0|light|OK|124 texts
+result|en|1.0|light|OK|125 texts
+result|en|1.0|dark|OK|125 texts
+result|en|1.5|light|OK|125 texts
+result|en|2.0|light|OK|125 texts
+result|hi|1.0|light|OK|125 texts
+result|hi|1.0|dark|OK|125 texts
+result|hi|1.5|light|OK|125 texts
+result|hi|2.0|light|OK|125 texts
+result|kn|1.0|light|OK|125 texts
+result|kn|1.0|dark|OK|125 texts
+result|kn|1.5|light|OK|125 texts
+result|kn|2.0|light|OK|125 texts
 library|en|1.0|light|CLIP|w+-48 h+0 |A long-lasting tendency to dry, itchy, inflamed sk
 library|en|1.0|light|CLIP|w+-48 h+0 |A rash caused by something touching the skin, eith
 library|en|1.0|light|CLIP|w+-14 h+0 |A long-term immune condition that makes skin cells
@@ -169,3 +169,15 @@ learn|kn|1.0|light|OK|9 texts
 learn|kn|1.0|dark|OK|9 texts
 learn|kn|1.5|light|OK|9 texts
 learn|kn|2.0|light|OK|9 texts
+compare|en|1.0|light|OK|0 texts
+compare|en|1.0|dark|OK|0 texts
+compare|en|1.5|light|OK|0 texts
+compare|en|2.0|light|OK|0 texts
+compare|hi|1.0|light|OK|0 texts
+compare|hi|1.0|dark|OK|0 texts
+compare|hi|1.5|light|OK|0 texts
+compare|hi|2.0|light|OK|0 texts
+compare|kn|1.0|light|OK|0 texts
+compare|kn|1.0|dark|OK|0 texts
+compare|kn|1.5|light|OK|0 texts
+compare|kn|2.0|light|OK|0 texts

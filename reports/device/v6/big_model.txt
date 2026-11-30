@@ -1,0 +1,4 @@
+big_dinov2b_int8.tflite MB=90 threads=4 load_ms=470 first_ms=4252 median_ms=4441 max_ms=4673 pss_mb=360
+big_dinov2b_int8.tflite MB=90 threads=2 load_ms=362 first_ms=4497 median_ms=4524 max_ms=4647 pss_mb=358
+big_dinov2b_f32.tflite MB=345 threads=4 load_ms=945 first_ms=10892 median_ms=10990 max_ms=11060 pss_mb=847
+big_dinov2b_f32.tflite MB=345 threads=2 load_ms=329 first_ms=10996 median_ms=11001 max_ms=11321 pss_mb=847

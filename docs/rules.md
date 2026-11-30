@@ -115,6 +115,9 @@ Ensemble v4b0 + v5b0 (equal weights): accuracy, safety, continuity pass; V5-lesi
 ## V6-KD (written 2026-11-30, before any teacher output existed; plan_v6 is proposed, not approved)
 Targets: mean over the passing teachers (CV1) of softmax(logits / 2). Loss per photo: 0.3 · hard + 0.7 · KL (T = 2); unlabelled photos (V5-unl) only 0.7 · KL, no invented label, no class weight (each unlabelled photo is sampled like the median training photo). alpha, T and the unlabelled weight are fixed and not tuned on india_val. One run (B0@384, 20 epochs, no mix); then V5-L ladder and parity. Teachers and student must have the same 48 classes; a photo without teacher output stops the run. The teacher saw the training photos, so its targets there are optimistic; the unlabelled photos are the ones it did not see.
 
+## V6-KD35 result (2026-11-30)
+Student _v6s35: India top 3 69.3 -> 74.3 (+5.0, CI +2.1..+7.9), first guess 52.4 -> 56.6, family 61.1 -> 64.9; val +2.2, SCIN +6.8, fitz +3.4; suspicious recall 92.5 -> 92.6; parity passes. NOT adopted: item 3 tone gap 0.61 -> 0.89 pts (rule: not wider) and V5-lesion on `val` unknown tone 0.9463 -> 0.9409 fail. The rules are not changed after seeing this; the result waits for the 48-class teachers.
+
 ## V6-T local teacher (2026-11-30, before the run; asked for: stop the old teachers)
 DINOv2-B @448, 48 classes, 7 epochs, mix 0.4, drop 0.1, layer decay 0.75 as in the Kaggle v5 recipe, but on the local RTX 3050: batch 8 instead of 16, so the learning rate is halved (2.5e-5, linear scaling). Nothing else changes and nothing is tuned on india_val; the last EMA epoch is the model. MONET stays on Kaggle. Gate CV1 as written.
 
