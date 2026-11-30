@@ -9,7 +9,7 @@
 | 35 conditions: first guess / top 3 | 52.4 % / 69.3 % | no |
 | Answers when sure enough for 82 %: one condition / family / three conditions | 34 % / 53 % / 62 % of photos | measured 81.0 / 81.8 / 81.8 % on held-out patients |
 | Skin cancer on dark skin (DDI, biopsy) | AUROC 0.51 | no better than chance |
-Selective numbers: `reports/v6/selective.json`. india_val also chose epochs and models, so all of these are somewhat optimistic; india_test stays closed until the release candidate. 8-group rows were computed ad hoc and need a script before they are quoted elsewhere.
+Selective numbers: `reports/v6/selective.json`. india_val also chose epochs and models, so all of these are somewhat optimistic; india_test stays closed until the release candidate. 8-group rows: `reports/v6/groups8.json`.
 
 ## 1. What "82 %" means here
 First guess among 35 conditions at 82 % is not a credible target. Google's 26-condition system (16,114 cases, several photos plus history): 71 % first guess, 93 % top 3; its dermatologists: 63 % / 75 % (arXiv 1909.05382; other data, so only a rough guide). DermaCon-IN's own best 8-group result is reported as about 70 % (table read second-hand, other split).

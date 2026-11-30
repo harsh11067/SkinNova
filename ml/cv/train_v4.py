@@ -4,7 +4,7 @@
   sampler: ≥ 40 % phone/clinic photos, sqrt-class-balanced inside each half, Fitzpatrick V–VI ×1.5
   weights: EMA (0.9995) of the last epoch — no epoch is picked on val, so val stays honest
 
-  python -m ml.cv.train_v4 --arch efficientnet_b0.ra_in1k --size 384 --tag _v4b0 [--kd models/cv/teacher_logits_X.npz] [--resume]
+  python -m ml.cv.train_v4 --arch efficientnet_b0.ra_in1k --size 384 --tag _v4b0 [--kd models/cv/teacher_logits_X.npz[,…_Y.npz]] (+ unlabelled photos, V6-KD) [--resume]
 """
 from __future__ import annotations
 
@@ -20,7 +20,6 @@ import pandas as pd
 import timm
 import torch
 import torch.nn as nn
-import torch.nn.functional as F
 from PIL import Image
 from torch.utils.data import DataLoader, Dataset, WeightedRandomSampler
 from torchvision import transforms as T
@@ -111,9 +110,13 @@ def main():
     if a.limit: tr, iv, va = (d.sample(min(a.limit, len(d)), random_state=0).reset_index(drop=True) for d in (tr, iv, va))       # smoke test only
     kd = None
     if a.kd:
-        z = np.load(a.kd, allow_pickle=True); assert list(z["classes"]) == classes
-        ix = {p: i for i, p in enumerate(z["img"])}; kd = z["logits"][[ix[p] for p in tr.img]].astype(np.float32)
-    w, ph = weights(tr); n = a.per_epoch or len(tr)
+        from ml.cv.kd import loss as kd_loss, targets
+        kf = a.kd.split(","); kd = targets(kf, classes, list(tr.img), "train")
+    w, ph = weights(tr)
+    if a.kd:
+        un = pd.read_csv(OUT / "unlabelled.csv", low_memory=False); un = un.head(a.limit) if a.limit else un
+        kd = np.concatenate([kd, targets(kf, classes, list(un.img), "unlabelled")]); w = np.concatenate([w, np.full(len(un), np.median(w))]); tr = pd.concat([tr, un[["img"]].assign(soft="{}")], ignore_index=True)
+    n = a.per_epoch or len(tr)
     if a.arch == "monet":
         from ml.cv.monet_timm import build
         model = build(len(classes), a.size, a.drop).cuda(); mean, std = (0.48145466, 0.4578275, 0.40821073), (0.26862954, 0.26130258, 0.27577711)
@@ -148,7 +151,7 @@ def main():
             for g, b in zip(opt.param_groups, base):
                 g["lr"] = b * f
             x, y, tl = x.cuda(non_blocking=True), y.cuda(non_blocking=True), tl.cuda(non_blocking=True)
-            y = 0.95 * y + 0.05 / y.shape[1]
+            y0_ = y; y = 0.95 * y + 0.05 / y.shape[1]
             if a.mix > 0 and kd is None and np.random.rand() < a.mix:            # CutMix / MixUp, half each: the target is mixed by the true area / weight
                 pm = torch.randperm(len(x), device=x.device)
                 if np.random.rand() < 0.5:
@@ -161,7 +164,7 @@ def main():
                 o = model(x)
             o = o.float(); lp = o.log_softmax(1)
             hard = -(y * lp).sum(1).mean() + 0.3 * -((y @ G) * torch.log((lp.exp() @ G).clamp_min(1e-7))).sum(1).mean()
-            loss = hard if kd is None else (1 - a.alpha) * hard + a.alpha * 4 * F.kl_div((o / 2).log_softmax(1), (tl / 2).softmax(1), reduction="batchmean")
+            loss = hard if kd is None else kd_loss(o, y0_, tl, G, a.alpha)
             opt.zero_grad(set_to_none=True); sc.scale(loss).backward(); sc.unscale_(opt); nn.utils.clip_grad_norm_(model.parameters(), 2.0); sc.step(opt); sc.update()
             step += 1; ema.update(model, step=step); tot += loss.item(); cnt += 1
         Gc = G.cpu(); m = ema.module
