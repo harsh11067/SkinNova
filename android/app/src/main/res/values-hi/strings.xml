@@ -658,4 +658,9 @@
     <string name="ct_withdraw">जिसे भेजा, उससे मिटाने को कह सकते हैं। पहले से सीखा मॉडल इसे पूरी तरह नहीं भूल सकता।</string>
     <string name="bm_front">आगे</string>
     <string name="bm_back">पीछे</string>
+    <string name="con_sees">मॉडल को शायद दिख रहा है: %1$s</string>
+    <string name="con_hypopigmented">हल्के रंग के दाग</string>
+    <string name="con_scale">पपड़ी</string>
+    <string name="con_plaque">उभरा हुआ चपटा हिस्सा</string>
+    <string name="con_redness">लाली</string>
 </resources>

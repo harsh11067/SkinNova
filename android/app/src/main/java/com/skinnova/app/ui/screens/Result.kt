@@ -368,6 +368,8 @@ private fun PhotoOnlyCard(r: FinalResult, pre: com.skinnova.app.ml.CvPreprocess?
     SnCard(framed = false) {
         Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(R.string.v4_title), style = SnType.title, color = sn.ink)
+            val signs = r.concepts.mapNotNull { com.skinnova.app.ui.components.conceptNameRes(it) }
+            if (signs.isNotEmpty()) Text(stringResource(R.string.con_sees, signs.map { stringResource(it) }.joinToString(", ")), style = SnType.body, color = sn.ink)
             when (a.kind) {
                 com.skinnova.app.ml.V4View.Kind.LEAF -> {
                     Text(stringResource(R.string.v4_leaf), style = SnType.body, color = sn.mut)

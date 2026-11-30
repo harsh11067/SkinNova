@@ -1,16 +1,11 @@
 {
- "git_sha": "4ffcd9d",
+ "git_sha": "f57a1d6",
  "dataset_rev": "",
  "model_sha": "",
- "created_at": "2026-11-30T01:59:28+00:00",
+ "created_at": "2026-11-30T02:24:28+00:00",
  "rule": "V5-con",
  "ships": [
-  "comedo",
-  "crust",
-  "erosion",
   "hypopigmented",
-  "papule",
-  "patch",
   "plaque",
   "redness",
   "scale"
@@ -24,9 +19,10 @@
     0.9936771696208521
    ],
    "passes_V5_con": true,
-   "show_threshold": 0.392657607793808,
-   "shown_on": 0.045871559633027525,
-   "precision_when_shown": 0.6000000238418579
+   "show_threshold": null,
+   "shown_on": 0.0,
+   "precision_in_sample": null,
+   "precision_cross_fitted": null
   },
   "crust": {
    "n_pos": 20,
@@ -36,9 +32,10 @@
     0.9875343586387435
    ],
    "passes_V5_con": true,
-   "show_threshold": 0.5440019369125366,
-   "shown_on": 0.019659239842726082,
-   "precision_when_shown": 0.6000000238418579
+   "show_threshold": null,
+   "shown_on": 0.0,
+   "precision_in_sample": null,
+   "precision_cross_fitted": null
   },
   "erosion": {
    "n_pos": 45,
@@ -48,9 +45,10 @@
     0.9348994124379499
    ],
    "passes_V5_con": true,
-   "show_threshold": 0.5880423784255981,
-   "shown_on": 0.05242463958060288,
-   "precision_when_shown": 0.6000000238418579
+   "show_threshold": null,
+   "shown_on": 0.0,
+   "precision_in_sample": null,
+   "precision_cross_fitted": 0.375
   },
   "hyperpigmented": {
    "n_pos": 291,
@@ -62,7 +60,8 @@
    "passes_V5_con": false,
    "show_threshold": null,
    "shown_on": 0.0,
-   "precision_when_shown": null
+   "precision_in_sample": null,
+   "precision_cross_fitted": null
   },
   "hypopigmented": {
    "n_pos": 141,
@@ -72,9 +71,10 @@
     0.9554037980326981
    ],
    "passes_V5_con": true,
-   "show_threshold": -1.2261631488800049,
-   "shown_on": 0.26605504587155965,
-   "precision_when_shown": 0.6009852290153503
+   "show_threshold": 0.286234050989151,
+   "shown_on": 0.18479685452162517,
+   "precision_in_sample": 0.8014184236526489,
+   "precision_cross_fitted": 0.7943262411347518
   },
   "macule": {
    "n_pos": 33,
@@ -86,7 +86,8 @@
    "passes_V5_con": true,
    "show_threshold": null,
    "shown_on": 0.0,
-   "precision_when_shown": null
+   "precision_in_sample": null,
+   "precision_cross_fitted": null
   },
   "papule": {
    "n_pos": 124,
@@ -96,9 +97,10 @@
     0.9073996801676565
    ],
    "passes_V5_con": true,
-   "show_threshold": 0.9942799210548401,
-   "shown_on": 0.145478374836173,
-   "precision_when_shown": 0.6036036014556885
+   "show_threshold": null,
+   "shown_on": 0.0,
+   "precision_in_sample": null,
+   "precision_cross_fitted": 0.6764705882352942
   },
   "patch": {
    "n_pos": 194,
@@ -108,9 +110,10 @@
     0.897261350603071
    ],
    "passes_V5_con": true,
-   "show_threshold": -0.7738673686981201,
-   "shown_on": 0.3119266055045872,
-   "precision_when_shown": 0.6008403301239014
+   "show_threshold": null,
+   "shown_on": 0.0,
+   "precision_in_sample": null,
+   "precision_cross_fitted": 0.7421383647798742
   },
   "plaque": {
    "n_pos": 338,
@@ -120,9 +123,10 @@
     0.8704635329369079
    ],
    "passes_V5_con": true,
-   "show_threshold": -1.534256100654602,
-   "shown_on": 0.6657929226736566,
-   "precision_when_shown": 0.6003937125205994
+   "show_threshold": 0.960488498210907,
+   "shown_on": 0.34338138925294887,
+   "precision_in_sample": 0.8015267252922058,
+   "precision_cross_fitted": 0.7876447876447876
   },
   "pustule": {
    "n_pos": 20,
@@ -134,7 +138,8 @@
    "passes_V5_con": false,
    "show_threshold": null,
    "shown_on": 0.0,
-   "precision_when_shown": null
+   "precision_in_sample": null,
+   "precision_cross_fitted": null
   },
   "redness": {
    "n_pos": 240,
@@ -144,9 +149,10 @@
     0.8429507874710878
    ],
    "passes_V5_con": true,
-   "show_threshold": -0.04557079076766968,
-   "shown_on": 0.35386631716906947,
-   "precision_when_shown": 0.6000000238418579
+   "show_threshold": 1.6382637023925781,
+   "shown_on": 0.1258191349934469,
+   "precision_in_sample": 0.8020833134651184,
+   "precision_cross_fitted": 0.8089887640449438
   },
   "scale": {
    "n_pos": 193,
@@ -156,9 +162,10 @@
     0.8885002104901417
    ],
    "passes_V5_con": true,
-   "show_threshold": 0.565514326095581,
-   "shown_on": 0.2634338138925295,
-   "precision_when_shown": 0.6019900441169739
+   "show_threshold": 1.7261542081832886,
+   "shown_on": 0.11795543905635648,
+   "precision_in_sample": 0.800000011920929,
+   "precision_cross_fitted": 0.7790697674418605
   },
   "vesicle": {
    "n_pos": 29,
@@ -170,7 +177,8 @@
    "passes_V5_con": false,
    "show_threshold": null,
    "shown_on": 0.0,
-   "precision_when_shown": null
+   "precision_in_sample": null,
+   "precision_cross_fitted": null
   }
  }
 }

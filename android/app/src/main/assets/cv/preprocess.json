@@ -50,7 +50,7 @@
  ],
  "layout": "NHWC",
  "normalize_long_side": 512,
- "model_sha256": "66a73583d4760f568bcf17b37faed90b5e1b5cc52dc49d5369f9cae2032d7569",
+ "model_sha256": "42f0981322f608dc6bb56d7ecd8b9d54b51612e1f0e2e8b1b1a0962e25f116bd",
  "dataset_rev": "v4",
  "arch": "efficientnet_b0.ra_in1k",
  "tta": [
@@ -135,5 +135,23 @@
   "other_skin": "other"
  },
  "t_leaf": 0.8907790774762165,
- "t_group": 0.8743868589178934
+ "t_group": 0.8743868589178934,
+ "concepts": [
+  {
+   "name": "hypopigmented",
+   "t": 0.286234050989151
+  },
+  {
+   "name": "plaque",
+   "t": 0.960488498210907
+  },
+  {
+   "name": "redness",
+   "t": 1.6382637023925781
+  },
+  {
+   "name": "scale",
+   "t": 1.7261542081832886
+  }
+ ]
 }

@@ -65,7 +65,7 @@
     ],
     "temperature": 1.0018947157663216,
     "labels_version": "v1",
-    "sha256": "66a73583d4760f568bcf17b37faed90b5e1b5cc52dc49d5369f9cae2032d7569",
+    "sha256": "42f0981322f608dc6bb56d7ecd8b9d54b51612e1f0e2e8b1b1a0962e25f116bd",
     "classes": [
       "candidiasis",
       "other_fungal",

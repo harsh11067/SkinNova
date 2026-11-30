@@ -367,3 +367,6 @@ fun groupNameRes(key: String): Int? = when (key) {
     "other" -> R.string.grp_other
     else -> null
 }
+
+/** Signs the photo model may point out (only the ones shipped in cv/preprocess.json are ever produced). */
+fun conceptNameRes(key: String): Int? = when (key) { "hypopigmented" -> R.string.con_hypopigmented; "scale" -> R.string.con_scale; "plaque" -> R.string.con_plaque; "redness" -> R.string.con_redness; else -> null }

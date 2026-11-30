@@ -681,4 +681,9 @@
     <string name="ct_withdraw">You can ask whoever you sent it to to delete it. A model already trained cannot fully forget it.</string>
     <string name="bm_front">Front</string>
     <string name="bm_back">Back</string>
+    <string name="con_sees">The model may see: %1$s</string>
+    <string name="con_hypopigmented">lighter patches</string>
+    <string name="con_scale">scaling</string>
+    <string name="con_plaque">a raised flat area</string>
+    <string name="con_redness">redness</string>
 </resources>

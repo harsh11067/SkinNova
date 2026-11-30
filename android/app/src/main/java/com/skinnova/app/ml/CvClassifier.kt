@@ -26,14 +26,20 @@ data class CvPreprocess(
      *  tta_mode "logits" = views are averaged before the softmax, exactly as the model was evaluated. */
     val old: Map<String, String>? = null, val groups: Map<String, String> = emptyMap(), val tta_mode: String = "probs",
     val t_leaf: Double? = null, val t_group: Double? = null,
+    /** Signs the model can point out (rule V5-con): shown only above [t], chosen so that ≥ 75 % of shown chips are right on patients the threshold never saw. */
+    val concepts: List<Concept> = emptyList(),
 )
+
+@Serializable
+data class Concept(val name: String, val t: Double)
+
 
 /** ml/cv/skin_gate.py: p(skin photo) = sigmoid(skin_logit); below [threshold] the photo is probably not skin. */
 @Serializable
 data class SkinGate(val output: String = "skin_logit", val threshold: Double, val report: String = "")
 
 /** Calibrated scores + p(skin photo) (null with a single-output model). */
-data class CvOut(val scores: List<CvScore>, val pSkin: Double?, val leaves: List<CvScore> = emptyList())
+data class CvOut(val scores: List<CvScore>, val pSkin: Double?, val leaves: List<CvScore> = emptyList(), val concepts: List<String> = emptyList())
 
 /**
  * LiteRT .tflite classifier (architecture §2). Preprocessing ≡ ml/cv/dataset.py eval_transform via ImageOps (PIL port).
@@ -83,22 +89,24 @@ class CvClassifier(private val ctx: Context, private val allKeys: List<String>) 
         }
     }
 
-    /** (logits, skin logit or null) for one input tensor. Outputs are told apart by shape — TFLite does not guarantee their order. */
+    private class Raw(val logits: FloatArray, val skin: Float?, val concepts: FloatArray)
+
+    /** One input tensor → leaf logits, skin logit (older models), concept logits (v5). Outputs are told apart by size: TFLite does not guarantee their order. */
     @Synchronized
-    private fun runTensor(x: FloatArray): Pair<FloatArray, Float?> {
+    private fun runTensor(x: FloatArray): Raw {
         val p = pre!!
         val inBuf = ByteBuffer.allocateDirect(x.size * 4).order(ByteOrder.nativeOrder())
         inBuf.asFloatBuffer().put(x)
-        val n = interpreter.outputTensorCount
-        val logits = Array(1) { FloatArray(p.classes.size) }; val skin = Array(1) { FloatArray(1) }
+        val logits = Array(1) { FloatArray(p.classes.size) }; val skin = Array(1) { FloatArray(1) }; val con = Array(1) { FloatArray(p.concepts.size) }; var hasSkin = false
         val outs = HashMap<Int, Any>()
-        for (i in 0 until n) outs[i] = if (interpreter.getOutputTensor(i).shape().last() == 1) skin else logits
+        for (i in 0 until interpreter.outputTensorCount) outs[i] = when (interpreter.getOutputTensor(i).shape().last()) {
+            p.classes.size -> logits; p.concepts.size -> con; 1 -> { hasSkin = true; skin }; else -> error("unknown model output") }
         interpreter.runForMultipleInputsOutputs(arrayOf(inBuf), outs)
-        return logits[0] to (if (n > 1) skin[0][0] else null)
+        return Raw(logits[0], if (hasSkin) skin[0][0] else null, con[0])
     }
 
     /** Single ("id") view: raw logits + skin logit (parity dumps). */
-    fun run(src: Rgb): Pair<FloatArray, Float?> = runTensor(preprocess(src))
+    fun run(src: Rgb): Pair<FloatArray, Float?> = runTensor(preprocess(src)).let { it.logits to it.skin }
 
     fun logits(src: Rgb): FloatArray = run(src).first
 
@@ -112,17 +120,17 @@ class CvClassifier(private val ctx: Context, private val allKeys: List<String>) 
         val avg = DoubleArray(allKeys.size)
         val views = p.tta.ifEmpty { listOf("id") }
         p.old?.let { old ->
-            val lg = DoubleArray(p.classes.size); var sk: Float? = null
-            for (v in views) { val (l, k) = runTensor(view(x, p.size, v)); if (v == "id") sk = k; for (i in lg.indices) lg[i] += l[i].toDouble() / views.size }
+            val lg = DoubleArray(p.classes.size); var sk: Float? = null; val cn = DoubleArray(p.concepts.size)
+            for (v in views) { val r = runTensor(view(x, p.size, v)); if (v == "id") sk = r.skin; for (i in lg.indices) lg[i] += r.logits[i].toDouble() / views.size; for (i in cn.indices) cn[i] += r.concepts[i].toDouble() / views.size }
             val leaf = V4View.softmax(lg, p.temperature); val named = p.classes.mapIndexed { i, c -> c to leaf[i] }.toMap()
-            return CvOut(V4View.oldScores(named, old, allKeys).sortedByDescending { it.p }, sk?.let { 1.0 / (1.0 + exp(-it.toDouble())) }, named.map { CvScore(it.key, it.value) }.sortedByDescending { it.p })
+            return CvOut(V4View.oldScores(named, old, allKeys).sortedByDescending { it.p }, sk?.let { 1.0 / (1.0 + exp(-it.toDouble())) }, named.map { CvScore(it.key, it.value) }.sortedByDescending { it.p }, p.concepts.filterIndexed { i, c -> cn[i] >= c.t }.map { it.name })
         }
         for (v in views) {
-            val (lg, sk) = runTensor(view(x, p.size, v))
+            val (lg, sk) = runTensor(view(x, p.size, v)).let { it.logits to it.skin }
             if (v == "id") skin = sk
             calibrate(lg).forEach { s -> avg[allKeys.indexOf(s.key)] += s.p / views.size }
         }
-        if (skin == null && "id" !in views) skin = runTensor(x).second
+        if (skin == null && "id" !in views) skin = runTensor(x).skin
         return CvOut(allKeys.mapIndexed { i, k -> CvScore(k, avg[i]) }.sortedByDescending { it.p }, skin?.let { 1.0 / (1.0 + exp(-it.toDouble())) })
     }
 

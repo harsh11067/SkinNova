@@ -59,7 +59,7 @@ class AnalysisPipeline(
 ) {
     suspend fun run(
         answers: QuestionnaireAnswers, cv: List<CvScore>, qualityForced: Boolean, imagePath: String?, lang: String,
-        leaves: List<CvScore> = emptyList(), emit: (AnalysisState) -> Unit,
+        leaves: List<CvScore> = emptyList(), concepts: List<String> = emptyList(), emit: (AnalysisState) -> Unit,
     ): FinalResult {
         emit(AnalysisState.Rules)
         val rules = RedFlagRules.evaluate(answers, cv, labels, qualityForced)
@@ -72,7 +72,7 @@ class AnalysisPipeline(
             if (rules.forceUncertaintyHigh) b = b.copy(uncertainty = b.uncertainty.copy(level = "high"))
             emit(AnalysisState.Preliminary(FinalResult(output = b, cvTop3 = top3, ruleMessages = rules.messages, rulesFired = rules.fired,
                 finalTier = basicTier.name, mode = Mode.basic, fallbackReason = PENDING, promptVersion = prompts.version, modelSha = modelSha(),
-                lang = lang, answers = answers, qualityForced = qualityForced, leaves = leaves.take(LEAVES_KEPT))))
+                lang = lang, answers = answers, qualityForced = qualityForced, leaves = leaves.take(LEAVES_KEPT), concepts = concepts)))
         }
 
         var output: AnalysisOutput? = null
@@ -113,7 +113,7 @@ class AnalysisPipeline(
         return FinalResult(
             output = out, cvTop3 = top3, ruleMessages = rules.messages, rulesFired = rules.fired, finalTier = finalTier.name,
             mode = if (output != null) Mode.full else Mode.basic, fallbackReason = reason?.name, promptVersion = prompts.version,
-            modelSha = modelSha(), lang = lang, localized = localized, answers = answers, qualityForced = qualityForced, leaves = leaves.take(LEAVES_KEPT),
+            modelSha = modelSha(), lang = lang, localized = localized, answers = answers, qualityForced = qualityForced, leaves = leaves.take(LEAVES_KEPT), concepts = concepts,
         )
     }
 

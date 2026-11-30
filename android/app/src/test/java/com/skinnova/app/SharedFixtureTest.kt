@@ -202,6 +202,8 @@ class SharedFixtureTest {
         for (f in listOf("values", "values-hi")) { val x = File("src/main/res/$f/strings.xml").readText()
             pre.classes.forEach { assertTrue("$f leaf_$it", "\"leaf_$it\"" in x) }; pre.groups.values.toSet().forEach { assertTrue("$f grp_$it", "\"grp_$it\"" in x) } }
         pre.classes.forEach { assertTrue(it, com.skinnova.app.ui.components.leafNameRes(it) != null) }; pre.groups.values.forEach { assertTrue(it, com.skinnova.app.ui.components.groupNameRes(it) != null) }
+        pre.concepts.forEach { assertTrue(it.name, com.skinnova.app.ui.components.conceptNameRes(it.name) != null && it.t.isFinite()) }; assertTrue("outputs must differ in size", pre.concepts.isEmpty() || pre.concepts.size !in setOf(1, pre.classes.size))
+        val par = SnJson.parseToJsonElement(File("../../reports/v5/cv_parity_v4b0.json").readText()).jsonObject; if (par["tflite_sha256"]!!.jsonPrimitive.content == sha) { assertTrue(par["C3_pass"]!!.jsonPrimitive.booleanOrNull!!); assertEquals(par["concepts"]!!.jsonArray.map { it.jsonPrimitive.content }, pre.concepts.map { it.name }) }
         listOfNotNull(pre.t_leaf, pre.t_group).forEach { assertTrue(it > 0.5 && it < 1.0) }
     }
 }

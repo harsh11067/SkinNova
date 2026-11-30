@@ -98,6 +98,8 @@ data class FinalResult(
     val leaves: List<CvScore> = emptyList(),
     /** v5: check-ins (rule T4), what the doctor said (stays on the phone), and a result made from the answers alone. */
     val checkIns: List<com.skinnova.app.features.CheckIn> = emptyList(), val doctorSays: String? = null, val noPhoto: Boolean = false,
+    /** v5: signs the photo model points out (cv/preprocess.json concepts). */
+    val concepts: List<String> = emptyList(),
     @SerialName("created_at") val createdAt: Long = System.currentTimeMillis(),
 )
 
