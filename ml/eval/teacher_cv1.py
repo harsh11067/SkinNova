@@ -23,7 +23,7 @@ def main():
     if BP is not None:
         y = np.array([cl.index(x) for x in S["india_val"].cls]); assert (b.y.values == S["india_val"].cls.values).all(); case = pd.factorize(b.case_id)[0]; h = lambda Q, k: (np.argsort(-Q, 1)[:, :k] == y[:, None]).any(1).astype(float); g = lambda Q: ((Q @ G).argmax(1) == G[y].argmax(1)).astype(float)
         out["paired_vs_v4b0"] = {n: ci(f(P["india_val"]) - f(BP), case) for n, f in (("top1", lambda q: h(q, 1)), ("top3", lambda q: h(q, 3)), ("family", g))}
-        fst = b["fst"].astype(str) if "fst" in b else None
-        if fst is not None: out["top3_by_tone"] = {t: {"n": int((fst == t).sum()), "v4b0": float(h(BP, 3)[fst == t].mean()), "teacher": float(h(P["india_val"], 3)[fst == t].mean())} for t in sorted(fst.unique()) if (fst == t).sum() >= 20}
+        fst = b["tone"].astype(str)
+        out["top3_by_tone"] = {t: {"n": int((fst == t).sum()), "v4b0": float(h(BP, 3)[fst == t].mean()), "teacher": float(h(P["india_val"], 3)[fst == t].mean())} for t in sorted(fst.unique()) if (fst == t).sum() >= 20}
     p = R / f"reports/v6/teacher_{a.name}.json"; p.parent.mkdir(exist_ok=True); p.write_text(json.dumps(out, indent=1)); print(json.dumps({k: v for k, v in out.items() if k != "old_mapping"}, indent=0))
 if __name__ == "__main__": main()

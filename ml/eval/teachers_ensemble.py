@@ -25,5 +25,14 @@ def main():
     h = lambda q, k: (np.argsort(-q, 1)[:, :k] == y[:, None]).any(1).astype(float); f = lambda q: ((q @ G).argmax(1) == G[y].argmax(1)).astype(float); out = {"n": len(y), "patients": int(case.max() + 1), "npz_sha256": sha}
     for n, q in P.items(): out[n] = {"top1": float(h(q, 1).mean()), "top3": float(h(q, 3).mean()), "family": float(f(q).mean()), "nll": float(-np.log(np.clip(q[range(len(y)), y], 1e-7, 1)).mean()), "selective82": {f"top{k}": selective(h(q, k), -np.sort(-q, 1)[:, :k].sum(1), case) for k in (1, 3)}}
     for o in ("dinov2b", "v4b0"): out[f"both_minus_{o}"] = {f"top{k}": ci(h(P["both"], k) - h(P[o], k), case) for k in (1, 3)} | {"family": ci(f(P["both"]) - f(P[o]), case)}
+    tone = b.tone.astype(str).values; light, dark = tone == "fitz_3", np.isin(tone, ["fitz_5_6"]); out["tone_counts"] = pd.Series(tone).value_counts().to_dict(); assert light.sum() >= 30 and dark.sum() >= 30, out["tone_counts"]
+    gap = lambda q: h(q, 3)[light].mean() - h(q, 3)[dark].mean(); rng = np.random.default_rng(3407); ids = [np.where(case == k)[0] for k in range(case.max() + 1)]
+    def gap_ci(q):
+        x = h(q, 3); v = []
+        for _ in range(2000):
+            j = np.concatenate([ids[k] for k in rng.integers(0, len(ids), len(ids))]); v.append(x[j][light[j]].mean() - x[j][dark[j]].mean())
+        return [float(np.percentile(v, 2.5)), float(np.percentile(v, 97.5))]
+    out["tone_gap_top3_light_minus_dark"] = {n: {"gap": float(gap(q)), "ci95": gap_ci(q), "light": float(h(q, 3)[light].mean()), "dark": float(h(q, 3)[dark].mean())} for n, q in P.items()}
+    for n, g in out["tone_gap_top3_light_minus_dark"].items(): print(n, {k: (round(100 * v, 1) if not isinstance(v, list) else [round(100 * x, 1) for x in v]) for k, v in g.items()})
     (R / "reports/v6/teachers_v4_ensemble.json").write_text(json.dumps(out, indent=1)); print({k: v for k, v in out.items() if k in ("both", "both_minus_v4b0")})
 if __name__ == "__main__": main()

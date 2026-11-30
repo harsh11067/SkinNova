@@ -168,6 +168,7 @@ fun LibraryScreen(vm: SessionViewModel, onOpen: (String) -> Unit) {
         Text(stringResource(R.string.lib_title), style = SnType.headline, color = sn.ink)
         Spacer(Modifier.height(6.dp))
         Text(stringResource(R.string.lib_sub), style = SnType.body, color = sn.mut)
+        if (appLang != "en") Text(stringResource(R.string.card_draft), style = SnType.micro, color = sn.mut)
         Spacer(Modifier.height(16.dp))
         androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(R.string.lib_all, R.string.lib_rash, R.string.lib_infection, R.string.lib_spots).forEachIndexed { i, l -> Chip(stringResource(l), filter == i, { filter = i }) }
