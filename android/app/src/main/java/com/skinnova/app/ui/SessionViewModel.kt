@@ -125,6 +125,11 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         if (job?.isActive == true) { if (_pending.value) stopWriting(); job?.cancel(); _pending.value = false; _progress.value = null }
     }
 
+    private var checkStartedAt = 0L
+    /** Set by "Continue" on Home; the questions then open at the first open one. */
+    var resuming = false
+    fun canContinue() = Unfinished.canContinue(_draft.value, _photo.value != null || noPhoto.value, _result.value != null, job?.isActive == true, checkStartedAt, System.currentTimeMillis())
+    fun checkPerson() = person
     /** Fixed when the check starts: switching person later never moves a running check to someone else. */
     private var person = com.skinnova.app.data.People.ME
 
@@ -132,7 +137,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         abandonRunning()
         val b = downscale(bmp, 1024)
         // profile pre-fills age band + skin tone (shown on the questions, the user can still change them)
-        val prof = c.profiles.profile.value; person = c.profiles.people.value.active
+        val prof = c.profiles.profile.value; person = c.profiles.people.value.active; checkStartedAt = System.currentTimeMillis(); resuming = false
         noPhoto.value = false; _photo.value = b; _quality.value = null; qualityForced = false;   // null: the last photo's verdict must never wave this one through
         _result.value = null; savedId = null; _cv.value = emptyList(); leaves = emptyList(); concepts = emptyList(); _chat.value = emptyList(); _early.value = null
         _draft.value = Draft(ageBand = prof.ageBand, skinTone = prof.skinTone)
@@ -301,7 +306,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Answers-only check (plan v5 §5): for places a photo cannot be taken. The safety rules run; no image class is invented, and the level is never below MODERATE. */
     fun startNoPhoto() {
-        abandonRunning(); val prof = c.profiles.profile.value; person = c.profiles.people.value.active
+        abandonRunning(); val prof = c.profiles.profile.value; person = c.profiles.people.value.active; checkStartedAt = System.currentTimeMillis(); resuming = false
         _photo.value = null; _quality.value = null; qualityForced = false; _result.value = null; savedId = null; _cv.value = emptyList(); leaves = emptyList(); concepts = emptyList(); _chat.value = emptyList(); _early.value = null
         _draft.value = Draft(ageBand = prof.ageBand, skinTone = prof.skinTone); noPhoto.value = true
     }

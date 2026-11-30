@@ -733,4 +733,6 @@
     <string name="pp_noname">No name yet</string>
     <string name="pp_removed">Removed person</string>
     <string name="pp_for">This check is for</string>
+    <string name="uf_title">Continue your check</string>
+    <string name="uf_body">Your answers are still here until you close the app.</string>
 </resources>

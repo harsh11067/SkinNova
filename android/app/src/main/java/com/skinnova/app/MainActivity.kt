@@ -151,7 +151,7 @@ fun App(vm: SessionViewModel, tvm: TimelineViewModel, startRoute: String = Route
             composable(Routes.HOME) {
                 HomeScreen(vm, onScan = { nav.navigate(Routes.SCAN) }, onHistory = { nav.tab(Routes.HISTORY) }, onLibrary = { nav.tab(Routes.LIBRARY) },
                     onSpot = { nav.navigate("timeline/$it") }, onOpenRecent = { vm.openSaved(it); nav.navigate(Routes.RESULT) },
-                    onNoPhoto = { vm.startNoPhoto(); nav.navigate(Routes.QUESTIONS) }, onLearnHub = { nav.navigate(Routes.LEARN) }, onField = { nav.navigate(Routes.FIELD) })
+                    onNoPhoto = { vm.startNoPhoto(); nav.navigate(Routes.QUESTIONS) }, onLearnHub = { nav.navigate(Routes.LEARN) }, onField = { nav.navigate(Routes.FIELD) }, onContinue = { vm.resuming = true; nav.navigate(Routes.QUESTIONS) })
             }
             composable(Routes.SCAN) { ScanScreen(vm, onBack = { nav.popBackStack() }, onPhotoAccepted = { nav.navigate(Routes.QUESTIONS) }) }
             composable(Routes.QUESTIONS) { QuestionsScreen(vm, onBack = { nav.popBackStack() }, onAnalyze = { if (vm.noPhoto.value) { vm.analyzeNoPhoto(); nav.navigate(Routes.RESULT) { popUpTo(Routes.HOME) } } else { vm.analyze(); nav.navigate(Routes.ANALYZING) } }) }

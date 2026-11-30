@@ -711,6 +711,8 @@
     <string name="pp_noname">ಇನ್ನೂ ಹೆಸರಿಲ್ಲ</string>
     <string name="pp_removed">ತೆಗೆದ ವ್ಯಕ್ತಿ</string>
     <string name="pp_for">ಈ ಪರೀಕ್ಷೆ ಯಾರಿಗೆ</string>
+    <string name="uf_title">ನಿಮ್ಮ ಪರೀಕ್ಷೆ ಮುಂದುವರಿಸಿ</string>
+    <string name="uf_body">ಆ್ಯಪ್ ಮುಚ್ಚುವವರೆಗೆ ನಿಮ್ಮ ಉತ್ತರಗಳು ಇಲ್ಲಿವೆ.</string>
     <string-array name="tips">
         <item>ಪ್ರತಿದಿನ ಸನ್‌ಸ್ಕ್ರೀನ್ ಬಳಸಿ, ಕಿಟಕಿಯ ಬಳಿ ಒಳಗಿದ್ದರೂ.</item>
         <item>ಸ್ನಾನದ 3 ನಿಮಿಷದೊಳಗೆ ಮಾಯಿಶ್ಚರೈಸರ್ ಹಚ್ಚಿ, ತೇವ ಉಳಿಯುತ್ತದೆ.</item>

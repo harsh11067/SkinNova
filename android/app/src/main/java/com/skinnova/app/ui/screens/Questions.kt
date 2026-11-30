@@ -116,7 +116,7 @@ fun QuestionsScreen(vm: SessionViewModel, onBack: () -> Unit, onAnalyze: () -> U
     val sn = LocalSn.current
     val draft by vm.draft.collectAsState()
     val photo by vm.photo.collectAsState()
-    var i by remember { mutableIntStateOf(0) }
+    var i by remember { mutableIntStateOf(if (vm.resuming) com.skinnova.app.ui.Unfinished.firstOpen(STEPS.map { vm.draft.value.get(it.key) != null }, STEPS.map { it.optional }) else 0).also { vm.resuming = false } }
     var voiceOpen by remember { mutableStateOf(false) }
     var submitted by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) { vm.warmUp() }

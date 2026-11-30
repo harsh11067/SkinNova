@@ -89,7 +89,7 @@ import java.util.concurrent.Executors
 
 @Composable
 fun HomeScreen(vm: SessionViewModel, onScan: () -> Unit, onHistory: () -> Unit, onLibrary: () -> Unit, onSpot: (String) -> Unit,
-               onOpenRecent: (AnalysisEntity) -> Unit, onNoPhoto: () -> Unit = {}, onLearnHub: () -> Unit = {}, onField: () -> Unit = {}) {
+               onOpenRecent: (AnalysisEntity) -> Unit, onNoPhoto: () -> Unit = {}, onLearnHub: () -> Unit = {}, onField: () -> Unit = {}, onContinue: () -> Unit = {}) {
     val themeDesc = stringResource(R.string.cd_theme)
     val sn = LocalSn.current
     val c = vm.c
@@ -116,6 +116,17 @@ fun HomeScreen(vm: SessionViewModel, onScan: () -> Unit, onHistory: () -> Unit, 
         StatusPill(stringResource(if (modelReady) R.string.home_status_ready else R.string.home_status_basic), modelReady)
         Spacer(Modifier.height(16.dp))
         val people by c.profiles.people.collectAsState()
+        val draft by vm.draft.collectAsState(); val res by vm.result.collectAsState()
+        if (remember(draft, res) { vm.canContinue() }) {
+            SnCard(onClick = { if (vm.canContinue()) onContinue() }) {
+                Column {
+                    Text(stringResource(R.string.uf_title), style = SnType.title, color = sn.ink); Spacer(Modifier.height(4.dp))
+                    val who = people.find(vm.checkPerson())?.name?.takeIf { it.isNotBlank() && people.others.isNotEmpty() }
+                    Text((who?.let { "$it. " } ?: "") + stringResource(R.string.uf_body), style = SnType.caption, color = sn.mut)
+                }
+            }
+            Spacer(Modifier.height(12.dp))
+        }
         if (people.others.isNotEmpty()) { Text(stringResource(R.string.pp_for), style = SnType.caption, color = sn.mut); Spacer(Modifier.height(6.dp)); PersonChips(c); Spacer(Modifier.height(12.dp)) }
         SnCard(onClick = onScan) {
             Row(verticalAlignment = Alignment.CenterVertically) {
