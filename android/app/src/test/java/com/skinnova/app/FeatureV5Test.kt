@@ -40,7 +40,9 @@ class FeatureV5Test {
     @Test fun fungalPossible() { assertFalse(CreamCheck.fungalPossible(res())); assertTrue(CreamCheck.fungalPossible(res(cv = listOf(CvScore("tinea", .1))))); assertTrue(CreamCheck.fungalPossible(res(leaves = listOf(CvScore("tinea", .08), CvScore("candidiasis", .08))))) }
     @Test fun contentIsCompleteInBothLanguages() {
         for (f in listOf("household", "lessons")) { val o = SnJson.parseToJsonElement(File("src/main/assets/features/$f.json").readText()).jsonObject; assertTrue("DRAFT" in o["review"]!!.jsonPrimitive.content)
-            fun walk(e: JsonElement) { when (e) { is JsonObject -> if ("en" in e) { assertTrue(e["en"]!!.jsonPrimitive.content.isNotBlank()); assertTrue(e["hi"]!!.jsonPrimitive.content.any { it in 'ऀ'..'ॿ' }) } else e.values.forEach(::walk); is JsonArray -> e.forEach(::walk); else -> {} } }; walk(o) }
+            fun walk(e: JsonElement) { when (e) { is JsonObject -> if ("en" in e) { assertTrue(e["en"]!!.jsonPrimitive.content.isNotBlank()); assertTrue(e["hi"]!!.jsonPrimitive.content.any { it in 'ऀ'..'ॿ' }); assertTrue(e["kn"]!!.jsonPrimitive.content.any { it.code in 0x0C80..0x0CFF })
+                val num = Regex("[0-9]+"); for (l in listOf("hi", "kn")) assertEquals(e.toString(), num.findAll(e["en"]!!.jsonPrimitive.content).map { it.value }.toSortedSet().toList(), num.findAll(e[l]!!.jsonPrimitive.content).map { it.value }.toSortedSet().toList())
+                } else e.values.forEach(::walk); is JsonArray -> e.forEach(::walk); else -> {} } }; walk(o) }
         val plans = SnJson.parseToJsonElement(File("src/main/assets/features/household.json").readText()).jsonObject["plans"]!!.jsonObject.keys
         for (k in listOf("scabies", "tinea", "other_fungal", "impetigo", "other_parasitic", "pediculosis", "molluscum", "warts")) assertTrue(k, Household.planFor(res(leaves = listOf(CvScore(k, .9)))) in plans)
         SnJson.parseToJsonElement(File("src/main/assets/features/lessons.json").readText()).jsonObject["lessons"]!!.jsonArray.forEach { val q = it.jsonObject["quiz"]!!.jsonObject; assertTrue(q["right"]!!.jsonPrimitive.int in q["a"]!!.jsonArray.indices) }

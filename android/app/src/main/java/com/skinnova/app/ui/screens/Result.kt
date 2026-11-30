@@ -184,7 +184,7 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         val careSummary = stringResource(R.string.care_summary, stringResource(tierRes(r.finalTier)),
             r.output.possibleCategories.map { stringResource(categoryNameRes(it.key)) }.joinToString(", "), answerChips(r).joinToString(", "))
         if (tier != Tier.LOW) { CareNavCard(tier, careSummary); Spacer(Modifier.height(12.dp)) }
-        com.skinnova.app.features.HouseholdCard(r, tts, lang).also { if (com.skinnova.app.features.Household.planFor(r) != null) Spacer(Modifier.height(12.dp)) }
+        com.skinnova.app.features.HouseholdCard(r, tts, vm.c.settings.lang.value).also { if (com.skinnova.app.features.Household.planFor(r) != null) Spacer(Modifier.height(12.dp)) }
         // 2b no clear match: "other" leads → say what that means and show the closest known conditions (never a dead end)
         if (topOther && !r.noPhoto) {
             SnCard(framed = true) {

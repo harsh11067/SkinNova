@@ -47,7 +47,7 @@ import kotlinx.serialization.json.jsonPrimitive
 object FeatureContent {
     private val cache = HashMap<String, JsonObject>()
     @Synchronized fun load(ctx: Context, name: String): JsonObject = cache.getOrPut(name) { SnJson.parseToJsonElement(ctx.assets.open("features/$name.json").bufferedReader().readText()).jsonObject }
-    fun t(o: JsonObject, lang: String): String = (o[if (lang == "hi") "hi" else "en"] ?: o["en"]!!).jsonPrimitive.content
+    fun t(o: JsonObject, lang: String): String = (o[lang] ?: o["en"]!!).jsonPrimitive.content
 }
 
 @Composable
