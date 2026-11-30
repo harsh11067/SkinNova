@@ -106,7 +106,7 @@ class AnalysisPipeline(
         out = out.copy(triage = out.triage.copy(tier = finalTier.name))
 
         var localized: Localized? = null
-        if (lang != "en" && output != null && llm.available) {
+        if (lang in LLM_LANGS && output != null && llm.available) {
             emit(AnalysisState.Translating)
             localized = runCatching { translate(out, lang) }.getOrNull()
         }
@@ -145,6 +145,8 @@ class AnalysisPipeline(
         const val STOPPED = "STOPPED"
         const val NO_PHOTO = "NO_PHOTO"
         const val LEAVES_KEPT = 40
+        /** Languages whose model-written text passed its gate; every other language keeps the model's English and the app's own translated text. */
+        val LLM_LANGS = setOf("hi")
         val LANG_NAMES = mapOf("hi" to "Hindi", "kn" to "Kannada", "ta" to "Tamil", "te" to "Telugu", "bn" to "Bengali", "mr" to "Marathi")
     }
 }

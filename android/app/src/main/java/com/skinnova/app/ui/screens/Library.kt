@@ -320,6 +320,7 @@ fun ProfileScreen(vm: SessionViewModel, onReplayIntro: () -> Unit, onSetup: () -
         Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             Chip("English", lang == "en", { c.settings.setLang("en") }, Modifier.weight(1f))
             Chip("हिन्दी", lang == "hi", { c.settings.setLang("hi") }, Modifier.weight(1f))
+            Chip("ಕನ್ನಡ β", lang == "kn", { c.settings.setLang("kn") }, Modifier.weight(1f))
         }
         Overline(stringResource(R.string.prof_model))
         SnCard(onClick = onSetup) {

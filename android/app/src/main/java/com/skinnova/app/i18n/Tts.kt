@@ -12,7 +12,7 @@ object Tts {
     private var ready = false
 
     fun speak(ctx: Context, text: String, lang: String) {
-        val locale = if (lang == "hi") Locale("hi", "IN") else Locale.ENGLISH
+        val locale = if (lang == "hi") Locale("hi", "IN") else if (lang == "kn") Locale("kn", "IN") else Locale.ENGLISH
         val t = tts
         if (t == null) {
             tts = TextToSpeech(ctx.applicationContext) { status -> ready = status == TextToSpeech.SUCCESS; if (ready) speak(ctx, text, lang) }

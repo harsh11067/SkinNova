@@ -174,6 +174,7 @@ fun OnboardingScreen(c: AppContainer, onDone: () -> Unit) {
             Chip("English", lang == "en", { c.settings.setLang("en") })
             Spacer(Modifier.width(8.dp))
             Chip("हिन्दी", lang == "hi", { c.settings.setLang("hi") })
+            Chip("ಕನ್ನಡ β", lang == "kn", { c.settings.setLang("kn") })
         }
         Spacer(Modifier.height(18.dp))
         Box(Modifier.fillMaxWidth().height(260.dp).clip(RoundedCornerShape(26.dp)).border(1.5.dp, sn.acc, RoundedCornerShape(26.dp)).padding(5.dp)) {
