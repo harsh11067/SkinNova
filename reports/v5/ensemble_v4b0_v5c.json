@@ -1,0 +1,208 @@
+{
+ "git_sha": "f703ae6",
+ "dataset_rev": "",
+ "model_sha": "",
+ "created_at": "2026-11-30T03:32:50+00:00",
+ "replace_champion": false,
+ "items": {
+  "1_accuracy": true,
+  "2_safety": true,
+  "3_tone": false,
+  "4_continuity": true,
+  "5_device": null
+ },
+ "not_measured": [
+  "5_device"
+ ],
+ "india_val_top3": {
+  "gain": 0.027522935779816515,
+  "ci95": [
+   0.004204564128237367,
+   0.049269285397248105
+  ],
+  "p_gain_gt_0": 0.9875,
+  "ci_excludes_0": true
+ },
+ "india_val_group": {
+  "gain": 0.01703800786369594,
+  "ci95": [
+   -0.003775030723631895,
+   0.03666452644746839
+  ],
+  "p_gain_gt_0": 0.941,
+  "ci_excludes_0": false
+ },
+ "acc_at_70_gain": 0.04485981308411224,
+ "suspicious_recall_p15": [
+  0.9252243270189432,
+  0.9302093718843469
+ ],
+ "suspicious_newly_missed": 8,
+ "tone_gap_top3": {
+  "india_val": [
+   0.006063044936284401,
+   0.03117370892018778
+  ]
+ },
+ "continuity_top3": {
+  "val": 0.01041666666666674,
+  "scin_val": 0.056384742951907096,
+  "fitz_val": 0.028045574057844025
+ },
+ "table": {
+  "india_val": {
+   "champion": {
+    "leaf_top1": 0.5242,
+    "leaf_top3": 0.6933,
+    "group_top1": 0.6107,
+    "nll": 1.9758
+   },
+   "other": {
+    "leaf_top1": 0.54,
+    "leaf_top3": 0.7012,
+    "group_top1": 0.6094,
+    "nll": 1.9307
+   },
+   "ensemble": {
+    "leaf_top1": 0.5583,
+    "leaf_top3": 0.7208,
+    "group_top1": 0.6278,
+    "nll": 1.7529
+   }
+  },
+  "val": {
+   "champion": {
+    "leaf_top1": 0.7168,
+    "leaf_top3": 0.8844,
+    "group_top1": 0.8161,
+    "nll": 0.9515
+   },
+   "other": {
+    "leaf_top1": 0.7001,
+    "leaf_top3": 0.8844,
+    "group_top1": 0.8086,
+    "nll": 1.0023
+   },
+   "ensemble": {
+    "leaf_top1": 0.7359,
+    "leaf_top3": 0.8949,
+    "group_top1": 0.8285,
+    "nll": 0.885
+   }
+  },
+  "scin_val": {
+   "champion": {
+    "leaf_top1": 0.2886,
+    "leaf_top3": 0.5755,
+    "group_top1": 0.4643,
+    "nll": 2.4078
+   },
+   "other": {
+    "leaf_top1": 0.3184,
+    "leaf_top3": 0.6269,
+    "group_top1": 0.4809,
+    "nll": 2.3278
+   },
+   "ensemble": {
+    "leaf_top1": 0.3267,
+    "leaf_top3": 0.6318,
+    "group_top1": 0.4826,
+    "nll": 2.2133
+   }
+  },
+  "fitz_val": {
+   "champion": {
+    "leaf_top1": 0.553,
+    "leaf_top3": 0.7476,
+    "group_top1": 0.6284,
+    "nll": 1.6902
+   },
+   "other": {
+    "leaf_top1": 0.5294,
+    "leaf_top3": 0.7493,
+    "group_top1": 0.61,
+    "nll": 1.7606
+   },
+   "ensemble": {
+    "leaf_top1": 0.5855,
+    "leaf_top3": 0.7756,
+    "group_top1": 0.6608,
+    "nll": 1.5185
+   }
+  }
+ },
+ "lesion_auroc": {
+  "isic_val": {
+   "champion": {
+    "n_malignant": 580,
+    "n_benign": 207,
+    "auroc": 0.8056055305680493,
+    "ci95": [
+     0.7702995121328101,
+     0.8405542085871333
+    ],
+    "flagged_p15_malignant": 0.8672413793103448,
+    "flagged_p15_benign": 0.463768115942029
+   },
+   "other": {
+    "n_malignant": 580,
+    "n_benign": 207,
+    "auroc": 0.8646759953356655,
+    "ci95": [
+     0.8324587725594307,
+     0.8920412005452711
+    ],
+    "flagged_p15_malignant": 0.9741379310344828,
+    "flagged_p15_benign": 0.5797101449275363
+   },
+   "ensemble": {
+    "n_malignant": 580,
+    "n_benign": 207,
+    "auroc": 0.8492670331500917,
+    "ci95": [
+     0.8156650489037715,
+     0.8771084109600116
+    ],
+    "flagged_p15_malignant": 0.9620689655172414,
+    "flagged_p15_benign": 0.5603864734299517
+   }
+  },
+  "val_unknown": {
+   "champion": {
+    "n_malignant": 822,
+    "n_benign": 1178,
+    "auroc": 0.9462665080407635,
+    "ci95": [
+     0.9374436422360807,
+     0.9548191765405918
+    ],
+    "flagged_p15_malignant": 0.9221411192214112,
+    "flagged_p15_benign": 0.28522920203735147
+   },
+   "other": {
+    "n_malignant": 822,
+    "n_benign": 1178,
+    "auroc": 0.9338056997922166,
+    "ci95": [
+     0.9242436320966066,
+     0.9433826126902332
+    ],
+    "flagged_p15_malignant": 0.9002433090024331,
+    "flagged_p15_benign": 0.32173174872665533
+   },
+   "ensemble": {
+    "n_malignant": 822,
+    "n_benign": 1178,
+    "auroc": 0.9477402005130556,
+    "ci95": [
+     0.9392030150276216,
+     0.9556843511842934
+    ],
+    "flagged_p15_malignant": 0.927007299270073,
+    "flagged_p15_benign": 0.3234295415959253
+   }
+  }
+ },
+ "plan_gate_plus1_and_nll": true,
+ "V5_lesion_ok": true
+}

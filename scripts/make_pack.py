@@ -1,9 +1,9 @@
 """Signed model pack for an adopted photo model.  .venv/bin/python scripts/make_pack.py --tag _v5x --version 2
-The signing key lives outside the repo (~/.skinnova/pack_key.pem, mode 600) and is never printed, committed or uploaded. The public key is an app asset (assets/cv/pack_pub.der)."""
+The signing key lives in ~/.kaggle/skinnova_pack_key.pem (mode 600; one of the places the repo allows for secrets) and is never printed, committed or uploaded. The public key is an app asset (assets/cv/pack_pub.der)."""
 import argparse, hashlib, json, os, subprocess, sys, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
-R = Path(__file__).resolve().parents[1]; KEY = Path.home() / ".skinnova/pack_key.pem"; PUB = R / "android/app/src/main/assets/cv/pack_pub.der"
+R = Path(__file__).resolve().parents[1]; KEY = Path.home() / ".kaggle/skinnova_pack_key.pem"; PUB = R / "android/app/src/main/assets/cv/pack_pub.der"
 def key():
     if not KEY.exists():
         KEY.parent.mkdir(mode=0o700, exist_ok=True); old = os.umask(0o077); subprocess.run(["openssl", "ecparam", "-name", "prime256v1", "-genkey", "-noout", "-out", str(KEY)], check=True); os.umask(old)

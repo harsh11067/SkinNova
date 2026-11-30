@@ -1,0 +1,59 @@
+{
+ "target": 0.82,
+ "n": 763,
+ "patients": 411,
+ "v4b0|condition_top1": {
+  "overall": 0.5242463958060288,
+  "coverage_at_target": 0.3439056356487549,
+  "held_out_accuracy": 0.8097863001929714,
+  "coverage_range": [
+   0.32765399737876805,
+   0.36435124508519
+  ]
+ },
+ "v4b0|family_top1": {
+  "overall": 0.6107470511140236,
+  "coverage_at_target": 0.53086500655308,
+  "held_out_accuracy": 0.8178358911461514,
+  "coverage_range": [
+   0.5229357798165137,
+   0.5439056356487549
+  ]
+ },
+ "v4b0|condition_top3": {
+  "overall": 0.6933158584534731,
+  "coverage_at_target": 0.6150065530799476,
+  "held_out_accuracy": 0.8179200900033887,
+  "coverage_range": [
+   0.5950196592398427,
+   0.6277850589777195
+  ]
+ },
+ "v4b0+v5c|condition_top1": {
+  "overall": 0.5583224115334207,
+  "coverage_at_target": 0.4620576671035387,
+  "held_out_accuracy": 0.8143989982890922,
+  "coverage_range": [
+   0.4534731323722149,
+   0.4744429882044561
+  ]
+ },
+ "v4b0+v5c|family_top1": {
+  "overall": 0.6277850589777195,
+  "coverage_at_target": 0.5615989515072084,
+  "held_out_accuracy": 0.8170605617134721,
+  "coverage_range": [
+   0.5517693315858454,
+   0.5701179554390564
+  ]
+ },
+ "v4b0+v5c|condition_top3": {
+  "overall": 0.7208387942332897,
+  "coverage_at_target": 0.7348623853211009,
+  "held_out_accuracy": 0.8196985638181387,
+  "coverage_range": [
+   0.7195281782437746,
+   0.747051114023591
+  ]
+ }
+}

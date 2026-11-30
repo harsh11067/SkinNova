@@ -1,0 +1,24 @@
+{
+ "git_sha": "f703ae6",
+ "dataset_rev": "",
+ "model_sha": "298e2bfa69e76165",
+ "created_at": "2026-11-30T03:30:59+00:00",
+ "tag": "_v5c",
+ "n": 200,
+ "views": [
+  "id",
+  "h",
+  "v",
+  "r180"
+ ],
+ "max_abs_dprob_leaf": 9.273874939702553e-05,
+ "max_abs_dprob_old": 9.273874939702553e-05,
+ "top1_agreement_leaf": 1.0,
+ "top1_agreement_old": 1.0,
+ "bytes": 16409588,
+ "tflite_sha256": "298e2bfa69e76165ad2f0d52ccb1dec09b3bd36d52ed16f8201ab28087fdb173",
+ "concepts": [],
+ "max_abs_dconcept_logit": 0.0,
+ "concept_chips_identical": null,
+ "C3_pass": true
+}
