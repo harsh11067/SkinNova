@@ -1,5 +1,6 @@
 package com.skinnova.app.ui.screens
 
+import androidx.compose.foundation.layout.heightIn
 import android.Manifest
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
@@ -58,6 +59,7 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -88,6 +90,7 @@ import java.util.concurrent.Executors
 @Composable
 fun HomeScreen(vm: SessionViewModel, onScan: () -> Unit, onHistory: () -> Unit, onLibrary: () -> Unit, onSpot: (String) -> Unit,
                onOpenRecent: (AnalysisEntity) -> Unit, onNoPhoto: () -> Unit = {}, onLearnHub: () -> Unit = {}, onField: () -> Unit = {}) {
+    val themeDesc = stringResource(R.string.cd_theme)
     val sn = LocalSn.current
     val c = vm.c
     val dark by c.settings.dark.collectAsState()
@@ -106,7 +109,7 @@ fun HomeScreen(vm: SessionViewModel, onScan: () -> Unit, onHistory: () -> Unit, 
                 Text(stringResource(R.string.home_sub), style = SnType.body, color = sn.mut)
             }
             Box(Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).background(sn.surf).border(1.dp, sn.line, RoundedCornerShape(16.dp))
-                .clickable(role = Role.Button) { c.settings.setDark(!dark) }.semantics { contentDescription = "Toggle light mode" },
+                .clickable(role = Role.Button) { c.settings.setDark(!dark) }.semantics { contentDescription = themeDesc },
                 contentAlignment = Alignment.Center) { Text(if (dark) "☀" else "☾", color = sn.accT, fontSize = 18.sp) }
         }
         Spacer(Modifier.height(16.dp))
@@ -212,6 +215,7 @@ fun ScanScreen(vm: SessionViewModel, onBack: () -> Unit, onPhotoAccepted: () -> 
     val ctx = LocalContext.current
     var hasCam by remember { mutableStateOf(ContextCompat.checkSelfPermission(ctx, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) }
     val camPerm = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { hasCam = it }
+    val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current; val takeDesc = stringResource(R.string.cd_photo)
     var gallery by remember { mutableStateOf(false) }
     var hint by remember { mutableStateOf<Quality?>(null) }
     var torch by remember { mutableStateOf(false) }
@@ -247,10 +251,10 @@ fun ScanScreen(vm: SessionViewModel, onBack: () -> Unit, onPhotoAccepted: () -> 
             val h = if (reviewing) quality else hint
             if (h != null) {
                 val (txt, ok) = hintText(h)
-                Row(Modifier.align(Alignment.BottomStart).padding(13.dp).height(28.dp).clip(RoundedCornerShape(14.dp)).background(Color(0xA6060A17))
-                    .padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(6.dp).clip(CircleShape).background(if (ok) Color(0xFF6FD39A) else Color(0xFFF2C46D)))
-                    Spacer(Modifier.width(6.dp)); Text(txt, fontSize = 10.sp, color = Color(0xFFF3ECE4), style = SnType.micro)
+                Row(Modifier.align(Alignment.BottomStart).padding(13.dp).heightIn(min = 36.dp).clip(RoundedCornerShape(18.dp)).background(Color(0xA6060A17))
+                    .padding(horizontal = 14.dp, vertical = 6.dp).semantics { liveRegion = androidx.compose.ui.semantics.LiveRegionMode.Polite }, verticalAlignment = Alignment.CenterVertically) {      // TalkBack reads each new hint
+                    Box(Modifier.size(8.dp).clip(CircleShape).background(if (ok) Color(0xFF6FD39A) else Color(0xFFF2C46D)))
+                    Spacer(Modifier.width(6.dp)); Text(txt, color = Color(0xFFF3ECE4), style = SnType.bodyL)
                 }
             }
         }
@@ -273,9 +277,9 @@ fun ScanScreen(vm: SessionViewModel, onBack: () -> Unit, onPhotoAccepted: () -> 
                 // a tap takes a short burst and keeps the sharpest frame (blur is the commonest phone-photo failure)
                 val ready = hint?.let { hintText(it).second } == true
                 Box(Modifier.size(88.dp).clickable(role = Role.Button, enabled = hasCam && !gallery && !bursting) {
-                    bursting = true
+                    bursting = true; haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.LongPress)
                     captureBurst(capture, ctx, BURST) { best -> bursting = false; if (best != null) { vm.setPhoto(best); reviewing = true } }
-                }.semantics { contentDescription = "Take photo" }, contentAlignment = Alignment.Center) {
+                }.semantics { contentDescription = takeDesc }, contentAlignment = Alignment.Center) {
                     SpinRing(88.dp, if (ready) sn.low else sn.acc, 14000)
                     Box(Modifier.size(70.dp).clip(CircleShape).border(1.5.dp, if (ready) sn.low else sn.acc, CircleShape))
                     Box(Modifier.size(58.dp).clip(CircleShape).background(if (ready) sn.low else Color(0xFFF5DDC2)), contentAlignment = Alignment.Center) {

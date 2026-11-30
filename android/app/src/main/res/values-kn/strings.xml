@@ -674,6 +674,17 @@
     <string name="pk_app">ಈ ಪ್ಯಾಕ್‌ಗೆ ಹೊಸ ಆ್ಯಪ್ ಬೇಕು.</string>
     <string name="pk_sig">ಈ ಪ್ಯಾಕ್ SkinNova ದ್ದಲ್ಲ, ಅಥವಾ ಬದಲಾಯಿಸಲಾಗಿದೆ. ಏನೂ ಸ್ಥಾಪಿಸಿಲ್ಲ.</string>
     <string name="pk_bad">ಈ ಫೈಲ್ ಬಳಸಲಾಗಲಿಲ್ಲ. ಏನೂ ಸ್ಥಾಪಿಸಿಲ್ಲ.</string>
+    <string name="dp_title">ವೈದ್ಯರಿಗಾಗಿ ಪುಟ</string>
+    <string name="dp_body">ಒಂದು ಪುಟದಲ್ಲಿ ನಿಮ್ಮ ಉತ್ತರಗಳು ಮತ್ತು ಸಲಹೆಯ ಮಟ್ಟ. ಹೆಸರಿಲ್ಲ. ಯಾವ ಆ್ಯಪ್‌ನಿಂದ ಕಳುಹಿಸಬೇಕು ನೀವೇ ಆರಿಸಿ, ಅಥವಾ ಮುದ್ರಿಸಿ.</string>
+    <string name="dp_photo">ಫೋಟೋ ಸೇರಿಸಿ</string>
+    <string name="dp_share">PDF ಹಂಚಿಕೊಳ್ಳಿ</string>
+    <string name="dp_print">ಮುದ್ರಿಸಿ</string>
+    <string name="dp_failed">ಪುಟ ತಯಾರಿಸಲಾಗಲಿಲ್ಲ.</string>
+    <string name="dp_doctor">ವೈದ್ಯರ ಟಿಪ್ಪಣಿ:</string>
+    <string name="cd_photo">ಫೋಟೋ ತೆಗೆಯಿರಿ</string>
+    <string name="cd_theme">ಬೆಳಕು ಅಥವಾ ಗಾಢ ಬಣ್ಣ ಬದಲಿಸಿ</string>
+    <string name="cd_record">ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ</string>
+    <string name="cd_delete">ಅಂಕಿ ಅಳಿಸಿ</string>
     <string-array name="tips">
         <item>ಪ್ರತಿದಿನ ಸನ್‌ಸ್ಕ್ರೀನ್ ಬಳಸಿ, ಕಿಟಕಿಯ ಬಳಿ ಒಳಗಿದ್ದರೂ.</item>
         <item>ಸ್ನಾನದ 3 ನಿಮಿಷದೊಳಗೆ ಮಾಯಿಶ್ಚರೈಸರ್ ಹಚ್ಚಿ, ತೇವ ಉಳಿಯುತ್ತದೆ.</item>

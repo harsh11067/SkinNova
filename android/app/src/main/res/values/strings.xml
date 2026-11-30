@@ -696,4 +696,15 @@
     <string name="pk_app">This pack needs a newer version of the app.</string>
     <string name="pk_sig">This pack was not made by SkinNova, or it was changed. Nothing was installed.</string>
     <string name="pk_bad">This file could not be used. Nothing was installed.</string>
+    <string name="dp_title">Page for the doctor</string>
+    <string name="dp_body">One page with your answers and the advice level. No name. You choose the app to send it with, or print it.</string>
+    <string name="dp_photo">Add the photo</string>
+    <string name="dp_share">Share PDF</string>
+    <string name="dp_print">Print</string>
+    <string name="dp_failed">The page could not be made.</string>
+    <string name="dp_doctor">Doctor’s notes:</string>
+    <string name="cd_photo">Take photo</string>
+    <string name="cd_theme">Switch light or dark</string>
+    <string name="cd_record">Start recording</string>
+    <string name="cd_delete">Delete digit</string>
 </resources>

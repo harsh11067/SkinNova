@@ -1,5 +1,6 @@
 package com.skinnova.app.ui.components
 
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -63,10 +64,11 @@ fun PixelImage(@DrawableRes res: Int, modifier: Modifier = Modifier, scale: Cont
 
 @Composable
 fun TopBar(title: String, onBack: () -> Unit, trailing: @Composable () -> Unit = {}) {
+    val backDesc = androidx.compose.ui.res.stringResource(com.skinnova.app.R.string.back)
     val sn = LocalSn.current
     Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
         Box(Modifier.size(48.dp).clip(RoundedCornerShape(16.dp)).clickable(role = Role.Button, onClick = onBack)
-            .semantics { contentDescription = "Back" }, contentAlignment = Alignment.Center) {
+            .semantics { contentDescription = backDesc }, contentAlignment = Alignment.Center) {
             Text("←", color = sn.ink, fontSize = 20.sp)
         }
         Text(title, style = SnType.titleL, color = sn.ink, modifier = Modifier.weight(1f))
@@ -108,7 +110,7 @@ fun OutlineButton(text: String, modifier: Modifier = Modifier, onClick: () -> Un
 @Composable
 fun Chip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
     val sn = LocalSn.current
-    Box(modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(23.dp))
+    Box(modifier.defaultMinSize(48.dp, 48.dp).clip(RoundedCornerShape(23.dp))
         .background(if (selected) sn.surf2 else sn.surf)
         .border(if (selected) 1.5.dp else 1.dp, if (selected) sn.acc else sn.line2, RoundedCornerShape(23.dp))
         .clickable(role = Role.Button, onClick = onClick).padding(horizontal = 18.dp), contentAlignment = Alignment.Center) {
@@ -119,7 +121,7 @@ fun Chip(label: String, selected: Boolean, onClick: () -> Unit, modifier: Modifi
 @Composable
 fun SmallTag(text: String, color: Color? = null) {
     val sn = LocalSn.current
-    Box(Modifier.height(26.dp).clip(RoundedCornerShape(13.dp)).background(sn.surf2).padding(horizontal = 11.dp), contentAlignment = Alignment.Center) {
+    Box(Modifier.heightIn(min = 26.dp).clip(RoundedCornerShape(13.dp)).background(sn.surf2).padding(horizontal = 11.dp, vertical = 2.dp), contentAlignment = Alignment.Center) {
         Text(text, style = SnType.micro, color = color ?: sn.ink, maxLines = 1)
     }
 }
@@ -164,7 +166,7 @@ fun TriageCard(tier: Tier) {
     }
     SnCard(border = c, framed = false) {
         Row(verticalAlignment = Alignment.Top) {
-            Box(Modifier.size(34.dp).clip(RoundedCornerShape(11.dp)).background(c), contentAlignment = Alignment.Center) {
+            Box(Modifier.defaultMinSize(34.dp, 34.dp).clip(RoundedCornerShape(11.dp)).background(c), contentAlignment = Alignment.Center) {
                 Text(icon, color = sn.bg, fontSize = 16.sp, fontWeight = FontWeight.Bold)
             }
             Spacer(Modifier.width(12.dp))

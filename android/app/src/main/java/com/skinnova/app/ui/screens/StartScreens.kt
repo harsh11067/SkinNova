@@ -168,11 +168,10 @@ fun OnboardingScreen(c: AppContainer, onDone: () -> Unit) {
     val pages = listOf(R.string.onb_1_title to R.string.onb_1_body, R.string.onb_2_title to R.string.onb_2_body, R.string.onb_3_title to R.string.onb_3_body)
     val arts = listOf(R.drawable.px_scan, R.drawable.px_splash, R.drawable.px_insights)
     Column(Modifier.fillMaxSize().background(sn.bgBrush).statusBarsPadding().navigationBarsPadding().padding(18.dp)) {
-        Row(verticalAlignment = Alignment.CenterVertically) {
+      Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {      // large text: the content scrolls, the button below always stays
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(6.dp), itemVerticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.onb_language), style = SnType.caption, color = sn.mut)
-            Spacer(Modifier.width(10.dp))
             Chip("English", lang == "en", { c.settings.setLang("en") })
-            Spacer(Modifier.width(8.dp))
             Chip("हिन्दी", lang == "hi", { c.settings.setLang("hi") })
             Chip("ಕನ್ನಡ β", lang == "kn", { c.settings.setLang("kn") })
         }
@@ -188,7 +187,8 @@ fun OnboardingScreen(c: AppContainer, onDone: () -> Unit) {
         Text(stringResource(pages[page].first), style = SnType.display, color = sn.ink)
         Spacer(Modifier.height(10.dp))
         Text(stringResource(pages[page].second), style = SnType.bodyL, color = sn.mut)
-        Spacer(Modifier.weight(1f))
+      }
+        Spacer(Modifier.height(12.dp))
         if (page < 2) PrimaryButton(stringResource(R.string.onb_next)) { if (page < 2) page++ }   // re-check: double tap in one frame
         else PrimaryButton(stringResource(R.string.onb_understand)) { c.settings.setOnboarded(true); onDone() }
     }
@@ -275,7 +275,7 @@ fun SetupScreen(c: AppContainer, onDone: () -> Unit) {
         }
         if (BuildConfig.DEBUG) {
             Spacer(Modifier.height(18.dp))
-            Text(stringResource(R.string.setup_adb_hint), style = SnType.micro, color = sn.mut)
+            if (com.skinnova.app.BuildConfig.DEBUG) Text(stringResource(R.string.setup_adb_hint), style = SnType.micro, color = sn.mut)
         }
     }
 }

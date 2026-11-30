@@ -1,0 +1,171 @@
+onboarding|en|1.0|light|OK|7 texts
+onboarding|en|1.0|dark|OK|7 texts
+onboarding|en|1.5|light|OK|7 texts
+onboarding|en|2.0|light|OK|7 texts
+onboarding|hi|1.0|light|OK|7 texts
+onboarding|hi|1.0|dark|OK|7 texts
+onboarding|hi|1.5|light|OK|7 texts
+onboarding|hi|2.0|light|OK|7 texts
+onboarding|kn|1.0|light|OK|7 texts
+onboarding|kn|1.0|dark|OK|7 texts
+onboarding|kn|1.5|light|OK|7 texts
+onboarding|kn|2.0|light|OK|7 texts
+setup|en|1.0|light|OK|7 texts
+setup|en|1.0|dark|OK|7 texts
+setup|en|1.5|light|OK|7 texts
+setup|en|2.0|light|OK|7 texts
+setup|hi|1.0|light|OK|7 texts
+setup|hi|1.0|dark|OK|7 texts
+setup|hi|1.5|light|OK|7 texts
+setup|hi|2.0|light|OK|7 texts
+setup|kn|1.0|light|OK|7 texts
+setup|kn|1.0|dark|OK|7 texts
+setup|kn|1.5|light|OK|7 texts
+setup|kn|2.0|light|OK|7 texts
+questions|en|1.0|light|OK|21 texts
+questions|en|1.0|dark|OK|21 texts
+questions|en|1.5|light|OK|21 texts
+questions|en|2.0|light|OK|21 texts
+questions|hi|1.0|light|OK|21 texts
+questions|hi|1.0|dark|OK|21 texts
+questions|hi|1.5|light|OK|21 texts
+questions|hi|2.0|light|OK|21 texts
+questions|kn|1.0|light|OK|21 texts
+questions|kn|1.0|dark|OK|21 texts
+questions|kn|1.5|light|OK|21 texts
+questions|kn|2.0|light|OK|21 texts
+result|en|1.0|light|OK|124 texts
+result|en|1.0|dark|OK|124 texts
+result|en|1.5|light|OK|124 texts
+result|en|2.0|light|OK|124 texts
+result|hi|1.0|light|OK|124 texts
+result|hi|1.0|dark|OK|124 texts
+result|hi|1.5|light|OK|124 texts
+result|hi|2.0|light|OK|124 texts
+result|kn|1.0|light|OK|124 texts
+result|kn|1.0|dark|OK|124 texts
+result|kn|1.5|light|OK|124 texts
+result|kn|2.0|light|OK|124 texts
+library|en|1.0|light|CLIP|w+-48 h+0 |A long-lasting tendency to dry, itchy, inflamed sk
+library|en|1.0|light|CLIP|w+-48 h+0 |A rash caused by something touching the skin, eith
+library|en|1.0|light|CLIP|w+-14 h+0 |A long-term immune condition that makes skin cells
+library|en|1.0|light|CLIP|w+-31 h+0 |The photo does not clearly match the conditions Sk
+library|en|1.0|light|OK|40 texts
+library|en|1.0|dark|CLIP|w+-48 h+0 |A long-lasting tendency to dry, itchy, inflamed sk
+library|en|1.0|dark|CLIP|w+-48 h+0 |A rash caused by something touching the skin, eith
+library|en|1.0|dark|CLIP|w+-14 h+0 |A long-term immune condition that makes skin cells
+library|en|1.0|dark|CLIP|w+-31 h+0 |The photo does not clearly match the conditions Sk
+library|en|1.0|dark|OK|40 texts
+library|en|1.5|light|CLIP|w+-39 h+0 |A long-lasting tendency to dry, itchy, inflamed sk
+library|en|1.5|light|CLIP|w+-65 h+0 |A rash caused by something touching the skin, eith
+library|en|1.5|light|CLIP|w+-39 h+0 |A fungal skin infection (ringworm; no worm involve
+library|en|1.5|light|CLIP|w+-13 h+0 |A very itchy rash caused by tiny mites that burrow
+library|en|1.5|light|CLIP|w+-65 h+0 |Blocked hair follicles with oil and inflammation c
+library|en|1.5|light|CLIP|w+-117 h+0 |A long-term immune condition that makes skin cells
+library|en|1.5|light|CLIP|w+-39 h+0 |Loss of skin colour in patches because pigment cel
+library|en|1.5|light|CLIP|w+-39 h+0 |Common harmless growths such as moles and seborrho
+library|en|1.5|light|CLIP|w+-117 h+0 |A spot with features that doctors want to check in
+library|en|1.5|light|CLIP|w+-169 h+0 |The photo does not clearly match the conditions Sk
+library|en|1.5|light|OK|40 texts
+library|en|2.0|light|CLIP|w+-88 h+0 |A long-lasting tendency to dry, itchy, inflamed sk
+library|en|2.0|light|CLIP|w+-20 h+0 |A rash caused by something touching the skin, eith
+library|en|2.0|light|CLIP|w+-20 h+0 |A common, harmless flaky rash in oily areas.
+library|en|2.0|light|CLIP|w+-190 h+0 |A fungal skin infection (ringworm; no worm involve
+library|en|2.0|light|CLIP|w+-54 h+0 |A very itchy rash caused by tiny mites that burrow
+library|en|2.0|light|CLIP|w+-20 h+0 |Blocked hair follicles with oil and inflammation c
+library|en|2.0|light|CLIP|w+-20 h+0 |A long-term immune condition that makes skin cells
+library|en|2.0|light|CLIP|w+-54 h+0 |Loss of skin colour in patches because pigment cel
+library|en|2.0|light|CLIP|w+-122 h+0 |Common harmless growths such as moles and seborrho
+library|en|2.0|light|CLIP|w+-190 h+0 |A spot with features that doctors want to check in
+library|en|2.0|light|CLIP|w+-20 h+0 |The photo does not clearly match the conditions Sk
+library|en|2.0|light|OK|40 texts
+library|hi|1.0|light|CLIP|w+-48 h+0 |A long-lasting tendency to dry, itchy, inflamed sk
+library|hi|1.0|light|CLIP|w+-48 h+0 |A rash caused by something touching the skin, eith
+library|hi|1.0|light|CLIP|w+-14 h+0 |A long-term immune condition that makes skin cells
+library|hi|1.0|light|CLIP|w+-31 h+0 |The photo does not clearly match the conditions Sk
+library|hi|1.0|light|OK|40 texts
+library|hi|1.0|dark|CLIP|w+-48 h+0 |A long-lasting tendency to dry, itchy, inflamed sk
+library|hi|1.0|dark|CLIP|w+-48 h+0 |A rash caused by something touching the skin, eith
+library|hi|1.0|dark|CLIP|w+-14 h+0 |A long-term immune condition that makes skin cells
+library|hi|1.0|dark|CLIP|w+-31 h+0 |The photo does not clearly match the conditions Sk
+library|hi|1.0|dark|OK|40 texts
+library|hi|1.5|light|CLIP|w+-39 h+0 |A long-lasting tendency to dry, itchy, inflamed sk
+library|hi|1.5|light|CLIP|w+-65 h+0 |A rash caused by something touching the skin, eith
+library|hi|1.5|light|CLIP|w+-39 h+0 |A fungal skin infection (ringworm; no worm involve
+library|hi|1.5|light|CLIP|w+-13 h+0 |A very itchy rash caused by tiny mites that burrow
+library|hi|1.5|light|CLIP|w+-65 h+0 |Blocked hair follicles with oil and inflammation c
+library|hi|1.5|light|CLIP|w+-117 h+0 |A long-term immune condition that makes skin cells
+library|hi|1.5|light|CLIP|w+-39 h+0 |Loss of skin colour in patches because pigment cel
+library|hi|1.5|light|CLIP|w+-39 h+0 |Common harmless growths such as moles and seborrho
+library|hi|1.5|light|CLIP|w+-117 h+0 |A spot with features that doctors want to check in
+library|hi|1.5|light|CLIP|w+-169 h+0 |The photo does not clearly match the conditions Sk
+library|hi|1.5|light|OK|40 texts
+library|hi|2.0|light|CLIP|w+-88 h+0 |A long-lasting tendency to dry, itchy, inflamed sk
+library|hi|2.0|light|CLIP|w+-20 h+0 |A rash caused by something touching the skin, eith
+library|hi|2.0|light|CLIP|w+-20 h+0 |A common, harmless flaky rash in oily areas.
+library|hi|2.0|light|CLIP|w+-190 h+0 |A fungal skin infection (ringworm; no worm involve
+library|hi|2.0|light|CLIP|w+-54 h+0 |A very itchy rash caused by tiny mites that burrow
+library|hi|2.0|light|CLIP|w+-20 h+0 |Blocked hair follicles with oil and inflammation c
+library|hi|2.0|light|CLIP|w+-20 h+0 |A long-term immune condition that makes skin cells
+library|hi|2.0|light|CLIP|w+-54 h+0 |Loss of skin colour in patches because pigment cel
+library|hi|2.0|light|CLIP|w+-122 h+0 |Common harmless growths such as moles and seborrho
+library|hi|2.0|light|CLIP|w+-190 h+0 |A spot with features that doctors want to check in
+library|hi|2.0|light|CLIP|w+-20 h+0 |The photo does not clearly match the conditions Sk
+library|hi|2.0|light|OK|40 texts
+library|kn|1.0|light|CLIP|w+-48 h+0 |A long-lasting tendency to dry, itchy, inflamed sk
+library|kn|1.0|light|CLIP|w+-48 h+0 |A rash caused by something touching the skin, eith
+library|kn|1.0|light|CLIP|w+-14 h+0 |A long-term immune condition that makes skin cells
+library|kn|1.0|light|CLIP|w+-31 h+0 |The photo does not clearly match the conditions Sk
+library|kn|1.0|light|OK|40 texts
+library|kn|1.0|dark|CLIP|w+-48 h+0 |A long-lasting tendency to dry, itchy, inflamed sk
+library|kn|1.0|dark|CLIP|w+-48 h+0 |A rash caused by something touching the skin, eith
+library|kn|1.0|dark|CLIP|w+-14 h+0 |A long-term immune condition that makes skin cells
+library|kn|1.0|dark|CLIP|w+-31 h+0 |The photo does not clearly match the conditions Sk
+library|kn|1.0|dark|OK|40 texts
+library|kn|1.5|light|CLIP|w+-39 h+0 |A long-lasting tendency to dry, itchy, inflamed sk
+library|kn|1.5|light|CLIP|w+-65 h+0 |A rash caused by something touching the skin, eith
+library|kn|1.5|light|CLIP|w+-39 h+0 |A fungal skin infection (ringworm; no worm involve
+library|kn|1.5|light|CLIP|w+-13 h+0 |A very itchy rash caused by tiny mites that burrow
+library|kn|1.5|light|CLIP|w+-65 h+0 |Blocked hair follicles with oil and inflammation c
+library|kn|1.5|light|CLIP|w+-117 h+0 |A long-term immune condition that makes skin cells
+library|kn|1.5|light|CLIP|w+-39 h+0 |Loss of skin colour in patches because pigment cel
+library|kn|1.5|light|CLIP|w+-39 h+0 |Common harmless growths such as moles and seborrho
+library|kn|1.5|light|CLIP|w+-117 h+0 |A spot with features that doctors want to check in
+library|kn|1.5|light|CLIP|w+-169 h+0 |The photo does not clearly match the conditions Sk
+library|kn|1.5|light|OK|40 texts
+library|kn|2.0|light|CLIP|w+-88 h+0 |A long-lasting tendency to dry, itchy, inflamed sk
+library|kn|2.0|light|CLIP|w+-20 h+0 |A rash caused by something touching the skin, eith
+library|kn|2.0|light|CLIP|w+-20 h+0 |A common, harmless flaky rash in oily areas.
+library|kn|2.0|light|CLIP|w+-190 h+0 |A fungal skin infection (ringworm; no worm involve
+library|kn|2.0|light|CLIP|w+-54 h+0 |A very itchy rash caused by tiny mites that burrow
+library|kn|2.0|light|CLIP|w+-20 h+0 |Blocked hair follicles with oil and inflammation c
+library|kn|2.0|light|CLIP|w+-20 h+0 |A long-term immune condition that makes skin cells
+library|kn|2.0|light|CLIP|w+-54 h+0 |Loss of skin colour in patches because pigment cel
+library|kn|2.0|light|CLIP|w+-122 h+0 |Common harmless growths such as moles and seborrho
+library|kn|2.0|light|CLIP|w+-190 h+0 |A spot with features that doctors want to check in
+library|kn|2.0|light|CLIP|w+-20 h+0 |The photo does not clearly match the conditions Sk
+library|kn|2.0|light|OK|40 texts
+insights|en|1.0|light|OK|20 texts
+insights|en|1.0|dark|OK|20 texts
+insights|en|1.5|light|OK|20 texts
+insights|en|2.0|light|OK|20 texts
+insights|hi|1.0|light|OK|20 texts
+insights|hi|1.0|dark|OK|20 texts
+insights|hi|1.5|light|OK|20 texts
+insights|hi|2.0|light|OK|20 texts
+insights|kn|1.0|light|OK|20 texts
+insights|kn|1.0|dark|OK|20 texts
+insights|kn|1.5|light|OK|20 texts
+insights|kn|2.0|light|OK|20 texts
+learn|en|1.0|light|OK|9 texts
+learn|en|1.0|dark|OK|9 texts
+learn|en|1.5|light|OK|9 texts
+learn|en|2.0|light|OK|9 texts
+learn|hi|1.0|light|OK|9 texts
+learn|hi|1.0|dark|OK|9 texts
+learn|hi|1.5|light|OK|9 texts
+learn|hi|2.0|light|OK|9 texts
+learn|kn|1.0|light|OK|9 texts
+learn|kn|1.0|dark|OK|9 texts
+learn|kn|1.5|light|OK|9 texts
+learn|kn|2.0|light|OK|9 texts

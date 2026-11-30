@@ -134,10 +134,10 @@ fun QuestionsScreen(vm: SessionViewModel, onBack: () -> Unit, onAnalyze: () -> U
     }
     val step = STEPS[i]
     val value = draft.get(step.key)
-    val answered = step.optional || value != null
+    val answered = step.optional || value != null; val backDesc = stringResource(R.string.back)
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().imePadding().padding(horizontal = 18.dp, vertical = 8.dp)) {
         Row(Modifier.fillMaxWidth().height(48.dp), verticalAlignment = Alignment.CenterVertically) {
-            Box(Modifier.size(48.dp).clickable(role = Role.Button) { if (i == 0) onBack() else i-- }.semantics { contentDescription = "Back" },
+            Box(Modifier.size(48.dp).clickable(role = Role.Button) { if (i == 0) onBack() else i-- }.semantics { contentDescription = backDesc },
                 contentAlignment = Alignment.Center) { Text("←", color = sn.ink, fontSize = 20.sp) }
             Text(stringResource(R.string.q_step, i + 1, STEPS.size), style = SnType.body, color = sn.mut, modifier = Modifier.weight(1f))
             photo?.let { Image(it.asImageBitmap(), null, Modifier.size(40.dp).clip(RoundedCornerShape(13.dp)).border(1.5.dp, sn.acc, RoundedCornerShape(13.dp)), contentScale = ContentScale.Crop) }
@@ -225,7 +225,7 @@ fun QuestionsScreen(vm: SessionViewModel, onBack: () -> Unit, onAnalyze: () -> U
         if (i == 0 || draft.viaVoice.not()) {
             Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(24.dp)).border(1.dp, sn.acc, RoundedCornerShape(24.dp))
                 .clickable(role = Role.Button) { voiceOpen = true }, contentAlignment = Alignment.Center) {
-                Text("🎙  " + stringResource(R.string.q_speak), style = SnType.bodyL, color = sn.accT)
+                Text("🎙  " + stringResource(R.string.q_speak), style = SnType.bodyL, color = sn.accT, textAlign = androidx.compose.ui.text.style.TextAlign.Center, modifier = Modifier.padding(horizontal = 14.dp, vertical = 4.dp))
             }
             Spacer(Modifier.height(10.dp))
         }
@@ -246,6 +246,7 @@ fun QuestionsScreen(vm: SessionViewModel, onBack: () -> Unit, onAnalyze: () -> U
 /** USP-2: record → "Here's what we heard" (editable) → extract → validated pre-fill. */
 @Composable
 fun VoiceSheet(vm: SessionViewModel, onClose: () -> Unit) {
+    val recDesc = stringResource(R.string.cd_record)
     val sn = LocalSn.current
     val ctx = LocalContext.current
     val st by vm.voice.collectAsState()
@@ -268,7 +269,7 @@ fun VoiceSheet(vm: SessionViewModel, onClose: () -> Unit) {
                                 .clickable(role = Role.Button) {
                                     if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) vm.startRecording()
                                     else perm.launch(Manifest.permission.RECORD_AUDIO)
-                                }.semantics { contentDescription = "Start recording" }, contentAlignment = Alignment.Center) { Text("🎙", fontSize = 30.sp) }
+                                }.semantics { contentDescription = recDesc }, contentAlignment = Alignment.Center) { Text("🎙", fontSize = 30.sp) }
                         }
                         is VoiceState.Recording -> {
                             Text(stringResource(R.string.v_listening) + "  ${s.ms / 1000}s / 30s", style = SnType.label, color = sn.ink)

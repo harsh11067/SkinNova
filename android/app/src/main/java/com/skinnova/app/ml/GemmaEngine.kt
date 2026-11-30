@@ -27,6 +27,19 @@ import kotlin.coroutines.resumeWithException
 
 class ModelMissing : Exception("model not imported")
 
+/** Which processor loads the model. A load that never returned (app closed or killed during the ~2 min first GPU load) costs ONE start on the CPU; it used to pin the CPU forever (141 s instead of 84 s per answer on a vivo V2059).
+ *  The GPU is given up after [MAX_FAILS] unfinished or failed loads within one app version. Pure: JVM-tested. */
+data class EnginePolicy(val fails: Int = 0, val version: Int = 0, val forced: String? = null) {
+    /** State before a load. [unfinished] = the last load never returned and it was a GPU load. */
+    fun begin(appVersion: Int, unfinished: Boolean): Pair<EnginePolicy, Boolean> {
+        val p = (if (version != appVersion) copy(fails = 0, version = appVersion) else this).let { if (unfinished) it.copy(fails = it.fails + 1) else it }
+        return p to when (forced) { "CPU" -> false; "GPU" -> !unfinished; else -> !unfinished && p.fails < MAX_FAILS }
+    }
+    fun gpuError() = copy(fails = fails + 1)
+    fun gpuWorked() = copy(fails = 0)
+    companion object { const val MAX_FAILS = 2 }
+}
+
 /**
  * One LiteRT-LM Engine per process (architecture §4). GPU first; on init failure CPU, persisted.
  * `lastLoadCrashed` flag survives a process kill during load (OOM) → next start goes CPU.
@@ -62,15 +75,17 @@ class EngineHolder(private val ctx: Context, private val models: ModelManager) {
                 val m = c.inputModalities(); supportsVision = m.vision; supportsAudio = m.audio
             }
         } catch (t: Throwable) { Log.w(TAG, "capabilities: ${t.message}") }
-        val forceCpu = prefs.getBoolean("lastLoadCrashed", false) || backendName == "CPU"
-        prefs.edit().putBoolean("lastLoadCrashed", true).commit()   // cleared only if init returns
+        val (policy, useGpu) = EnginePolicy(prefs.getInt("gpuFails", 0), prefs.getInt("gpuFailsVersion", 0), forced)
+            .begin(com.skinnova.app.BuildConfig.VERSION_CODE, prefs.getBoolean("lastLoadCrashed", false) && prefs.getBoolean("lastLoadGpu", false))
+        var after = policy
+        prefs.edit().putBoolean("lastLoadCrashed", true).putBoolean("lastLoadGpu", useGpu).putInt("gpuFails", policy.fails).putInt("gpuFailsVersion", policy.version).commit()   // cleared only if init returns
         val t0 = System.nanoTime()
-        val e = if (!forceCpu) {
-            try { build(path, gpu = true).also { backendName = "GPU" } } catch (t: Throwable) {
-                Log.w(TAG, "GPU init failed, falling back to CPU", t); build(path, gpu = false).also { backendName = "CPU" }
+        val e = if (useGpu) {
+            try { build(path, gpu = true).also { backendName = "GPU"; after = policy.gpuWorked() } } catch (t: Throwable) {
+                Log.w(TAG, "GPU init failed, falling back to CPU", t); after = policy.gpuError(); build(path, gpu = false).also { backendName = "CPU" }
             }
         } else build(path, gpu = false).also { backendName = "CPU" }
-        prefs.edit().putBoolean("lastLoadCrashed", false).putString("backend", backendName).apply()
+        prefs.edit().putBoolean("lastLoadCrashed", false).putString("backend", backendName).putInt("gpuFails", after.fails).apply()
         initCount++; lastInitMs = (System.nanoTime() - t0) / 1_000_000
         Log.i(TAG, "Engine init #$initCount backend=$backendName vision=$supportsVision audio=$supportsAudio in ${lastInitMs} ms")
         return e
@@ -100,7 +115,8 @@ class EngineHolder(private val ctx: Context, private val models: ModelManager) {
     fun releaseIfIdle() { if (mutex.tryLock()) try { release() } finally { mutex.unlock() } }
 
     /** Debug/test seam: force the CPU path (test A9). */
-    fun forceBackend(name: String) { prefs.edit().putString("backend", name).apply(); backendName = name; release() }
+    fun forceBackend(name: String) { forced = name; backendName = name; release() }
+    private var forced: String? = null      // this process only: a test can never pin the user's phone
 
     companion object {
         const val TAG = "EngineHolder"

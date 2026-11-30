@@ -1,5 +1,6 @@
 package com.skinnova.app.ui.screens
 
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -88,7 +89,7 @@ fun InsightsScreen(vm: SessionViewModel, key: String, onBack: () -> Unit) {
             listOf(R.string.ins_tab_about, R.string.ins_tab_care, R.string.ins_tab_doctor).forEachIndexed { i, l ->
                 Box(Modifier.weight(1f).heightIn(min = 48.dp).clip(RoundedCornerShape(16.dp)).background(if (tab == i) sn.surf2 else Color.Transparent)
                     .border(1.dp, if (tab == i) sn.acc else Color.Transparent, RoundedCornerShape(16.dp)).clickable(role = Role.Tab) { tab = i },
-                    contentAlignment = Alignment.Center) { Text(stringResource(l), style = SnType.body, color = if (tab == i) sn.accT else sn.ink) }
+                    contentAlignment = Alignment.Center) { Text(stringResource(l), style = SnType.body, color = if (tab == i) sn.accT else sn.ink, textAlign = androidx.compose.ui.text.style.TextAlign.Center) }
             }
         }
         Spacer(Modifier.height(14.dp))
@@ -130,7 +131,7 @@ fun InsightsScreen(vm: SessionViewModel, key: String, onBack: () -> Unit) {
                 }
                 items.forEach { t ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Box(Modifier.size(24.dp).clip(RoundedCornerShape(9.dp)).border(1.dp, sn.line, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
+                        Box(Modifier.defaultMinSize(24.dp, 24.dp).clip(RoundedCornerShape(9.dp)).border(1.dp, sn.line, RoundedCornerShape(9.dp)), contentAlignment = Alignment.Center) {
                             Text(if (tab == 2) "!" else "✓", color = sn.accT, fontSize = 10.sp)
                         }
                         Spacer(Modifier.width(12.dp))
@@ -165,7 +166,7 @@ fun LibraryScreen(vm: SessionViewModel, onOpen: (String) -> Unit) {
         Spacer(Modifier.height(6.dp))
         Text(stringResource(R.string.lib_sub), style = SnType.body, color = sn.mut)
         Spacer(Modifier.height(16.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(R.string.lib_all, R.string.lib_rash, R.string.lib_infection, R.string.lib_spots).forEachIndexed { i, l -> Chip(stringResource(l), filter == i, { filter = i }) }
         }
         Spacer(Modifier.height(16.dp))
@@ -182,7 +183,7 @@ fun LibraryScreen(vm: SessionViewModel, onOpen: (String) -> Unit) {
                         Spacer(Modifier.height(4.dp))
                         Text(card?.str("summary")?.substringBefore(". ")?.plus(".") ?: "", style = SnType.caption, color = sn.mut, maxLines = 2)
                     }
-                    Text("›", color = sn.mut, fontSize = 18.sp)
+                    Spacer(Modifier.width(8.dp)); Text("›", color = sn.mut, fontSize = 18.sp)
                 }
             }
             Spacer(Modifier.height(10.dp))

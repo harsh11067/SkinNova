@@ -133,7 +133,7 @@ fun FieldScreen(vm: SessionViewModel, onBack: () -> Unit, onScan: () -> Unit) {
     }
 }
 
-private fun share(ctx: Context, f: File, type: String) {
+internal fun share(ctx: Context, f: File, type: String) {
     val uri = FileProvider.getUriForFile(ctx, ctx.packageName + ".files", f)
     CareIntents.open(ctx, Intent.createChooser(Intent(Intent.ACTION_SEND).setType(type).putExtra(Intent.EXTRA_STREAM, uri).addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION), null))
 }

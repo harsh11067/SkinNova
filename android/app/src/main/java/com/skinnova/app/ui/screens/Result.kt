@@ -1,5 +1,8 @@
 package com.skinnova.app.ui.screens
 
+import kotlinx.coroutines.launch
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -214,7 +217,7 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
                 (r.output.possibleCategories + extra).forEachIndexed { k, c ->
                     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button) { onLearn(c.key) }.padding(vertical = 8.dp, horizontal = 4.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.size(22.dp).clip(CircleShape).border(1.dp, sn.line, CircleShape), contentAlignment = Alignment.Center) {
+                            Box(Modifier.defaultMinSize(26.dp, 26.dp).clip(CircleShape).border(1.dp, sn.line, CircleShape), contentAlignment = Alignment.Center) {
                                 Text("${k + 1}", fontSize = 10.sp, color = sn.mut)
                             }
                             Spacer(Modifier.width(10.dp))
@@ -302,7 +305,7 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         // 6c Ask SkinNova: follow-up questions, answered on the phone by Gemma (guarded)
         if (!pending) AskCard(vm, tts, lang)
         Spacer(Modifier.height(12.dp))
-        if (!pending) { DoctorQrCard(r); Spacer(Modifier.height(12.dp)) }
+        if (!pending) { DoctorPageCard(vm, r); Spacer(Modifier.height(12.dp)); DoctorQrCard(r); Spacer(Modifier.height(12.dp)) }
         if (!com.skinnova.app.share.Privacy.keepPhoto(r.answers.bodySite)) { Text(stringResource(R.string.private_note), style = SnType.caption, color = sn.mut); Spacer(Modifier.height(12.dp)) }
         Disclaimer()
         Spacer(Modifier.height(16.dp))
@@ -332,6 +335,25 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         text = { Text(stringResource(R.string.res_save_body)) },
         confirmButton = { TextButton({ askSave = false; vm.c.settings.setHistory(true); vm.save(); saved = true }) { Text(stringResource(R.string.res_save_ok)) } },
         dismissButton = { TextButton({ askSave = false }) { Text(stringResource(R.string.cancel)) } })
+}
+
+/** One-page PDF for the doctor: share through any app, or print. Photo off unless ticked; never offered for private areas. */
+@Composable
+private fun DoctorPageCard(vm: SessionViewModel, r: FinalResult) {
+    val sn = LocalSn.current; val ctx = androidx.compose.ui.platform.LocalContext.current; val scope = rememberCoroutineScope()
+    val photo by vm.photo.collectAsState(); var withPhoto by remember(r.createdAt) { mutableStateOf(false) }; var failed by remember { mutableStateOf(false) }
+    val canPhoto = photo != null && !r.noPhoto && com.skinnova.app.share.Privacy.keepPhoto(r.answers.bodySite)
+    fun make(then: (java.io.File) -> Unit) { failed = false; scope.launch { try { then(kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.skinnova.app.share.DoctorPage.build(ctx, r, if (canPhoto) photo else null, withPhoto) }) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { failed = true } } }
+    SnCard(framed = false) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+            Text(stringResource(R.string.dp_title), style = SnType.title, color = sn.ink)
+            Text(stringResource(R.string.dp_body), style = SnType.caption, color = sn.mut)
+            if (canPhoto) com.skinnova.app.ui.components.Chip((if (withPhoto) "☑  " else "☐  ") + stringResource(R.string.dp_photo), withPhoto, { withPhoto = !withPhoto })
+            OutlineButton(stringResource(R.string.dp_share), Modifier.fillMaxWidth()) { make { vm.c.lock.expectExternal(); com.skinnova.app.features.share(ctx, it, "application/pdf") } }
+            OutlineButton(stringResource(R.string.dp_print), Modifier.fillMaxWidth()) { make { f -> vm.c.lock.expectExternal(); (ctx.getSystemService(android.content.Context.PRINT_SERVICE) as android.print.PrintManager).print("SkinNova", com.skinnova.app.share.PdfPrintAdapter(f), null) } }
+            if (failed) Text(stringResource(R.string.dp_failed), style = SnType.caption, color = sn.moderate)
+        }
+    }
 }
 
 /** A doctor reads the summary from the screen with any phone: no internet, no account, no photo, no name. */

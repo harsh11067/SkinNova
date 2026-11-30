@@ -99,6 +99,7 @@ fun promptBiometric(act: FragmentActivity, title: String, cancel: String, onInva
 /** PIN dots + 3×4 number pad (48 dp+ keys). */
 @Composable
 private fun PinPad(pin: String, length: Int, onDigit: (Char) -> Unit, onBack: () -> Unit, extra: (@Composable () -> Unit)? = null) {
+    val delDesc = stringResource(R.string.cd_delete)
     val sn = LocalSn.current
     Column(horizontalAlignment = Alignment.CenterHorizontally) {
         Row(horizontalArrangement = Arrangement.spacedBy(14.dp), modifier = Modifier.semantics { contentDescription = "${pin.length} digits" }) {
@@ -113,7 +114,7 @@ private fun PinPad(pin: String, length: Int, onDigit: (Char) -> Unit, onBack: ()
                     val mod = Modifier.size(72.dp).clip(CircleShape)
                     when (k) {
                         'x' -> Box(mod, contentAlignment = Alignment.Center) { extra?.invoke() }
-                        '<' -> Box(mod.clickable(role = Role.Button, onClick = onBack).semantics { contentDescription = "Delete" }, contentAlignment = Alignment.Center) {
+                        '<' -> Box(mod.clickable(role = Role.Button, onClick = onBack).semantics { contentDescription = delDesc }, contentAlignment = Alignment.Center) {
                             Text("⌫", color = sn.ink, fontSize = 22.sp) }
                         else -> Box(mod.background(sn.surf).border(1.dp, sn.line2, CircleShape).clickable(role = Role.Button) { onDigit(k) },
                             contentAlignment = Alignment.Center) { Text("$k", style = SnType.headline, color = sn.ink) }

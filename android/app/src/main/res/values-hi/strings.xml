@@ -673,4 +673,15 @@
     <string name="pk_app">इस पैक के लिए नया ऐप चाहिए।</string>
     <string name="pk_sig">यह पैक SkinNova का नहीं है, या बदला गया है। कुछ इंस्टॉल नहीं हुआ।</string>
     <string name="pk_bad">यह फाइल इस्तेमाल नहीं हो सकी। कुछ इंस्टॉल नहीं हुआ।</string>
+    <string name="dp_title">डॉक्टर के लिए पेज</string>
+    <string name="dp_body">एक पेज में आपके जवाब और सलाह का स्तर। नाम नहीं। किस ऐप से भेजना है आप चुनें, या प्रिंट करें।</string>
+    <string name="dp_photo">फोटो जोड़ें</string>
+    <string name="dp_share">PDF शेयर करें</string>
+    <string name="dp_print">प्रिंट करें</string>
+    <string name="dp_failed">पेज नहीं बन सका।</string>
+    <string name="dp_doctor">डॉक्टर की टिप्पणी:</string>
+    <string name="cd_photo">फोटो लें</string>
+    <string name="cd_theme">रोशनी या गहरा रंग बदलें</string>
+    <string name="cd_record">रिकॉर्डिंग शुरू करें</string>
+    <string name="cd_delete">अंक मिटाएँ</string>
 </resources>
