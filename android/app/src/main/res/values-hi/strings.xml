@@ -700,4 +700,5 @@
     <string name="med_night">रात, %1$d</string>
     <string name="med_notif">आपकी लगाई याद।</string>
     <string name="med_denied">SkinNova की सूचनाएँ बंद हैं, इसलिए याद नहीं दिला सकता।</string>
+    <string name="card_draft">मसौदा अनुवाद, अभी जाँचा नहीं गया।</string>
 </resources>

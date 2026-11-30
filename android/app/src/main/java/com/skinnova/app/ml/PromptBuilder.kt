@@ -46,6 +46,8 @@ class PromptBuilder(private val readAsset: (String) -> String) {
     }
 
     private val templates = HashMap<String, Pair<String, String>>()
+    /** Screen translations of the cards (care/CardText.kt); never used in a prompt. */
+    val cardsI18n: JsonObject by lazy { runCatching { SnJson.parseToJsonElement(readAsset("care/cards_i18n.json")).jsonObject }.getOrDefault(JsonObject(emptyMap())) }
     val cards: JsonObject by lazy { SnJson.parseToJsonElement(readAsset("prompts/condition_cards.json")).jsonObject["cards"]!!.jsonObject }
 
     fun template(name: String): Pair<String, String> = templates.getOrPut(name) {

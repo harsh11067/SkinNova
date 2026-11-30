@@ -701,6 +701,7 @@
     <string name="med_night">ರಾತ್ರಿ, %1$d</string>
     <string name="med_notif">ನೀವು ಇಟ್ಟ ನೆನಪು.</string>
     <string name="med_denied">SkinNova ಅಧಿಸೂಚನೆಗಳು ಆಫ್ ಆಗಿವೆ, ಆದ್ದರಿಂದ ನೆನಪಿಸಲಾಗದು.</string>
+    <string name="card_draft">ಕರಡು ಅನುವಾದ, ಇನ್ನೂ ಪರಿಶೀಲಿಸಿಲ್ಲ.</string>
     <string-array name="tips">
         <item>ಪ್ರತಿದಿನ ಸನ್‌ಸ್ಕ್ರೀನ್ ಬಳಸಿ, ಕಿಟಕಿಯ ಬಳಿ ಒಳಗಿದ್ದರೂ.</item>
         <item>ಸ್ನಾನದ 3 ನಿಮಿಷದೊಳಗೆ ಮಾಯಿಶ್ಚರೈಸರ್ ಹಚ್ಚಿ, ತೇವ ಉಳಿಯುತ್ತದೆ.</item>

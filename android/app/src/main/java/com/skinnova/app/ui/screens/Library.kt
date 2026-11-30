@@ -78,7 +78,8 @@ private fun JsonObject.str(k: String) = (this[k] as? JsonPrimitive)?.content ?: 
 @Composable
 fun InsightsScreen(vm: SessionViewModel, key: String, onBack: () -> Unit) {
     val sn = LocalSn.current
-    val card = vm.c.prompts.cards[key] as? JsonObject ?: JsonObject(emptyMap())   // never a blank screen
+    val appLang by vm.c.settings.lang.collectAsState()
+    val (card, cardLang) = com.skinnova.app.care.CardText.local(vm.c.prompts.cards[key] as? JsonObject ?: JsonObject(emptyMap()), vm.c.prompts.cardsI18n, key, appLang)   // never a blank screen
     var tab by remember { mutableIntStateOf(0) }
     val tts by vm.c.settings.tts.collectAsState()
     val photos = categoryPhotos(key)
@@ -127,7 +128,7 @@ fun InsightsScreen(vm: SessionViewModel, key: String, onBack: () -> Unit) {
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Text(title, style = SnType.title, color = sn.ink, modifier = Modifier.weight(1f))
-                    if (tts) com.skinnova.app.ui.components.SpeakButton({ title + ". " + items.joinToString(". ") }, "en")
+                    if (tts) com.skinnova.app.ui.components.SpeakButton({ title + ". " + items.joinToString(". ") }, cardLang)
                 }
                 items.forEach { t ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -141,6 +142,7 @@ fun InsightsScreen(vm: SessionViewModel, key: String, onBack: () -> Unit) {
             }
         }
         Spacer(Modifier.height(12.dp))
+        if (cardLang != "en") Text(stringResource(R.string.card_draft), style = SnType.micro, color = sn.mut)
         Text(stringResource(R.string.ins_sources) + ": " + card.strs("sources").joinToString(" · "), style = SnType.micro, color = sn.mut)
         Spacer(Modifier.height(12.dp))
         PixelImage(R.drawable.px_insights, Modifier.fillMaxWidth().height(96.dp).clip(RoundedCornerShape(24.dp)))
@@ -154,6 +156,7 @@ fun InsightsScreen(vm: SessionViewModel, key: String, onBack: () -> Unit) {
 @Composable
 fun LibraryScreen(vm: SessionViewModel, onOpen: (String) -> Unit) {
     val sn = LocalSn.current
+    val appLang by vm.c.settings.lang.collectAsState()
     var filter by remember { mutableIntStateOf(0) }
     val groups = listOf(
         vm.c.labels.keys,
@@ -171,7 +174,7 @@ fun LibraryScreen(vm: SessionViewModel, onOpen: (String) -> Unit) {
         }
         Spacer(Modifier.height(16.dp))
         groups[filter].forEach { k ->
-            val card = vm.c.prompts.cards[k] as? JsonObject
+            val card = (vm.c.prompts.cards[k] as? JsonObject)?.let { com.skinnova.app.care.CardText.local(it, vm.c.prompts.cardsI18n, k, appLang).first }
             SnCard(onClick = { onOpen(k) }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val ph = categoryPhotos(k).firstOrNull()
@@ -181,7 +184,7 @@ fun LibraryScreen(vm: SessionViewModel, onOpen: (String) -> Unit) {
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(categoryNameRes(k)), style = SnType.label, color = sn.ink)
                         Spacer(Modifier.height(4.dp))
-                        Text(card?.str("summary")?.substringBefore(". ")?.plus(".") ?: "", style = SnType.caption, color = sn.mut, maxLines = 2)
+                        Text(card?.str("summary")?.let { com.skinnova.app.care.CardText.firstSentence(it) } ?: "", style = SnType.caption, color = sn.mut, maxLines = 2)
                     }
                     Spacer(Modifier.width(8.dp)); Text("›", color = sn.mut, fontSize = 18.sp)
                 }

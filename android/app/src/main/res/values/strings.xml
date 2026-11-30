@@ -723,4 +723,5 @@
     <string name="med_night">Night, %1$d</string>
     <string name="med_notif">A reminder you set.</string>
     <string name="med_denied">Notifications are off for SkinNova, so it cannot remind you.</string>
+    <string name="card_draft">Draft translation, not yet reviewed.</string>
 </resources>
