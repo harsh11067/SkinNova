@@ -118,6 +118,9 @@ Targets: mean over the passing teachers (CV1) of softmax(logits / 2). Loss per p
 ## V6-KD35 result (2026-11-30)
 Student _v6s35: India top 3 69.3 -> 74.3 (+5.0, CI +2.1..+7.9), first guess 52.4 -> 56.6, family 61.1 -> 64.9; val +2.2, SCIN +6.8, fitz +3.4; suspicious recall 92.5 -> 92.6; parity passes. NOT adopted: item 3 tone gap 0.61 -> 0.89 pts (rule: not wider) and V5-lesion on `val` unknown tone 0.9463 -> 0.9409 fail. The rules are not changed after seeing this; the result waits for the 48-class teachers.
 
+## V6-KD result (2026-12-01)
+Student _v6s48 (48 classes, both 48-class teachers), judged in the app's 35 classes: India top 3 69.3 -> 75.8 (+6.4, CI +3.4..+9.2), first guess 52.4 -> 58.2, family 61.1 -> 64.0 (CI -0.1..+6.2); SCIN top 3 +8.8, fitz +2.5, val +1.1; ISIC lesion AUROC 0.806 -> 0.863; parity passes. NOT adopted: item 2 safety (suspicious recall on val 92.5 -> 90.4, rule: not more than 0.5 lower; 37 newly missed, 16 newly caught), item 3 tone gap 0.61 -> 0.69 pts, V5-lesion on `val` unknown tone 0.9463 -> 0.9332. The 48-class teachers showed the same loss before (90.5 and 91.2). Rules unchanged; no further variant of this recipe without a written reason.
+
 ## V6-T local teacher (2026-11-30, before the run; asked for: stop the old teachers)
 DINOv2-B @448, 48 classes, 7 epochs, mix 0.4, drop 0.1, layer decay 0.75 as in the Kaggle v5 recipe, but on the local RTX 3050: batch 8 instead of 16, so the learning rate is halved (2.5e-5, linear scaling). Nothing else changes and nothing is tuned on india_val; the last EMA epoch is the model. MONET stays on Kaggle. Gate CV1 as written.
 
