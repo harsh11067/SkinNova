@@ -34,9 +34,10 @@ def main():
     from ml.cv.compare_v4 import fit_T
     from ml.eval.scorecard import ci
     a = argparse.ArgumentParser(); a.add_argument("--dir", required=True); a = a.parse_args(); torch.set_num_threads(3); cj = json.loads((R / "data/splits/v4/classes.json").read_text()); cl = cj["classes"]; cc = json.loads((R / "reports/v4/classes_v4b0.json").read_text()); C = cc["classes"]
-    P, sha = load_parts(Path(a.dir).expanduser(), "id"); H, shah = load_parts(Path(a.dir).expanduser(), "h"); get = lambda s: pd.read_csv(R / f"data/splits/v4/{s}.csv", low_memory=False); tr, va, iv = get("train"), get("val"), get("india_val")
+    open("/proc/self/oom_score_adj", "w").write("1000")      # dies first if memory runs short, never the training
+    P, sha = load_parts(Path(a.dir).expanduser(), "id"); shah = {f.name: hashlib.sha256(f.read_bytes()).hexdigest() for f in sorted(Path(a.dir).expanduser().glob("med_h_*.npz"))}; get = lambda s: pd.read_csv(R / f"data/splits/v4/{s}.csv", low_memory=False); tr, va, iv = get("train"), get("val"), get("india_val")
     k, Xt = rows(tr, P["train"]); tr = tr[k].reset_index(drop=True); kv, Xv = rows(va, P["val"]); ki, Xi = rows(iv, P["india_val"]); assert kv.all() and ki.all(), "evaluation photos without features"
-    mu, sd = Xt.mean(0), Xt.std(0) + 1e-6; z = lambda X: torch.from_numpy((X - mu) / sd); Xt, Xv, Xi = z(Xt), z(Xv), z(Xi); y = torch.tensor([cl.index(c) for c in tr.cls]); n = tr.cls.map(tr.cls.value_counts()).values; w = torch.tensor(1 / np.sqrt(n), dtype=torch.float32)
+    mu, sd = Xt.mean(0), Xt.std(0) + 1e-6; z = lambda X: torch.from_numpy((X - mu) / sd); del P; Xt -= mu; Xt /= sd; Xt, Xv, Xi = torch.from_numpy(Xt), z(Xv), z(Xi); y = torch.tensor([cl.index(c) for c in tr.cls]); n = tr.cls.map(tr.cls.value_counts()).values; w = torch.tensor(1 / np.sqrt(n), dtype=torch.float32)
     ok = ~va.source.isin(SEEN).values; yv = torch.tensor([cl.index(c) for c in va.cls]); T = lambda L: fit_T(L[ok], yv[ok]); grid = {}
     for l2 in GRID: W, b = fit(Xt, y, w, len(cl), l2); L = Xv @ W + b; t = T(L); grid[l2] = float(torch.nn.functional.cross_entropy(L[ok] / t, yv[ok])); print(l2, round(grid[l2], 4), flush=True)
     l2 = min(grid, key=grid.get); W, b = fit(Xt, y, w, len(cl), l2, steps=150); t = T(Xv @ W + b); q = ((Xi @ W + b) / t).softmax(1).numpy().astype(float); M = np.zeros((len(cl), len(C)))
