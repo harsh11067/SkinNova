@@ -664,6 +664,16 @@
     <string name="con_scale">ಹೊಟ್ಟು</string>
     <string name="con_plaque">ಉಬ್ಬಿದ ಚಪ್ಪಟೆ ಜಾಗ</string>
     <string name="con_redness">ಕೆಂಪು</string>
+    <string name="pk_title">ಫೋಟೋ ಮಾದರಿ</string>
+    <string name="pk_builtin">ಆ್ಯಪ್‌ನ ಒಳಗಿನ ಮಾದರಿ ಬಳಸಲಾಗುತ್ತಿದೆ.</string>
+    <string name="pk_version">ಮಾದರಿ ಪ್ಯಾಕ್ %1$d ಬಳಸಲಾಗುತ್ತಿದೆ.</string>
+    <string name="pk_install">ಫೈಲ್‌ನಿಂದ ನವೀಕರಿಸಿ</string>
+    <string name="pk_back">ಹಿಂದಿನ ಮಾದರಿಗೆ ಮರಳಿ</string>
+    <string name="pk_ok">ಆಯಿತು. ಬಳಸಲು ಆ್ಯಪ್ ಮುಚ್ಚಿ ಮತ್ತೆ ತೆರೆಯಿರಿ.</string>
+    <string name="pk_old">ಈ ಪ್ಯಾಕ್ ನಿಮ್ಮಲ್ಲಿರುವ ಮಾದರಿಗಿಂತ ಹೊಸದಲ್ಲ.</string>
+    <string name="pk_app">ಈ ಪ್ಯಾಕ್‌ಗೆ ಹೊಸ ಆ್ಯಪ್ ಬೇಕು.</string>
+    <string name="pk_sig">ಈ ಪ್ಯಾಕ್ SkinNova ದ್ದಲ್ಲ, ಅಥವಾ ಬದಲಾಯಿಸಲಾಗಿದೆ. ಏನೂ ಸ್ಥಾಪಿಸಿಲ್ಲ.</string>
+    <string name="pk_bad">ಈ ಫೈಲ್ ಬಳಸಲಾಗಲಿಲ್ಲ. ಏನೂ ಸ್ಥಾಪಿಸಿಲ್ಲ.</string>
     <string-array name="tips">
         <item>ಪ್ರತಿದಿನ ಸನ್‌ಸ್ಕ್ರೀನ್ ಬಳಸಿ, ಕಿಟಕಿಯ ಬಳಿ ಒಳಗಿದ್ದರೂ.</item>
         <item>ಸ್ನಾನದ 3 ನಿಮಿಷದೊಳಗೆ ಮಾಯಿಶ್ಚರೈಸರ್ ಹಚ್ಚಿ, ತೇವ ಉಳಿಯುತ್ತದೆ.</item>

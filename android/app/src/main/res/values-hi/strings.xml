@@ -663,4 +663,14 @@
     <string name="con_scale">पपड़ी</string>
     <string name="con_plaque">उभरा हुआ चपटा हिस्सा</string>
     <string name="con_redness">लाली</string>
+    <string name="pk_title">फोटो मॉडल</string>
+    <string name="pk_builtin">ऐप के अंदर का मॉडल इस्तेमाल हो रहा है।</string>
+    <string name="pk_version">मॉडल पैक %1$d इस्तेमाल हो रहा है।</string>
+    <string name="pk_install">फाइल से अपडेट करें</string>
+    <string name="pk_back">पिछले मॉडल पर लौटें</string>
+    <string name="pk_ok">हो गया। इस्तेमाल के लिए ऐप बंद करके फिर खोलें।</string>
+    <string name="pk_old">यह पैक आपके मॉडल से नया नहीं है।</string>
+    <string name="pk_app">इस पैक के लिए नया ऐप चाहिए।</string>
+    <string name="pk_sig">यह पैक SkinNova का नहीं है, या बदला गया है। कुछ इंस्टॉल नहीं हुआ।</string>
+    <string name="pk_bad">यह फाइल इस्तेमाल नहीं हो सकी। कुछ इंस्टॉल नहीं हुआ।</string>
 </resources>

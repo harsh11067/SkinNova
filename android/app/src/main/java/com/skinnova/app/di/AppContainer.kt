@@ -33,7 +33,15 @@ class AppContainer(val ctx: Context) {
     val models = ModelManager(ctx)
     val engineHolder = EngineHolder(ctx, models)
     var llm: Llm = GemmaEngine(engineHolder, models)
-    val cv = CvClassifier(ctx, labels.keys)
+    val packs = com.skinnova.app.packs.PackStore(java.io.File(ctx.filesDir, "cvpacks"))
+    val cv = CvClassifier(ctx, labels.keys, packs)
+
+    /** Checks and installs a photo-model pack; used from the next app start. Throws ModelPack.PackException when anything is wrong (nothing is written then). */
+    fun installPack(input: java.io.InputStream): Int {
+        val p = com.skinnova.app.packs.ModelPack.verify(input, ctx.assets.open("cv/pack_pub.der").readBytes(), packs.versions().maxOrNull() ?: com.skinnova.app.packs.BUILT_IN_VERSION, com.skinnova.app.BuildConfig.VERSION_CODE, labels.keys,
+            { com.skinnova.app.ui.components.leafNameRes(it) != null }, { com.skinnova.app.ui.components.groupNameRes(it) != null })
+        packs.install(p); return p.manifest.version
+    }
     val skinGate = com.skinnova.app.ml.SkinGateModel(ctx)
     val db by lazy { SnDb.build(ctx) }
     val images by lazy { ImageStore(ctx) }

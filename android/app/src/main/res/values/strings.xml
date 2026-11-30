@@ -686,4 +686,14 @@
     <string name="con_scale">scaling</string>
     <string name="con_plaque">a raised flat area</string>
     <string name="con_redness">redness</string>
+    <string name="pk_title">Photo model</string>
+    <string name="pk_builtin">Using the model inside the app.</string>
+    <string name="pk_version">Using model pack %1$d.</string>
+    <string name="pk_install">Update from a file</string>
+    <string name="pk_back">Go back to the previous model</string>
+    <string name="pk_ok">Done. Close and reopen the app to use it.</string>
+    <string name="pk_old">This pack is not newer than the model you have.</string>
+    <string name="pk_app">This pack needs a newer version of the app.</string>
+    <string name="pk_sig">This pack was not made by SkinNova, or it was changed. Nothing was installed.</string>
+    <string name="pk_bad">This file could not be used. Nothing was installed.</string>
 </resources>

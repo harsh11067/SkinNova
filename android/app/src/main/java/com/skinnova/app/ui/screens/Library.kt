@@ -337,6 +337,7 @@ fun ProfileScreen(vm: SessionViewModel, onReplayIntro: () -> Unit, onSetup: () -
                 KV(stringResource(R.string.prof_network), stringResource(R.string.prof_network_none))
             }
         }
+        PackSection(c)
         Overline(stringResource(R.string.prof_privacy))
         SnCard(framed = false) {
             Column {
@@ -422,5 +423,30 @@ private fun ToggleRow(label: String, sub: String, on: Boolean, onClick: () -> Un
     Row(Modifier.fillMaxWidth().heightIn(min = 62.dp).clickable(role = Role.Switch, onClick = onClick), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) { Text(label, style = SnType.bodyL, color = sn.ink); Text(sub, style = SnType.micro, color = sn.mut) }
         Toggle(on)
+    }
+}
+
+/** Photo-model update from a file (USB, Bluetooth, SD card): signed packs only, previous one kept. */
+@Composable
+private fun PackSection(c: com.skinnova.app.di.AppContainer) {
+    val sn = LocalSn.current; val ctx = androidx.compose.ui.platform.LocalContext.current; val scope = rememberCoroutineScope()
+    var cur by remember { mutableStateOf(c.packs.current()) }; var msg by remember { mutableStateOf<Int?>(null) }
+    val pick = androidx.activity.compose.rememberLauncherForActivityResult(androidx.activity.result.contract.ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) scope.launch {
+            msg = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                try { ctx.contentResolver.openInputStream(uri)!!.use { c.installPack(it) }; R.string.pk_ok }
+                catch (e: com.skinnova.app.packs.ModelPack.PackException) { when (e.err) { com.skinnova.app.packs.ModelPack.Err.NOT_NEWER -> R.string.pk_old; com.skinnova.app.packs.ModelPack.Err.NEEDS_NEWER_APP -> R.string.pk_app; com.skinnova.app.packs.ModelPack.Err.BAD_SIGNATURE -> R.string.pk_sig; else -> R.string.pk_bad } }
+                catch (e: Exception) { R.string.pk_bad } }
+            cur = c.packs.current()
+        }
+    }
+    SnCard(framed = false) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.pk_title), style = SnType.title, color = sn.ink)
+            Text(if (cur == 0) stringResource(R.string.pk_builtin) else stringResource(R.string.pk_version, cur), style = SnType.caption, color = sn.mut)
+            com.skinnova.app.ui.components.OutlineButton(stringResource(R.string.pk_install), Modifier.fillMaxWidth()) { c.lock.expectExternal(); pick.launch(arrayOf("application/zip", "application/octet-stream", "*/*")) }
+            if (cur > 0) com.skinnova.app.ui.components.OutlineButton(stringResource(R.string.pk_back), Modifier.fillMaxWidth()) { cur = c.packs.rollback(); msg = R.string.pk_ok }
+            msg?.let { Text(stringResource(it), style = SnType.caption, color = sn.accT) }
+        }
     }
 }

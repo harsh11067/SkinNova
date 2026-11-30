@@ -45,13 +45,29 @@ data class CvOut(val scores: List<CvScore>, val pSkin: Double?, val leaves: List
  * LiteRT .tflite classifier (architecture §2). Preprocessing ≡ ml/cv/dataset.py eval_transform via ImageOps (PIL port).
  * Output: calibrated probabilities (softmax(logits / T)) for every label key; classes the CV model doesn't know get 0.
  */
-class CvClassifier(private val ctx: Context, private val allKeys: List<String>) {
-    val pre: CvPreprocess? by lazy {
-        runCatching { SnJson.decodeFromString(CvPreprocess.serializer(), ctx.assets.open("cv/preprocess.json").bufferedReader().readText()) }.getOrNull()
+class CvClassifier(private val ctx: Context, private val allKeys: List<String>, private val packs: com.skinnova.app.packs.PackStore? = null) {
+    /** An installed model pack, opened and checked once: file hash = its preprocess.json, and the model really has the outputs it claims. Anything wrong → the model inside the app is used. */
+    private val pack: Pair<CvPreprocess, Interpreter>? by lazy {
+        runCatching {
+            val m = packs?.file("model.tflite") ?: return@runCatching null
+            val p = SnJson.decodeFromString(CvPreprocess.serializer(), packs.file("preprocess.json")!!.readText())
+            val sha = java.security.MessageDigest.getInstance("SHA-256").digest(m.readBytes()).joinToString("") { "%02x".format(it) }
+            require(sha == p.model_sha256)
+            val it = Interpreter(m, Interpreter.Options().setNumThreads(4))
+            val sizes = (0 until it.outputTensorCount).map { i -> it.getOutputTensor(i).shape().last() }.sorted()
+            require(sizes == (listOf(p.classes.size) + (if (p.concepts.isEmpty()) emptyList() else listOf(p.concepts.size))).sorted() && it.getInputTensor(0).shape().toList() == listOf(1, p.size, p.size, 3))
+            p to it
+        }.getOrNull()
     }
-    val available: Boolean get() = pre != null && runCatching { ctx.assets.openFd("cv/skin_cls.tflite").close() }.isSuccess
+    /** true = the photo model in use came from an installed pack. */
+    val fromPack: Boolean get() = pack != null
+    val pre: CvPreprocess? by lazy {
+        pack?.first ?: runCatching { SnJson.decodeFromString(CvPreprocess.serializer(), ctx.assets.open("cv/preprocess.json").bufferedReader().readText()) }.getOrNull()
+    }
+    val available: Boolean get() = pre != null && (pack != null || runCatching { ctx.assets.openFd("cv/skin_cls.tflite").close() }.isSuccess)
 
     private val interpreter: Interpreter by lazy {
+        pack?.let { return@lazy it.second }
         val fd = ctx.assets.openFd("cv/skin_cls.tflite")
         val buf: MappedByteBuffer = FileInputStream(fd.fileDescriptor).channel.map(FileChannel.MapMode.READ_ONLY, fd.startOffset, fd.declaredLength)
         Interpreter(buf, Interpreter.Options().setNumThreads(4))
