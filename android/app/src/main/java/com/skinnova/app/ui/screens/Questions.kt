@@ -172,8 +172,10 @@ fun QuestionsScreen(vm: SessionViewModel, onBack: () -> Unit, onAnalyze: () -> U
         Spacer(Modifier.height(18.dp))
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
             when (step.kind) {
-                Kind.CHOICE -> FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Kind.CHOICE -> Column(verticalArrangement = Arrangement.spacedBy(14.dp)) { if (step.key == "body_site") com.skinnova.app.features.BodyMapView(value as? String, emptyMap()) { s -> vm.update { it.set("body_site", s) } }
+                  FlowRow(horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     step.opts.forEach { o -> Chip(stringResource(o.label), value == o.value, { vm.update { it.set(step.key, o.value) } }) }
+                  }
                 }
                 Kind.SCALE -> Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     step.opts.forEach { o ->

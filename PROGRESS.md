@@ -131,7 +131,7 @@ Verified on disk 2026-11-30 00:33; nothing pushed, nothing run on a phone.
 - DDI (external, biopsy): AUROC 0.61, dark skin 0.51: cancer detection is NOT solved. One specific notice in the app.
 - Built + tested: household plan, cream check, check-ins + T4, doctor's words, answers-only check, lessons, health-worker mode, large text, low-storage. JVM 66/66, APK builds, no INTERNET. Nothing run on a phone.
 - REJECTED: photo averaging (+0.5 pt, needs +2), open-set, zoom crops.
-- NOT built: Kannada, tube OCR (needs a new library), body map, model packs, concept chips (script ready: `ml/cv/concept_head.py`), Standard 1B tier, baseline profile, Lite < 40 MB.
+- NOT built: Kannada, tube OCR (needs a new library), model packs, concept chips (script ready: `ml/cv/concept_head.py`), Standard 1B tier, baseline profile, Lite < 40 MB.
 
 ## In progress
 Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). Cleanup 2026-10-07 freed ~3 GB

@@ -85,4 +85,14 @@ class FeatureV5Test {
         for (k in c["photos"]!!.jsonObject.keys) for (t in listOf("fitz_1_2", "fitz_3_4", "fitz_5_6", "unknown")) { val l = Examples.of(c, k, t); n += l.size; l.forEach { assertTrue(it.res, File("src/main/res/drawable-nodpi/${it.res}.webp").exists()) }; val own = l.map { it.tone == t }; assertEquals(own.sortedDescending(), own) }
         assertTrue(n > 0); val bad = JsonObject(mapOf("photos" to JsonObject(mapOf("x" to JsonArray(listOf(buildJsonObject { put("res", "a"); put("license", "CC BY-NC 4.0") }, buildJsonObject { put("res", "b") })))))); assertTrue(Examples.of(bad, "x", "unknown").isEmpty())
     }
+
+    @Test fun bodyMapEveryRegionIsTappableAndNothingOverlaps() {
+        val sites = Regex("\"([a-z]+)\" to R\\.string\\.site_").findAll(File("src/main/java/com/skinnova/app/ui/screens/Questions.kt").readText().substringAfter("private val SITES").substringBefore("private val LEVELS")).map { it.groupValues[1] }.toSet(); assertEquals(13, sites.size)
+        for (v in listOf(BodyMap.FRONT, BodyMap.BACK)) { for (r in v) { assertTrue(r.site, r.site in sites); assertTrue(r.x >= 0 && r.y >= 0 && r.x + r.w <= 1.0001f && r.y + r.h <= 1.0001f)
+                for (fx in listOf(.02f, .5f, .98f)) for (fy in listOf(.02f, .5f, .98f)) assertEquals("${r.site} $fx $fy", r.site, BodyMap.hit(v, r.x + r.w * fx, r.y + r.h * fy)) }
+            for (i in v.indices) for (j in 0 until i) { val a = v[i]; val b = v[j]; assertFalse("${a.site} overlaps ${b.site}", a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h) }
+            for ((x, y) in listOf(.0f to .0f, .99f to .02f, .02f to .9f, .98f to .95f, .5f to 1.3f)) assertNull("$x $y", BodyMap.hit(v, x, y)) }
+        assertEquals(sites - setOf("nails", "other", "back"), BodyMap.FRONT.map { it.site }.toSet()); assertTrue(BodyMap.BACK.any { it.site == "back" }); assertTrue(BodyMap.BACK.none { it.site in setOf("chest", "abdomen", "face", "groin") })
+    }
+    @Test fun tapNearANarrowRegionStillCounts() { val n = BodyMap.FRONT.first { it.site == "neck" }; assertEquals("neck", BodyMap.hit(BodyMap.FRONT, n.x - .03f, n.y + n.h / 2)); assertNull(BodyMap.hit(BodyMap.FRONT, n.x - .12f, n.y + n.h / 2)) }
 }

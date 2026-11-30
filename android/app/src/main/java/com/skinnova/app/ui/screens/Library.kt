@@ -235,6 +235,7 @@ fun HistoryScreen(vm: SessionViewModel, onOpen: (AnalysisEntity) -> Unit, onSpot
         }
         if (spots.isNotEmpty()) {
             Overline(stringResource(R.string.hist_spots))
+            if (spots.isNotEmpty()) { com.skinnova.app.features.BodyMapView(null, spots.groupingBy { it.bodySite }.eachCount(), null); Spacer(Modifier.height(10.dp)) }
             spots.forEach { s -> SpotRow(s) { onSpot(s.id) }; Spacer(Modifier.height(8.dp)) }
         }
         Spacer(Modifier.height(14.dp))

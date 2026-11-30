@@ -656,4 +656,6 @@
     <string name="ct_share">फाइल बनाकर शेयर करें</string>
     <string name="ct_fail">फाइल नहीं बन सकी या शेयर नहीं हुई।</string>
     <string name="ct_withdraw">जिसे भेजा, उससे मिटाने को कह सकते हैं। पहले से सीखा मॉडल इसे पूरी तरह नहीं भूल सकता।</string>
+    <string name="bm_front">आगे</string>
+    <string name="bm_back">पीछे</string>
 </resources>
