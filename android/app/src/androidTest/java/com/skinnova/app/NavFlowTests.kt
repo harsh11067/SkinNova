@@ -47,7 +47,9 @@ private fun s(id: Int) = app.getString(id)
 suspend fun requireNoPersonalData() {
     val c = app.container
     val personal = c.db.dao().analysisCount().first() > 0 || c.db.dao().allSpots().isNotEmpty() || c.lock.enabled ||
-        c.profiles.profile.value.name.isNotBlank()
+        c.profiles.profile.value.name.isNotBlank() || c.images.count() > 0 ||
+        listOf("profile.enc", "field_register.enc").any { java.io.File(c.ctx.filesDir, it).exists() } ||      // everything deleteEverything erases must be listed here (ml/tests/test_device_guard.py)
+        c.db.dao().captureRefs().isNotEmpty()
     assumeTrue("personal data on this phone (history/spots/profile/PIN) — not wiping it; run on a clean install", !personal)
 }
 
