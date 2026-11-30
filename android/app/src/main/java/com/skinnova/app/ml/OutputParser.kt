@@ -15,7 +15,8 @@ import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 
 /** contracts §3 validator rules 1–7. Python twin: ml/llm/validate.py (shared fixture validator_cases.json). */
-data class ParseResult(val ok: Boolean, val output: AnalysisOutput? = null, val errors: List<String> = emptyList())
+/** [saidTier] = the level the model itself wrote, before rule 4 lifts it (explanation only). */
+data class ParseResult(val ok: Boolean, val output: AnalysisOutput? = null, val errors: List<String> = emptyList(), val saidTier: Tier? = null)
 
 class OutputParser(private val labelKeys: List<String>, private val guards: ContentGuards) {
     companion object {
@@ -109,7 +110,7 @@ class OutputParser(private val labelKeys: List<String>, private val guards: Cont
         val out = try { SnJson.decodeFromJsonElement(AnalysisOutput.serializer(), norm) } catch (e: Exception) {
             return ParseResult(false, errors = listOf("decode:${e.message?.take(60)}"))
         }
-        return ParseResult(true, out)
+        return ParseResult(true, out, saidTier = Tier.parse(tri["tier"].str()))
     }
 }
 

@@ -76,7 +76,7 @@ class AnalysisPipeline(
         }
 
         var output: AnalysisOutput? = null
-        var reason: FallbackReason? = null
+        var reason: FallbackReason? = null; var said: Tier? = null
         if (!llm.available) reason = FallbackReason.NO_MODEL else {
             try {
                 if (!isModelLoaded()) emit(AnalysisState.LoadingModel)
@@ -89,7 +89,7 @@ class AnalysisPipeline(
                     emit(AnalysisState.Validating)
                     res = parser.parse(again, top1p, rules.tier)
                 }
-                if (res.ok) output = res.output else reason = FallbackReason.INVALID_JSON
+                if (res.ok) { output = res.output; said = res.saidTier } else reason = FallbackReason.INVALID_JSON
             } catch (e: TimeoutCancellationException) {
                 reason = FallbackReason.TIMEOUT
             } catch (e: CancellationException) {
@@ -113,7 +113,7 @@ class AnalysisPipeline(
         return FinalResult(
             output = out, cvTop3 = top3, ruleMessages = rules.messages, rulesFired = rules.fired, finalTier = finalTier.name,
             mode = if (output != null) Mode.full else Mode.basic, fallbackReason = reason?.name, promptVersion = prompts.version,
-            modelSha = modelSha(), lang = lang, localized = localized, answers = answers, qualityForced = qualityForced, leaves = leaves.take(LEAVES_KEPT), concepts = concepts, tierParts = WhyTier.parts(rules.tier, floor, llmTier),
+            modelSha = modelSha(), lang = lang, localized = localized, answers = answers, qualityForced = qualityForced, leaves = leaves.take(LEAVES_KEPT), concepts = concepts, tierParts = WhyTier.parts(rules.tier, floor, said),
         )
     }
 
