@@ -50,4 +50,15 @@ class ShareTest {
         val half = g("tinea" to .6, "benign_lesion" to .2, "acne" to .2); assertFalse(v.growthWarning(Tier.LOW, half, emptyList(), calm))
         assertTrue(v.growthWarning(Tier.LOW, half, emptyList(), calm.copy(changing = "growing"))); assertTrue(v.growthWarning(Tier.LOW, half, emptyList(), calm.copy(bleedingOrCrusting = true))); assertFalse(v.growthWarning(Tier.LOW, emptyList(), emptyList(), calm))
     }
+
+    /** The About page quotes measured numbers: they must be the ones in the reports (it was out of date once, 2026-11-30). */
+    @Test fun aboutPageNumbersAreTheReportedOnes() {
+        fun j(p: String) = kotlinx.serialization.json.Json.parseToJsonElement(File("../../reports/$p").readText()) as kotlinx.serialization.json.JsonObject
+        fun kotlinx.serialization.json.JsonObject.o(k: String) = this[k] as kotlinx.serialization.json.JsonObject
+        fun kotlinx.serialization.json.JsonObject.d(k: String) = (this[k] as kotlinx.serialization.json.JsonPrimitive).content.toDouble()
+        val n = j("v4/compare_v4b0.json").o("v4_old_mapping").o("india_val").o("all").o("named_only"); val ddi = j("v5/ddi_v4b0.json").o("all"); val pct = { x: Double -> Math.round(x * 100).toString() + "%" }
+        for (f in listOf("values", "values-hi")) { val t = Regex("name=\"about_limits_body\">(.*?)</string>", RegexOption.DOT_MATCHES_ALL).find(File("src/main/res/$f/strings.xml").readText())!!.groupValues[1]
+            for (x in listOf(n.d("n").toInt().toString(), pct(n.d("top1")), pct(n.d("top3")), pct(ddi.d("flagged_malignant")), pct(ddi.d("flagged_benign")), "35")) assertTrue("$f $x", x in t) }
+        val pre = kotlinx.serialization.json.Json.parseToJsonElement(File("src/main/assets/cv/preprocess.json").readText()) as kotlinx.serialization.json.JsonObject; assertEquals(35, (pre["classes"] as kotlinx.serialization.json.JsonArray).size)
+    }
 }
