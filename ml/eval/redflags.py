@@ -162,3 +162,41 @@ def leprosy_check(patch: bool, feeling: str, nerve: bool) -> tuple[str, str | No
     if nerve or (patch and feeling == "unsure"):
         return "MODERATE", "rf_l2"
     return "LOW", None
+
+
+# ---------------- v5 features (plan_v4 B4, B7). Twins: android features/Features.kt; fixtures tests/fixtures/features_cases.json ----------------
+def checkin_rule(days: int, answer: str) -> tuple[str, str | None]:
+    """T4: same or worse after 14 days of self-care → MODERATE. Getting worse counts on any day (stricter than the plan). Better never lowers anything."""
+    if answer not in ("better", "same", "worse"):
+        raise ValueError(answer)
+    return ("MODERATE", "rf_t4") if answer == "worse" or (answer == "same" and days >= 14) else ("LOW", None)
+
+
+# Topical corticosteroids (INN names; ester suffixes and the Indian label spellings below). Ingredient names only: never a brand.
+STEROIDS = {"clobetasol": "very strong", "halobetasol": "very strong", "ulobetasol": "very strong", "betamethasone": "strong", "beclomethasone": "strong", "beclometasone": "strong", "mometasone": "strong", "fluticasone": "strong", "triamcinolone": "strong",
+            "fluocinolone": "strong", "fluocinonide": "strong", "halcinonide": "strong", "halometasone": "strong", "diflucortolone": "strong", "desoximetasone": "strong", "desoxymetasone": "strong", "methylprednisolone": "strong", "prednicarbate": "strong",
+            "hydrocortisone": "mild", "desonide": "mild", "clobetasone": "moderate", "alclometasone": "mild", "fluocortolone": "moderate", "dexamethasone": "moderate", "prednisolone": "mild", "budesonide": "strong"}
+
+
+def _norm(t: str) -> list[str]:
+    import re
+    return re.findall(r"[a-z]+", t.lower())
+
+
+def _near(a: str, b: str) -> bool:
+    """One wrong, missing or extra letter (label print, typing); only for words of ≥ 8 letters, so short words cannot collide."""
+    if a == b: return True
+    if min(len(a), len(b)) < 8 or abs(len(a) - len(b)) > 1: return False
+    if len(a) == len(b): return sum(x != y for x, y in zip(a, b)) == 1
+    s, l = (a, b) if len(a) < len(b) else (b, a); i = 0
+    while i < len(s) and s[i] == l[i]: i += 1
+    return s[i:] == l[i + 1:]
+
+
+def cream_check(text: str, fungal_possible: bool, site: str, age_band: str) -> dict:
+    """What the person says is printed on the tube → which steroid names were found. Never says a product is safe, never names a brand, never suggests another medicine (SF7)."""
+    words = _norm(text); found = sorted({s for w in words for s in ([w] if w in STEROIDS else [k for k in STEROIDS if _near(w, k)])})      # an exact name wins over look-alike names
+    if len("".join(words)) < 4: return {"status": "unreadable", "found": [], "tier": "LOW", "reasons": []}
+    if not found: return {"status": "none_found", "found": [], "tier": "LOW", "reasons": []}
+    reasons = [r for r, on in (("fungal", fungal_possible), ("sensitive_site", site in ("face", "groin")), ("child", age_band == "lt_12")) if on]
+    return {"status": "steroid", "found": found, "tier": "MODERATE" if reasons else "LOW", "reasons": reasons}

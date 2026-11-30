@@ -96,6 +96,8 @@ data class FinalResult(
     @SerialName("quality_forced") val qualityForced: Boolean = false,
     /** v4: the image model's own classes (empty for results made by an older model). Shown on screen only; rules and prompt use cvTop3. */
     val leaves: List<CvScore> = emptyList(),
+    /** v5: check-ins (rule T4), what the doctor said (stays on the phone), and a result made from the answers alone. */
+    val checkIns: List<com.skinnova.app.features.CheckIn> = emptyList(), val doctorSays: String? = null, val noPhoto: Boolean = false,
     @SerialName("created_at") val createdAt: Long = System.currentTimeMillis(),
 )
 

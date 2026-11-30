@@ -143,6 +143,7 @@ class AnalysisPipeline(
         /** fallbackReason of the early result while the LLM is still writing (never stored as a final result). */
         const val PENDING = "PENDING"
         const val STOPPED = "STOPPED"
+        const val NO_PHOTO = "NO_PHOTO"
         const val LEAVES_KEPT = 40
         val LANG_NAMES = mapOf("hi" to "Hindi", "kn" to "Kannada", "ta" to "Tamil", "te" to "Telugu", "bn" to "Bengali", "mr" to "Marathi")
     }

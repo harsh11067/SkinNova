@@ -10,6 +10,7 @@ object CaseSummary {
     private val RULES = mapOf("R1" to "possible infection with fever", "R2" to "changing spot", "R3" to "bleeding/crust that persists", "R4" to "suspicious spot (photo model)", "R5" to "child", "R6" to "painful face/groin", "R7" to "itch spreading in household", "R8" to "poor photo",
         "R9" to "blisters + sores + new medicine", "R10" to "non-fading rash + fever", "R11" to "hives with swelling or trouble breathing", "R12" to "painful blisters near the eye", "R13" to "hot red spreading area + fever", "R14" to "known eczema + clustered sores + fever", "R15" to "fever in infant under 3 months",
         "T1" to "spot grew", "T2" to "spot changed colour", "T3" to "area grew")
+    fun ruleWords(k: String) = RULES[k] ?: k
     private fun words(k: String) = W[k] ?: k.replace('_', ' ')
     private fun rule(k: String) = RULES[k]?.let { "$it ($k)" } ?: k
     fun text(r: FinalResult): String {

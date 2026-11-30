@@ -173,7 +173,7 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         // 2 triage
         TriageCard(tier)
         Spacer(Modifier.height(12.dp))
-        if (r.mode == Mode.basic && r.fallbackReason != com.skinnova.app.ml.AnalysisPipeline.PENDING) {
+        if (r.mode == Mode.basic && !r.noPhoto && r.fallbackReason != com.skinnova.app.ml.AnalysisPipeline.PENDING) {
             Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(sn.surf2).padding(14.dp)) {
                 Text(stringResource(if (r.fallbackReason == com.skinnova.app.ml.AnalysisPipeline.STOPPED) R.string.res_stopped else R.string.res_basic_mode),
                     style = SnType.caption, color = sn.mut)
@@ -184,8 +184,9 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         val careSummary = stringResource(R.string.care_summary, stringResource(tierRes(r.finalTier)),
             r.output.possibleCategories.map { stringResource(categoryNameRes(it.key)) }.joinToString(", "), answerChips(r).joinToString(", "))
         if (tier != Tier.LOW) { CareNavCard(tier, careSummary); Spacer(Modifier.height(12.dp)) }
+        com.skinnova.app.features.HouseholdCard(r, tts, lang).also { if (com.skinnova.app.features.Household.planFor(r) != null) Spacer(Modifier.height(12.dp)) }
         // 2b no clear match: "other" leads → say what that means and show the closest known conditions (never a dead end)
-        if (topOther) {
+        if (topOther && !r.noPhoto) {
             SnCard(framed = true) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(stringResource(R.string.res_nomatch_title), style = SnType.title, color = sn.ink)
@@ -294,6 +295,8 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         Spacer(Modifier.height(12.dp))
         LeprosyCheckCard { p2, f, n -> vm.applyLeprosy(p2, f, n) }
         Spacer(Modifier.height(12.dp))
+        if (!pending) { com.skinnova.app.features.CreamCard(vm, r); Spacer(Modifier.height(12.dp)) }
+        if (!pending && vm.savedId != null) { com.skinnova.app.features.FollowUpCard(vm, r); Spacer(Modifier.height(12.dp)) }
         // 6c Ask SkinNova: follow-up questions, answered on the phone by Gemma (guarded)
         if (!pending) AskCard(vm, tts, lang)
         Spacer(Modifier.height(12.dp))

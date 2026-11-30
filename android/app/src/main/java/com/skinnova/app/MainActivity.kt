@@ -94,7 +94,10 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
             LaunchedEffect(lang) { if (lang != initialLang) recreate() }
             SkinNovaTheme(dark) {
                 val sn = LocalSn.current
-                App(vm, tvm)
+                val big by c.settings.bigText.collectAsState()
+                val den = androidx.compose.ui.platform.LocalDensity.current
+                LaunchedEffect(Unit) { vm.applyRetention() }
+                androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides if (big) androidx.compose.ui.unit.Density(den.density, den.fontScale * 1.3f) else den) { App(vm, tvm) }
             }
         }
     }
@@ -105,7 +108,7 @@ object Routes {
     const val SCAN = "scan"; const val QUESTIONS = "questions"; const val ANALYZING = "analyzing"; const val RESULT = "result"
     const val INSIGHTS = "insights/{key}"; const val LIBRARY = "library"; const val HISTORY = "history"; const val PROFILE = "profile"
     const val TRACK = "track"; const val TIMELINE = "timeline/{spotId}"; const val RECAPTURE = "recapture/{spotId}"
-    const val PROFILE_EDIT = "profile/edit"; const val SET_PIN = "security/pin/{mode}"; const val OPTIMIZE = "optimize"
+    const val PROFILE_EDIT = "profile/edit"; const val SET_PIN = "security/pin/{mode}"; const val OPTIMIZE = "optimize"; const val LEARN = "learn"; const val FIELD = "field"
     val TABS = setOf(HOME, HISTORY, LIBRARY, PROFILE)
 }
 
@@ -147,10 +150,11 @@ fun App(vm: SessionViewModel, tvm: TimelineViewModel, startRoute: String = Route
             composable(Routes.OPTIMIZE) { com.skinnova.app.ui.screens.OptimizeScreen(vm) { nav.navigate(Routes.HOME) { popUpTo(0) } } }
             composable(Routes.HOME) {
                 HomeScreen(vm, onScan = { nav.navigate(Routes.SCAN) }, onHistory = { nav.tab(Routes.HISTORY) }, onLibrary = { nav.tab(Routes.LIBRARY) },
-                    onSpot = { nav.navigate("timeline/$it") }, onOpenRecent = { vm.openSaved(it); nav.navigate(Routes.RESULT) })
+                    onSpot = { nav.navigate("timeline/$it") }, onOpenRecent = { vm.openSaved(it); nav.navigate(Routes.RESULT) },
+                    onNoPhoto = { vm.startNoPhoto(); nav.navigate(Routes.QUESTIONS) }, onLearnHub = { nav.navigate(Routes.LEARN) }, onField = { nav.navigate(Routes.FIELD) })
             }
             composable(Routes.SCAN) { ScanScreen(vm, onBack = { nav.popBackStack() }, onPhotoAccepted = { nav.navigate(Routes.QUESTIONS) }) }
-            composable(Routes.QUESTIONS) { QuestionsScreen(vm, onBack = { nav.popBackStack() }, onAnalyze = { vm.analyze(); nav.navigate(Routes.ANALYZING) }) }
+            composable(Routes.QUESTIONS) { QuestionsScreen(vm, onBack = { nav.popBackStack() }, onAnalyze = { if (vm.noPhoto.value) { vm.analyzeNoPhoto(); nav.navigate(Routes.RESULT) { popUpTo(Routes.HOME) } } else { vm.analyze(); nav.navigate(Routes.ANALYZING) } }) }
             composable(Routes.ANALYZING) {
                 AnalyzingScreen(vm, onDone = { nav.navigate(Routes.RESULT) { popUpTo(Routes.HOME) } }, onCancel = { nav.popBackStack() })
             }
@@ -166,6 +170,8 @@ fun App(vm: SessionViewModel, tvm: TimelineViewModel, startRoute: String = Route
             composable(Routes.PROFILE) { ProfileScreen(vm, onReplayIntro = { c.settings.setOnboarded(false); nav.navigate(Routes.ONBOARD) { popUpTo(0) } },
                 onSetup = { nav.navigate(Routes.SETUP) }, onEdit = { nav.navigate(Routes.PROFILE_EDIT) }, onPin = { mode -> nav.navigate("security/pin/$mode") },
                 onStart = { nav.navigate(Routes.LOADING) { popUpTo(nav.graph.id) { inclusive = true } } }) }
+            composable(Routes.LEARN) { com.skinnova.app.features.LearnScreen(vm) { nav.popBackStack() } }
+            composable(Routes.FIELD) { com.skinnova.app.features.FieldScreen(vm, onBack = { nav.popBackStack() }, onScan = { nav.navigate(Routes.SCAN) }) }
             composable(Routes.PROFILE_EDIT) { ProfileEditScreen(vm) { nav.popBackStack() } }
             composable(Routes.SET_PIN) { e -> SetPinScreen(c.lock, e.arguments?.getString("mode") ?: "new", onDone = { nav.popBackStack() }, onBack = { nav.popBackStack() }) }
             composable(Routes.TRACK) { TrackSpotScreen(vm, tvm, onBack = { nav.popBackStack() }, onCreated = { nav.navigate("timeline/$it") { popUpTo(Routes.HOME) } }) }

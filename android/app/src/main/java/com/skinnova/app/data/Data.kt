@@ -58,6 +58,8 @@ interface SnDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun put(a: AnalysisEntity)
     @Query("SELECT * FROM analysis ORDER BY createdAt DESC") fun analyses(): Flow<List<AnalysisEntity>>
     @Query("SELECT * FROM analysis WHERE id = :id") suspend fun analysis(id: String): AnalysisEntity?
+    @Query("SELECT * FROM analysis") suspend fun allAnalyses(): List<AnalysisEntity>
+    @Query("SELECT imageRef FROM capture") suspend fun captureRefs(): List<String>
     @Query("SELECT COUNT(*) FROM analysis") fun analysisCount(): Flow<Int>
 
     @Insert(onConflict = OnConflictStrategy.REPLACE) suspend fun put(s: SpotEntity)
@@ -144,6 +146,13 @@ class Settings(ctx: Context) {
     private val _notifAsked = state(p.getBoolean("notifAsked", false)); val notifAsked: StateFlow<Boolean> = _notifAsked
     /** "versionCode|model sha" the GPU cache was last built for (v2.1 item 5: one-time optimising step) */
     private val _optimizedKey = state(p.getString("optimizedKey", "") ?: ""); val optimizedKey: StateFlow<String> = _optimizedKey
+    private val _village = state(p.getString("village", "") ?: ""); val village: StateFlow<String> = _village
+    fun setVillage(v: String) { p.edit().putString("village", v).apply(); _village.value = v }
+    /** Low-storage mode: delete photos of saved results after this many days (0 = keep). Tracked spots are never touched. */
+    private val _keepDays = state(p.getInt("keepDays", 0)); val keepDays: StateFlow<Int> = _keepDays
+    fun setKeepDays(v: Int) { p.edit().putInt("keepDays", v).apply(); _keepDays.value = v }
+    private val _bigText = state(p.getBoolean("bigText", false)); val bigText: StateFlow<Boolean> = _bigText
+    fun setBigText(v: Boolean) { p.edit().putBoolean("bigText", v).apply(); _bigText.value = v }
     fun setOptimizedKey(v: String) { p.edit().putString("optimizedKey", v).apply(); _optimizedKey.value = v }
 
     fun setDark(v: Boolean) { p.edit().putBoolean("dark", v).apply(); _dark.value = v }

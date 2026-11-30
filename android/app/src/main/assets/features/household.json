@@ -1,0 +1,142 @@
+{
+ "version": 1,
+ "review": "DRAFT: not reviewed by a clinician",
+ "plans": {
+  "scabies": {
+   "title": {
+    "en": "If this is scabies",
+    "hi": "अगर यह खुजली (स्केबीज़) है"
+   },
+   "steps": [
+    {
+     "en": "Everyone in the home needs treatment at the same time, even without itching. Ask a doctor or pharmacist what to use and for whom.",
+     "hi": "घर के सभी लोगों का इलाज एक ही समय पर होना चाहिए, चाहे खुजली न हो। क्या और किसके लिए इस्तेमाल करना है, डॉक्टर या फार्मासिस्ट से पूछें।"
+    },
+    {
+     "en": "On treatment day, hot-wash clothes, towels and bedding used in the last 3 days and dry them in the sun.",
+     "hi": "इलाज के दिन, पिछले 3 दिनों के कपड़े, तौलिए और चादरें गरम पानी से धोकर धूप में सुखाएँ।"
+    },
+    {
+     "en": "Things that cannot be washed: keep them closed in a bag for at least 3 days.",
+     "hi": "जो चीज़ें धुल नहीं सकतीं, उन्हें कम से कम 3 दिन थैले में बंद रखें।"
+    },
+    {
+     "en": "Itching can last 2 to 4 weeks after treatment. New bumps after that need a doctor.",
+     "hi": "इलाज के बाद भी 2 से 4 हफ्ते खुजली रह सकती है। उसके बाद नए दाने हों तो डॉक्टर को दिखाएँ।"
+    },
+    {
+     "en": "Babies, pregnant women and crusted skin need a doctor first.",
+     "hi": "शिशु, गर्भवती महिला या पपड़ीदार त्वचा हो तो पहले डॉक्टर को दिखाएँ।"
+    }
+   ]
+  },
+  "tinea": {
+   "title": {
+    "en": "If this is a fungal infection",
+    "hi": "अगर यह फंगल संक्रमण है"
+   },
+   "steps": [
+    {
+     "en": "Do not share towels, clothes, combs or bedding.",
+     "hi": "तौलिया, कपड़े, कंघी या बिस्तर साझा न करें।"
+    },
+    {
+     "en": "Wash clothes and towels in hot water, dry them fully in the sun, and iron them.",
+     "hi": "कपड़े और तौलिए गरम पानी से धोएँ, धूप में पूरी तरह सुखाएँ और इस्त्री करें।"
+    },
+    {
+     "en": "Keep skin folds dry. Change sweaty clothes and socks every day.",
+     "hi": "त्वचा की सिलवटें सूखी रखें। पसीने वाले कपड़े और मोज़े रोज़ बदलें।"
+    },
+    {
+     "en": "Look at the skin of everyone at home. Others with itchy rings need checking too.",
+     "hi": "घर में सबकी त्वचा देखें। जिन्हें खुजली वाले गोल दाग हों, उन्हें भी दिखाएँ।"
+    },
+    {
+     "en": "Do not use a cream that contains a steroid on it unless a doctor told you to.",
+     "hi": "जब तक डॉक्टर न कहें, इस पर स्टेरॉयड वाली क्रीम न लगाएँ।"
+    },
+    {
+     "en": "Finish the treatment you were given, even when the skin looks clear.",
+     "hi": "त्वचा ठीक दिखे तब भी दिया गया इलाज पूरा करें।"
+    }
+   ]
+  },
+  "impetigo": {
+   "title": {
+    "en": "If this is impetigo",
+    "hi": "अगर यह इम्पेटिगो है"
+   },
+   "steps": [
+    {
+     "en": "Keep the sores clean and covered. Wash hands after touching them.",
+     "hi": "घाव साफ और ढके रखें। छूने के बाद हाथ धोएँ।"
+    },
+    {
+     "en": "Do not share towels, cups, toys or bedding. Wash them in hot water.",
+     "hi": "तौलिया, कप, खिलौने या बिस्तर साझा न करें। इन्हें गरम पानी से धोएँ।"
+    },
+    {
+     "en": "Keep children at home until the sores have crusted over or 48 hours after a doctor's treatment started.",
+     "hi": "घाव सूखने तक या डॉक्टर का इलाज शुरू होने के 48 घंटे बाद तक बच्चे को घर पर रखें।"
+    },
+    {
+     "en": "Cut nails short. Do not scratch.",
+     "hi": "नाखून छोटे रखें। खुजलाएँ नहीं।"
+    }
+   ]
+  },
+  "lice": {
+   "title": {
+    "en": "If this is head lice or a skin parasite",
+    "hi": "अगर यह जूँ या त्वचा का परजीवी है"
+   },
+   "steps": [
+    {
+     "en": "Check everyone at home on the same day.",
+     "hi": "घर में सभी को एक ही दिन जाँचें।"
+    },
+    {
+     "en": "For lice: wet the hair, use a fine comb, repeat every few days for two weeks.",
+     "hi": "जूँ के लिए: बाल गीले करके बारीक कंघी करें, दो हफ्ते तक हर कुछ दिन में दोहराएँ।"
+    },
+    {
+     "en": "Wash combs, caps and pillow covers in hot water. Do not share them.",
+     "hi": "कंघी, टोपी और तकिये के कवर गरम पानी से धोएँ। साझा न करें।"
+    },
+    {
+     "en": "Ask a pharmacist or doctor about treatment, above all for babies.",
+     "hi": "इलाज के लिए फार्मासिस्ट या डॉक्टर से पूछें, खासकर शिशुओं के लिए।"
+    }
+   ]
+  },
+  "molluscum": {
+   "title": {
+    "en": "If these are warts or molluscum",
+    "hi": "अगर ये मस्से या मोलस्कम हैं"
+   },
+   "steps": [
+    {
+     "en": "Do not share towels or razors. Do not scratch or shave over them.",
+     "hi": "तौलिया या रेज़र साझा न करें। इन पर न खुजलाएँ, न शेव करें।"
+    },
+    {
+     "en": "Cover them for swimming and sports.",
+     "hi": "तैरते या खेलते समय ढक लें।"
+    },
+    {
+     "en": "Children can go to school.",
+     "hi": "बच्चे स्कूल जा सकते हैं।"
+    },
+    {
+     "en": "On the face or genitals, or if they bleed or change: see a doctor.",
+     "hi": "चेहरे या गुप्तांग पर हों, खून आए या बदलें तो डॉक्टर को दिखाएँ।"
+    }
+   ]
+  }
+ },
+ "school_note": {
+  "en": "To whom it may concern: this person is being looked after for a skin problem that may spread by touch. Please avoid sharing towels, clothes and combs until a doctor says it is clear.",
+  "hi": "सूचना: इस व्यक्ति को ऐसी त्वचा समस्या है जो छूने से फैल सकती है। जब तक डॉक्टर ठीक न बताएँ, तौलिया, कपड़े और कंघी साझा न करें।"
+ }
+}

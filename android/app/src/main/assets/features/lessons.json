@@ -1,0 +1,262 @@
+{
+ "version": 1,
+ "review": "DRAFT: not reviewed by a clinician",
+ "lessons": [
+  {
+   "id": "steroid_fungal",
+   "title": {
+    "en": "Strong creams and fungal infection",
+    "hi": "तेज़ क्रीम और फंगल संक्रमण"
+   },
+   "points": [
+    {
+     "en": "Many creams sold over the counter mix a steroid with other medicines.",
+     "hi": "बिना पर्चे की कई क्रीमों में स्टेरॉयड दूसरी दवाओं के साथ मिला होता है।"
+    },
+    {
+     "en": "A steroid can calm the itch for a few days while the fungus spreads underneath.",
+     "hi": "स्टेरॉयड कुछ दिन खुजली कम करता है, पर नीचे फंगस फैलता रहता है।"
+    },
+    {
+     "en": "Signs: the ring loses its shape, spreads, or returns as soon as the cream stops.",
+     "hi": "संकेत: गोल दाग का आकार बदलना, फैलना, या क्रीम बंद करते ही लौट आना।"
+    },
+    {
+     "en": "Show the tube to a doctor. Do not stop a steroid used for months without asking.",
+     "hi": "ट्यूब डॉक्टर को दिखाएँ। महीनों से लगाया स्टेरॉयड बिना पूछे बंद न करें।"
+    }
+   ],
+   "quiz": {
+    "q": {
+     "en": "The itch is gone after 3 days of a mixed cream, but the ring is bigger. What now?",
+     "hi": "मिली-जुली क्रीम से 3 दिन में खुजली गई, पर दाग बड़ा हो गया। अब?"
+    },
+    "a": [
+     {
+      "en": "Show the tube to a doctor",
+      "hi": "ट्यूब डॉक्टर को दिखाएँ"
+     },
+     {
+      "en": "Use more of it",
+      "hi": "और लगाएँ"
+     },
+     {
+      "en": "Share it with the family",
+      "hi": "परिवार को भी दें"
+     }
+    ],
+    "right": 0
+   }
+  },
+  {
+   "id": "fairness",
+   "title": {
+    "en": "Fairness creams",
+    "hi": "गोरेपन की क्रीम"
+   },
+   "points": [
+    {
+     "en": "Some unlabelled fairness creams contain steroids, hydroquinone or mercury.",
+     "hi": "बिना लेबल वाली कुछ गोरेपन की क्रीमों में स्टेरॉयड, हाइड्रोक्विनोन या पारा होता है।"
+    },
+    {
+     "en": "They can thin the skin, cause acne, redness and dark patches.",
+     "hi": "इनसे त्वचा पतली हो सकती है, मुँहासे, लाली और काले धब्बे हो सकते हैं।"
+    },
+    {
+     "en": "If the skin burns or reddens when you stop, see a doctor.",
+     "hi": "बंद करने पर जलन या लाली हो तो डॉक्टर को दिखाएँ।"
+    }
+   ],
+   "quiz": {
+    "q": {
+     "en": "A cream has no ingredient list. Is it a good idea to use it on the face?",
+     "hi": "क्रीम पर सामग्री नहीं लिखी। क्या चेहरे पर लगाना ठीक है?"
+    },
+    "a": [
+     {
+      "en": "No",
+      "hi": "नहीं"
+     },
+     {
+      "en": "Yes, at night",
+      "hi": "हाँ, रात को"
+     },
+     {
+      "en": "Yes, if it is costly",
+      "hi": "हाँ, अगर महंगी हो"
+     }
+    ],
+    "right": 0
+   }
+  },
+  {
+   "id": "sun",
+   "title": {
+    "en": "Sun and brown skin",
+    "hi": "धूप और साँवली त्वचा"
+   },
+   "points": [
+    {
+     "en": "Brown skin burns less but still gets dark patches, sun rashes and, less often, skin cancer.",
+     "hi": "साँवली त्वचा कम जलती है, पर काले धब्बे, धूप के चकत्ते और कभी-कभी त्वचा कैंसर होता है।"
+    },
+    {
+     "en": "Shade, long sleeves and a hat work. Sunscreen helps on the face for dark patches.",
+     "hi": "छाया, पूरी बाँह और टोपी असरदार हैं। काले धब्बों में चेहरे पर सनस्क्रीन मदद करती है।"
+    },
+    {
+     "en": "On brown skin, skin cancer can appear on palms, soles and under nails.",
+     "hi": "साँवली त्वचा में त्वचा कैंसर हथेली, तलवे या नाखून के नीचे भी हो सकता है।"
+    }
+   ],
+   "quiz": {
+    "q": {
+     "en": "A dark line under one nail is getting wider. What now?",
+     "hi": "एक नाखून के नीचे काली रेखा चौड़ी हो रही है। अब?"
+    },
+    "a": [
+     {
+      "en": "Show a doctor",
+      "hi": "डॉक्टर को दिखाएँ"
+     },
+     {
+      "en": "Paint the nail",
+      "hi": "नेल पॉलिश लगाएँ"
+     },
+     {
+      "en": "Wait a year",
+      "hi": "एक साल रुकें"
+     }
+    ],
+    "right": 0
+   }
+  },
+  {
+   "id": "mole",
+   "title": {
+    "en": "When a mole needs a doctor",
+    "hi": "तिल कब डॉक्टर को दिखाएँ"
+   },
+   "points": [
+    {
+     "en": "New after 40, growing, changing colour or shape, bleeding, or not healing in 4 weeks.",
+     "hi": "40 के बाद नया, बढ़ता, रंग या आकार बदलता, खून आता, या 4 हफ्ते में न भरता।"
+    },
+    {
+     "en": "One that looks different from all your others.",
+     "hi": "जो बाकी सबसे अलग दिखे।"
+    },
+    {
+     "en": "A photo app cannot rule out skin cancer.",
+     "hi": "फोटो ऐप त्वचा कैंसर को नकार नहीं सकता।"
+    }
+   ],
+   "quiz": {
+    "q": {
+     "en": "A mole bleeds without injury. The app says low. What now?",
+     "hi": "तिल से बिना चोट खून आता है। ऐप कम खतरा बताता है। अब?"
+    },
+    "a": [
+     {
+      "en": "See a doctor anyway",
+      "hi": "फिर भी डॉक्टर को दिखाएँ"
+     },
+     {
+      "en": "Trust the app",
+      "hi": "ऐप पर भरोसा करें"
+     },
+     {
+      "en": "Cut it off",
+      "hi": "काट दें"
+     }
+    ],
+    "right": 0
+   }
+  },
+  {
+   "id": "scabies",
+   "title": {
+    "en": "Scabies: what is true",
+    "hi": "खुजली (स्केबीज़): सच क्या है"
+   },
+   "points": [
+    {
+     "en": "It spreads by long skin contact, not by dirt. Anyone can get it.",
+     "hi": "यह लंबे समय त्वचा छूने से फैलती है, गंदगी से नहीं। किसी को भी हो सकती है।"
+    },
+    {
+     "en": "Night itch, between fingers, wrists, waist, groin.",
+     "hi": "रात में खुजली, उंगलियों के बीच, कलाई, कमर, जाँघ।"
+    },
+    {
+     "en": "If one person is treated alone, it comes back.",
+     "hi": "अगर एक ही व्यक्ति का इलाज हो तो यह लौट आती है।"
+    }
+   ],
+   "quiz": {
+    "q": {
+     "en": "One child has scabies. Who needs treatment?",
+     "hi": "एक बच्चे को स्केबीज़ है। इलाज किसका?"
+    },
+    "a": [
+     {
+      "en": "Everyone at home, same day",
+      "hi": "घर में सबका, एक ही दिन"
+     },
+     {
+      "en": "Only the child",
+      "hi": "सिर्फ बच्चे का"
+     },
+     {
+      "en": "Nobody",
+      "hi": "किसी का नहीं"
+     }
+    ],
+    "right": 0
+   }
+  },
+  {
+   "id": "patch",
+   "title": {
+    "en": "A patch that cannot feel",
+    "hi": "दाग जिसमें सुन्नपन हो"
+   },
+   "points": [
+    {
+     "en": "A pale or reddish patch with less feeling can be leprosy.",
+     "hi": "हल्का या लाल दाग जिसमें संवेदना कम हो, कुष्ठ हो सकता है।"
+    },
+    {
+     "en": "It is curable. Treatment is free at government health centres.",
+     "hi": "यह ठीक हो जाता है। सरकारी केंद्रों पर इलाज मुफ़्त है।"
+    },
+    {
+     "en": "Early treatment prevents disability. It does not spread by touch or sharing food.",
+     "hi": "जल्दी इलाज से विकलांगता रुकती है। छूने या साथ खाने से आसानी से नहीं फैलता।"
+    }
+   ],
+   "quiz": {
+    "q": {
+     "en": "A patch does not feel cotton. What now?",
+     "hi": "दाग पर रुई महसूस नहीं होती। अब?"
+    },
+    "a": [
+     {
+      "en": "Go to a government health centre",
+      "hi": "सरकारी स्वास्थ्य केंद्र जाएँ"
+     },
+     {
+      "en": "Hide it",
+      "hi": "छिपाएँ"
+     },
+     {
+      "en": "Wait",
+      "hi": "इंतज़ार करें"
+     }
+    ],
+    "right": 0
+   }
+  }
+ ]
+}

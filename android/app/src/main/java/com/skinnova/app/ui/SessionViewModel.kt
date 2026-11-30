@@ -129,7 +129,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         val b = downscale(bmp, 1024)
         // profile pre-fills age band + skin tone (shown on the questions, the user can still change them)
         val prof = c.profiles.profile.value
-        _photo.value = b; _quality.value = null; qualityForced = false;   // null: the last photo's verdict must never wave this one through
+        noPhoto.value = false; _photo.value = b; _quality.value = null; qualityForced = false;   // null: the last photo's verdict must never wave this one through
         _result.value = null; savedId = null; _cv.value = emptyList(); leaves = emptyList(); _chat.value = emptyList(); _early.value = null
         _draft.value = Draft(ageBand = prof.ageBand, skinTone = prof.skinTone)
         warmUp()   // v2.1 item 5: load the model while the user reviews the photo and answers (not only on the questions)
@@ -225,11 +225,10 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
                     basic!!.output.possibleCategories.firstOrNull()?.key != res.output.possibleCategories.firstOrNull()?.key
                 otherStreak = if (res.output.possibleCategories.firstOrNull()?.key == "other") otherStreak + 1 else 0
                 // a leprosy check done on the early result must survive the swap to the full one
-                val lep = _result.value?.ruleMessages?.filter { it.startsWith("rf_l") } ?: emptyList()
-                if (lep.isNotEmpty() && _result.value != null) res = res.copy(ruleMessages = (res.ruleMessages + lep).distinct(),
-                    finalTier = com.skinnova.app.model.Tier.max(com.skinnova.app.model.Tier.parse(res.finalTier), com.skinnova.app.model.Tier.parse(_result.value!!.finalTier)).name)
+                _result.value?.let { cur -> res = keepUserWork(cur, res) }
                 _result.value = res; _pending.value = false; _progress.value = null
                 if (c.settings.history.value) saveOrUpdate(res)
+                onFinished(res)
                 _state.value = AnalysisState.Done(res)
                 com.skinnova.app.notify.Notifier.ready(app, com.skinnova.app.model.Tier.parse(res.finalTier) ?: com.skinnova.app.model.Tier.MODERATE,
                     res.mode == com.skinnova.app.model.Mode.basic)
@@ -253,6 +252,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
             val fin = r.copy(fallbackReason = com.skinnova.app.ml.AnalysisPipeline.STOPPED)
             _result.value = fin
             if (c.settings.history.value) saveOrUpdate(fin)
+            onFinished(fin)
         }
     }
 
@@ -286,14 +286,66 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
             ruleMessages = (r.ruleMessages - setOf("rf_l1", "rf_l2") + listOfNotNull(msg)).distinct())
         _result.value = n
         if (savedId != null) saveOrUpdate(n)
+        registered?.let { (code, at) -> viewModelScope.launch(Dispatchers.IO) { runCatching { com.skinnova.app.features.FieldStore(getApplication()).update(code, at) { p -> p.copy(tier = n.finalTier, leprosySign = "rf_l1" in n.ruleMessages, referred = p.referred || n.finalTier == "HIGH" || n.finalTier == "URGENT") } } } }
+    }
+
+    // ---------- v5 features ----------
+    /** Set by health-worker mode before a scan: the finished result is written to the register under this code. */
+    var fieldCode: String? = null
+    val noPhoto = MutableStateFlow(false)
+
+    /** Answers-only check (plan v5 §5): for places a photo cannot be taken. The safety rules run; no image class is invented, and the level is never below MODERATE. */
+    fun startNoPhoto() {
+        abandonRunning(); val prof = c.profiles.profile.value
+        _photo.value = null; _quality.value = null; qualityForced = false; _result.value = null; savedId = null; _cv.value = emptyList(); leaves = emptyList(); _chat.value = emptyList(); _early.value = null
+        _draft.value = Draft(ageBand = prof.ageBand, skinTone = prof.skinTone); noPhoto.value = true
+    }
+    fun analyzeNoPhoto() {
+        val a = _draft.value.toAnswers(); val rules = com.skinnova.app.safety.RedFlagRules.evaluate(a, emptyList(), c.labels, false)
+        val tier = com.skinnova.app.model.Tier.max(rules.tier, com.skinnova.app.model.Tier.MODERATE); val app = getApplication<Application>()
+        val o = com.skinnova.app.ml.Fallback.build(a, emptyList(), c.prompts.cards, true, tier).copy(possibleCategories = listOf(com.skinnova.app.model.Category("other", "possible", app.getString(com.skinnova.app.R.string.np_why))),
+            explanation = app.getString(com.skinnova.app.R.string.np_expl), whatWouldHelp = listOf(app.getString(com.skinnova.app.R.string.np_help)))
+        _result.value = FinalResult(output = o, cvTop3 = emptyList(), ruleMessages = rules.messages, rulesFired = rules.fired, finalTier = tier.name, mode = com.skinnova.app.model.Mode.basic,
+            fallbackReason = com.skinnova.app.ml.AnalysisPipeline.NO_PHOTO, promptVersion = c.prompts.version, modelSha = "", lang = c.settings.lang.value, answers = a, noPhoto = true)
+        onFinished(_result.value!!)
+    }
+
+    private fun update(r: FinalResult) { _result.value = r; if (savedId != null) saveOrUpdate(r) else save(r) }
+    fun addCheckIn(days: Int, answer: String) { _result.value?.let { update(com.skinnova.app.features.CheckIns.apply(it, com.skinnova.app.features.CheckIn(days, answer, System.currentTimeMillis()))) } }
+    fun setDoctorSays(t: String) { _result.value?.let { update(it.copy(doctorSays = t.ifEmpty { null })) } }
+    fun applyCream(o: com.skinnova.app.features.CreamCheck.Out) {
+        val r = _result.value ?: return; if (o.tier == com.skinnova.app.model.Tier.LOW) return
+        val n = r.copy(finalTier = com.skinnova.app.model.Tier.max(com.skinnova.app.model.Tier.parse(r.finalTier), o.tier).name, ruleMessages = (r.ruleMessages + "rf_cream").distinct()); _result.value = n; if (savedId != null) saveOrUpdate(n)
+    }
+
+    /** Called once per finished result: health-worker register. */
+    /** What the user already did on the early result (leprosy check, cream check, check-in, doctor's words) must survive the swap to the full result; the level can only rise. */
+    private fun keepUserWork(cur: FinalResult, next: FinalResult): FinalResult = com.skinnova.app.features.Merge.keepUserWork(cur, next)
+
+    private var registered: Pair<String, Long>? = null
+    private fun onFinished(r: FinalResult) {
+        val code = fieldCode ?: return; fieldCode = null; registered = code to r.createdAt
+        viewModelScope.launch(Dispatchers.IO) {
+            val top = (r.leaves.firstOrNull()?.key ?: r.output.possibleCategories.first().key)
+            runCatching { com.skinnova.app.features.FieldStore(getApplication()).add(com.skinnova.app.features.Patient(code, c.settings.village.value, r.createdAt, r.finalTier, top, r.rulesFired, referred = r.finalTier == "HIGH" || r.finalTier == "URGENT", leprosySign = "rf_l1" in r.ruleMessages)) }
+        }
+    }
+
+    /** Low-storage mode: photos of old saved results are deleted, the text result stays; a tracked spot's photos are never touched. */
+    fun applyRetention() = viewModelScope.launch(Dispatchers.IO) {
+        val days = c.settings.keepDays.value; if (days <= 0) return@launch
+        val keep = c.db.dao().captureRefs().toSet(); val now = System.currentTimeMillis()
+        c.db.dao().allAnalyses().filter { it.imageRef.isNotEmpty() && it.imageRef !in keep && com.skinnova.app.features.PhotoRetention.expired(it.createdAt, now, days) }.forEach { c.images.delete(it.imageRef); c.db.dao().put(it.copy(imageRef = "")) }
     }
 
     fun save(r: FinalResult? = _result.value) {
-        val res = r ?: return; val bmp = _photo.value ?: return
+        val res = r ?: return; val bmp = _photo.value
+        if (bmp == null && !res.noPhoto) return
         if (savedId != null) return
         val id = UUID.randomUUID().toString(); savedId = id
+        com.skinnova.app.features.CheckIns.DAYS.forEach { com.skinnova.app.reminders.ReminderWorker.scheduleCheckIn(getApplication(), id, it) }
         viewModelScope.launch {
-            val ref = if (com.skinnova.app.share.Privacy.keepPhoto(res.answers.bodySite)) c.images.save(bmp) else ""      // private sites: text only
+            val ref = if (bmp != null && com.skinnova.app.share.Privacy.keepPhoto(res.answers.bodySite)) c.images.save(bmp) else ""      // private sites: text only
             c.db.dao().put(AnalysisEntity(id, res.createdAt, ref, SnJson.encodeToString(FinalResult.serializer(), res),
                 res.output.possibleCategories.first().key, res.finalTier, res.mode.name))
         }

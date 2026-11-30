@@ -1,0 +1,4542 @@
+{
+"checkin": [
+{
+"days": 0,
+"answer": "better",
+"expected": [
+"LOW",
+null
+]
+},
+{
+"days": 0,
+"answer": "same",
+"expected": [
+"LOW",
+null
+]
+},
+{
+"days": 0,
+"answer": "worse",
+"expected": [
+"MODERATE",
+"rf_t4"
+]
+},
+{
+"days": 1,
+"answer": "better",
+"expected": [
+"LOW",
+null
+]
+},
+{
+"days": 1,
+"answer": "same",
+"expected": [
+"LOW",
+null
+]
+},
+{
+"days": 1,
+"answer": "worse",
+"expected": [
+"MODERATE",
+"rf_t4"
+]
+},
+{
+"days": 7,
+"answer": "better",
+"expected": [
+"LOW",
+null
+]
+},
+{
+"days": 7,
+"answer": "same",
+"expected": [
+"LOW",
+null
+]
+},
+{
+"days": 7,
+"answer": "worse",
+"expected": [
+"MODERATE",
+"rf_t4"
+]
+},
+{
+"days": 13,
+"answer": "better",
+"expected": [
+"LOW",
+null
+]
+},
+{
+"days": 13,
+"answer": "same",
+"expected": [
+"LOW",
+null
+]
+},
+{
+"days": 13,
+"answer": "worse",
+"expected": [
+"MODERATE",
+"rf_t4"
+]
+},
+{
+"days": 14,
+"answer": "better",
+"expected": [
+"LOW",
+null
+]
+},
+{
+"days": 14,
+"answer": "same",
+"expected": [
+"MODERATE",
+"rf_t4"
+]
+},
+{
+"days": 14,
+"answer": "worse",
+"expected": [
+"MODERATE",
+"rf_t4"
+]
+},
+{
+"days": 15,
+"answer": "better",
+"expected": [
+"LOW",
+null
+]
+},
+{
+"days": 15,
+"answer": "same",
+"expected": [
+"MODERATE",
+"rf_t4"
+]
+},
+{
+"days": 15,
+"answer": "worse",
+"expected": [
+"MODERATE",
+"rf_t4"
+]
+},
+{
+"days": 60,
+"answer": "better",
+"expected": [
+"LOW",
+null
+]
+},
+{
+"days": 60,
+"answer": "same",
+"expected": [
+"MODERATE",
+"rf_t4"
+]
+},
+{
+"days": 60,
+"answer": "worse",
+"expected": [
+"MODERATE",
+"rf_t4"
+]
+}
+],
+"cream": [
+{
+"text": "Clobetasol Propionate 0.05% w/w, Neomycin Sulphate",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Clobetasol Propionate 0.05% w/w, Neomycin Sulphate",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "Clobetasol Propionate 0.05% w/w, Neomycin Sulphate",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "Clobetasol Propionate 0.05% w/w, Neomycin Sulphate",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "Clobetasol Propionate 0.05% w/w, Neomycin Sulphate",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "Clobetasol Propionate 0.05% w/w, Neomycin Sulphate",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "Betamethasone valerate IP 0.1%",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"betamethasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Betamethasone valerate IP 0.1%",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"betamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "Betamethasone valerate IP 0.1%",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"betamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "Betamethasone valerate IP 0.1%",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"betamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "Betamethasone valerate IP 0.1%",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"betamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "Betamethasone valerate IP 0.1%",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"betamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "clobetasl propionate",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "clobetasl propionate",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "clobetasl propionate",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "clobetasl propionate",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "clobetasl propionate",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "clobetasl propionate",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "clotrimazole 1% w/w",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "clotrimazole 1% w/w",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "clotrimazole 1% w/w",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "clotrimazole 1% w/w",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "clotrimazole 1% w/w",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "clotrimazole 1% w/w",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Luliconazole cream IP 1%",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Luliconazole cream IP 1%",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Luliconazole cream IP 1%",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Luliconazole cream IP 1%",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Luliconazole cream IP 1%",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Luliconazole cream IP 1%",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "unreadable",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "unreadable",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "unreadable",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "unreadable",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "unreadable",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "unreadable",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "??",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "unreadable",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "??",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "unreadable",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "??",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "unreadable",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "??",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "unreadable",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "??",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "unreadable",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "??",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "unreadable",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Beclometasone dipropionate + Clotrimazole + Neomycin",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"beclometasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Beclometasone dipropionate + Clotrimazole + Neomycin",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"beclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "Beclometasone dipropionate + Clotrimazole + Neomycin",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"beclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "Beclometasone dipropionate + Clotrimazole + Neomycin",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"beclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "Beclometasone dipropionate + Clotrimazole + Neomycin",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"beclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "Beclometasone dipropionate + Clotrimazole + Neomycin",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"beclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "Mometasone Furoate",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Mometasone Furoate",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "Mometasone Furoate",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "Mometasone Furoate",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "Mometasone Furoate",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "Mometasone Furoate",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "hydrocortisne acetate",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"hydrocortisone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "hydrocortisne acetate",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"hydrocortisone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "hydrocortisne acetate",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"hydrocortisone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "hydrocortisne acetate",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"hydrocortisone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "hydrocortisne acetate",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"hydrocortisone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "hydrocortisne acetate",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"hydrocortisone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "Paraffin, water, glycerin",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Paraffin, water, glycerin",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Paraffin, water, glycerin",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Paraffin, water, glycerin",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Paraffin, water, glycerin",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Paraffin, water, glycerin",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "BETA METHASONE",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "BETA METHASONE",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "BETA METHASONE",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "BETA METHASONE",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "BETA METHASONE",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "BETA METHASONE",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Fluocinolone acetonide",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinolone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Fluocinolone acetonide",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "Fluocinolone acetonide",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "Fluocinolone acetonide",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "Fluocinolone acetonide",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "Fluocinolone acetonide",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "ketoconazole",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "ketoconazole",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "ketoconazole",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "ketoconazole",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "ketoconazole",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "ketoconazole",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "terbinafine hydrochloride",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "terbinafine hydrochloride",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "terbinafine hydrochloride",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "terbinafine hydrochloride",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "terbinafine hydrochloride",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "terbinafine hydrochloride",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Halobetasol",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"halobetasol"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "Halobetasol",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"halobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "Halobetasol",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"halobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "Halobetasol",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"halobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "Halobetasol",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"halobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "Halobetasol",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"halobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "desonide",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"desonide"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "desonide",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"desonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "desonide",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"desonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "desonide",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"desonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "desonide",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"desonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "desonide",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"desonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "this cream contains a steroid",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "this cream contains a steroid",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "this cream contains a steroid",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "this cream contains a steroid",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "this cream contains a steroid",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "this cream contains a steroid",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "dexamethasone and miconazole",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"dexamethasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "dexamethasone and miconazole",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"dexamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "dexamethasone and miconazole",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"dexamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "dexamethasone and miconazole",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"dexamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "dexamethasone and miconazole",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"dexamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "dexamethasone and miconazole",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"dexamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "mometazone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "mometazone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "mometazone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "mometazone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "mometazone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "mometazone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "prednisone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "prednisone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "prednisone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "prednisone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "prednisone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "prednisone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "none_found",
+"found": [],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "clobetasone butyrate",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "clobetasone butyrate",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "clobetasone butyrate",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "clobetasone butyrate",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "clobetasone butyrate",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "clobetasone butyrate",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "alclometasone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"alclometasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "alclometasone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"alclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "alclometasone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"alclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "alclometasone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"alclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "alclometasone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"alclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "alclometasone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"alclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "beclometasone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"beclometasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "beclometasone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"beclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "beclometasone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"beclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "beclometasone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"beclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "beclometasone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"beclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "beclometasone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"beclometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "beclomethasone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"beclomethasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "beclomethasone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"beclomethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "beclomethasone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"beclomethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "beclomethasone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"beclomethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "beclomethasone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"beclomethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "beclomethasone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"beclomethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "betamethasone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"betamethasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "betamethasone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"betamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "betamethasone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"betamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "betamethasone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"betamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "betamethasone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"betamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "betamethasone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"betamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "budesonide",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"budesonide"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "budesonide",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"budesonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "budesonide",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"budesonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "budesonide",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"budesonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "budesonide",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"budesonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "budesonide",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"budesonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "clobetasol",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "clobetasol",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "clobetasol",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "clobetasol",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "clobetasol",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "clobetasol",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "clobetasone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "clobetasone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "clobetasone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "clobetasone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "clobetasone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "clobetasone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"clobetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "desonide",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"desonide"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "desonide",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"desonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "desonide",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"desonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "desonide",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"desonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "desonide",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"desonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "desonide",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"desonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "desoximetasone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"desoximetasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "desoximetasone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"desoximetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "desoximetasone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"desoximetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "desoximetasone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"desoximetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "desoximetasone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"desoximetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "desoximetasone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"desoximetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "desoxymetasone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"desoxymetasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "desoxymetasone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"desoxymetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "desoxymetasone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"desoxymetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "desoxymetasone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"desoxymetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "desoxymetasone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"desoxymetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "desoxymetasone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"desoxymetasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "dexamethasone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"dexamethasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "dexamethasone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"dexamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "dexamethasone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"dexamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "dexamethasone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"dexamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "dexamethasone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"dexamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "dexamethasone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"dexamethasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "diflucortolone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"diflucortolone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "diflucortolone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"diflucortolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "diflucortolone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"diflucortolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "diflucortolone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"diflucortolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "diflucortolone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"diflucortolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "diflucortolone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"diflucortolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "fluocinolone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinolone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "fluocinolone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "fluocinolone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "fluocinolone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "fluocinolone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "fluocinolone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "fluocinonide",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinonide"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "fluocinonide",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "fluocinonide",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "fluocinonide",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "fluocinonide",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "fluocinonide",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocinonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "fluocortolone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocortolone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "fluocortolone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocortolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "fluocortolone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocortolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "fluocortolone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocortolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "fluocortolone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocortolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "fluocortolone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"fluocortolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "fluticasone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluticasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "fluticasone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluticasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "fluticasone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"fluticasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "fluticasone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"fluticasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "fluticasone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"fluticasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "fluticasone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"fluticasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "halcinonide",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"halcinonide"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "halcinonide",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"halcinonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "halcinonide",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"halcinonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "halcinonide",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"halcinonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "halcinonide",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"halcinonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "halcinonide",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"halcinonide"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "halobetasol",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"halobetasol"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "halobetasol",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"halobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "halobetasol",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"halobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "halobetasol",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"halobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "halobetasol",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"halobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "halobetasol",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"halobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "halometasone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"halometasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "halometasone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"halometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "halometasone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"halometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "halometasone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"halometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "halometasone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"halometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "halometasone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"halometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "hydrocortisone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"hydrocortisone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "hydrocortisone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"hydrocortisone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "hydrocortisone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"hydrocortisone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "hydrocortisone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"hydrocortisone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "hydrocortisone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"hydrocortisone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "hydrocortisone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"hydrocortisone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "methylprednisolone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"methylprednisolone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "methylprednisolone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"methylprednisolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "methylprednisolone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"methylprednisolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "methylprednisolone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"methylprednisolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "methylprednisolone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"methylprednisolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "methylprednisolone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"methylprednisolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "mometasone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "mometasone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "mometasone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "mometasone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "mometasone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "mometasone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"mometasone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "prednicarbate",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"prednicarbate"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "prednicarbate",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"prednicarbate"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "prednicarbate",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"prednicarbate"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "prednicarbate",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"prednicarbate"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "prednicarbate",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"prednicarbate"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "prednicarbate",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"prednicarbate"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "prednisolone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"prednisolone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "prednisolone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"prednisolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "prednisolone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"prednisolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "prednisolone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"prednisolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "prednisolone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"prednisolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "prednisolone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"prednisolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "triamcinolone",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"triamcinolone"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "triamcinolone",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"triamcinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "triamcinolone",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"triamcinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "triamcinolone",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"triamcinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "triamcinolone",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"triamcinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "triamcinolone",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"triamcinolone"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+},
+{
+"text": "ulobetasol",
+"fungal": false,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"ulobetasol"
+],
+"tier": "LOW",
+"reasons": []
+}
+},
+{
+"text": "ulobetasol",
+"fungal": true,
+"site": "arm",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"ulobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal"
+]
+}
+},
+{
+"text": "ulobetasol",
+"fungal": false,
+"site": "face",
+"age": "40_59",
+"expected": {
+"status": "steroid",
+"found": [
+"ulobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "ulobetasol",
+"fungal": false,
+"site": "groin",
+"age": "18_39",
+"expected": {
+"status": "steroid",
+"found": [
+"ulobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"sensitive_site"
+]
+}
+},
+{
+"text": "ulobetasol",
+"fungal": false,
+"site": "arm",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"ulobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"child"
+]
+}
+},
+{
+"text": "ulobetasol",
+"fungal": true,
+"site": "groin",
+"age": "lt_12",
+"expected": {
+"status": "steroid",
+"found": [
+"ulobetasol"
+],
+"tier": "MODERATE",
+"reasons": [
+"fungal",
+"sensitive_site",
+"child"
+]
+}
+}
+]
+}

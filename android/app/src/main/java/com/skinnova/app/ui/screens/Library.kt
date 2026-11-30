@@ -340,6 +340,12 @@ fun ProfileScreen(vm: SessionViewModel, onReplayIntro: () -> Unit, onSetup: () -
             Column {
                 ToggleRow(stringResource(R.string.prof_history), stringResource(R.string.prof_history_sub), history) { c.settings.setHistory(!history) }
                 ToggleRow(stringResource(R.string.prof_tts), stringResource(R.string.prof_tts_sub), tts) { c.settings.setTts(!tts) }
+                val keep by c.settings.keepDays.collectAsState(); val big by c.settings.bigText.collectAsState()
+                ToggleRow(stringResource(R.string.prof_big), stringResource(R.string.prof_big_sub), big) { c.settings.setBigText(!big) }
+                Text(stringResource(R.string.prof_keep), style = SnType.bodyL, color = sn.ink, modifier = Modifier.padding(top = 12.dp)); Text(stringResource(R.string.prof_keep_sub), style = SnType.micro, color = sn.mut)
+                Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 8.dp)) {
+                    listOf(0 to R.string.prof_keep_all, 30 to R.string.prof_keep_30, 90 to R.string.prof_keep_90).forEach { (d, l) -> Chip(stringResource(l), keep == d, { c.settings.setKeepDays(d); vm.applyRetention() }) }
+                }
                 Text(stringResource(R.string.prof_coin), style = SnType.bodyL, color = sn.ink, modifier = Modifier.padding(top = 12.dp))
                 Text(stringResource(R.string.prof_coin_sub, coin), style = SnType.micro, color = sn.mut)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.padding(vertical = 8.dp)) {
@@ -393,7 +399,7 @@ suspend fun deleteEverything(vm: SessionViewModel, alsoModel: Boolean) {
     kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
         val d = c.db.dao(); d.clearMetrics(); d.clearCaptures(); d.clearSpots(); d.clearAnalyses()
         c.images.deleteAll()
-        c.profiles.delete()
+        c.profiles.delete(); com.skinnova.app.features.FieldStore(c.ctx).clear()
         // personal temp files only; the AI engine's weight caches (cache/engine) are not personal and cost ~2 min to rebuild
         c.ctx.cacheDir.listFiles()?.filter { it.name != "engine" }?.forEach { it.deleteRecursively() }
         androidx.work.WorkManager.getInstance(c.ctx).cancelAllWorkByTag("spot_reminder")

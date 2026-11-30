@@ -87,7 +87,7 @@ import java.util.concurrent.Executors
 
 @Composable
 fun HomeScreen(vm: SessionViewModel, onScan: () -> Unit, onHistory: () -> Unit, onLibrary: () -> Unit, onSpot: (String) -> Unit,
-               onOpenRecent: (AnalysisEntity) -> Unit) {
+               onOpenRecent: (AnalysisEntity) -> Unit, onNoPhoto: () -> Unit = {}, onLearnHub: () -> Unit = {}, onField: () -> Unit = {}) {
     val sn = LocalSn.current
     val c = vm.c
     val dark by c.settings.dark.collectAsState()
@@ -143,6 +143,13 @@ fun HomeScreen(vm: SessionViewModel, onScan: () -> Unit, onHistory: () -> Unit, 
                     Text(stringResource(R.string.home_library_sub), style = SnType.caption, color = sn.mut)
                 }
             }
+        }
+        Spacer(Modifier.height(12.dp))
+        OutlineButton(stringResource(R.string.np_home), Modifier.fillMaxWidth(), onNoPhoto)
+        Spacer(Modifier.height(8.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlineButton(stringResource(R.string.learn_title), Modifier.weight(1f), onLearnHub)
+            OutlineButton(stringResource(R.string.fw_title), Modifier.weight(1f), onField)
         }
         Spacer(Modifier.height(12.dp))
         SnCard(onClick = { tip = (tip + 1) % tips.size }) {
