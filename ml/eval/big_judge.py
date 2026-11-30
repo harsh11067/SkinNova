@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 R = Path(__file__).resolve().parents[2]; D = Path(os.environ.get("SKINNOVA_DATA", Path.home() / "skinnova-data")); OUT = D / "data/processed/v6/big"
-SETS = ("india_val", "val", "fitz_val", "isic_val"); P90_S, PEAK_MB = 14.0, 1228.8
+SETS = ("india_val", "val", "fitz_val", "isic_val"); P90_S, PEAK_MB = 14.0, 1228.8; MIN_FREE_MB = 1500
 
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -41,6 +41,17 @@ def device_ok(d):
 def final(items, lesion_ok): return bool(lesion_ok is True and items and all(v is True for v in items.values()))
 
 
+def busy(args=None, free_mb=None):
+    """True when a training runs or memory is low: the predictor then saves, leaves with code 75, and the queue waits."""
+    if args is None:
+        args = []
+        for q in Path("/proc").glob("[0-9]*/cmdline"):
+            try: args.append(q.read_bytes().replace(b"\0", b" ").decode(errors="replace"))
+            except OSError: pass
+    if free_mb is None: free_mb = int(next(l for l in open("/proc/meminfo") if l.startswith("MemAvailable")).split()[1]) // 1024
+    return free_mb < MIN_FREE_MB or any("python" in x.split(" ")[0] and " -m ml.cv." in x for x in args)
+
+
 def predict(a):
     try: open("/proc/self/oom_score_adj", "w").write("1000")      # if memory runs short this process dies first, never the training
     except OSError: pass
@@ -60,6 +71,7 @@ def predict(a):
             t = f.with_suffix(".tmp.npz"); np.savez(t, img=np.array(imgs[:len(P)], dtype=str), P=np.stack(P).astype(np.float32), sha256=np.array(h)); t.replace(f)
         for j in range(n0, len(imgs)):
             p = imgs[j]; x = tf(Image.open(p if p.startswith("/") else D / p).convert("RGB")).permute(1, 2, 0).numpy()[None].astype(np.float32); it.set_tensor(i["index"], x); it.invoke(); P.append(it.get_tensor(o["index"])[0].copy())
+            if j % 20 == 19 and busy(): save(); print("PAUSED", a.model, s, j + 1, flush=True); raise SystemExit(75)
             if j % 100 == 99: save(); print(a.model, s, j + 1, "/", len(imgs), round((time.time() - t0) / (j + 1 - n0), 2), "s/photo", flush=True)
         if len(P) > n0: save()
         print("SET_DONE", a.model, s, len(P), flush=True)

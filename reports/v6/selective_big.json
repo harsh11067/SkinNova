@@ -210,5 +210,109 @@
    0.9960681520314548,
    0.9986893840104849
   ]
+ },
+ "medsiglip|condition_top1": {
+  "overall": 0.509829619921363,
+  "overall_ci95": [
+   0.4668280147179515,
+   0.555715634131127
+  ],
+  "coverage_at_target": 0.3197903014416775,
+  "held_out_accuracy": 0.8147831786560487,
+  "coverage_range": [
+   0.3106159895150721,
+   0.32765399737876805
+  ]
+ },
+ "medsiglip|family_top1": {
+  "overall": 0.601572739187418,
+  "overall_ci95": [
+   0.5604223855249244,
+   0.6447217298462751
+  ],
+  "coverage_at_target": 0.47070773263433824,
+  "held_out_accuracy": 0.8165876563864114,
+  "coverage_range": [
+   0.4613368283093054,
+   0.48623853211009177
+  ]
+ },
+ "medsiglip|condition_top3": {
+  "overall": 0.727391874180865,
+  "overall_ci95": [
+   0.6874804197994987,
+   0.7644140737388132
+  ],
+  "coverage_at_target": 0.6951507208387943,
+  "held_out_accuracy": 0.8182990424255715,
+  "coverage_range": [
+   0.6736566186107471,
+   0.709043250327654
+  ]
+ },
+ "medsiglip|family_top3": {
+  "overall": 0.8453473132372215,
+  "overall_ci95": [
+   0.8155070237050044,
+   0.875777412414241
+  ],
+  "coverage_at_target": 0.9982306684141549,
+  "held_out_accuracy": 0.8452049006167108,
+  "coverage_range": [
+   0.9934469200524246,
+   0.9986893840104849
+  ]
+ },
+ "dinov2b+monet+medsiglip|condition_top1": {
+  "overall": 0.601572739187418,
+  "overall_ci95": [
+   0.5584022586355895,
+   0.6453647814756014
+  ],
+  "coverage_at_target": 0.5578636959370904,
+  "held_out_accuracy": 0.8178416988733606,
+  "coverage_range": [
+   0.5517693315858454,
+   0.5688073394495413
+  ]
+ },
+ "dinov2b+monet+medsiglip|family_top1": {
+  "overall": 0.6815203145478375,
+  "overall_ci95": [
+   0.6411559463489321,
+   0.7225995591593369
+  ],
+  "coverage_at_target": 0.6926605504587157,
+  "held_out_accuracy": 0.8187563358622547,
+  "coverage_range": [
+   0.6854521625163827,
+   0.7038007863695938
+  ]
+ },
+ "dinov2b+monet+medsiglip|condition_top3": {
+  "overall": 0.8112712975098296,
+  "overall_ci95": [
+   0.7774687966439614,
+   0.8446643789755607
+  ],
+  "coverage_at_target": 0.97391874180865,
+  "held_out_accuracy": 0.8196187531583344,
+  "coverage_range": [
+   0.9646133682830931,
+   0.9842726081258192
+  ]
+ },
+ "dinov2b+monet+medsiglip|family_top3": {
+  "overall": 0.8794233289646134,
+  "overall_ci95": [
+   0.8504405740218325,
+   0.9085190172566415
+  ],
+  "coverage_at_target": 0.9982306684141549,
+  "held_out_accuracy": 0.8805223995299942,
+  "coverage_range": [
+   0.9947575360419397,
+   0.9986893840104849
+  ]
  }
 }

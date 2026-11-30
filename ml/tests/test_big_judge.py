@@ -51,3 +51,8 @@ def test_names_are_read_without_running_code(tmp_path):
     class Bad:
         def __reduce__(self): return (print, ("ran",))
     g = tmp_path / "b.npz"; np.savez(g, img=np.array([Bad()], dtype=object)); pytest.raises(pickle.UnpicklingError, bj.read_names, zipfile.ZipFile(g), "img")
+
+
+@pytest.mark.parametrize("args,mb,want", [([], 4000, False), ([], 1499, True), ([".venv/bin/python -u -m ml.cv.train_v4 --tag x"], 4000, True), (["/x/.venv/bin/python -u -m ml.cv.teacher_logits --tag x"], 4000, True),
+                                          (["bash -c grep -m ml.cv.train_v4"], 4000, False), (["/x/.venv-export/bin/python -u -m ml.eval.big_judge predict"], 4000, False)])
+def test_the_predictor_gives_way_to_training_and_to_low_memory(args, mb, want): assert bj.busy(args, mb) is want
