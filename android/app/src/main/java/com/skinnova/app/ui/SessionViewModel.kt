@@ -1,5 +1,6 @@
 package com.skinnova.app.ui
 
+import kotlinx.coroutines.async
 import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -103,6 +104,16 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     private val _cv = MutableStateFlow<List<CvScore>>(emptyList()); val cv: StateFlow<List<CvScore>> = _cv
     private var concepts: List<String> = emptyList()
     private var leaves: List<CvScore> = emptyList()          // v4 classes of the photo on screen
+    private var photoModel = ""
+    /** The large pair (about 10 s) looks at the photo while the user answers the questions. null = not installed, not a skin photo, or a newer photo replaced it. */
+    private var bigJob: kotlinx.coroutines.Deferred<com.skinnova.app.ml.CvOut?>? = null
+    private val _bigLooking = MutableStateFlow(false); val bigLooking: StateFlow<Boolean> = _bigLooking
+    private fun startBig(b: Bitmap, rgb: com.skinnova.app.ml.Rgb, out: com.skinnova.app.ml.CvOut) {
+        if (!c.big.available || out.scores.isEmpty()) return
+        _bigLooking.value = true
+        if (c.engineHolder.isLoaded && com.skinnova.app.ml.BigMath.releaseFirst(com.skinnova.app.setup.freeMemMb(c.ctx))) c.engineHolder.releaseIfIdle()      // the language model is loaded again after the pair
+        bigJob = viewModelScope.async(Dispatchers.Default) { try { c.big.answer(rgb, out) { _photo.value !== b } } finally { if (_photo.value === b) { _bigLooking.value = false; withContext(kotlinx.coroutines.NonCancellable + Dispatchers.Main) { warmUp() } } } }      // a replaced photo must not end the waiting of the new one
+    }
     private val _voice = MutableStateFlow<VoiceState>(VoiceState.Idle); val voice: StateFlow<VoiceState> = _voice
     private val _chat = MutableStateFlow<List<ChatTurn>>(emptyList()); val chat: StateFlow<List<ChatTurn>> = _chat
     private val _early = MutableStateFlow<EarlyLook?>(null); val early: StateFlow<EarlyLook?> = _early
@@ -141,12 +152,13 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         noPhoto.value = false; _photo.value = b; _quality.value = null; qualityForced = false;   // null: the last photo's verdict must never wave this one through
         _result.value = null; savedId = null; _cv.value = emptyList(); leaves = emptyList(); concepts = emptyList(); _chat.value = emptyList(); _early.value = null
         _draft.value = Draft(ageBand = prof.ageBand, skinTone = prof.skinTone)
-        warmUp()   // v2.1 item 5: load the model while the user reviews the photo and answers (not only on the questions)
+        photoModel = ""; bigJob = null; _bigLooking.value = false
+        if (!c.big.available) warmUp()   // v2.1 item 5: load the language model while the user answers; with the large photo models it waits for them (memory)
         viewModelScope.launch(Dispatchers.Default) {
             val rgb = b.toRgb()
             // skin detector first; the image model runs now (not at analysis time) so its scores are ready for the early look
             val (q, out) = checkPhoto(rgb)
-            if (_photo.value === b) { _cv.value = out.scores; leaves = out.leaves; concepts = out.concepts; _quality.value = q }   // a newer photo replaced this one meanwhile
+            if (_photo.value === b) { _cv.value = out.scores; leaves = out.leaves; concepts = out.concepts; if (!q.blocked) startBig(b, rgb, out); _quality.value = q; if (c.big.available && bigJob == null) withContext(Dispatchers.Main) { warmUp() } }   // a newer photo replaced this one meanwhile
         }
     }
 
@@ -175,8 +187,9 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     // ---------- questionnaire ----------
     fun update(f: (Draft) -> Draft) { _draft.value = f(_draft.value) }
 
-    /** Start loading the LLM while the user answers (architecture §4 warm-up). */
+    /** Start loading the LLM while the user answers (architecture §4 warm-up). Not while the large photo models run: both together would not fit a 8 GB phone. */
     fun warmUp() {
+        if (_bigLooking.value) return
         if (!c.models.let { it.activeModelPath() != null } || c.engineHolder.isLoaded) return
         viewModelScope.launch { runCatching { c.engineHolder.use { } } }
     }
@@ -197,12 +210,15 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
                 if (_quality.value?.blocked == true) { _state.value = AnalysisState.Failed(app.getString(com.skinnova.app.R.string.qg_notskin)); return@launch }
                 _state.value = AnalysisState.Classifying
                 if (!c.cv.available) { _state.value = AnalysisState.Failed("Image model not found in this build"); return@launch }
-                val cv = _cv.value.ifEmpty { withContext(Dispatchers.Default) { c.cv.classifyWithSkin(rgb) }.also { leaves = it.leaves; concepts = it.concepts }.scores }
-                _cv.value = cv
-                // early look (same deterministic rules the pipeline runs; the LLM can only raise the level)
-                val rules = com.skinnova.app.safety.RedFlagRules.evaluate(answers, cv, c.labels, qualityForced)
-                _early.value = EarlyLook(com.skinnova.app.safety.RedFlagRules.top3(cv),
-                    com.skinnova.app.model.Tier.max(rules.tier, com.skinnova.app.safety.TierResolver.classFloor(cv, c.labels)), rules.messages)
+                val own = _cv.value.ifEmpty { withContext(Dispatchers.Default) { c.cv.classifyWithSkin(rgb) }.also { leaves = it.leaves; concepts = it.concepts }.scores }
+                // early look (same deterministic rules the pipeline runs; the LLM can only raise the level): shown at once from the app's own model, also while the large pair is still looking
+                fun look(cv: List<CvScore>): EarlyLook { val rules = com.skinnova.app.safety.RedFlagRules.evaluate(answers, cv, c.labels, qualityForced)
+                    return EarlyLook(com.skinnova.app.safety.RedFlagRules.top3(cv), com.skinnova.app.model.Tier.max(rules.tier, com.skinnova.app.safety.TierResolver.classFloor(cv, c.labels)), rules.messages) }
+                val first = look(own); _cv.value = own; _early.value = first
+                bigJob?.await()?.let { if (_photo.value === bmp && photoModel.isEmpty()) { leaves = it.leaves; concepts = it.concepts; photoModel = com.skinnova.app.ml.BigPair.NAME; _cv.value = it.scores } }      // usually finished while the questions were answered
+                val cv = _cv.value
+                val least = if (photoModel.isEmpty()) com.skinnova.app.model.Tier.LOW else first.tier      // the pair can raise the advice, never lower it
+                if (photoModel.isNotEmpty()) _early.value = look(cv).let { it.copy(tier = com.skinnova.app.model.Tier.max(it.tier, least), ruleMessages = (first.ruleMessages + it.ruleMessages).distinct()) }
                 // the photo reaches the LLM only as the image model's scores (EngineHolder.SEND_PHOTO_TO_LLM)
                 val img = if (EngineHolder.SEND_PHOTO_TO_LLM) withContext(Dispatchers.IO) { writeLlmImage(rgb) }.path else null
                 var basic: FinalResult? = null
@@ -210,7 +226,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
                 val res0 = c.pipeline().run(answers, cv, qualityForced, img, c.settings.lang.value, leaves, concepts) { st ->
                     when (st) {
                         is AnalysisState.Preliminary -> {   // result first: the screen switches to it now
-                            val early = st.result.copy(person = person); basic = early; _result.value = early; _pending.value = true; _updatedTop.value = false
+                            val early = com.skinnova.app.ml.BigMath.atLeast(st.result.copy(person = person, photoModel = photoModel), least, if (photoModel.isEmpty()) emptyList() else first.ruleMessages); basic = early; _result.value = early; _pending.value = true; _updatedTop.value = false
                             if (c.settings.history.value) saveOrUpdate(early)   // a kill no longer loses the result
                         }
                         AnalysisState.LoadingModel -> _progress.value = GenProgress(GenPhase.LOADING,
@@ -230,7 +246,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
                 // the full result replaces the early one in place; its advice level can only be the same or higher
                 var res = basic?.let { b -> res0.copy(finalTier = com.skinnova.app.model.Tier.max(com.skinnova.app.model.Tier.parse(res0.finalTier),
                     com.skinnova.app.model.Tier.parse(b.finalTier)).name) } ?: res0
-                res = res.copy(person = person)
+                res = com.skinnova.app.ml.BigMath.atLeast(res.copy(person = person, photoModel = photoModel), least, if (photoModel.isEmpty()) emptyList() else first.ruleMessages)
                 _updatedTop.value = basic != null && res.mode == com.skinnova.app.model.Mode.full &&
                     basic!!.output.possibleCategories.firstOrNull()?.key != res.output.possibleCategories.firstOrNull()?.key
                 otherStreak = if (res.output.possibleCategories.firstOrNull()?.key == "other") otherStreak + 1 else 0

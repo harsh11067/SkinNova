@@ -712,4 +712,11 @@
     <string name="pp_for">यह जाँच किसके लिए</string>
     <string name="uf_title">अपनी जाँच जारी रखें</string>
     <string name="uf_body">ऐप बंद करने तक आपके जवाब यहाँ हैं।</string>
+    <string name="big_title">बड़े फोटो मॉडल</string>
+    <string name="big_on">इस्तेमाल में</string>
+    <string name="big_off">नहीं है</string>
+    <string name="big_body">भारतीय जाँच फोटो में 100 में 79 बार सही समस्या तीन में थी (छोटा मॉडल: 69)। ये ज़्यादा हानिरहित निशानों को संदिग्ध कहते हैं (100 में 13 की जगह 16)। गहरी त्वचा पर नतीजा हमारे समानता नियम में पास नहीं हुआ।</string>
+    <string name="big_remove">बड़े मॉडल हटाएँ</string>
+    <string name="big_sure">हटाएँ? फिर दबाएँ। छोटा मॉडल रहेगा।</string>
+    <string name="big_looking">फोटो को ध्यान से देख रहा है। करीब 10 सेकंड लगेंगे।</string>
 </resources>

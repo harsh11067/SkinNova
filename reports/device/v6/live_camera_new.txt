@@ -1,4 +1,4 @@
 new live_hints=4 first=[BLURRY, DARK, MAYBE_SKIN]
-shot=0 768x1024 burst_ms=2583 issues=[BLURRY, DARK, NO_SKIN] sharp=8 gate=UNSURE p_skin=0.0988 coverage=0.00 gate_ms=243
-shot=1 768x1024 burst_ms=2511 issues=[BLURRY, DARK, NO_SKIN] sharp=9 gate=UNSURE p_skin=0.0987 coverage=0.00 gate_ms=240
-shot=2 768x1024 burst_ms=2667 issues=[BLURRY, DARK, NO_SKIN] sharp=9 gate=UNSURE p_skin=0.0946 coverage=0.00 gate_ms=232
+shot=0 768x1024 burst_ms=2776 issues=[] sharp=109 gate=UNSURE p_skin=0.1620 coverage=0.06 gate_ms=256
+shot=1 768x1024 burst_ms=2775 issues=[] sharp=104 gate=UNSURE p_skin=0.1636 coverage=0.07 gate_ms=488
+shot=2 768x1024 burst_ms=2831 issues=[] sharp=101 gate=UNSURE p_skin=0.2015 coverage=0.11 gate_ms=481

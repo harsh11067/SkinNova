@@ -1,0 +1,58 @@
+{
+ "version": 1,
+ "classes": [
+  "candidiasis",
+  "other_fungal",
+  "tinea",
+  "folliculitis_boils",
+  "other_bacterial",
+  "other_viral",
+  "warts",
+  "insect_bite",
+  "scabies",
+  "contact_dermatitis",
+  "eczema_atopic",
+  "lichen_simplex_prurigo",
+  "other_eczema",
+  "photodermatitis",
+  "lichen_planus",
+  "other_papulosquamous",
+  "psoriasis",
+  "other_pigmentary",
+  "vitiligo",
+  "drug_eruption",
+  "other_reactive",
+  "urticaria",
+  "vasculitis_purpura",
+  "bullous",
+  "granulomatous",
+  "other_autoimmune",
+  "acne",
+  "other_appendages",
+  "rosacea",
+  "keratosis_xerosis",
+  "benign_lesion",
+  "other_growths",
+  "suspicious_lesion",
+  "normal_skin",
+  "other_skin"
+ ],
+ "t_leaf": 0.626182128577602,
+ "t_group": null,
+ "models": [
+  {
+   "file": "big_dinov2b_int8.tflite",
+   "size": 448,
+   "bytes": 90245136,
+   "sha256": "960bddb4d52efef37cb0c1646ce8b26252a80a2688dc4add107af1d8d63451cb",
+   "temperature": 0.9280938855671594
+  },
+  {
+   "file": "big_monet_int8.tflite",
+   "size": 336,
+   "bytes": 309094032,
+   "sha256": "089e91feaf95867811027b5f3def4a7df1934870d4180471f190e4695b06d996",
+   "temperature": 0.9520694644483568
+  }
+ ]
+}

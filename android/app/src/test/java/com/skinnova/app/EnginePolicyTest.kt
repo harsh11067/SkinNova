@@ -14,4 +14,5 @@ class EnginePolicyTest {
     @Test fun neverGpuRightAfterAnUnfinishedGpuLoad() { for (f in 0..3) for (v in 3..4) for (k in listOf(null, "GPU", "CPU")) assertFalse(EnginePolicy(f, v, k).begin(3, true).second) }
     @Test fun phonesPinnedByOldVersionsAreFreed() { assertTrue(EnginePolicy(0, 0).begin(3, false).second) }      // old versions stored no counter
     @Test fun testsCanForceCpu() { assertFalse(EnginePolicy(0, 3, "CPU").begin(3, false).second) }
+    @Test fun closingTheAppIsNoFailure() { for (r in listOf(1, 7, 8, 10, 11, 12, 13, 14, 15, 16)) assertFalse("$r", EnginePolicy.isFailure(r)); for (r in listOf(2, 3, 4, 5, 6, 9)) assertTrue("$r", EnginePolicy.isFailure(r)); assertTrue(EnginePolicy.isFailure(null)) }
 }

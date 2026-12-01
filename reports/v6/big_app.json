@@ -1,0 +1,43 @@
+{
+ "pair_is_the_judged_one": true,
+ "ladder_adopted": false,
+ "ladder_items": {
+  "1_accuracy": true,
+  "2_safety": null,
+  "3_tone": false,
+  "4_continuity": true,
+  "5_device": null
+ },
+ "selective": {
+  "t_leaf": 0.626182128577602,
+  "t_group": null,
+  "cross_fitted": {
+   "leaf_share": 0.4875491480996068,
+   "leaf_acc": 0.8575268817204301,
+   "group_share": 0.0,
+   "group_acc": null,
+   "cant_tell_share": 0.5124508519003932
+  },
+  "in_sample_optimistic": {
+   "leaf_share": 0.5006553079947575,
+   "leaf_acc": 0.8507853403141361,
+   "group_share": 0.0,
+   "group_acc": null,
+   "cant_tell_share": 0.49934469200524245
+  }
+ },
+ "suspicious_val": {
+  "n": 1003,
+  "recall": {
+   "app": 0.9252243270189432,
+   "pair": 0.9401794616151545,
+   "pair_with_guard": 0.9551345962113659
+  },
+  "flagged_others": {
+   "app": 0.12864,
+   "pair": 0.13056,
+   "pair_with_guard": 0.1616
+  },
+  "newly_missed_with_guard": 0
+ }
+}

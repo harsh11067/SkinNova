@@ -735,4 +735,11 @@
     <string name="pp_for">This check is for</string>
     <string name="uf_title">Continue your check</string>
     <string name="uf_body">Your answers are still here until you close the app.</string>
+    <string name="big_title">Large photo models</string>
+    <string name="big_on">in use</string>
+    <string name="big_off">not installed</string>
+    <string name="big_body">On Indian test photos the right condition was among three in 79 of 100 (the small model: 69). They also call more harmless spots suspicious (16 of 100 instead of 13). Their result on dark skin did not pass our evenness rule.</string>
+    <string name="big_remove">Remove the large models</string>
+    <string name="big_sure">Remove them? Tap again. The small model stays.</string>
+    <string name="big_looking">Looking closely at the photo. This takes about 10 seconds.</string>
 </resources>

@@ -83,6 +83,7 @@ fun AnalyzingScreen(vm: SessionViewModel, onDone: () -> Unit, onCancel: () -> Un
         AnalysisState.LoadingModel, is AnalysisState.Generating, AnalysisState.Validating -> 3; AnalysisState.Translating -> 4; else -> 0
     }
     val early0 by vm.early.collectAsState()
+    val looking by vm.bigLooking.collectAsState()
     val ring = if (early0 != null) 150.dp else 220.dp   // smaller once the early look needs the space
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().padding(horizontal = 26.dp, vertical = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
@@ -116,6 +117,7 @@ fun AnalyzingScreen(vm: SessionViewModel, onDone: () -> Unit, onCancel: () -> Un
         Spacer(Modifier.height(14.dp))
         val early by vm.early.collectAsState()
         early?.let { EarlyLookCard(it) }
+        if (looking && st is AnalysisState.Classifying) Text(stringResource(R.string.big_looking), style = SnType.body, color = sn.ink)
         when (val s = st) {
             AnalysisState.LoadingModel -> Text(stringResource(R.string.an_loading_model), style = SnType.caption, color = sn.mut)
             is AnalysisState.Generating -> if (s.partialText.isEmpty()) Text(stringResource(R.string.an_reading), style = SnType.caption, color = sn.mut)
@@ -243,7 +245,7 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
             }
             Spacer(Modifier.height(12.dp))
         }
-        PhotoOnlyCard(r, vm.c.cv.pre)
+        PhotoOnlyCard(r, vm.c.cv.pre?.let { p -> if (r.photoModel == com.skinnova.app.ml.BigPair.NAME) vm.c.big.spec?.let { p.copy(t_leaf = it.t_leaf, t_group = it.t_group) } else p })
         // 4 uncertainty
         val lvl = r.output.uncertainty.level
         SnCard(framed = false) {

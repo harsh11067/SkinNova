@@ -143,6 +143,14 @@ class CoreTests {
         val old = kotlinx.serialization.json.JsonObject(SnJson.parseToJsonElement(json).jsonObject - "tierParts").toString(); assertTrue("results saved by older versions still open", SnJson.decodeFromString(com.skinnova.app.model.FinalResult.serializer(), old).tierParts.isEmpty())
     }
 
+    /** The large pair can raise the advice and add messages, never lower or drop anything, for every pair of levels. */
+    @Test fun largePairNeverLowersTheAdvice() = runTest {
+        val r = pipeline(FakeLlm(mutableListOf(valid))).run(answers, cv, false, null, "en") { }; val T = com.skinnova.app.model.Tier.entries
+        for (a in T) for (b in T) { val x = r.copy(finalTier = a.name, ruleMessages = listOf("rf_r7"), tierParts = com.skinnova.app.ml.WhyTier.parts(a, a, null)); val y = com.skinnova.app.ml.BigMath.atLeast(x, b, listOf("rf_r11", "rf_r7"))
+            assertEquals(com.skinnova.app.model.Tier.max(a, b).name, y.finalTier); assertEquals(listOf("rf_r7", "rf_r11"), y.ruleMessages); if (b > a) { assertEquals(b.name, y.output.triage.tier); assertTrue("photo" in com.skinnova.app.ml.WhyTier.sources(y)) } }
+        val z = r.copy(finalTier = "HIGH"); assertTrue(com.skinnova.app.ml.BigMath.atLeast(z, com.skinnova.app.model.Tier.LOW, emptyList()) === z)
+    }
+
     @Test fun noEarlyResultWithoutModel() = runTest {
         val states = mutableListOf<AnalysisState>()
         val noLlm = object : Llm { override val available = false

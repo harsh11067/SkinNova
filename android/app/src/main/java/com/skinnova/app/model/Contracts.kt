@@ -104,6 +104,8 @@ data class FinalResult(
     val tierParts: Map<String, String> = emptyMap(),
     /** v6: whose check this is (data/People.kt id, never a name). Empty = made before family profiles = the owner. */
     val person: String = "",
+    /** Which photo model gave [leaves]: "" = the app's own, "big" = the large pair (its own thresholds apply). */
+    val photoModel: String = "",
     @SerialName("created_at") val createdAt: Long = System.currentTimeMillis(),
 )
 

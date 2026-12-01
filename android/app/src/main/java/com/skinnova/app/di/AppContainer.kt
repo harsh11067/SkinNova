@@ -42,6 +42,8 @@ class AppContainer(val ctx: Context) {
             { com.skinnova.app.ui.components.leafNameRes(it) != null }, { com.skinnova.app.ui.components.groupNameRes(it) != null })
         packs.install(p); return p.manifest.version
     }
+    /** The two large photo models, if they were put on this phone. */
+    val big: com.skinnova.app.ml.BigPair = com.skinnova.app.ml.BigPair(ctx, labels.keys) { if (cv.fromPack) null else cv.pre }
     val skinGate = com.skinnova.app.ml.SkinGateModel(ctx)
     val db by lazy { SnDb.build(ctx) }
     val images by lazy { ImageStore(ctx) }

@@ -37,7 +37,11 @@ data class EnginePolicy(val fails: Int = 0, val version: Int = 0, val forced: St
     }
     fun gpuError() = copy(fails = fails + 1)
     fun gpuWorked() = copy(fails = 0)
-    companion object { const val MAX_FAILS = 2 }
+    companion object { const val MAX_FAILS = 2
+        /** Android's reason for the end of the last process (ApplicationExitInfo). Only real failures count against the GPU: signal (often a memory kill), low memory, crash, native crash, ANR, excessive resources.
+         *  The user closing or updating the app while the model loads is no failure. null = unknown (Android 10 and older): counted, as before. */
+        fun isFailure(reason: Int?) = reason == null || reason in setOf(2, 3, 4, 5, 6, 9)
+    }
 }
 
 /**
@@ -76,7 +80,7 @@ class EngineHolder(private val ctx: Context, private val models: ModelManager) {
             }
         } catch (t: Throwable) { Log.w(TAG, "capabilities: ${t.message}") }
         val (policy, useGpu) = EnginePolicy(prefs.getInt("gpuFails", 0), prefs.getInt("gpuFailsVersion", 0), forced)
-            .begin(com.skinnova.app.BuildConfig.VERSION_CODE, prefs.getBoolean("lastLoadCrashed", false) && prefs.getBoolean("lastLoadGpu", false))
+            .begin(com.skinnova.app.BuildConfig.VERSION_CODE, prefs.getBoolean("lastLoadCrashed", false) && prefs.getBoolean("lastLoadGpu", false) && EnginePolicy.isFailure(lastExitReason()))
         var after = policy
         prefs.edit().putBoolean("lastLoadCrashed", true).putBoolean("lastLoadGpu", useGpu).putInt("gpuFails", policy.fails).putInt("gpuFailsVersion", policy.version).commit()   // cleared only if init returns
         val t0 = System.nanoTime()
@@ -90,6 +94,9 @@ class EngineHolder(private val ctx: Context, private val models: ModelManager) {
         Log.i(TAG, "Engine init #$initCount backend=$backendName vision=$supportsVision audio=$supportsAudio in ${lastInitMs} ms")
         return e
     }
+
+    /** Why the previous process of this app ended; null when Android cannot say. */
+    private fun lastExitReason(): Int? = if (android.os.Build.VERSION.SDK_INT < 30) null else runCatching { ctx.getSystemService(android.app.ActivityManager::class.java).getHistoricalProcessExitReasons(ctx.packageName, 0, 1).firstOrNull()?.reason }.getOrNull()
 
     private fun build(path: String, gpu: Boolean): Engine {
         val b = if (gpu) Backend.GPU() else Backend.CPU()

@@ -343,11 +343,13 @@ fun ProfileScreen(vm: SessionViewModel, onReplayIntro: () -> Unit, onSetup: () -
                 Spacer(Modifier.height(12.dp))
                 KV(stringResource(R.string.prof_runtime), "LiteRT-LM")
                 KV(stringResource(R.string.prof_vision), cvInfo?.let { "SkinNova CV · ${it.classes.size} classes" } ?: "—")
+                KV(stringResource(R.string.big_title), stringResource(if (c.big.available) R.string.big_on else R.string.big_off))
                 KV(stringResource(R.string.prof_backend), c.engineHolder.backendName)
                 KV(stringResource(R.string.prof_network), stringResource(R.string.prof_network_none))
             }
         }
         PackSection(c)
+        BigSection(c)
         Overline(stringResource(R.string.prof_privacy))
         SnCard(framed = false) {
             Column {
@@ -502,4 +504,19 @@ private fun PeopleSection(c: com.skinnova.app.di.AppContainer) {
     if (people.active != com.skinnova.app.data.People.ME) { Spacer(Modifier.height(8.dp))
         com.skinnova.app.ui.components.OutlineButton(stringResource(if (ask) R.string.pp_sure else R.string.pp_remove, people.current.name.ifBlank { stringResource(R.string.pp_noname) }), Modifier.fillMaxWidth()) { if (ask) { val id = people.active; ask = false; io { c.profiles.remove(id) } } else ask = true } }
     Spacer(Modifier.height(12.dp))
+}
+
+/** The two large photo models, when this phone has them: what they change, in numbers, and a way back. */
+@Composable
+private fun BigSection(c: com.skinnova.app.di.AppContainer) {
+    val sn = LocalSn.current; var on by remember { mutableStateOf(c.big.available) }; var ask by remember { mutableStateOf(false) }; val scope = rememberCoroutineScope()
+    if (!on) return
+    Spacer(Modifier.height(10.dp))
+    SnCard(framed = false) {
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text(stringResource(R.string.big_title), style = SnType.title, color = sn.ink)
+            Text(stringResource(R.string.big_body), style = SnType.caption, color = sn.mut)
+            com.skinnova.app.ui.components.OutlineButton(stringResource(if (ask) R.string.big_sure else R.string.big_remove), Modifier.fillMaxWidth()) { if (ask) scope.launch { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.big.remove() }; on = c.big.available } else ask = true }
+        }
+    }
 }

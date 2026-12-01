@@ -1,4 +1,4 @@
-big_dinov2b_int8.tflite MB=90 threads=4 load_ms=470 first_ms=4252 median_ms=4441 max_ms=4673 pss_mb=360
-big_dinov2b_int8.tflite MB=90 threads=2 load_ms=362 first_ms=4497 median_ms=4524 max_ms=4647 pss_mb=358
-big_dinov2b_f32.tflite MB=345 threads=4 load_ms=945 first_ms=10892 median_ms=10990 max_ms=11060 pss_mb=847
-big_dinov2b_f32.tflite MB=345 threads=2 load_ms=329 first_ms=10996 median_ms=11001 max_ms=11321 pss_mb=847
+big_dinov2b_int8.tflite MB=90 threads=4 load_ms=711 first_ms=4264 median_ms=4157 max_ms=4418 pss_mb=289
+big_dinov2b_int8.tflite MB=90 threads=2 load_ms=346 first_ms=4205 median_ms=4208 max_ms=4464 pss_mb=287
+big_monet_int8.tflite MB=309 threads=4 load_ms=1304 first_ms=5262 median_ms=5515 max_ms=5654 pss_mb=677
+big_monet_int8.tflite MB=309 threads=2 load_ms=1067 first_ms=5407 median_ms=5639 max_ms=5840 pss_mb=678

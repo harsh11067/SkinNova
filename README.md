@@ -4,7 +4,7 @@
 
 # SkinNova
 
-### Offline, private, on-device skin information — in English and Hindi
+### Offline, private, on-device skin information — in English, Hindi and Kannada (β)
 
 A fine-tuned **Gemma 4 E2B** and a skin-image classifier running **entirely on an Android phone**: photo + symptoms in,
 ranked possible conditions, a plain-language explanation, triage advice and a doctor-ready summary out.
@@ -28,24 +28,26 @@ No internet. No account. Nothing leaves the device.
 | 🔒 | **100 % on-device.** The `offline` build ships with *no internet permission at all* (verified on the built APK) | [`reports/apk_check.json`](reports/apk_check.json) |
 | 🧠 | **Fine-tuned Gemma 4 E2B beats stock Gemma** on the same frozen test cases: valid structured output **76.7 % → 99.3 %** (100 % after one self-repair), right condition in the top 3 **66 % → 93 %**, suspicious lesions surfaced **27 % → 100 %** | [`reports/llm_arms.json`](reports/llm_arms.json) |
 | 🛡️ | **Safety that cannot be talked out of a referral:** 0 of 32 high-risk cases under-triaged, **30/30 prompt-injection attacks** neutralised, **60/60** red-flag rules, suspicious-lesion recall **91.9 %** | [`reports/safety.json`](reports/safety.json) |
-| 📷 | **Skin-image classifier:** **78 % top-1 / 95 % top-3** on 4,342 held-out photos across 10 categories; on outside phone photos of brown skin top-3 rose **29 % → 66 %** after adding Google's SCIN data | [`reports/cv_metrics_v2.json`](reports/cv_metrics_v2.json) |
+| 📷 | **Skin-image classifier, 35 conditions:** on Indian clinic photos the right condition is the first guess in **52 %** and among three in **69 %** (the earlier 11-class model: 39 % and 66 % on the easier 11 classes). Optional large pair on the phone: **60 %** and **79 %** | [`docs/accuracy.md`](docs/accuracy.md), [`reports/v6/big_ladder.json`](reports/v6/big_ladder.json) |
 | 🎯 | **Every conversion verified:** PyTorch → TFLite max Δp **8.4e-5**; fine-tuned model → phone format within **2.5 points** of the original | [`reports/cv_parity.json`](reports/cv_parity.json), [`reports/parity_l6_skinnova_v2.json`](reports/parity_l6_skinnova_v2.json) |
 | 📈 | **SkinTimeline** tracks a spot over weeks: **97 %** photo alignment, **5.6 %** median size error with a coin for scale, colour change measured to **~1 ΔE** under changing light | [`reports/timeline_eval_v8.json`](reports/timeline_eval_v8.json) |
-| 🚫 | **Skin-photo gate:** a second output of the image model catches **96.8 %** of non-skin photos — everyday objects, rooms and food (COCO) **97.3 %**, wood/fabric/paper textures **91.9 %** — and asks for a retake, while passing **99.1 %** of real skin photos | [`reports/skin_gate_v2.json`](reports/skin_gate_v2.json) |
-| 🔁 | **Surer image model on phone photos:** 4-view test-time averaging lifts top-3 on real phone photos (SCIN val) **80.6 % → 83.4 %**, adopted by a rule fixed before the test | [`reports/cv_tta.json`](reports/cv_tta.json) |
+| 🚫 | **Skin or something else:** the v3 gate lets **0.29 %** of 14,951 non-skin test photos through without a question and blocks **0.10 %** of 6,156 real skin photos | [`reports/v4/skin_gate_v3.json`](reports/v4/skin_gate_v3.json) |
+| 🤷 | **Says when it cannot tell:** the built-in model names conditions on 23 % of Indian photos at 85 % right, the large pair on 49 % at 86 % right; otherwise it says the photo alone is not enough | [`reports/v6/big_app.json`](reports/v6/big_app.json) |
+| 📱 | **Large models on a mid-range phone:** both look at the photo while the questions are answered, so the result is there **0.1 s** after *Analyze* (13 s if analysed at once), with no late frames and 863 MB at the peak; red flags never wait for them | [`reports/device/v6/`](reports/device/v6) |
+| 🩺 | **Honest about skin cancer:** on biopsy-proven photos (DDI) the cancer signal is weak (AUROC 0.61, with the large pair 0.64; chance on the darkest skin for both). The app never rules cancer out, and its rules can only raise the advice | [`reports/v5/ddi_v4b0.json`](reports/v5/ddi_v4b0.json), [`reports/v6/ddi_big.json`](reports/v6/ddi_big.json) |
 | ⚡ | **Result in about a second:** the safety-checked result (image model + rules + condition notes) appears ~1 s after *Analyze*; the fine-tuned Gemma's personalised explanation swaps in when it is written, with a pixel progress bar and an honest time-left estimate — the advice level can only go up | [`V21Tests.kt`](android/app/src/androidTest/java/com/skinnova/app/V21Tests.kt) |
 | 📸 | **Capture coach + best-of-3:** the shutter turns green when light, focus and skin checks pass; each tap keeps the sharpest of 3 frames — under hand-shake blur top-1 **60.9 → 65.4 %**, top-3 back to clean-photo level | [`reports/capture_burst.json`](reports/capture_burst.json) |
 | 💬 | **Ask SkinNova:** follow-up questions about a result, answered on the phone by the fine-tuned Gemma in English or Hindi, grounded in reviewed notes; danger signs always trigger a fixed "get care today" line; medicine names, doses and diagnoses are filtered out | [`reports/chat_probe_v2.json`](reports/chat_probe_v2.json) |
 | 🌿 | **Home care & relief:** cited home remedies, food & lifestyle notes and common pharmacy options (EN + HI), tailored to age, pregnancy, allergies and health conditions — never self-treatment when a doctor should look first | [`assets/care/relief.json`](android/app/src/main/assets/care/relief.json) |
 | 🗣️ | **Bhasha voice intake:** speak symptoms in Hindi or English; **94 %** of fields extracted correctly on held-out test transcripts, and a field is kept only if its quote is in what you said *and* about the right topic | [`reports/llm_litertlm_select_v2.json`](reports/llm_litertlm_select_v2.json) |
 
-All numbers are produced by scripts in [`ml/eval/`](ml/eval) and summarised in **[`reports/final_report.md`](reports/final_report.md)**.
+**Current accuracy, with its limits: [`docs/accuracy.md`](docs/accuracy.md)** (generated from the report files). Earlier milestones: [`reports/final_report.md`](reports/final_report.md). The language-model, voice and timeline rows above are from October 2026 and were not re-measured since; photo accuracies are validation figures, and the final Indian test set is still unopened.
 
 ## What it does
 
 1. **Capture** — guided photo with live quality checks (focus, light, skin coverage).
 2. **Questions** — one card at a time, or answer by **voice** in Hindi/English; every voice-filled field is shown for confirmation.
-3. **Analyze on-device** — the image model scores 10 condition categories and deterministic safety rules set a triage
+3. **Analyze on-device** — the image model scores 35 conditions (summed into 11 categories for the rules) and deterministic safety rules set a triage
    floor: that result is on screen in about a second. The fine-tuned Gemma (greedy decoding, as evaluated) then writes
    ranked possible categories with reasons, uncertainty, what would help and self-care information, and replaces it in place.
    A one-time *Optimising for your phone* step after install/update builds the GPU cache up front.
@@ -56,7 +58,10 @@ All numbers are produced by scripts in [`ml/eval/`](ml/eval) and summarised in *
 6. **Ask SkinNova** — ask follow-up questions ("Is it contagious?", "What should I avoid?") and get an on-device answer.
 7. **Track & share** — save to an encrypted on-device history, re-photograph a spot with a ghost overlay, and export a
    **Doctor Visit Summary PDF** generated on the phone. A notification tells you when a result is ready.
-8. **Private by design** — optional profile and an app lock (PIN + fingerprint) that hides every screen; everything is
+8. **For a household or a clinic visit** — family profiles (each result keeps its own person), a one-page PDF to share or
+   print, QR and SMS summaries, a then-and-now photo slider, "why this advice level", household plan, cream check,
+   check-ins, care reminders, short lessons, a health-worker mode, and *Continue your check* after an interruption.
+9. **Private by design** — optional profile and an app lock (PIN + fingerprint) that hides every screen; everything is
    encrypted with Android Keystore keys and never leaves the phone.
 
 The **Skin Library** shows real example photos on different skin tones (SCIN and PAD-UFES-20, CC BY 4.0) with
@@ -86,7 +91,11 @@ flowchart LR
 ```
 
 - **Image model** — EfficientNet-B0 at 384 px, temperature-calibrated, averaged over 4 views, exported to TFLite (16 MB,
-  bundled), with a second output that recognises whether the photo shows skin at all.
+  bundled), with a small head that points out four visible signs. A separate MobileNetV3 gate decides skin / not skin.
+- **Optional large pair** — DINOv2-B (90 MB) and MONET ViT-L (309 MB), int8, copied to the phone by hand and checked by
+  SHA-256. They look at the photo one after the other while the questions are answered. They can add a cancer alert and
+  never remove one, and any failure falls back to the built-in model. Not adopted as the default: they fail the project's
+  skin-tone rule by 0.3 points ([`docs/rules.md`](docs/rules.md), V6-BIG).
 - **Language model** — Gemma 4 E2B, LoRA (r = 16) trained on Kaggle T4 with Unsloth on 3.8 k task records (analysis,
   disagreement, red flags, voice extraction, timeline narration, Hindi translation, injection resistance), merged and
   exported to a 3.9 GB `.litertlm` with litert-torch. On the phone it reasons over the image model's calibrated scores
@@ -103,6 +112,8 @@ flowchart LR
 - **Parity at every conversion** — PyTorch ↔ TFLite ↔ Kotlin preprocessing, HF ↔ `.litertlm`, Python ↔ Kotlin timeline.
 - **One source of truth** for prompts, condition cards and safety terms, shared by training and the app (tested).
 - **Reproducible numbers** — each report carries the git commit, dataset revision and model hash.
+- **Safety rules outrank accuracy** — in v6 three more accurate photo models (two small students and the large pair) were
+  rejected as the default because they missed suspicious spots, or failed the lesion or skin-tone rule.
 - **Rules that said no are kept** — phone-photo recalibration, a conformal short list, symptom fusion and a smaller KV
   cache were all measured and *not* adopted by their pre-set rules ([`cv_calibration_phone.json`](reports/cv_calibration_phone.json),
   [`fusion.json`](reports/fusion.json), [`token_budget.json`](reports/token_budget.json)).
@@ -124,8 +135,8 @@ git clone git@github.com:harsh11067/SkinNova.git && cd SkinNova
 cp .env.example .env                     # HF_TOKEN, KAGGLE_*  (never commit .env)
 uv venv .venv && uv pip install --python .venv -r ml/requirements.txt          # training · data · evaluation
 uv venv .venv-export && uv pip install --python .venv-export -r ml/requirements-export.txt   # export · LiteRT-LM eval
-.venv/bin/python -m pytest -q ml/tests   # 154 tests: rules, validators, prompts, timeline, intake, voice scoring
-cd android && ./gradlew :app:testOfflineDebugUnitTest :app:assembleOfflineDebug
+.venv/bin/python -m pytest -q ml/tests   # 500+ tests: rules, validators, prompts, timeline, intake, voice, photo models
+scripts/gate.sh                          # all JVM + Python tests (none skipped), offline APK without INTERNET, push scan
 ```
 Setup guide: [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md) · test plan: [`docs/test.md`](docs/test.md) · run log: [`PROGRESS.md`](PROGRESS.md).
 
@@ -143,8 +154,9 @@ tests/     shared JSON fixtures used by both pytest and JUnit
 
 ## Roadmap
 
-- **Instant results** on mid-range phones: categories and triage on screen immediately, the explanation streaming in.
-- More **brown-skin phone photos** (with consent) to lift outside-photo accuracy further.
+- **More Indian photos of the weak conditions** (with consent): the large models have reached their ceiling on today's data
+  ([`docs/plan_v7.md`](docs/plan_v7.md)).
+- **Explanation within 14 s**: the written explanation still takes about 80 s on a mid-range phone.
 - Field study with voice recordings and two-phone airplane-mode runs.
 
 ## Responsible use & licences
@@ -154,7 +166,8 @@ medical device and not a substitute for a professional diagnosis.
 
 - **Gemma 4** — [Gemma Terms of Use](https://ai.google.dev/gemma/terms) · **LiteRT / LiteRT-LM** — Apache-2.0
 - **Data** — PAD-UFES-20 (CC BY 4.0), SCIN by Google Research & Stanford (CC BY 4.0), SkinDisNet (CC BY-NC 4.0),
-  DermNet NZ images via a Kaggle mirror (non-commercial, educational), mgmitesh (CC BY 4.0), Imagenette (ImageNet
+  DermNet NZ images via a Kaggle mirror (non-commercial, educational), mgmitesh (CC BY 4.0), DermaCon-IN (CC BY-NC-SA 4.0),
+  Fitzpatrick17k, SD-198 and ISIC (MILK10k) under their own terms, DDI (evaluation only), Imagenette (ImageNet
   subset, non-commercial research — skin-photo gate negatives only); details in
   [`reports/data_card.md`](reports/data_card.md). Because of the non-commercial sources, the trained models are for
   non-commercial, educational use.

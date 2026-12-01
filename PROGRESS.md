@@ -148,3 +148,7 @@ Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). 
 - Local teacher running: `logs/chain_t5.sh` (copy in scripts/), log `logs/train_t5.log`; after a restart run `scripts/resume_v5.sh`. v5c rejected. Kaggle watcher stopped on purpose (`logs/KAGGLE_HOLD`): do not restart it; push only v5-teacher-monet, by hand, after the two v4 teachers are cancelled on the website.
 - Phone (vivo V2059): tests and screen audit done, reports/device/v6. It holds real user data: never uninstall, never run tests that erase; force-stop/installs interrupt the user, so ask first.
 - Every push goes through `scripts/gate.sh`. Pack signing key: `~/.kaggle/skinnova_pack_key.pem`.
+
+## 2026-12-01 state
+- Champion v4b0 unchanged. Students v6s35 and v6s48 and the large pair were judged and not adopted as default (docs/rules.md). Large pair installed on the owner's phone by the owner's decision (V6-BIG-own): files/cvbig, not in git. Accuracy page: docs/accuracy.md (generated). Next ideas: docs/plan_v7.md.
+- Nothing is training. GPU quota 1.3 h until 5 Dec.

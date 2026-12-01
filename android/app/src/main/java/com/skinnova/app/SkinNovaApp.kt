@@ -16,6 +16,7 @@ class SkinNovaApp : Application() {
         Thread {
             cacheDir.listFiles()?.filter { it.isFile && (it.name.contains(".litertlm_") || it.name.endsWith(".xnnpack_cache")) }?.forEach { it.delete() }
         }.start()
+        Thread { runCatching { container.big.scan() } }.start()      // large photo models put on this phone (if any)
         // app lock: re-lock after the app has been out of sight for the chosen delay (security/AppLock.kt)
         androidx.lifecycle.ProcessLifecycleOwner.get().lifecycle.addObserver(object : androidx.lifecycle.DefaultLifecycleObserver {
             override fun onStop(owner: androidx.lifecycle.LifecycleOwner) = container.lock.onHidden()
