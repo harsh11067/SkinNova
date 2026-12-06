@@ -165,5 +165,8 @@ Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). 
   train 50,524 → 52,704 (+2,225 PASSION, −45 photos that recovered copy links tie to evaluation photos / conflicts; copy-check fix, see rules correction). Backup of the old build: `data/backup_pre_passion/`.
   `data/splits/v7p35/` = 35,245 champion photos + 2,225 PASSION. `passion_{val,test}_all.csv` = 724 / 707 photos, 248 subjects each.
 - Baseline (V7-P-eval, passion_val, `reports/v7/passion_v4b0_passion_val.json`): app model v4b0 4-way accuracy 30.7 % (balanced 36.6 %); scabies found 7.6 %, fungal 22 %, eczema 23 %.
-- RUNNING local: `scripts/chain_v7lp.sh` (log `logs/chain_v7lp.log`, `logs/train_v7s35lp.log`) — after a restart just rerun it (setsid nohup). Then: pair baseline on passion_val, `_t7_ssl` fine-tune when the SSL backbone arrives.
-- RUNNING Kaggle: `skinnova-v7-student-med` (V7-L + V7-MED-FT); QUEUED: `skinnova-v7-ssl` (V7-SSL, 25 epochs, resumes from `ssl/last.pt` if its output is attached).
+- 2026-12-07 00:30 V7-LP judged (`reports/v5/ladder_v7s35lp.json`, rules.md "V7-LP result"): NOT adopted. India top 3 69.3 -> 73.3 (+3.9, CI +1.2..+6.6), PASSION 4-way 30.7 -> 60.1 %, scabies 7.6 -> 66.5 %;
+  failed on tone gap (0.6 -> 2.4 pts; both light and dark skin improved, widening CI -6.0..+10.1) and V5-lesion (val unknown-tone AUROC 0.9463 -> 0.9448). Large pair on PASSION val: 39.9 % (information).
+- MedSigLIP judge pinned before output: `ml/eval/med_ft_judge.py` (dry run reproduces 79.8 / 75.9 / 69.3).
+- RUNNING Kaggle: `skinnova-v7-student-med` (V7-L + V7-MED-FT); `scripts/fetch_v7k.sh` waits and downloads to ~/skinnova-data/kaggle_out/v7. QUEUED: `skinnova-v7-ssl` (V7-SSL).
+- Next: link best_v7s35l.pt into models/cv/ckpt, copy train_v7s35l.json to reports/v4, `ml.cv.ladder_v5 --tag _v7s35l`; `ml.eval.med_ft_judge --npz .../teacher_logits_t7_med_judge.npz`; SSL backbone -> `train_v4 --backbone ... --tag _t7_ssl` (t5 recipe).
