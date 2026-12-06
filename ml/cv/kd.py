@@ -26,9 +26,10 @@ def targets(files, classes, imgs, split):
     return (out / len(files)).astype(np.float32)
 
 
-def loss(o, y, q, G, alpha, smooth=0.05):
+def loss(o, y, q, G, alpha, smooth=0.05, sw=None):
     """o logits; y one-hot (an all-zero row = unlabelled photo: teacher only, no invented label); q teacher probabilities at T."""
     lp = o.log_softmax(1); has = (y.sum(1) > 0).float(); ys = (1 - smooth) * y + smooth / y.shape[1]
     hard = -(ys * lp).sum(1) + 0.3 * -((ys @ G) * torch.log((lp.exp() @ G).clamp_min(1e-7))).sum(1)
     kl = T * T * F.kl_div((o / T).log_softmax(1), q, reduction="none").sum(1)
-    return (((1 - alpha) * hard + alpha * kl) * has + kl * alpha * (1 - has)).mean()
+    per = ((1 - alpha) * hard + alpha * kl) * has + kl * alpha * (1 - has)
+    return (per if sw is None else per * sw).mean()           # sw: per-photo weight (V7-L); None or ones = V6-KD exactly

@@ -30,8 +30,8 @@ from ml.cv.dataset import MEAN, STD, PhoneDegrade, center_square
 OUT = SPLITS / "v4"
 
 
-def spec():
-    c = json.loads((OUT / "classes.json").read_text())
+def spec(od=OUT):
+    c = json.loads((od / "classes.json").read_text())
     classes = c["classes"]; groups = sorted(set(c["group"].values()))
     G = torch.zeros(len(classes), len(groups))
     for i, k in enumerate(classes):
@@ -49,7 +49,7 @@ def tf_eval(size, mean=MEAN, std=STD):
 
 
 class DS(Dataset):
-    def __init__(self, df, classes, tf, kd=None):
+    def __init__(self, df, classes, tf, kd=None, sw=None):
         self.p = [p if p.startswith("/") else str(REPO / p) for p in df.img]
         ix = {c: i for i, c in enumerate(classes)}
         self.y = np.zeros((len(df), len(classes)), np.float32)
@@ -57,12 +57,13 @@ class DS(Dataset):
             for k, v in json.loads(s).items():
                 self.y[r, ix[k]] += v
         self.tf, self.kd = tf, kd
+        self.sw = np.ones(len(df), np.float32) if sw is None else np.asarray(sw, np.float32)      # per-photo loss weight (V7-L)
 
     def __len__(self): return len(self.p)
 
     def __getitem__(self, i):
         im = self.tf(Image.open(self.p[i]).convert("RGB"))
-        return im, self.y[i], (self.kd[i] if self.kd is not None else np.zeros(1, np.float32))
+        return im, self.y[i], (self.kd[i] if self.kd is not None else np.zeros(1, np.float32)), self.sw[i]
 
 
 def weights(df):
@@ -103,21 +104,27 @@ def main():
     a.add_argument("--bs", type=int, default=32); a.add_argument("--lr", type=float, default=4e-4); a.add_argument("--wd", type=float, default=2e-2)
     a.add_argument("--layer-decay", type=float, default=1.0); a.add_argument("--drop", type=float, default=0.3); a.add_argument("--workers", type=int, default=4)
     a.add_argument("--per-epoch", type=int, default=0); a.add_argument("--kd", default=""); a.add_argument("--alpha", type=float, default=0.7); a.add_argument("--tag", required=True)
-    a.add_argument("--seed", type=int, default=3407); a.add_argument("--mix", type=float, default=0.0); a.add_argument("--drop-path", type=float, default=0.0); a.add_argument("--init", default=""); a.add_argument("--limit", type=int, default=0); a.add_argument("--ckpt-blocks", action="store_true"); a.add_argument("--resume", action="store_true"); a = a.parse_args()
+    a.add_argument("--seed", type=int, default=3407); a.add_argument("--mix", type=float, default=0.0); a.add_argument("--drop-path", type=float, default=0.0); a.add_argument("--init", default=""); a.add_argument("--limit", type=int, default=0); a.add_argument("--ckpt-blocks", action="store_true"); a.add_argument("--resume", action="store_true")
+    a.add_argument("--split", default="v4", help="folder under data/splits with classes.json, train/unlabelled/india_val/val.csv")
+    a.add_argument("--sus-weight", type=float, default=1.0, help="loss multiplier for photos whose hard label is suspicious_lesion (V7-L)"); a = a.parse_args()
     torch.manual_seed(a.seed); np.random.seed(a.seed); torch.backends.cudnn.benchmark = True
-    c, classes, groups, G = spec(); G = G.cuda()
-    tr = pd.read_csv(OUT / "train.csv", low_memory=False); iv = pd.read_csv(OUT / "india_val.csv", low_memory=False); va = pd.read_csv(OUT / "val.csv", low_memory=False)
+    od = SPLITS / a.split; c, classes, groups, G = spec(od); G = G.cuda()
+    tr = pd.read_csv(od / "train.csv", low_memory=False); iv = pd.read_csv(od / "india_val.csv", low_memory=False); va = pd.read_csv(od / "val.csv", low_memory=False)
     if a.limit: tr, iv, va = (d.sample(min(a.limit, len(d)), random_state=0).reset_index(drop=True) for d in (tr, iv, va))       # smoke test only
     kd = None
     if a.kd:
         from ml.cv.kd import loss as kd_loss, targets
         kf = a.kd.split(","); kd = targets(kf, classes, list(tr.img), "train")
     w, ph = weights(tr)
+    sw = np.where(tr.cls.values == "suspicious_lesion", a.sus_weight, 1.0)
     if a.kd:
-        un = pd.read_csv(OUT / "unlabelled.csv", low_memory=False); un = un.head(a.limit) if a.limit else un
-        kd = np.concatenate([kd, targets(kf, classes, list(un.img), "unlabelled")]); w = np.concatenate([w, np.full(len(un), np.median(w))]); tr = pd.concat([tr, un[["img"]].assign(soft="{}")], ignore_index=True)
+        un = pd.read_csv(od / "unlabelled.csv", low_memory=False); un = un.head(a.limit) if a.limit else un
+        kd = np.concatenate([kd, targets(kf, classes, list(un.img), "unlabelled")]); w = np.concatenate([w, np.full(len(un), np.median(w))]); sw = np.concatenate([sw, np.ones(len(un))]); tr = pd.concat([tr, un[["img"]].assign(soft="{}")], ignore_index=True)
     n = a.per_epoch or len(tr)
-    if a.arch == "monet":
+    if a.arch == "medsiglip":
+        from ml.cv.medsiglip_timm import MEAN as m0, STD as s0, build as build_med
+        model = build_med(len(classes), a.size, a.drop, a.drop_path).cuda(); mean, std = m0, s0
+    elif a.arch == "monet":
         from ml.cv.monet_timm import build
         model = build(len(classes), a.size, a.drop).cuda(); mean, std = (0.48145466, 0.4578275, 0.40821073), (0.26862954, 0.26130258, 0.27577711)
     else:
@@ -126,7 +133,7 @@ def main():
     if a.ckpt_blocks: model.set_grad_checkpointing(True)
     if a.init:
         k0 = torch.load(MODELS / "cv" / "ckpt" / f"best{a.init}.pt", map_location="cpu", weights_only=False); assert k0["classes"] == classes and k0["arch"] == a.arch and k0["size"] == a.size; model.load_state_dict(k0["state_dict"]); print("initialised from", a.init, flush=True)
-    ds = DS(tr, classes, tf_train(a.size, mean, std), kd)
+    ds = DS(tr, classes, tf_train(a.size, mean, std), kd, sw)
     dl = DataLoader(ds, a.bs, sampler=WeightedRandomSampler(w, n, replacement=True), num_workers=a.workers, multiprocessing_context="forkserver", persistent_workers=True,
                     drop_last=True, pin_memory=True, prefetch_factor=2)
     from timm.optim import param_groups_layer_decay
@@ -146,11 +153,11 @@ def main():
     print(json.dumps({"train": len(tr), "per_epoch": n, "phone_share_sampled": round(ph, 3), "classes": len(classes), "groups": len(groups)}), flush=True)
     for ep in range(start, a.epochs):
         model.train(); tot = cnt = 0
-        for x, y, tl in dl:
+        for x, y, tl, wt in dl:
             f = lr(step)
             for g, b in zip(opt.param_groups, base):
                 g["lr"] = b * f
-            x, y, tl = x.cuda(non_blocking=True), y.cuda(non_blocking=True), tl.cuda(non_blocking=True)
+            x, y, tl, wt = x.cuda(non_blocking=True), y.cuda(non_blocking=True), tl.cuda(non_blocking=True), wt.cuda(non_blocking=True).float()
             y0_ = y; y = 0.95 * y + 0.05 / y.shape[1]
             if a.mix > 0 and kd is None and np.random.rand() < a.mix:            # CutMix / MixUp, half each: the target is mixed by the true area / weight
                 pm = torch.randperm(len(x), device=x.device)
@@ -159,12 +166,12 @@ def main():
                     y0, y1, x0, x1 = max(cy - rh // 2, 0), min(cy + rh // 2, H), max(cx - rw // 2, 0), min(cx + rw // 2, W); x[:, :, y0:y1, x0:x1] = x[pm][:, :, y0:y1, x0:x1]; lam = 1 - (y1 - y0) * (x1 - x0) / (H * W)
                 else:
                     lam = float(np.random.beta(0.2, 0.2)); x = lam * x + (1 - lam) * x[pm]
-                y = lam * y + (1 - lam) * y[pm]
+                y = lam * y + (1 - lam) * y[pm]; wt = lam * wt + (1 - lam) * wt[pm]
             with torch.autocast("cuda", dtype=torch.float16):
                 o = model(x)
             o = o.float(); lp = o.log_softmax(1)
-            hard = -(y * lp).sum(1).mean() + 0.3 * -((y @ G) * torch.log((lp.exp() @ G).clamp_min(1e-7))).sum(1).mean()
-            loss = hard if kd is None else kd_loss(o, y0_, tl, G, a.alpha)
+            hard = ((-(y * lp).sum(1) + 0.3 * -((y @ G) * torch.log((lp.exp() @ G).clamp_min(1e-7))).sum(1)) * wt).mean()
+            loss = hard if kd is None else kd_loss(o, y0_, tl, G, a.alpha, sw=wt)
             opt.zero_grad(set_to_none=True); sc.scale(loss).backward(); sc.unscale_(opt); nn.utils.clip_grad_norm_(model.parameters(), 2.0); sc.step(opt); sc.update()
             step += 1; ema.update(model, step=step); tot += loss.item(); cnt += 1
         Gc = G.cpu(); m = ema.module

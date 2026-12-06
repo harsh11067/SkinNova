@@ -29,7 +29,7 @@ OUT = SPLITS / "v4"
 REP = REPORTS / "v4"
 LIC = {"dermacon_in": "CC BY-NC-SA 4.0", "fitzpatrick17k": "CC BY-NC-SA 3.0", "scin": "CC BY 4.0", "pad_ufes20": "CC BY 4.0", "mgmitesh": "CC BY 4.0 (page; mixed)",
        "pacificrm": "DermNet NC", "dermnet": "CC BY-NC-ND 4.0 (Kaggle page)", "sd198": "unknown (DermQuest)", "isic_clinical": "CC BY-NC / CC BY / CC0 (per image)", "skindisnet": "CC BY-NC 4.0", "skindiseasebd": "CC BY-NC 4.0", "atlas31": "unstated (atlas + ISIC)",
-       "msldv2": "CC BY-NC 4.0"}
+       "msldv2": "CC BY-NC 4.0", "passion": "PASSION Data Public License (non-commercial; local only, ND-passion)"}
 PHONE = {"dermacon_in", "scin", "pad_ufes20", "skindisnet", "skindiseasebd", "passion"}
 MIN_LEAF, MIN_PHONE = 300, 60      # D-leaf (pre-registered)
 EXT = {".jpg", ".jpeg", ".png", ".bmp", ".webp"}
@@ -200,7 +200,12 @@ def sd198_rows() -> list[dict]:
     return rows
 
 
-NEW = {"isic_clinical": isic_rows, "sd198": sd198_rows, "scin": scin_rows, "dermacon_in": dermacon_rows, "fitzpatrick17k": fitz_rows, "dermnet": dermnet_rows, "atlas31": atlas_rows, "msldv2": msld_rows}
+def passion_rows() -> list[dict]:
+    from ml.data.passion import rows
+    return rows()
+
+
+NEW = {"passion": passion_rows, "isic_clinical": isic_rows, "sd198": sd198_rows, "scin": scin_rows, "dermacon_in": dermacon_rows, "fitzpatrick17k": fitz_rows, "dermnet": dermnet_rows, "atlas31": atlas_rows, "msldv2": msld_rows}
 
 
 def enumerate_():
@@ -261,7 +266,7 @@ def split():
     cp, pp = np.load(V4 / "copy_pairs.npy"), np.load(V4 / "phash_pairs.npy")
     df["dup"] = dup_clusters(df, cp, pp)
     uf = UF(len(df))
-    for keys in (df.dup, df.group_id.where(df.source.isin(["pad_ufes20", "skindisnet", "scin", "dermacon_in", "isic_clinical"]))):
+    for keys in (df.dup, df.group_id.where(df.source.isin(["pad_ufes20", "skindisnet", "scin", "dermacon_in", "isic_clinical", "passion"]))):
         for _, idx in df.groupby(keys).indices.items():
             for k in idx[1:]:
                 uf.union(int(idx[0]), int(k))
@@ -290,6 +295,13 @@ def split():
         for k, (_, te) in enumerate(f.split(d, d.leaf, d.group)):
             for i in d.img.values[te] if k < 2 else []: ev[i] = ("isic_val", "isic_test")[k]
         pd.Series(ev).rename_axis("img").rename("split").to_csv(frozen)
+    if "passion_val" not in set(ev.values()) and (df.source == "passion").any():           # V7-P-split: by subject from the frozen subject file, appended; nothing already frozen moves
+        from ml.data.passion import subjects
+        sp = subjects().set_index("subject_id").split; d = df[(df.source == "passion") & ~df.img.isin(ev)]
+        for i, g in zip(d.img, d.group_id):
+            s = sp[g.split(":", 1)[1]]
+            if s != "train": ev[i] = s
+        pd.Series(ev).rename_axis("img").rename("split").to_csv(frozen)
     df["split"] = df.img.map(ev)
     df.loc[df.leaf == HELD, "split"] = "openset"
     n0 = len(df)
@@ -306,7 +318,7 @@ def split():
     dupe = df[df.split != "drop"].duplicated(["split", "dup"])
     keep = df[~dupe].copy()
     # eval sets must not share copies with each other either: the first in this order keeps the image
-    order = ["india_test", "india_val", "external_bd", "test", "val", "fitz_test", "fitz_val", "isic_test", "isic_val", "openset"]
+    order = ["india_test", "india_val", "external_bd", "test", "val", "fitz_test", "fitz_val", "isic_test", "isic_val", "passion_test", "passion_val", "openset"]
     seen: set = set(); cross = 0
     for s in order:
         m = keep.split == s
