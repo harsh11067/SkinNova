@@ -152,3 +152,12 @@ Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). 
 ## 2026-12-01 state
 - Champion v4b0 unchanged. Students v6s35 and v6s48 and the large pair were judged and not adopted as default (docs/rules.md). Large pair installed on the owner's phone by the owner's decision (V6-BIG-own): files/cvbig, not in git. Accuracy page: docs/accuracy.md (generated). Next ideas: docs/plan_v7.md.
 - Nothing is training. GPU quota 1.3 h until 5 Dec.
+
+## 2026-12-06 V7: PASSION + plan_v7 items (rules: docs/rules.md "V7", committed before any result)
+- WSL moved to distro `Ubuntu-22.04-K` (virtual disk on K:, 857 GB free; C: 109 GB free). Paths unchanged; venvs, CUDA, git work. `scripts/disk_guard.sh` now watches `/` and K:.
+- PASSION: access granted to Harsh. Licence: non-commercial, attribution, no re-identification, **share only the project website link, never the download link** (it is in no file here; ask Harsh if the download must be redone). Local only (ND-passion): never Kaggle, never git.
+  Raw: `data/raw/passion/` (zip → images), metadata `data/raw/passion/meta/{label.csv,PASSION_split.csv}` (public GitHub). Subject split FROZEN: `data/splits/passion_subjects.csv` sha256 88c5f477… (1157 / 248 / 248).
+  Code: `ml/data/passion.py` (subjects, check, evalsets, split35, kd35, 4-way score), PASSION in `ml/data/build_v4.py`.
+- Kaggle kernel `harsh11067/skinnova-v7-student-med` (one T4×2 session): GPU0 = V7-L cancer-safe student `_v7s35l` (no PASSION), GPU1 = V7-MED-FT MedSigLIP `_t7_med`. Outputs → `~/skinnova-data/kaggle_out/v7/`.
+- Local (after the PASSION download): extract → `passion check` → build_v4 enumerate/normalize/dedupe/split (SKINNOVA_KEEP_CLASSES=1; eval CSVs must be byte-identical) → `passion evalsets` → `passion split35` → `passion kd35` → train `_v7s35lp` (`--split v7p35 --sus-weight 2.0`, KD files `models/cv/teacher_logits_t_{dinov2b,monet}_p.npz`) → ladder_v5 + PASSION 4-way.
+- Not done on purpose: SkinDiseaseBD in training (V7-BD). Next week's Kaggle quota: DINOv2 self-supervised pre-training (plan_v7 item 4, rule to be written first).

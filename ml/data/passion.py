@@ -99,6 +99,49 @@ def evalsets():
         d[["img", "path", "subject_id", "cat", "impetig", "fitzpatrick", "tone"]].to_csv(SPLITS / "v4" / f"{s}_all.csv", index=False); print(s, len(d), d.subject_id.nunique())
 
 
+def split35(base: str = "v4_run1", out: str = "v7p35"):
+    """V7-LP data: the champion's 35-class world (data/splits/v4_run1) + the PASSION training photos that survived build_v4's copy check
+    (data/splits/v4/train.csv, source passion), labels re-mapped from the leaf-level V7-P-map soft labels with the champion's leaf_to_class."""
+    import shutil
+    from ml.common.paths import REPORTS
+    src, dst = SPLITS / base, SPLITS / out; dst.mkdir(parents=True, exist_ok=True)
+    cj = json.loads((REPORTS / "v4" / "classes_v4b0.json").read_text()); assert cj["classes"] == json.loads((src / "classes.json").read_text())["classes"]
+    for f in ("classes.json", "unlabelled.csv", "india_val.csv", "val.csv", "fitz_val.csv", "isic_val.csv"):
+        if (src / f).exists(): shutil.copy(src / f, dst / f)
+    tr = pd.read_csv(src / "train.csv", low_memory=False); p48 = pd.read_csv(SPLITS / "v4" / "train.csv", low_memory=False); p = p48[p48.source == "passion"].copy()
+    assert len(p) and not (tr.source == "passion").any()
+    lab = labels().set_index("subject_id"); l2c = cj["leaf_to_class"]
+    def soft35(gid):
+        L = lab.loc[gid.split(":", 1)[1]]; s = soft_label(L.conditions_PASSION, int(L.impetig)); o: dict = {}
+        for k, v in s.items(): o[l2c[k]] = round(o.get(l2c[k], 0) + v, 5)
+        return o
+    so = p.group_id.map(soft35); p["soft"] = so.map(json.dumps); p["cls"] = so.map(lambda o: max(o, key=o.get))
+    assert set(p.cls) <= set(cj["classes"]) and (so.map(lambda o: abs(sum(o.values()) - 1) < 1e-3)).all()
+    allv = pd.concat([tr, p[tr.columns.intersection(p.columns)]], ignore_index=True)
+    allv.to_csv(dst / "train.csv", index=False)
+    rep = {"base_train": len(tr), "passion_train_photos": len(p), "passion_train_subjects": int(p.group_id.nunique()), "passion_cls": p.cls.value_counts().to_dict()}
+    (dst / "README.json").write_text(json.dumps({**rep, "note": "trained with PASSION: local only (ND-passion)"}, indent=1)); print(json.dumps(rep, indent=1))
+
+
+def kd35(out: str = "v7p35", tags=("_t_dinov2b", "_t_monet")):
+    """V7-LP targets: the 35-class pair's outputs on the PASSION training photos (same code and views as on Kaggle: teacher_logits / logits id+h),
+    appended to the existing V6-KD35 files → models/cv/teacher_logits<tag>_p.npz (local only)."""
+    import torch
+    from ml.common.paths import MODELS
+    from ml.cv.compare_v4 import load_v4
+    from ml.cv.train_v4 import logits
+    base = MODELS.parent / "kaggle_kernels" / "v6_kd35_data" if (MODELS.parent / "kaggle_kernels").exists() else None
+    base = base or __import__("pathlib").Path.home() / "skinnova-data" / "kaggle_kernels" / "v6_kd35_data"
+    tr = pd.read_csv(SPLITS / out / "train.csv", low_memory=False); p = tr[tr.source == "passion"].reset_index(drop=True)
+    for t in tags:
+        old = np.load(base / f"teacher_logits{t}.npz", allow_pickle=False); m, k = load_v4(t); assert list(k["classes"]) == list(old["classes"])
+        assert not set(p.img) & set(old["img_train"].tolist())
+        L = logits(m, p, k["size"], mean=k["mean"], std=k["std"], views=("id", "h")).half().numpy(); assert np.isfinite(L).all()
+        o = {f: old[f] for f in old.files}; o["img_train"] = np.concatenate([old["img_train"], p.img.values.astype(str)]); o["L_train"] = np.concatenate([old["L_train"], L])
+        np.savez(MODELS / "cv" / f"teacher_logits{t}_p.npz", **o); print(t, "passion photos", len(p), flush=True)
+        del m; torch.cuda.empty_cache()
+
+
 def cat_probs(P: np.ndarray, classes: list[str], group: dict) -> np.ndarray:
     """(N, C) class probabilities → (N, 4) in CATS order. `group`: class → group (classes.json); other_<group> classes belong to their group."""
     g = lambda c: group.get(c, GROUP_OF.get(c, c.replace("other_", "")))
@@ -129,4 +172,4 @@ def score(Q: np.ndarray, d: pd.DataFrame, nb: int = 1000) -> dict:
 
 if __name__ == "__main__":
     for st in sys.argv[1:]:
-        {"subjects": lambda: print(subjects().split.value_counts().to_dict()), "check": check, "evalsets": evalsets}[st]()
+        {"subjects": lambda: print(subjects().split.value_counts().to_dict()), "check": check, "evalsets": evalsets, "split35": split35, "kd35": kd35}[st]()

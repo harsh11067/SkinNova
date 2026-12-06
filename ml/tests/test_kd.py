@@ -40,3 +40,10 @@ def test_unlabelled_photo_gets_no_invented_label():
     o = torch.randn(4, 3); q = torch.softmax(torch.randn(4, 3) / 2, 1); k = 4 * F.kl_div((o / 2).log_softmax(1), q, reduction="batchmean")
     assert torch.allclose(kd.loss(o, torch.zeros(4, 3), q, G, .7), .7 * k)
     match = torch.log(q) * 2; assert kd.loss(match, torch.zeros(4, 3), q, G, .7).abs() < 1e-5
+
+
+def test_photo_weight_multiplies_only_its_own_loss_and_ones_change_nothing():
+    torch.manual_seed(1); o = torch.randn(4, 3); y = F.one_hot(torch.tensor([0, 1, 2, 2]), 3).float(); q = torch.softmax(torch.randn(4, 3) / 2, 1)
+    base = kd.loss(o, y, q, G, .7); assert torch.allclose(kd.loss(o, y, q, G, .7, sw=torch.ones(4)), base)
+    w = torch.tensor([1., 1., 1., 2.]); per = [kd.loss(o[i:i + 1], y[i:i + 1], q[i:i + 1], G, .7) for i in range(4)]
+    assert torch.allclose(kd.loss(o, y, q, G, .7, sw=w), (per[0] + per[1] + per[2] + 2 * per[3]) / 4, atol=1e-6)
