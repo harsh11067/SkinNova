@@ -393,8 +393,12 @@ def pairs(workers: int = 12, chunk: int = 20000):
     rows = {}
     for i, h in enumerate(sha):
         rows.setdefault(h, i)
-    ok = [(rows[a], rows[b]) for (a, b) in knn if (v := done.get((a, b))) and v[0] >= t and v[1] >= ORB_MIN_NCC and v[2] >= ORB_MIN_OVERLAP]
-    pok = [(rows[a], rows[b]) for (a, b) in ph if pdone.get((a, b), (-1,))[0] >= PHASH_MIN_NCC]
+    # Every pair ever verified (cache) counts, not only today's candidates: adding photos shifts the kNN lists, and a copy link found before must never be lost
+    # (2026-12-06: with PASSION added, a 16-photo conflict cluster fell apart and one member reached training).
+    ok = [(rows[a], rows[b]) for (a, b), v in done.items() if a in rows and b in rows and v[0] >= t and v[1] >= ORB_MIN_NCC and v[2] >= ORB_MIN_OVERLAP]
+    pok = [(rows[a], rows[b]) for (a, b), v in pdone.items() if a in rows and b in rows and v[0] >= PHASH_MIN_NCC]
+    print(f"verified copy links: orb {len(ok)} (from today's candidates {sum(1 for c in knn if (v := done.get(c)) and v[0] >= t and v[1] >= ORB_MIN_NCC and v[2] >= ORB_MIN_OVERLAP)}), "
+          f"phash {len(pok)} (from today's candidates {sum(1 for c in ph if pdone.get(c, (-1,))[0] >= PHASH_MIN_NCC)})", flush=True)
     np.save(PROCESSED / "copy_pairs.npy", np.array(ok, dtype=np.int64).reshape(-1, 2))
     np.save(PROCESSED / "phash_pairs.npy", np.array(pok, dtype=np.int64).reshape(-1, 2))
     lab = df.label.values
