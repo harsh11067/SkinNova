@@ -1,0 +1,219 @@
+{
+ "git_sha": "e3d7171",
+ "dataset_rev": "",
+ "model_sha": "",
+ "created_at": "2026-12-06T19:01:19+00:00",
+ "champion": "v4b0",
+ "replace_champion": false,
+ "items": {
+  "1_accuracy": true,
+  "2_safety": true,
+  "3_tone": false,
+  "4_continuity": true,
+  "5_device": null
+ },
+ "not_measured": [
+  "5_device"
+ ],
+ "india_val_top3": {
+  "gain": 0.039318479685452164,
+  "ci95": [
+   0.012175762841605386,
+   0.06621665496665496
+  ],
+  "p_gain_gt_0": 0.997,
+  "ci_excludes_0": true
+ },
+ "india_val_group": {
+  "gain": 0.023591087811271297,
+  "ci95": [
+   -0.004018402376629806,
+   0.05249344761634906
+  ],
+  "p_gain_gt_0": 0.9505,
+  "ci_excludes_0": false
+ },
+ "acc_at_70_gain": 0.03925233644859816,
+ "suspicious_recall_p15": [
+  0.9252243270189432,
+  0.9391824526420738
+ ],
+ "suspicious_newly_missed": 11,
+ "tone_gap_top3": {
+  "india_val": [
+   0.006063044936284401,
+   0.024037558685445992
+  ]
+ },
+ "continuity_top3": {
+  "val": 0.02156007751937994,
+  "scin_val": 0.0713101160862355,
+  "fitz_val": 0.04732690622261182
+ },
+ "rows": {
+  "india_val": 763,
+  "val": 4128,
+  "scin_val": 603,
+  "fitz_val": 1141
+ },
+ "champion_classes": {
+  "india_val": {
+   "leaf_top1": {
+    "champion": 0.5242463958060288,
+    "challenger": 0.562254259501966
+   },
+   "leaf_top3": {
+    "champion": 0.6933158584534731,
+    "challenger": 0.7326343381389253
+   },
+   "group_top1": {
+    "champion": 0.6107470511140236,
+    "challenger": 0.6343381389252949
+   },
+   "nll": {
+    "champion": 1.9757889287784,
+    "challenger": 1.7292945851401156
+   }
+  },
+  "val": {
+   "leaf_top1": {
+    "champion": 0.716812015503876,
+    "challenger": 0.7277131782945736
+   },
+   "leaf_top3": {
+    "champion": 0.8844476744186046,
+    "challenger": 0.9060077519379846
+   },
+   "group_top1": {
+    "champion": 0.8161337209302325,
+    "challenger": 0.8301841085271318
+   },
+   "nll": {
+    "champion": 0.9515397555667083,
+    "challenger": 0.863476203065872
+   }
+  },
+  "scin_val": {
+   "leaf_top1": {
+    "champion": 0.2885572139303483,
+    "challenger": 0.3548922056384743
+   },
+   "leaf_top3": {
+    "champion": 0.5754560530679934,
+    "challenger": 0.6467661691542289
+   },
+   "group_top1": {
+    "champion": 0.46434494195688225,
+    "challenger": 0.49917081260364843
+   },
+   "nll": {
+    "champion": 2.4077970086423415,
+    "challenger": 2.193691572340719
+   }
+  },
+  "fitz_val": {
+   "leaf_top1": {
+    "champion": 0.5530236634531113,
+    "challenger": 0.5880806310254163
+   },
+   "leaf_top3": {
+    "champion": 0.747589833479404,
+    "challenger": 0.7949167397020158
+   },
+   "group_top1": {
+    "champion": 0.628396143733567,
+    "challenger": 0.6555652936021035
+   },
+   "nll": {
+    "champion": 1.690167389690573,
+    "challenger": 1.469188917151333
+   }
+  }
+ },
+ "own_classes": {
+  "n_classes": 35,
+  "india_val": {
+   "leaf_top1": 0.562254259501966,
+   "leaf_top3": 0.7326343381389253,
+   "group_top1": 0.6330275229357798,
+   "named_coverage": 0.8204456094364351
+  },
+  "val": {
+   "leaf_top1": 0.7267441860465116,
+   "leaf_top3": 0.9045542635658915,
+   "group_top1": 0.8289728682170543,
+   "named_coverage": 0.9382267441860465
+  },
+  "fitz_val": {
+   "leaf_top1": 0.5801928133216476,
+   "leaf_top3": 0.7861524978089395,
+   "group_top1": 0.6476774758983348,
+   "named_coverage": 0.7318141980718668
+  }
+ },
+ "lesion_auroc": {
+  "isic_val": {
+   "champion": {
+    "n_malignant": 580,
+    "n_benign": 207,
+    "auroc": 0.8056055305680493,
+    "ci95": [
+     0.7702995121328101,
+     0.8405542085871333
+    ],
+    "flagged_p15_malignant": 0.8672413793103448,
+    "flagged_p15_benign": 0.463768115942029
+   },
+   "challenger": {
+    "n_malignant": 580,
+    "n_benign": 207,
+    "auroc": 0.8191820756288523,
+    "ci95": [
+     0.7859371640381456,
+     0.8530686813283966
+    ],
+    "flagged_p15_malignant": 0.9344827586206896,
+    "flagged_p15_benign": 0.5748792270531401
+   }
+  },
+  "val_fitz_1_2": {
+   "champion": null,
+   "challenger": null
+  },
+  "val_fitz_3_4": {
+   "champion": null,
+   "challenger": null
+  },
+  "val_fitz_5_6": {
+   "champion": null,
+   "challenger": null
+  },
+  "val_unknown": {
+   "champion": {
+    "n_malignant": 822,
+    "n_benign": 1178,
+    "auroc": 0.9462665080407635,
+    "ci95": [
+     0.9374436422360807,
+     0.9548191765405918
+    ],
+    "flagged_p15_malignant": 0.9221411192214112,
+    "flagged_p15_benign": 0.28522920203735147
+   },
+   "challenger": {
+    "n_malignant": 822,
+    "n_benign": 1178,
+    "auroc": 0.9448237971901735,
+    "ci95": [
+     0.9360694098812664,
+     0.9538137515665489
+    ],
+    "flagged_p15_malignant": 0.9355231143552312,
+    "flagged_p15_benign": 0.3404074702886248
+   }
+  }
+ },
+ "V5_lesion_ok": false,
+ "temperature": 0.9520694644483568,
+ "ladder_items_pass": false
+}

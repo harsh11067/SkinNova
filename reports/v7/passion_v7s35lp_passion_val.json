@@ -1,0 +1,75 @@
+{
+ "git_sha": "e3d7171",
+ "dataset_rev": "",
+ "model_sha": "",
+ "created_at": "2026-12-06T19:01:39+00:00",
+ "rule": "V7-P-eval",
+ "split": "passion_val",
+ "models": {
+  "_v7s35lp": {
+   "temperature": 0.9520694644483568,
+   "temperature_from": "reports/v5/ladder_v7s35lp.json",
+   "classes": 35
+  }
+ },
+ "n_photos": 724,
+ "n_subjects": 248,
+ "accuracy": 0.600828729281768,
+ "accuracy_ci95": [
+  0.5470236816132327,
+  0.6483083951271187
+ ],
+ "balanced_accuracy": 0.5947152041789736,
+ "balanced_ci95": [
+  0.543462491547141,
+  0.6441834322143197
+ ],
+ "per_category_recall": {
+  "Fungal": 0.5894736842105263,
+  "Eczema": 0.5180722891566265,
+  "Scabies": 0.6652542372881356,
+  "Others": 0.6060606060606061
+ },
+ "confusion": {
+  "Eczema": {
+   "Eczema": 86,
+   "Fungal": 18,
+   "Others": 7,
+   "Scabies": 28
+  },
+  "Fungal": {
+   "Eczema": 4,
+   "Fungal": 112,
+   "Others": 0,
+   "Scabies": 2
+  },
+  "Others": {
+   "Eczema": 59,
+   "Fungal": 55,
+   "Others": 80,
+   "Scabies": 49
+  },
+  "Scabies": {
+   "Eczema": 17,
+   "Fungal": 5,
+   "Others": 45,
+   "Scabies": 157
+  }
+ },
+ "accuracy_fitz_3_4": [
+  0.5645569620253165,
+  395
+ ],
+ "accuracy_fitz_5_6": [
+  0.6443768996960486,
+  329
+ ],
+ "accuracy_impetigo_0": [
+  0.5723684210526315,
+  608
+ ],
+ "accuracy_impetigo_1": [
+  0.75,
+  116
+ ]
+}
