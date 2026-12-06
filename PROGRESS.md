@@ -160,4 +160,10 @@ Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). 
   Code: `ml/data/passion.py` (subjects, check, evalsets, split35, kd35, 4-way score), PASSION in `ml/data/build_v4.py`.
 - Kaggle kernel `harsh11067/skinnova-v7-student-med` (one T4×2 session): GPU0 = V7-L cancer-safe student `_v7s35l` (no PASSION), GPU1 = V7-MED-FT MedSigLIP `_t7_med`. Outputs → `~/skinnova-data/kaggle_out/v7/`.
 - Local (after the PASSION download): extract → `passion check` → build_v4 enumerate/normalize/dedupe/split (SKINNOVA_KEEP_CLASSES=1; eval CSVs must be byte-identical) → `passion evalsets` → `passion split35` → `passion kd35` → train `_v7s35lp` (`--split v7p35 --sus-weight 2.0`, KD files `models/cv/teacher_logits_t_{dinov2b,monet}_p.npz`) → ladder_v5 + PASSION 4-way.
-- Not done on purpose: SkinDiseaseBD in training (V7-BD). Next week's Kaggle quota: DINOv2 self-supervised pre-training (plan_v7 item 4, rule to be written first).
+- Not done on purpose: SkinDiseaseBD in training (V7-BD).
+- 2026-12-06 evening: PASSION extracted (4,901 photos, all CRC/AES-checked, every photo ↔ a subject). build_v4 rebuilt with PASSION: every evaluation set identical (except the internal `group` number);
+  train 50,524 → 52,704 (+2,225 PASSION, −45 photos that recovered copy links tie to evaluation photos / conflicts; copy-check fix, see rules correction). Backup of the old build: `data/backup_pre_passion/`.
+  `data/splits/v7p35/` = 35,245 champion photos + 2,225 PASSION. `passion_{val,test}_all.csv` = 724 / 707 photos, 248 subjects each.
+- Baseline (V7-P-eval, passion_val, `reports/v7/passion_v4b0_passion_val.json`): app model v4b0 4-way accuracy 30.7 % (balanced 36.6 %); scabies found 7.6 %, fungal 22 %, eczema 23 %.
+- RUNNING local: `scripts/chain_v7lp.sh` (log `logs/chain_v7lp.log`, `logs/train_v7s35lp.log`) — after a restart just rerun it (setsid nohup). Then: pair baseline on passion_val, `_t7_ssl` fine-tune when the SSL backbone arrives.
+- RUNNING Kaggle: `skinnova-v7-student-med` (V7-L + V7-MED-FT); QUEUED: `skinnova-v7-ssl` (V7-SSL, 25 epochs, resumes from `ssl/last.pt` if its output is attached).
