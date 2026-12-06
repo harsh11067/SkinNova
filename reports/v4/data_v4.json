@@ -1,21 +1,23 @@
 {
- "git_sha": "f5f4443",
+ "git_sha": "5c4a64f",
  "dataset_rev": "",
  "model_sha": "",
- "created_at": "2026-11-29T23:45:08+00:00",
- "n_before": 109814,
+ "created_at": "2026-12-06T16:09:09+00:00",
+ "n_before": 113294,
  "split_n": {
-  "train": 50524,
-  "drop_leak": 4221,
+  "train": 52704,
+  "drop_leak": 4245,
   "val": 4128,
   "test": 4107,
-  "openset": 1595,
-  "fitz_test": 1146,
+  "openset": 1591,
+  "fitz_test": 1143,
   "fitz_val": 1141,
   "isic_val": 787,
   "isic_test": 781,
   "india_test": 766,
   "india_val": 763,
+  "passion_val": 497,
+  "passion_test": 459,
   "drop_conflict": 357,
   "external_bd": 136,
   "drop_cross_eval": 44
@@ -96,9 +98,9 @@
  },
  "leaf_counts": {
   "tinea": [
-   2350,
-   1212,
-   7
+   3028,
+   1890,
+   8
   ],
   "tinea_incognito": [
    129,
@@ -106,12 +108,12 @@
    2
   ],
   "pityriasis_versicolor": [
-   334,
+   333,
    131,
    4
   ],
   "candidiasis": [
-   558,
+   557,
    204,
    5
   ],
@@ -126,7 +128,7 @@
    4
   ],
   "folliculitis_boils": [
-   679,
+   678,
    358,
    5
   ],
@@ -156,7 +158,7 @@
    2
   ],
   "warts": [
-   541,
+   540,
    78,
    3
   ],
@@ -181,9 +183,9 @@
    1
   ],
   "scabies": [
-   759,
-   439,
-   5
+   1650,
+   1330,
+   6
   ],
   "insect_bite": [
    694,
@@ -201,13 +203,13 @@
    3
   ],
   "eczema_atopic": [
-   2696,
-   1398,
-   7
+   3352,
+   2054,
+   8
   ],
   "contact_dermatitis": [
-   1650,
-   1153,
+   1649,
+   1152,
    6
   ],
   "seborrheic_dermatitis": [
@@ -231,7 +233,7 @@
    5
   ],
   "photodermatitis": [
-   620,
+   619,
    160,
    5
   ],
@@ -246,12 +248,12 @@
    7
   ],
   "lichen_planus": [
-   970,
+   969,
    152,
    7
   ],
   "pityriasis_rosea": [
-   404,
+   402,
    94,
    5
   ],
@@ -261,7 +263,7 @@
    2
   ],
   "vitiligo": [
-   1212,
+   1211,
    500,
    3
   ],
@@ -321,7 +323,7 @@
    4
   ],
   "lichen_sclerosus": [
-   195,
+   194,
    6,
    2
   ],
@@ -331,12 +333,12 @@
    2
   ],
   "acne": [
-   1342,
+   1337,
    362,
    6
   ],
   "rosacea": [
-   752,
+   751,
    125,
    7
   ],
@@ -346,8 +348,8 @@
    3
   ],
   "hidradenitis": [
-   173,
-   16,
+   172,
+   15,
    4
   ],
   "nail_disorder": [
@@ -366,7 +368,7 @@
    2
   ],
   "benign_lesion": [
-   11609,
+   11595,
    599,
    10
   ],
@@ -376,87 +378,88 @@
    4
   ],
   "suspicious_lesion": [
-   11285,
-   1584,
+   11274,
+   1583,
    9
   ],
   "normal_skin": [
-   369,
+   368,
    16,
    2
   ],
   "other_skin": [
-   2145,
+   2144,
    237,
    8
   ]
  },
  "cross_eval_dropped": 44,
  "train_by_source": {
-  "fitzpatrick17k": 8572,
-  "mgmitesh": 8436,
-  "pacificrm": 6573,
+  "fitzpatrick17k": 8558,
+  "mgmitesh": 8421,
+  "pacificrm": 6561,
   "sd198": 5308,
-  "scin": 4730,
-  "dermnet": 4373,
+  "scin": 4728,
+  "dermnet": 4372,
   "isic_clinical": 3923,
   "dermacon_in": 3595,
+  "passion": 2225,
   "atlas31": 2063,
   "pad_ufes20": 1582,
   "msldv2": 719,
-  "skindisnet": 650
+  "skindisnet": 649
  },
  "train_by_class": {
-  "benign_lesion": 10258,
-  "suspicious_lesion": 10098,
-  "eczema_atopic": 2328,
-  "other_skin": 2089,
-  "tinea": 1999,
+  "benign_lesion": 10244,
+  "suspicious_lesion": 10087,
+  "eczema_atopic": 2984,
+  "tinea": 2677,
+  "other_skin": 2088,
   "psoriasis": 1750,
-  "contact_dermatitis": 1454,
+  "scabies": 1551,
+  "contact_dermatitis": 1453,
   "other_viral": 1315,
-  "acne": 1135,
-  "vitiligo": 1006,
-  "lichen_planus": 863,
+  "acne": 1130,
+  "vitiligo": 1005,
+  "lichen_planus": 862,
   "bullous": 817,
   "drug_eruption": 769,
   "granulomatous": 730,
-  "rosacea": 675,
-  "scabies": 660,
+  "rosacea": 674,
   "urticaria": 630,
   "leprosy": 624,
   "insect_bite": 612,
   "keratosis_xerosis": 611,
-  "folliculitis_boils": 606,
+  "folliculitis_boils": 605,
   "herpes_simplex": 602,
   "lupus": 591,
-  "other_autoimmune": 535,
-  "photodermatitis": 520,
+  "other_autoimmune": 534,
+  "photodermatitis": 519,
   "lichen_simplex_prurigo": 516,
   "vasculitis_purpura": 511,
-  "candidiasis": 483,
+  "candidiasis": 482,
   "nail_disorder": 471,
-  "warts": 453,
-  "pityriasis_rosea": 374,
+  "warts": 452,
+  "pityriasis_rosea": 372,
   "erythema_multiforme": 364,
   "other_parasitic": 352,
   "impetigo": 348,
   "other_pigmentary": 339,
   "seborrheic_dermatitis": 335,
-  "normal_skin": 327,
+  "normal_skin": 326,
   "stasis_dermatitis": 300,
   "onychomycosis": 300,
-  "pityriasis_versicolor": 294,
+  "pityriasis_versicolor": 293,
   "alopecia": 291,
   "other_reactive": 267,
   "other_papulosquamous": 222,
   "other_growths": 193,
-  "other_appendages": 154,
+  "other_appendages": 153,
   "other_bacterial": 132,
   "other_keratinisation": 112,
   "other_fungal": 109
  },
- "train_phone_share": 0.20895020188425303,
+ "train_phone_share": 0.2424673649058895,
  "DT4_coverage_india_val": 0.9056356487549148,
  "D_leak": "PASS (asserted)"
 }

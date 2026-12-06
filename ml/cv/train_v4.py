@@ -106,7 +106,8 @@ def main():
     a.add_argument("--per-epoch", type=int, default=0); a.add_argument("--kd", default=""); a.add_argument("--alpha", type=float, default=0.7); a.add_argument("--tag", required=True)
     a.add_argument("--seed", type=int, default=3407); a.add_argument("--mix", type=float, default=0.0); a.add_argument("--drop-path", type=float, default=0.0); a.add_argument("--init", default=""); a.add_argument("--limit", type=int, default=0); a.add_argument("--ckpt-blocks", action="store_true"); a.add_argument("--resume", action="store_true")
     a.add_argument("--split", default="v4", help="folder under data/splits with classes.json, train/unlabelled/india_val/val.csv")
-    a.add_argument("--sus-weight", type=float, default=1.0, help="loss multiplier for photos whose hard label is suspicious_lesion (V7-L)"); a = a.parse_args()
+    a.add_argument("--sus-weight", type=float, default=1.0, help="loss multiplier for photos whose hard label is suspicious_lesion (V7-L)")
+    a.add_argument("--backbone", default="", help="start from these backbone weights instead of the published ones (V7-SSL: ssl_backbone_e*.pt)"); a = a.parse_args()
     torch.manual_seed(a.seed); np.random.seed(a.seed); torch.backends.cudnn.benchmark = True
     od = SPLITS / a.split; c, classes, groups, G = spec(od); G = G.cuda()
     tr = pd.read_csv(od / "train.csv", low_memory=False); iv = pd.read_csv(od / "india_val.csv", low_memory=False); va = pd.read_csv(od / "val.csv", low_memory=False)
@@ -130,6 +131,11 @@ def main():
     else:
         model = timm.create_model(a.arch, pretrained=True, num_classes=len(classes), drop_rate=a.drop, **({"drop_path_rate": a.drop_path} if a.drop_path else {}), **({"img_size": a.size} if "vit" in a.arch or "eva" in a.arch else {})).cuda()
         cfg = timm.data.resolve_data_config({}, model=model); mean, std = cfg["mean"], cfg["std"]
+    if a.backbone:
+        from timm.models.vision_transformer import checkpoint_filter_fn
+        kb = torch.load(a.backbone, map_location="cpu", weights_only=False); assert kb["arch"] == a.arch, (kb["arch"], a.arch)
+        r = model.load_state_dict(checkpoint_filter_fn({k: v.float() for k, v in kb["state_dict"].items()}, model), strict=False)
+        assert not r.unexpected_keys and set(r.missing_keys) <= {"head.weight", "head.bias"}, r; print("backbone from", a.backbone, "epoch", kb.get("epoch"), flush=True)
     if a.ckpt_blocks: model.set_grad_checkpointing(True)
     if a.init:
         k0 = torch.load(MODELS / "cv" / "ckpt" / f"best{a.init}.pt", map_location="cpu", weights_only=False); assert k0["classes"] == classes and k0["arch"] == a.arch and k0["size"] == a.size; model.load_state_dict(k0["state_dict"]); print("initialised from", a.init, flush=True)

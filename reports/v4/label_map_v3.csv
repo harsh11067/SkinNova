@@ -672,6 +672,14 @@ pad_ufes20,MEL,suspicious_lesion,52
 pad_ufes20,NEV,benign_lesion,244
 pad_ufes20,SCC,suspicious_lesion,192
 pad_ufes20,SEK,benign_lesion,235
+passion,Eczema,eczema_atopic,1002
+passion,Eczema+impetigo,EXCLUDE,110
+passion,Fungal,tinea,1072
+passion,Fungal+impetigo,EXCLUDE,87
+passion,Others,EXCLUDE,596
+passion,Others+impetigo,EXCLUDE,421
+passion,Scabies,scabies,1406
+passion,Scabies+impetigo,EXCLUDE,207
 scin,HELD_OUT,HELD_OUT,1
 scin,acanthosis_nigricans,acanthosis_nigricans,9
 scin,acne,acne,119
