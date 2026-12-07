@@ -65,6 +65,7 @@ import com.skinnova.app.ui.theme.LocalSn
 import com.skinnova.app.ui.theme.SnType
 import kotlinx.coroutines.launch
 import kotlinx.serialization.json.JsonArray
+import androidx.compose.foundation.lazy.items
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import java.text.DateFormat
@@ -164,19 +165,31 @@ fun LibraryScreen(vm: SessionViewModel, onOpen: (String) -> Unit) {
         listOf("tinea", "scabies"),
         listOf("benign_lesion", "suspicious_lesion", "other"),
     )
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().padding(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 110.dp)) {
-        Text(stringResource(R.string.lib_title), style = SnType.headline, color = sn.ink)
-        Spacer(Modifier.height(6.dp))
-        Text(stringResource(R.string.lib_sub), style = SnType.body, color = sn.mut)
-        if (appLang != "en") Text(stringResource(R.string.card_draft), style = SnType.micro, color = sn.mut)
-        Spacer(Modifier.height(16.dp))
-        androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            listOf(R.string.lib_all, R.string.lib_rash, R.string.lib_infection, R.string.lib_spots).forEachIndexed { i, l -> Chip(stringResource(l), filter == i, { filter = i }) }
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val leaves = remember { LeafCards.load(ctx) }
+    val leafGroup = listOf(null, "rash", "infection", "spots")[filter]
+    val shownLeaves = leaves.filter { (k, c) -> com.skinnova.app.ui.components.leafNameRes(k) != null && (leafGroup == null || c.group == leafGroup) }
+    val open = remember { androidx.compose.runtime.mutableStateMapOf<String, Boolean>() }
+    val holder = androidx.compose.runtime.saveable.rememberSaveableStateHolder()
+    androidx.compose.foundation.lazy.LazyColumn(Modifier.fillMaxSize().statusBarsPadding(),
+        contentPadding = androidx.compose.foundation.layout.PaddingValues(start = 18.dp, end = 18.dp, top = 18.dp, bottom = 110.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        item(key = "head") {
+            Column {
+                Text(stringResource(R.string.lib_title), style = SnType.headline, color = sn.ink)
+                Spacer(Modifier.height(6.dp))
+                Text(stringResource(R.string.lib_sub), style = SnType.body, color = sn.mut)
+                if (appLang != "en") Text(stringResource(R.string.card_draft), style = SnType.micro, color = sn.mut)
+                Spacer(Modifier.height(6.dp))
+                androidx.compose.foundation.layout.FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf(R.string.lib_all, R.string.lib_rash, R.string.lib_infection, R.string.lib_spots).forEachIndexed { i, l -> Chip(stringResource(l), filter == i, { filter = i }) }
+                }
+                Spacer(Modifier.height(6.dp))
+            }
         }
-        Spacer(Modifier.height(16.dp))
-        groups[filter].forEach { k ->
+        items(groups[filter], key = { "cat_$it" }) { k ->
             val card = (vm.c.prompts.cards[k] as? JsonObject)?.let { com.skinnova.app.care.CardText.local(it, vm.c.prompts.cardsI18n, k, appLang).first }
-            SnCard(onClick = { onOpen(k) }) {
+            SnCard(Modifier.animateItem(), onClick = { onOpen(k) }) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val ph = categoryPhotos(k).firstOrNull()
                     if (ph != null) Image(painterResource(ph), null, Modifier.size(58.dp).clip(RoundedCornerShape(16.dp)), contentScale = ContentScale.Crop)
@@ -185,18 +198,59 @@ fun LibraryScreen(vm: SessionViewModel, onOpen: (String) -> Unit) {
                     Column(Modifier.weight(1f)) {
                         Text(stringResource(categoryNameRes(k)), style = SnType.label, color = sn.ink)
                         Spacer(Modifier.height(4.dp))
-                        Text(card?.str("summary")?.let { com.skinnova.app.care.CardText.firstSentence(it) } ?: "", style = SnType.caption, color = sn.mut, maxLines = 2)
+                        // the whole first sentence (V6 audit: two lines cut it mid-sentence at every font size)
+                        Text(card?.str("summary")?.let { com.skinnova.app.care.CardText.firstSentence(it) } ?: "", style = SnType.caption, color = sn.mut)
                     }
                     Spacer(Modifier.width(8.dp)); Text("›", color = sn.mut, fontSize = 18.sp)
                 }
             }
-            Spacer(Modifier.height(10.dp))
         }
-        Box(Modifier.fillMaxWidth().height(110.dp).clip(RoundedCornerShape(24.dp))) {
-            PixelImage(R.drawable.px_library, Modifier.fillMaxSize())
-            Text(stringResource(R.string.lib_quote), style = SnType.caption, color = Color(0xFFECE4F2), modifier = Modifier.padding(start = 66.dp, top = 22.dp))
+        if (shownLeaves.isNotEmpty()) item(key = "more_head") {
+            Column(Modifier.animateItem()) {
+                com.skinnova.app.ui.components.Overline(stringResource(R.string.lib_more))
+                Text(stringResource(R.string.lib_more_sub), style = SnType.caption, color = sn.mut)
+            }
+        }
+        items(shownLeaves, key = { "leaf_${it.first}" }) { (k, c) ->
+            Box(Modifier.animateItem()) {
+                com.skinnova.app.ui.components.MoreTile("leaf_$k", stringResource(com.skinnova.app.ui.components.leafNameRes(k)!!), com.skinnova.app.care.CardText.firstSentence(c.summary.get(appLang)),
+                    when (c.group) { "infection" -> "✲"; "spots" -> "●"; else -> "≈" }, open[k] == true, { open[k] = open[k] != true }, holder) { LeafBody(c, appLang) }
+            }
+        }
+        item(key = "quote") {
+            Box(Modifier.fillMaxWidth().height(110.dp).clip(RoundedCornerShape(24.dp))) {
+                PixelImage(R.drawable.px_library, Modifier.fillMaxSize())
+                Text(stringResource(R.string.lib_quote), style = SnType.caption, color = Color(0xFFECE4F2), modifier = Modifier.padding(start = 66.dp, top = 22.dp))
+            }
         }
     }
+}
+
+/** One extra condition from assets/library/leaf_cards.json: what it is, signs, when to see a doctor (emergencies in red), care, sources. */
+@Composable
+private fun LeafBody(c: LeafCards.Card, lang: String) {
+    val sn = LocalSn.current
+    Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+        Text(c.summary.get(lang), style = SnType.body, color = sn.ink)
+        @Composable fun part(title: Int, lines: List<LeafCards.Text>) {
+            Text(stringResource(title), style = SnType.label, color = sn.accT, modifier = Modifier.padding(top = 6.dp))
+            lines.forEach { l -> val urgent = l.en.startsWith("EMERGENCY")
+                Row { Text("•  ", color = if (urgent) sn.urgent else sn.accT, style = SnType.body); Text(l.get(lang), style = SnType.body, color = if (urgent) sn.urgent else sn.mut) } }
+        }
+        part(R.string.ins_signs, c.signs); part(R.string.ins_see, c.doctor); part(R.string.ins_care, c.care)
+        Text(stringResource(R.string.ins_sources) + ": " + c.sources.joinToString(" · "), style = SnType.micro, color = sn.mut, modifier = Modifier.padding(top = 6.dp))
+    }
+}
+
+/** assets/library/leaf_cards.json: library-only notes for conditions the photo models name that have no condition card. Never sent to the language model. */
+object LeafCards {
+    data class Text(val en: String, val hi: String, val kn: String) { fun get(lang: String) = when (lang) { "hi" -> hi; "kn" -> kn; else -> en }.ifBlank { en } }
+    data class Card(val group: String, val summary: Text, val signs: List<Text>, val doctor: List<Text>, val care: List<Text>, val sources: List<String>)
+    private fun t(o: JsonObject) = Text(o.str("en"), o.str("hi"), o.str("kn"))
+    private fun ts(o: JsonObject, k: String) = (o[k] as? JsonArray)?.map { t(it as JsonObject) } ?: emptyList()
+    fun parse(text: String): List<Pair<String, Card>> = (com.skinnova.app.model.SnJson.parseToJsonElement(text) as JsonObject)["leaves"].let { it as JsonObject }.map { (k, v) ->
+        val o = v as JsonObject; k to Card(o.str("group"), t(o["summary"] as JsonObject), ts(o, "signs"), ts(o, "doctor"), ts(o, "care"), o.strs("sources")) }
+    fun load(ctx: android.content.Context): List<Pair<String, Card>> = runCatching { parse(ctx.assets.open("library/leaf_cards.json").bufferedReader().readText()) }.getOrDefault(emptyList())
 }
 
 /** 09 Your Journey: day strip, saved analyses (opt-in), tracked spots. */

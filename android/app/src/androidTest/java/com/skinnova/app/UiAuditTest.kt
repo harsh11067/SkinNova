@@ -63,7 +63,7 @@ class UiAuditTest {
             "compare" to { com.skinnova.app.ui.components.SnCard(framed = false) { com.skinnova.app.ui.components.CompareSlider(bmp, bmp, "compare") } })
         var cur by mutableStateOf(0); var lang by mutableStateOf("en"); var dark by mutableStateOf(false); var fs by mutableStateOf(1f)
         compose.setContent {
-            val base = LocalContext.current; val cfg = Configuration(base.resources.configuration).apply { setLocale(java.util.Locale(lang)); fontScale = fs }; val d = LocalDensity.current
+            val base = LocalContext.current; val cfg = Configuration(androidx.compose.ui.platform.LocalConfiguration.current).apply { setLocale(java.util.Locale(lang)); fontScale = fs }; val d = LocalDensity.current
             key(cur, lang, dark, fs) { CompositionLocalProvider(LocalConfiguration provides cfg, LocalContext provides object : android.content.ContextWrapper(base) { private val r = base.createConfigurationContext(cfg).resources; override fun getResources() = r },
                 androidx.compose.ui.platform.LocalResources provides base.createConfigurationContext(cfg).resources, LocalDensity provides Density(d.density, fs)) { SkinNovaTheme(dark) { screens[cur].second() } } }
         }

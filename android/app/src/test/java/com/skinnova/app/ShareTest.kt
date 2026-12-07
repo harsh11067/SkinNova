@@ -57,7 +57,7 @@ class ShareTest {
         fun kotlinx.serialization.json.JsonObject.o(k: String) = this[k] as kotlinx.serialization.json.JsonObject
         fun kotlinx.serialization.json.JsonObject.d(k: String) = (this[k] as kotlinx.serialization.json.JsonPrimitive).content.toDouble()
         val n = j("v4/compare_v4b0.json").o("v4_old_mapping").o("india_val").o("all").o("named_only"); val ddi = j("v5/ddi_v4b0.json").o("all"); val pct = { x: Double -> Math.round(x * 100).toString() + "%" }
-        for (f in listOf("values", "values-hi")) { val t = Regex("name=\"about_limits_body\">(.*?)</string>", RegexOption.DOT_MATCHES_ALL).find(File("src/main/res/$f/strings.xml").readText())!!.groupValues[1]
+        for (f in listOf("values", "values-hi")) { val t = Regex("name=\"about_limits_body\"[^>]*>(.*?)</string>", RegexOption.DOT_MATCHES_ALL).find(File("src/main/res/$f/strings.xml").readText())!!.groupValues[1]
             for (x in listOf(n.d("n").toInt().toString(), pct(n.d("top1")), pct(n.d("top3")), pct(ddi.d("flagged_malignant")), pct(ddi.d("flagged_benign")), "35")) assertTrue("$f $x", x in t) }
         val pre = kotlinx.serialization.json.Json.parseToJsonElement(File("src/main/assets/cv/preprocess.json").readText()) as kotlinx.serialization.json.JsonObject; assertEquals(35, (pre["classes"] as kotlinx.serialization.json.JsonArray).size)
     }

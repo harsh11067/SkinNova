@@ -1,0 +1,887 @@
+{
+ "version": 1,
+ "review": "Draft written by the project's AI assistant from public NHS, AAD, DermNet and WHO pages (named in 'sources'); not yet reviewed by a clinician. Hindi and Kannada not yet reviewed by native medical readers. Library only: never sent to the language model.",
+ "leaves": {
+  "urticaria": {
+   "group": "rash",
+   "summary": {
+    "en": "Raised, itchy welts that come and go, each usually fading within a day. Infections, foods, medicines, heat or pressure can trigger them, but often no cause is found.",
+    "hi": "उभरे हुए, खुजली वाले चकत्ते जो आते-जाते रहते हैं; हर एक आमतौर पर एक दिन में मिट जाता है। संक्रमण, भोजन, दवा, गर्मी या दबाव से हो सकते हैं, पर अक्सर कारण नहीं मिलता।",
+    "kn": "ಬಂದು ಹೋಗುವ, ತುರಿಸುವ ಉಬ್ಬಿದ ದದ್ದುಗಳು; ಪ್ರತಿಯೊಂದು ಸಾಮಾನ್ಯವಾಗಿ ಒಂದು ದಿನದಲ್ಲಿ ಮಾಯವಾಗುತ್ತದೆ. ಸೋಂಕು, ಆಹಾರ, ಔಷಧಿ, ಶಾಖ ಅಥವಾ ಒತ್ತಡದಿಂದ ಬರಬಹುದು; ಆದರೆ ಅನೇಕ ಬಾರಿ ಕಾರಣ ಸಿಗುವುದಿಲ್ಲ."
+   },
+   "signs": [
+    {
+     "en": "pale or red raised welts that move around the body",
+     "hi": "पीले या लाल उभरे चकत्ते जो शरीर पर जगह बदलते हैं",
+     "kn": "ದೇಹದ ಮೇಲೆ ಜಾಗ ಬದಲಿಸುವ ಬಿಳುಪು ಅಥವಾ ಕೆಂಪು ಉಬ್ಬಿದ ದದ್ದುಗಳು"
+    },
+    {
+     "en": "strong itch, sometimes burning or stinging",
+     "hi": "तेज़ खुजली, कभी जलन या चुभन",
+     "kn": "ತೀವ್ರ ತುರಿಕೆ, ಕೆಲವೊಮ್ಮೆ ಉರಿ ಅಥವಾ ಚುಚ್ಚುವಿಕೆ"
+    },
+    {
+     "en": "sometimes swelling of the lips or eyelids",
+     "hi": "कभी होंठों या पलकों में सूजन",
+     "kn": "ಕೆಲವೊಮ್ಮೆ ತುಟಿ ಅಥವಾ ಕಣ್ಣುರೆಪ್ಪೆಗಳ ಊತ"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "EMERGENCY: swelling of the tongue or throat, or trouble breathing or swallowing — go to a hospital now",
+     "hi": "आपातकाल: जीभ या गले में सूजन, या साँस लेने या निगलने में दिक्कत — अभी अस्पताल जाएँ",
+     "kn": "ತುರ್ತು: ನಾಲಿಗೆ ಅಥವಾ ಗಂಟಲು ಊತ, ಅಥವಾ ಉಸಿರಾಡಲು ಅಥವಾ ನುಂಗಲು ತೊಂದರೆ — ಈಗಲೇ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ"
+    },
+    {
+     "en": "welts with fever or joint pain, or marks that stay longer than a day like bruises",
+     "hi": "चकत्तों के साथ बुखार या जोड़ों में दर्द, या निशान जो चोट की तरह एक दिन से ज़्यादा रहें",
+     "kn": "ದದ್ದುಗಳ ಜೊತೆ ಜ್ವರ ಅಥವಾ ಕೀಲು ನೋವು, ಅಥವಾ ಗಾಯದಂತೆ ಒಂದು ದಿನಕ್ಕಿಂತ ಹೆಚ್ಚು ಉಳಿಯುವ ಗುರುತುಗಳು"
+    },
+    {
+     "en": "hives on most days for more than 6 weeks",
+     "hi": "6 हफ़्तों से ज़्यादा, ज़्यादातर दिनों में पित्ती",
+     "kn": "6 ವಾರಗಳಿಗಿಂತ ಹೆಚ್ಚು ಕಾಲ, ಹೆಚ್ಚಿನ ದಿನಗಳಲ್ಲಿ ದದ್ದು"
+    }
+   ],
+   "care": [
+    {
+     "en": "note foods, medicines, heat or pressure before each episode",
+     "hi": "हर बार से पहले के भोजन, दवा, गर्मी या दबाव को लिख लें",
+     "kn": "ಪ್ರತಿ ಬಾರಿಗೂ ಮೊದಲು ತೆಗೆದುಕೊಂಡ ಆಹಾರ, ಔಷಧಿ, ಶಾಖ ಅಥವಾ ಒತ್ತಡವನ್ನು ಬರೆದಿಡಿ"
+    },
+    {
+     "en": "cool showers and loose cotton clothes ease the itch",
+     "hi": "ठंडे पानी से नहाना और ढीले सूती कपड़े खुजली कम करते हैं",
+     "kn": "ತಣ್ಣೀರಿನ ಸ್ನಾನ ಮತ್ತು ಸಡಿಲ ಹತ್ತಿ ಬಟ್ಟೆ ತುರಿಕೆ ಕಡಿಮೆ ಮಾಡುತ್ತವೆ"
+    }
+   ],
+   "sources": [
+    "NHS: Hives",
+    "AAD: Hives",
+    "DermNet: Urticaria"
+   ]
+  },
+  "warts": {
+   "group": "infection",
+   "summary": {
+    "en": "Small, rough, harmless growths caused by a virus (HPV). They spread by touch and often go away on their own within months to two years.",
+    "hi": "एक वायरस (HPV) से होने वाली छोटी, खुरदरी, हानिरहित गाँठें। ये छूने से फैलती हैं और अक्सर कुछ महीनों से दो साल में अपने आप चली जाती हैं।",
+    "kn": "ವೈರಸ್ (HPV) ನಿಂದ ಆಗುವ ಸಣ್ಣ, ಒರಟು, ಹಾನಿಯಿಲ್ಲದ ಗುಳ್ಳೆಗಳು. ಮುಟ್ಟುವುದರಿಂದ ಹರಡುತ್ತವೆ; ಅನೇಕ ಬಾರಿ ಕೆಲವು ತಿಂಗಳಿಂದ ಎರಡು ವರ್ಷಗಳಲ್ಲಿ ತಾವಾಗಿಯೇ ಹೋಗುತ್ತವೆ."
+   },
+   "signs": [
+    {
+     "en": "a firm, rough bump, often with tiny black dots",
+     "hi": "सख़्त, खुरदरा उभार, अक्सर छोटे काले बिंदुओं के साथ",
+     "kn": "ಗಟ್ಟಿಯಾದ, ಒರಟು ಉಬ್ಬು, ಅನೇಕ ಬಾರಿ ಸಣ್ಣ ಕಪ್ಪು ಚುಕ್ಕೆಗಳೊಂದಿಗೆ"
+    },
+    {
+     "en": "on hands, fingers, knees or the soles of the feet",
+     "hi": "हाथों, उंगलियों, घुटनों या तलवों पर",
+     "kn": "ಕೈ, ಬೆರಳು, ಮೊಣಕಾಲು ಅಥವಾ ಪಾದದ ಅಡಿಭಾಗದಲ್ಲಿ"
+    },
+    {
+     "en": "flat, smooth small bumps on the face or legs",
+     "hi": "चेहरे या पैरों पर चपटे, चिकने छोटे उभार",
+     "kn": "ಮುಖ ಅಥವಾ ಕಾಲುಗಳ ಮೇಲೆ ಚಪ್ಪಟೆ, ನಯವಾದ ಸಣ್ಣ ಉಬ್ಬುಗಳು"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "warts on the face or genitals",
+     "hi": "चेहरे या जननांगों पर मस्से",
+     "kn": "ಮುಖ ಅಥವಾ ಜನನಾಂಗಗಳ ಮೇಲೆ ನರಹುಲಿ"
+    },
+    {
+     "en": "it bleeds, changes quickly, or you are not sure it is a wart",
+     "hi": "उससे ख़ून आए, वह जल्दी बदले, या आपको पक्का न हो कि यह मस्सा है",
+     "kn": "ರಕ್ತ ಬಂದರೆ, ಬೇಗ ಬದಲಾದರೆ, ಅಥವಾ ಇದು ನರಹುಲಿಯೇ ಎಂದು ಖಚಿತವಿಲ್ಲದಿದ್ದರೆ"
+    },
+    {
+     "en": "you have a weak immune system or diabetes",
+     "hi": "आपकी रोग-प्रतिरोधक क्षमता कमज़ोर है या डायबिटीज़ है",
+     "kn": "ನಿಮ್ಮ ರೋಗನಿರೋಧಕ ಶಕ್ತಿ ದುರ್ಬಲವಾಗಿದ್ದರೆ ಅಥವಾ ಮಧುಮೇಹ ಇದ್ದರೆ"
+    }
+   ],
+   "care": [
+    {
+     "en": "do not pick, scratch or bite warts — this spreads them",
+     "hi": "मस्सों को न नोचें, न खुजाएँ, न काटें — इससे वे फैलते हैं",
+     "kn": "ನರಹುಲಿಗಳನ್ನು ಕೀಳಬೇಡಿ, ಕೆರೆಯಬೇಡಿ, ಕಚ್ಚಬೇಡಿ — ಇದರಿಂದ ಹರಡುತ್ತವೆ"
+    },
+    {
+     "en": "keep feet dry and wear sandals in shared bathrooms",
+     "hi": "पैर सूखे रखें और साझा बाथरूम में चप्पल पहनें",
+     "kn": "ಪಾದಗಳನ್ನು ಒಣಗಿಸಿಡಿ; ಹಂಚಿಕೊಳ್ಳುವ ಸ್ನಾನಗೃಹದಲ್ಲಿ ಚಪ್ಪಲಿ ಧರಿಸಿ"
+    }
+   ],
+   "sources": [
+    "NHS: Warts and verrucas",
+    "AAD: Warts",
+    "DermNet: Viral warts"
+   ]
+  },
+  "folliculitis_boils": {
+   "group": "infection",
+   "summary": {
+    "en": "Infection or irritation of hair roots. Folliculitis shows as small spots around hairs; a boil is a deeper, painful lump full of pus, usually caused by bacteria.",
+    "hi": "बालों की जड़ों में संक्रमण या जलन। फ़ॉलिक्युलाइटिस में बालों के आसपास छोटे दाने होते हैं; फोड़ा गहरी, दर्द वाली, मवाद भरी गाँठ है, जो अक्सर बैक्टीरिया से होती है।",
+    "kn": "ಕೂದಲಿನ ಬೇರುಗಳ ಸೋಂಕು ಅಥವಾ ಕಿರಿಕಿರಿ. ಫಾಲಿಕ್ಯುಲೈಟಿಸ್‌ನಲ್ಲಿ ಕೂದಲಿನ ಸುತ್ತ ಸಣ್ಣ ಗುಳ್ಳೆಗಳು; ಕುರು ಆಳವಾದ, ನೋವಿನ, ಕೀವು ತುಂಬಿದ ಗಡ್ಡೆ, ಸಾಮಾನ್ಯವಾಗಿ ಬ್ಯಾಕ್ಟೀರಿಯಾದಿಂದ."
+   },
+   "signs": [
+    {
+     "en": "small red or pus-filled spots centred on hairs",
+     "hi": "बालों के चारों ओर छोटे लाल या मवाद भरे दाने",
+     "kn": "ಕೂದಲಿನ ಸುತ್ತ ಸಣ್ಣ ಕೆಂಪು ಅಥವಾ ಕೀವು ತುಂಬಿದ ಗುಳ್ಳೆಗಳು"
+    },
+    {
+     "en": "a painful red lump that becomes soft and may burst",
+     "hi": "दर्द वाली लाल गाँठ जो नरम होकर फूट सकती है",
+     "kn": "ಮೃದುವಾಗಿ ಒಡೆಯಬಹುದಾದ ನೋವಿನ ಕೆಂಪು ಗಡ್ಡೆ"
+    },
+    {
+     "en": "common on the beard area, thighs, buttocks and armpits",
+     "hi": "दाढ़ी, जाँघों, कूल्हों और बगल में आम",
+     "kn": "ಗಡ್ಡ, ತೊಡೆ, ಪೃಷ್ಠ ಮತ್ತು ಕಂಕುಳಲ್ಲಿ ಸಾಮಾನ್ಯ"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "fever, or redness spreading around the lump",
+     "hi": "बुखार, या गाँठ के आसपास फैलती लाली",
+     "kn": "ಜ್ವರ, ಅಥವಾ ಗಡ್ಡೆಯ ಸುತ್ತ ಹರಡುತ್ತಿರುವ ಕೆಂಪು"
+    },
+    {
+     "en": "a boil on the face, a large boil, or several boils together",
+     "hi": "चेहरे पर फोड़ा, बड़ा फोड़ा, या कई फोड़े एक साथ",
+     "kn": "ಮುಖದ ಮೇಲೆ ಕುರು, ದೊಡ್ಡ ಕುರು, ಅಥವಾ ಹಲವು ಕುರುಗಳು ಒಟ್ಟಿಗೆ"
+    },
+    {
+     "en": "boils keep coming back, or you have diabetes",
+     "hi": "फोड़े बार-बार हों, या आपको डायबिटीज़ हो",
+     "kn": "ಕುರುಗಳು ಮತ್ತೆ ಮತ್ತೆ ಬಂದರೆ, ಅಥವಾ ಮಧುಮೇಹ ಇದ್ದರೆ"
+    }
+   ],
+   "care": [
+    {
+     "en": "a warm, clean, damp cloth on a boil for 10 minutes, a few times a day",
+     "hi": "फोड़े पर दिन में कुछ बार 10 मिनट गर्म, साफ़, गीला कपड़ा रखें",
+     "kn": "ಕುರುವಿನ ಮೇಲೆ ದಿನಕ್ಕೆ ಕೆಲವು ಬಾರಿ 10 ನಿಮಿಷ ಬೆಚ್ಚಗಿನ, ಸ್ವಚ್ಛ, ಒದ್ದೆ ಬಟ್ಟೆ ಇಡಿ"
+    },
+    {
+     "en": "do not squeeze or pierce it; do not share towels or razors",
+     "hi": "उसे न दबाएँ, न फोड़ें; तौलिया या रेज़र साझा न करें",
+     "kn": "ಅದನ್ನು ಹಿಂಡಬೇಡಿ, ಚುಚ್ಚಬೇಡಿ; ಟವೆಲ್ ಅಥವಾ ರೇಜರ್ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ"
+    }
+   ],
+   "sources": [
+    "NHS: Boils and carbuncles",
+    "DermNet: Folliculitis",
+    "AAD: Boils"
+   ]
+  },
+  "candidiasis": {
+   "group": "infection",
+   "summary": {
+    "en": "A yeast (Candida) infection of warm, moist skin folds such as the groin, under the breasts, the armpits and between toes. More common in hot weather and with diabetes.",
+    "hi": "गर्म, नम त्वचा की तहों — जाँघ के जोड़, स्तनों के नीचे, बगल और उंगलियों के बीच — में यीस्ट (कैंडिडा) का संक्रमण। गर्मी में और डायबिटीज़ में ज़्यादा आम।",
+    "kn": "ತೊಡೆಸಂದು, ಸ್ತನಗಳ ಕೆಳಗೆ, ಕಂಕುಳು ಮತ್ತು ಬೆರಳುಗಳ ನಡುವಿನಂತಹ ಬೆಚ್ಚಗಿನ, ತೇವದ ಚರ್ಮದ ಮಡಿಕೆಗಳಲ್ಲಿ ಯೀಸ್ಟ್ (ಕ್ಯಾಂಡಿಡಾ) ಸೋಂಕು. ಬಿಸಿ ವಾತಾವರಣದಲ್ಲಿ ಮತ್ತು ಮಧುಮೇಹದಲ್ಲಿ ಹೆಚ್ಚು."
+   },
+   "signs": [
+    {
+     "en": "bright red, moist, sore or itchy patch inside a fold",
+     "hi": "तह के अंदर चमकीला लाल, नम, दुखता या खुजली वाला धब्बा",
+     "kn": "ಮಡಿಕೆಯೊಳಗೆ ಹೊಳೆಯುವ ಕೆಂಪು, ತೇವ, ನೋವಿನ ಅಥವಾ ತುರಿಸುವ ಕಲೆ"
+    },
+    {
+     "en": "small red spots just outside the main patch",
+     "hi": "मुख्य धब्बे के ठीक बाहर छोटे लाल दाने",
+     "kn": "ಮುಖ್ಯ ಕಲೆಯ ಹೊರಗೆ ಸಣ್ಣ ಕೆಂಪು ಚುಕ್ಕೆಗಳು"
+    },
+    {
+     "en": "cracks or a white coating in the fold",
+     "hi": "तह में दरारें या सफ़ेद परत",
+     "kn": "ಮಡಿಕೆಯಲ್ಲಿ ಬಿರುಕು ಅಥವಾ ಬಿಳಿ ಪದರ"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "it keeps coming back or spreads",
+     "hi": "बार-बार लौटे या फैले",
+     "kn": "ಮತ್ತೆ ಮತ್ತೆ ಬಂದರೆ ಅಥವಾ ಹರಡಿದರೆ"
+    },
+    {
+     "en": "you have diabetes, are pregnant or have a weak immune system",
+     "hi": "आपको डायबिटीज़ है, आप गर्भवती हैं, या रोग-प्रतिरोधक क्षमता कमज़ोर है",
+     "kn": "ಮಧುಮೇಹ ಇದ್ದರೆ, ಗರ್ಭಿಣಿಯಾಗಿದ್ದರೆ, ಅಥವಾ ರೋಗನಿರೋಧಕ ಶಕ್ತಿ ದುರ್ಬಲವಾಗಿದ್ದರೆ"
+    },
+    {
+     "en": "no better after 2 weeks of keeping the area clean and dry",
+     "hi": "जगह को साफ़ और सूखा रखने के 2 हफ़्ते बाद भी ठीक न हो",
+     "kn": "ಜಾಗವನ್ನು ಸ್ವಚ್ಛ ಮತ್ತು ಒಣಗಿಸಿಟ್ಟು 2 ವಾರವಾದರೂ ಸುಧಾರಿಸದಿದ್ದರೆ"
+    }
+   ],
+   "care": [
+    {
+     "en": "keep folds clean and fully dry; dry gently after bathing",
+     "hi": "तहों को साफ़ और पूरी तरह सूखा रखें; नहाने के बाद धीरे से पोंछें",
+     "kn": "ಮಡಿಕೆಗಳನ್ನು ಸ್ವಚ್ಛವಾಗಿ, ಪೂರ್ಣ ಒಣಗಿಸಿಡಿ; ಸ್ನಾನದ ನಂತರ ನಿಧಾನವಾಗಿ ಒರೆಸಿ"
+    },
+    {
+     "en": "loose cotton clothes; avoid steroid creams on it",
+     "hi": "ढीले सूती कपड़े; इस पर स्टेरॉयड क्रीम न लगाएँ",
+     "kn": "ಸಡಿಲ ಹತ್ತಿ ಬಟ್ಟೆ; ಇದರ ಮೇಲೆ ಸ್ಟೀರಾಯ್ಡ್ ಕ್ರೀಮ್ ಹಚ್ಚಬೇಡಿ"
+    }
+   ],
+   "sources": [
+    "NHS: Intertrigo",
+    "DermNet: Cutaneous candidiasis"
+   ]
+  },
+  "insect_bite": {
+   "group": "rash",
+   "summary": {
+    "en": "Itchy red bumps from mosquitoes, bed bugs, fleas, mites or other insects. Most settle within a few days.",
+    "hi": "मच्छर, खटमल, पिस्सू, घुन या दूसरे कीड़ों से खुजली वाले लाल दाने। ज़्यादातर कुछ दिनों में ठीक हो जाते हैं।",
+    "kn": "ಸೊಳ್ಳೆ, ತಿಗಣೆ, ಚಿಗಟ, ಹುಳು ಅಥವಾ ಇತರ ಕೀಟಗಳಿಂದ ತುರಿಸುವ ಕೆಂಪು ಗುಳ್ಳೆಗಳು. ಹೆಚ್ಚಿನವು ಕೆಲವು ದಿನಗಳಲ್ಲಿ ಸರಿಯಾಗುತ್ತವೆ."
+   },
+   "signs": [
+    {
+     "en": "small itchy red bumps, sometimes with a tiny central dot",
+     "hi": "छोटे खुजली वाले लाल दाने, कभी बीच में छोटा बिंदु",
+     "kn": "ಸಣ್ಣ ತುರಿಸುವ ಕೆಂಪು ಗುಳ್ಳೆಗಳು, ಕೆಲವೊಮ್ಮೆ ನಡುವೆ ಸಣ್ಣ ಚುಕ್ಕೆ"
+    },
+    {
+     "en": "bumps in a line or cluster on uncovered skin",
+     "hi": "खुली त्वचा पर कतार या झुंड में दाने",
+     "kn": "ಮುಚ್ಚದ ಚರ್ಮದ ಮೇಲೆ ಸಾಲು ಅಥವಾ ಗುಂಪಿನಲ್ಲಿ ಗುಳ್ಳೆಗಳು"
+    },
+    {
+     "en": "a larger swollen, itchy area in people who react strongly",
+     "hi": "तेज़ प्रतिक्रिया वाले लोगों में बड़ी सूजी हुई खुजली वाली जगह",
+     "kn": "ತೀವ್ರ ಪ್ರತಿಕ್ರಿಯೆ ಇರುವವರಲ್ಲಿ ದೊಡ್ಡ ಊದಿಕೊಂಡ, ತುರಿಸುವ ಜಾಗ"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "EMERGENCY: swelling of the face, lips or throat, or trouble breathing — go to a hospital now",
+     "hi": "आपातकाल: चेहरे, होंठों या गले में सूजन, या साँस में दिक्कत — अभी अस्पताल जाएँ",
+     "kn": "ತುರ್ತು: ಮುಖ, ತುಟಿ ಅಥವಾ ಗಂಟಲು ಊತ, ಅಥವಾ ಉಸಿರಾಟದ ತೊಂದರೆ — ಈಗಲೇ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ"
+    },
+    {
+     "en": "fever, or painful redness spreading around a bite",
+     "hi": "बुखार, या काटे की जगह के आसपास फैलती दर्द वाली लाली",
+     "kn": "ಜ್ವರ, ಅಥವಾ ಕಚ್ಚಿದ ಜಾಗದ ಸುತ್ತ ಹರಡುವ ನೋವಿನ ಕೆಂಪು"
+    },
+    {
+     "en": "new bites keep appearing at home (possible bed bugs or scabies)",
+     "hi": "घर में नए दाने आते रहें (खटमल या खुजली/स्केबीज़ हो सकती है)",
+     "kn": "ಮನೆಯಲ್ಲಿ ಹೊಸ ಕಚ್ಚುಗಳು ಬರುತ್ತಲೇ ಇದ್ದರೆ (ತಿಗಣೆ ಅಥವಾ ಕಜ್ಜಿ ಇರಬಹುದು)"
+    }
+   ],
+   "care": [
+    {
+     "en": "wash with soap and water; a cold compress eases the itch",
+     "hi": "साबुन-पानी से धोएँ; ठंडी पट्टी खुजली कम करती है",
+     "kn": "ಸೋಪು-ನೀರಿನಿಂದ ತೊಳೆಯಿರಿ; ತಣ್ಣನೆಯ ಪಟ್ಟಿ ತುರಿಕೆ ಕಡಿಮೆ ಮಾಡುತ್ತದೆ"
+    },
+    {
+     "en": "try not to scratch; use nets, screens and covering clothes",
+     "hi": "खुजाने से बचें; मच्छरदानी, जाली और ढकने वाले कपड़े इस्तेमाल करें",
+     "kn": "ಕೆರೆಯದಿರಲು ಪ್ರಯತ್ನಿಸಿ; ಸೊಳ್ಳೆಪರದೆ, ಜಾಲರಿ ಮತ್ತು ಮುಚ್ಚುವ ಬಟ್ಟೆ ಬಳಸಿ"
+    }
+   ],
+   "sources": [
+    "NHS: Insect bites and stings",
+    "DermNet: Insect bites"
+   ]
+  },
+  "lichen_simplex_prurigo": {
+   "group": "rash",
+   "summary": {
+    "en": "Very itchy patches or bumps where repeated scratching or rubbing has thickened the skin. The itch and the scratching keep each other going.",
+    "hi": "बहुत खुजली वाले धब्बे या उभार, जहाँ बार-बार खुजाने या रगड़ने से त्वचा मोटी हो गई है। खुजली और खुजाना एक-दूसरे को बढ़ाते रहते हैं।",
+    "kn": "ಮತ್ತೆ ಮತ್ತೆ ಕೆರೆಯುವುದು ಅಥವಾ ಉಜ್ಜುವುದರಿಂದ ಚರ್ಮ ದಪ್ಪವಾದ, ತುಂಬಾ ತುರಿಸುವ ಕಲೆಗಳು ಅಥವಾ ಗುಳ್ಳೆಗಳು. ತುರಿಕೆ ಮತ್ತು ಕೆರೆತ ಒಂದನ್ನೊಂದು ಹೆಚ್ಚಿಸುತ್ತವೆ."
+   },
+   "signs": [
+    {
+     "en": "a thick, leathery, darker patch with deep skin lines",
+     "hi": "मोटा, चमड़े जैसा, गहरा धब्बा जिसमें त्वचा की रेखाएँ गहरी हों",
+     "kn": "ಆಳವಾದ ಗೆರೆಗಳಿರುವ ದಪ್ಪ, ಚರ್ಮದಂತಹ, ಗಾಢ ಕಲೆ"
+    },
+    {
+     "en": "very itchy firm bumps on the arms or legs",
+     "hi": "बाँहों या पैरों पर बहुत खुजली वाले सख़्त उभार",
+     "kn": "ಕೈ ಅಥವಾ ಕಾಲುಗಳ ಮೇಲೆ ತುಂಬಾ ತುರಿಸುವ ಗಟ್ಟಿ ಗುಳ್ಳೆಗಳು"
+    },
+    {
+     "en": "often on the neck, ankles, wrists or forearms",
+     "hi": "अक्सर गर्दन, टखनों, कलाइयों या अग्रबाहुओं पर",
+     "kn": "ಅನೇಕ ಬಾರಿ ಕುತ್ತಿಗೆ, ಹಿಮ್ಮಡಿ, ಮಣಿಕಟ್ಟು ಅಥವಾ ಮುಂಗೈ ಮೇಲೆ"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "the itch disturbs sleep or daily life",
+     "hi": "खुजली से नींद या रोज़मर्रा का काम बिगड़े",
+     "kn": "ತುರಿಕೆಯಿಂದ ನಿದ್ದೆ ಅಥವಾ ದಿನಚರಿ ಹಾಳಾದರೆ"
+    },
+    {
+     "en": "bumps bleed, ooze or look infected",
+     "hi": "उभारों से ख़ून या पानी निकले या वे संक्रमित लगें",
+     "kn": "ಗುಳ್ಳೆಗಳಿಂದ ರಕ್ತ ಅಥವಾ ದ್ರವ ಬಂದರೆ ಅಥವಾ ಸೋಂಕಿನಂತೆ ಕಂಡರೆ"
+    },
+    {
+     "en": "itching all over the body without a rash",
+     "hi": "बिना दाने के पूरे शरीर में खुजली",
+     "kn": "ದದ್ದು ಇಲ್ಲದೆ ಇಡೀ ದೇಹದಲ್ಲಿ ತುರಿಕೆ"
+    }
+   ],
+   "care": [
+    {
+     "en": "keep nails short and cover patches at night",
+     "hi": "नाख़ून छोटे रखें और रात में धब्बों को ढकें",
+     "kn": "ಉಗುರುಗಳನ್ನು ಚಿಕ್ಕದಾಗಿಡಿ; ರಾತ್ರಿ ಕಲೆಗಳನ್ನು ಮುಚ್ಚಿ"
+    },
+    {
+     "en": "moisturise often with a plain, fragrance-free cream; press or cool the skin instead of scratching",
+     "hi": "सादी, बिना ख़ुशबू की क्रीम बार-बार लगाएँ; खुजाने के बजाय दबाएँ या ठंडा करें",
+     "kn": "ಸರಳ, ಸುಗಂಧವಿಲ್ಲದ ಕ್ರೀಮ್ ಆಗಾಗ ಹಚ್ಚಿ; ಕೆರೆಯುವ ಬದಲು ಒತ್ತಿ ಅಥವಾ ತಣ್ಣಗಾಗಿಸಿ"
+    }
+   ],
+   "sources": [
+    "DermNet: Lichen simplex",
+    "DermNet: Prurigo nodularis",
+    "AAD: Prurigo nodularis"
+   ]
+  },
+  "photodermatitis": {
+   "group": "rash",
+   "summary": {
+    "en": "A rash on skin exposed to sunlight, caused by a reaction to the sun itself or to the sun together with a medicine, plant juice or product on the skin.",
+    "hi": "धूप में खुली त्वचा पर होने वाले दाने — ख़ुद धूप से, या धूप के साथ किसी दवा, पौधे के रस या त्वचा पर लगे उत्पाद की प्रतिक्रिया से।",
+    "kn": "ಬಿಸಿಲಿಗೆ ತೆರೆದ ಚರ್ಮದ ಮೇಲೆ ದದ್ದು — ಬಿಸಿಲಿನಿಂದಲೇ, ಅಥವಾ ಬಿಸಿಲಿನ ಜೊತೆ ಔಷಧಿ, ಸಸ್ಯದ ರಸ ಅಥವಾ ಚರ್ಮದ ಮೇಲಿನ ಉತ್ಪನ್ನದ ಪ್ರತಿಕ್ರಿಯೆಯಿಂದ."
+   },
+   "signs": [
+    {
+     "en": "itchy or burning rash on the face, neck, backs of hands or forearms",
+     "hi": "चेहरे, गर्दन, हाथों के पीछे या अग्रबाहुओं पर खुजली या जलन वाले दाने",
+     "kn": "ಮುಖ, ಕುತ್ತಿಗೆ, ಕೈಗಳ ಹಿಂಭಾಗ ಅಥವಾ ಮುಂಗೈ ಮೇಲೆ ತುರಿಸುವ ಅಥವಾ ಉರಿಯುವ ದದ್ದು"
+    },
+    {
+     "en": "skin covered by clothes stays clear",
+     "hi": "कपड़ों से ढकी त्वचा साफ़ रहती है",
+     "kn": "ಬಟ್ಟೆಯಿಂದ ಮುಚ್ಚಿದ ಚರ್ಮ ಸ್ವಚ್ಛವಾಗಿರುತ್ತದೆ"
+    },
+    {
+     "en": "it flares after time in the sun",
+     "hi": "धूप में रहने के बाद बढ़ता है",
+     "kn": "ಬಿಸಿಲಿನಲ್ಲಿದ್ದ ನಂತರ ಹೆಚ್ಚಾಗುತ್ತದೆ"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "blisters or severe burning after little sun",
+     "hi": "थोड़ी धूप के बाद छाले या तेज़ जलन",
+     "kn": "ಸ್ವಲ್ಪ ಬಿಸಿಲಿನ ನಂತರ ಗುಳ್ಳೆಗಳು ಅಥವಾ ತೀವ್ರ ಉರಿ"
+    },
+    {
+     "en": "it began after a new medicine — ask the doctor before stopping any prescribed medicine",
+     "hi": "यह किसी नई दवा के बाद शुरू हुआ — डॉक्टर की दी दवा बंद करने से पहले पूछें",
+     "kn": "ಹೊಸ ಔಷಧಿಯ ನಂತರ ಶುರುವಾದರೆ — ವೈದ್ಯರು ಕೊಟ್ಟ ಔಷಧಿ ನಿಲ್ಲಿಸುವ ಮೊದಲು ಕೇಳಿ"
+    },
+    {
+     "en": "joint pain, fever or tiredness with the rash",
+     "hi": "दानों के साथ जोड़ों में दर्द, बुखार या थकान",
+     "kn": "ದದ್ದಿನ ಜೊತೆ ಕೀಲು ನೋವು, ಜ್ವರ ಅಥವಾ ಆಯಾಸ"
+    }
+   ],
+   "care": [
+    {
+     "en": "shade, a wide hat and covering clothes in the midday sun",
+     "hi": "दोपहर की धूप में छाया, चौड़ी टोपी और ढकने वाले कपड़े",
+     "kn": "ಮಧ್ಯಾಹ್ನದ ಬಿಸಿಲಿನಲ್ಲಿ ನೆರಳು, ಅಗಲ ಟೋಪಿ ಮತ್ತು ಮುಚ್ಚುವ ಬಟ್ಟೆ"
+    },
+    {
+     "en": "broad-spectrum sunscreen on exposed skin",
+     "hi": "खुली त्वचा पर ब्रॉड-स्पेक्ट्रम सनस्क्रीन",
+     "kn": "ತೆರೆದ ಚರ್ಮಕ್ಕೆ ಬ್ರಾಡ್-ಸ್ಪೆಕ್ಟ್ರಮ್ ಸನ್‌ಸ್ಕ್ರೀನ್"
+    }
+   ],
+   "sources": [
+    "DermNet: Photosensitivity",
+    "NHS: Polymorphic light eruption"
+   ]
+  },
+  "lichen_planus": {
+   "group": "rash",
+   "summary": {
+    "en": "An inflammatory condition — not an infection and not contagious — that causes itchy, flat-topped purple or dark bumps. It can also affect the mouth, nails and scalp.",
+    "hi": "एक सूजन वाली स्थिति — संक्रमण नहीं और छूत की नहीं — जिसमें खुजली वाले, चपटे ऊपर वाले बैंगनी या गहरे उभार होते हैं। यह मुँह, नाख़ून और सिर को भी प्रभावित कर सकती है।",
+    "kn": "ಉರಿಯೂತದ ಸ್ಥಿತಿ — ಸೋಂಕಲ್ಲ, ಅಂಟುವುದಿಲ್ಲ — ತುರಿಸುವ, ಚಪ್ಪಟೆ ಮೇಲ್ಭಾಗದ ನೇರಳೆ ಅಥವಾ ಗಾಢ ಗುಳ್ಳೆಗಳು. ಬಾಯಿ, ಉಗುರು ಮತ್ತು ನೆತ್ತಿಯ ಮೇಲೂ ಪರಿಣಾಮ ಬೀರಬಹುದು."
+   },
+   "signs": [
+    {
+     "en": "flat, shiny, itchy bumps — purple, or dark brown on brown skin",
+     "hi": "चपटे, चमकदार, खुजली वाले उभार — बैंगनी, या भूरी त्वचा पर गहरे भूरे",
+     "kn": "ಚಪ್ಪಟೆ, ಹೊಳೆಯುವ, ತುರಿಸುವ ಗುಳ್ಳೆಗಳು — ನೇರಳೆ, ಅಥವಾ ಕಂದು ಚರ್ಮದ ಮೇಲೆ ಗಾಢ ಕಂದು"
+    },
+    {
+     "en": "white lacy lines inside the cheeks",
+     "hi": "गालों के अंदर सफ़ेद जाली जैसी रेखाएँ",
+     "kn": "ಕೆನ್ನೆಯ ಒಳಗೆ ಬಿಳಿ ಜಾಲರಿಯಂತಹ ಗೆರೆಗಳು"
+    },
+    {
+     "en": "often on the wrists, ankles and lower back; may leave dark marks",
+     "hi": "अक्सर कलाइयों, टखनों और कमर के निचले हिस्से पर; गहरे निशान छोड़ सकते हैं",
+     "kn": "ಅನೇಕ ಬಾರಿ ಮಣಿಕಟ್ಟು, ಹಿಮ್ಮಡಿ ಮತ್ತು ಕೆಳಬೆನ್ನಿನ ಮೇಲೆ; ಗಾಢ ಗುರುತು ಉಳಿಯಬಹುದು"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "sores in the mouth, or pain when eating",
+     "hi": "मुँह में छाले, या खाते समय दर्द",
+     "kn": "ಬಾಯಲ್ಲಿ ಹುಣ್ಣು, ಅಥವಾ ತಿನ್ನುವಾಗ ನೋವು"
+    },
+    {
+     "en": "nail changes or patchy hair loss",
+     "hi": "नाख़ूनों में बदलाव या जगह-जगह बाल झड़ना",
+     "kn": "ಉಗುರಿನ ಬದಲಾವಣೆ ಅಥವಾ ತೇಪೆ ತೇಪೆಯಾಗಿ ಕೂದಲು ಉದುರುವುದು"
+    },
+    {
+     "en": "a mouth sore that does not heal in 3 weeks",
+     "hi": "मुँह का छाला जो 3 हफ़्ते में न भरे",
+     "kn": "3 ವಾರದಲ್ಲಿ ವಾಸಿಯಾಗದ ಬಾಯಿ ಹುಣ್ಣು"
+    }
+   ],
+   "care": [
+    {
+     "en": "avoid scratching and rubbing; use mild, fragrance-free soap",
+     "hi": "खुजाने और रगड़ने से बचें; हल्का, बिना ख़ुशबू का साबुन",
+     "kn": "ಕೆರೆಯುವುದು, ಉಜ್ಜುವುದು ಬೇಡ; ಸೌಮ್ಯ, ಸುಗಂಧವಿಲ್ಲದ ಸೋಪು"
+    },
+    {
+     "en": "for mouth changes, avoid tobacco and very spicy or sour food",
+     "hi": "मुँह में बदलाव हो तो तंबाकू और बहुत तीखा या खट्टा भोजन न लें",
+     "kn": "ಬಾಯಲ್ಲಿ ಬದಲಾವಣೆ ಇದ್ದರೆ ತಂಬಾಕು ಮತ್ತು ತುಂಬಾ ಖಾರ ಅಥವಾ ಹುಳಿ ಆಹಾರ ಬೇಡ"
+    }
+   ],
+   "sources": [
+    "NHS: Lichen planus",
+    "AAD: Lichen planus",
+    "DermNet: Lichen planus"
+   ]
+  },
+  "drug_eruption": {
+   "group": "rash",
+   "summary": {
+    "en": "A skin reaction to a medicine, usually starting days to weeks after a new one. Most are mild, but a few are emergencies.",
+    "hi": "किसी दवा से त्वचा की प्रतिक्रिया, आमतौर पर नई दवा के कुछ दिनों से कुछ हफ़्तों बाद। ज़्यादातर हल्की होती हैं, पर कुछ आपातकाल होती हैं।",
+    "kn": "ಔಷಧಿಗೆ ಚರ್ಮದ ಪ್ರತಿಕ್ರಿಯೆ, ಸಾಮಾನ್ಯವಾಗಿ ಹೊಸ ಔಷಧಿಯ ಕೆಲವು ದಿನಗಳಿಂದ ವಾರಗಳ ನಂತರ. ಹೆಚ್ಚಿನವು ಸೌಮ್ಯ, ಆದರೆ ಕೆಲವು ತುರ್ತು."
+   },
+   "signs": [
+    {
+     "en": "a widespread red, spotty rash starting on the body",
+     "hi": "शरीर से शुरू होने वाले फैले हुए लाल दाने",
+     "kn": "ದೇಹದಿಂದ ಶುರುವಾಗುವ ವ್ಯಾಪಕ ಕೆಂಪು ಚುಕ್ಕೆ ದದ್ದು"
+    },
+    {
+     "en": "a round dark patch that returns in the same place each time the medicine is taken",
+     "hi": "गोल गहरा धब्बा जो हर बार दवा लेने पर उसी जगह लौटे",
+     "kn": "ಔಷಧಿ ತೆಗೆದುಕೊಂಡಾಗಲೆಲ್ಲ ಅದೇ ಜಾಗದಲ್ಲಿ ಮರಳುವ ದುಂಡು ಗಾಢ ಕಲೆ"
+    },
+    {
+     "en": "itch, sometimes a mild fever",
+     "hi": "खुजली, कभी हल्का बुखार",
+     "kn": "ತುರಿಕೆ, ಕೆಲವೊಮ್ಮೆ ಸೌಮ್ಯ ಜ್ವರ"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "EMERGENCY: blisters, peeling skin, sores in the mouth, eyes or genitals, or high fever — go to a hospital now",
+     "hi": "आपातकाल: छाले, त्वचा उतरना, मुँह, आँखों या जननांगों में छाले, या तेज़ बुखार — अभी अस्पताल जाएँ",
+     "kn": "ತುರ್ತು: ಗುಳ್ಳೆಗಳು, ಚರ್ಮ ಸುಲಿಯುವುದು, ಬಾಯಿ, ಕಣ್ಣು ಅಥವಾ ಜನನಾಂಗದಲ್ಲಿ ಹುಣ್ಣು, ಅಥವಾ ತೀವ್ರ ಜ್ವರ — ಈಗಲೇ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ"
+    },
+    {
+     "en": "EMERGENCY: swelling of the face or lips, or trouble breathing",
+     "hi": "आपातकाल: चेहरे या होंठों में सूजन, या साँस में दिक्कत",
+     "kn": "ತುರ್ತು: ಮುಖ ಅಥವಾ ತುಟಿ ಊತ, ಅಥವಾ ಉಸಿರಾಟದ ತೊಂದರೆ"
+    },
+    {
+     "en": "any rash after a new medicine: contact the doctor who prescribed it soon, and ask before the next dose",
+     "hi": "नई दवा के बाद कोई भी दाना: दवा देने वाले डॉक्टर से जल्दी संपर्क करें, और अगली ख़ुराक से पहले पूछें",
+     "kn": "ಹೊಸ ಔಷಧಿಯ ನಂತರ ಯಾವುದೇ ದದ್ದು: ಔಷಧಿ ಕೊಟ್ಟ ವೈದ್ಯರನ್ನು ಬೇಗ ಸಂಪರ್ಕಿಸಿ, ಮುಂದಿನ ಡೋಸ್ ಮೊದಲು ಕೇಳಿ"
+    }
+   ],
+   "care": [
+    {
+     "en": "write down every medicine and supplement taken in the last 8 weeks",
+     "hi": "पिछले 8 हफ़्तों में ली गई हर दवा और सप्लीमेंट लिख लें",
+     "kn": "ಕಳೆದ 8 ವಾರಗಳಲ್ಲಿ ತೆಗೆದುಕೊಂಡ ಪ್ರತಿಯೊಂದು ಔಷಧಿ ಮತ್ತು ಪೂರಕವನ್ನು ಬರೆದಿಡಿ"
+    },
+    {
+     "en": "keep the medicine strip or box to show the doctor",
+     "hi": "डॉक्टर को दिखाने के लिए दवा की पट्टी या डिब्बा रखें",
+     "kn": "ವೈದ್ಯರಿಗೆ ತೋರಿಸಲು ಔಷಧಿಯ ಪಟ್ಟಿ ಅಥವಾ ಡಬ್ಬಿ ಇಟ್ಟುಕೊಳ್ಳಿ"
+    }
+   ],
+   "sources": [
+    "DermNet: Drug eruptions",
+    "NHS: Stevens-Johnson syndrome"
+   ]
+  },
+  "vasculitis_purpura": {
+   "group": "spots",
+   "summary": {
+    "en": "Small red-purple spots or bruise-like patches that do not fade when pressed, from bleeding out of, or inflammation of, small blood vessels. These need a doctor's check.",
+    "hi": "छोटे लाल-बैंगनी धब्बे या चोट जैसे निशान जो दबाने पर नहीं मिटते — छोटी रक्त-नलिकाओं से ख़ून रिसने या उनकी सूजन से। इनकी डॉक्टर से जाँच ज़रूरी है।",
+    "kn": "ಒತ್ತಿದಾಗ ಮಾಸದ ಸಣ್ಣ ಕೆಂಪು-ನೇರಳೆ ಚುಕ್ಕೆಗಳು ಅಥವಾ ಗಾಯದಂತಹ ಕಲೆಗಳು — ಸಣ್ಣ ರಕ್ತನಾಳಗಳಿಂದ ರಕ್ತ ಸೋರಿಕೆ ಅಥವಾ ಅವುಗಳ ಉರಿಯೂತದಿಂದ. ವೈದ್ಯರ ಪರೀಕ್ಷೆ ಅಗತ್ಯ."
+   },
+   "signs": [
+    {
+     "en": "red or purple dots or patches, often on the lower legs",
+     "hi": "लाल या बैंगनी बिंदु या धब्बे, अक्सर पिंडलियों पर",
+     "kn": "ಕೆಂಪು ಅಥವಾ ನೇರಳೆ ಚುಕ್ಕೆ ಅಥವಾ ಕಲೆಗಳು, ಅನೇಕ ಬಾರಿ ಕೆಳಗಾಲಿನ ಮೇಲೆ"
+    },
+    {
+     "en": "they stay visible when pressed with a clear glass",
+     "hi": "साफ़ गिलास से दबाने पर भी दिखते रहते हैं",
+     "kn": "ಪಾರದರ್ಶಕ ಲೋಟದಿಂದ ಒತ್ತಿದರೂ ಕಾಣುತ್ತಲೇ ಇರುತ್ತವೆ"
+    },
+    {
+     "en": "they may be raised, sore or form small ulcers",
+     "hi": "उभरे, दुखते, या छोटे घाव बना सकते हैं",
+     "kn": "ಉಬ್ಬಿರಬಹುದು, ನೋಯಬಹುದು ಅಥವಾ ಸಣ್ಣ ಹುಣ್ಣಾಗಬಹುದು"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "EMERGENCY: a rash that does not fade, with fever, feeling very unwell, stiff neck or confusion — go to a hospital now",
+     "hi": "आपातकाल: न मिटने वाले दाने के साथ बुखार, बहुत बीमार महसूस करना, गर्दन अकड़ना या भ्रम — अभी अस्पताल जाएँ",
+     "kn": "ತುರ್ತು: ಮಾಸದ ದದ್ದಿನ ಜೊತೆ ಜ್ವರ, ತುಂಬಾ ಅಸ್ವಸ್ಥತೆ, ಕುತ್ತಿಗೆ ಬಿಗಿತ ಅಥವಾ ಗೊಂದಲ — ಈಗಲೇ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ"
+    },
+    {
+     "en": "see a doctor soon for any new spots that do not fade",
+     "hi": "न मिटने वाले किसी भी नए धब्बे के लिए जल्दी डॉक्टर को दिखाएँ",
+     "kn": "ಮಾಸದ ಯಾವುದೇ ಹೊಸ ಚುಕ್ಕೆಗಳಿಗೆ ಬೇಗ ವೈದ್ಯರನ್ನು ಕಾಣಿ"
+    },
+    {
+     "en": "blood in urine, tummy pain, joint pain, bleeding gums or nosebleeds",
+     "hi": "पेशाब में ख़ून, पेट दर्द, जोड़ों में दर्द, मसूड़ों से ख़ून या नकसीर",
+     "kn": "ಮೂತ್ರದಲ್ಲಿ ರಕ್ತ, ಹೊಟ್ಟೆ ನೋವು, ಕೀಲು ನೋವು, ಒಸಡಿನಿಂದ ರಕ್ತ ಅಥವಾ ಮೂಗಿನಿಂದ ರಕ್ತ"
+    }
+   ],
+   "care": [
+    {
+     "en": "do the glass test and tell the doctor the result",
+     "hi": "गिलास वाली जाँच करें और नतीजा डॉक्टर को बताएँ",
+     "kn": "ಲೋಟದ ಪರೀಕ್ಷೆ ಮಾಡಿ, ಫಲಿತಾಂಶವನ್ನು ವೈದ್ಯರಿಗೆ ತಿಳಿಸಿ"
+    },
+    {
+     "en": "list recent infections and new medicines",
+     "hi": "हाल के संक्रमण और नई दवाओं की सूची बनाएँ",
+     "kn": "ಇತ್ತೀಚಿನ ಸೋಂಕುಗಳು ಮತ್ತು ಹೊಸ ಔಷಧಿಗಳ ಪಟ್ಟಿ ಮಾಡಿ"
+    }
+   ],
+   "sources": [
+    "NHS: Meningitis (glass test)",
+    "DermNet: Purpura",
+    "DermNet: Cutaneous vasculitis"
+   ]
+  },
+  "bullous": {
+   "group": "spots",
+   "summary": {
+    "en": "Conditions where large fluid-filled blisters form, such as bullous pemphigoid (mostly in older adults) or pemphigus. Some are autoimmune and need a specialist.",
+    "hi": "ऐसी स्थितियाँ जिनमें बड़े, पानी भरे छाले बनते हैं, जैसे बुलस पेम्फिगॉइड (ज़्यादातर बुज़ुर्गों में) या पेम्फिगस। कुछ ऑटो-इम्यून होती हैं और विशेषज्ञ की ज़रूरत होती है।",
+    "kn": "ದೊಡ್ಡ, ದ್ರವ ತುಂಬಿದ ಗುಳ್ಳೆಗಳು ಬರುವ ಸ್ಥಿತಿಗಳು, ಉದಾ. ಬುಲಸ್ ಪೆಮ್ಫಿಗಾಯ್ಡ್ (ಹೆಚ್ಚಾಗಿ ವಯಸ್ಸಾದವರಲ್ಲಿ) ಅಥವಾ ಪೆಮ್ಫಿಗಸ್. ಕೆಲವು ಸ್ವಯಂ-ನಿರೋಧಕ; ತಜ್ಞರ ಅಗತ್ಯವಿದೆ."
+   },
+   "signs": [
+    {
+     "en": "tense or fragile blisters on normal or red skin",
+     "hi": "सामान्य या लाल त्वचा पर कसे हुए या नाज़ुक छाले",
+     "kn": "ಸಾಮಾನ್ಯ ಅಥವಾ ಕೆಂಪು ಚರ್ಮದ ಮೇಲೆ ಬಿಗಿಯಾದ ಅಥವಾ ಸುಲಭವಾಗಿ ಒಡೆಯುವ ಗುಳ್ಳೆಗಳು"
+    },
+    {
+     "en": "raw areas where blisters have burst",
+     "hi": "जहाँ छाले फूटे हों वहाँ कच्ची त्वचा",
+     "kn": "ಗುಳ್ಳೆ ಒಡೆದ ಜಾಗದಲ್ಲಿ ಹಸಿ ಚರ್ಮ"
+    },
+    {
+     "en": "itching before blisters appear; sometimes sores in the mouth",
+     "hi": "छाले आने से पहले खुजली; कभी मुँह में छाले",
+     "kn": "ಗುಳ್ಳೆಗಳಿಗೆ ಮೊದಲು ತುರಿಕೆ; ಕೆಲವೊಮ್ಮೆ ಬಾಯಲ್ಲಿ ಹುಣ್ಣು"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "always see a doctor for blisters without a clear cause",
+     "hi": "बिना साफ़ कारण के छालों के लिए हमेशा डॉक्टर को दिखाएँ",
+     "kn": "ಸ್ಪಷ್ಟ ಕಾರಣವಿಲ್ಲದ ಗುಳ್ಳೆಗಳಿಗೆ ಯಾವಾಗಲೂ ವೈದ್ಯರನ್ನು ಕಾಣಿ"
+    },
+    {
+     "en": "EMERGENCY: widespread blisters or peeling, or blisters with fever or in the mouth and eyes — go to a hospital now",
+     "hi": "आपातकाल: फैले हुए छाले या त्वचा उतरना, या बुखार के साथ या मुँह और आँखों में छाले — अभी अस्पताल जाएँ",
+     "kn": "ತುರ್ತು: ವ್ಯಾಪಕ ಗುಳ್ಳೆಗಳು ಅಥವಾ ಚರ್ಮ ಸುಲಿಯುವುದು, ಅಥವಾ ಜ್ವರದೊಂದಿಗೆ ಅಥವಾ ಬಾಯಿ, ಕಣ್ಣಿನಲ್ಲಿ ಗುಳ್ಳೆಗಳು — ಈಗಲೇ ಆಸ್ಪತ್ರೆಗೆ ಹೋಗಿ"
+    },
+    {
+     "en": "blisters after starting a new medicine",
+     "hi": "नई दवा शुरू करने के बाद छाले",
+     "kn": "ಹೊಸ ಔಷಧಿ ಶುರುಮಾಡಿದ ನಂತರ ಗುಳ್ಳೆಗಳು"
+    }
+   ],
+   "care": [
+    {
+     "en": "do not pop blisters; keep them clean and covered with a non-stick dressing",
+     "hi": "छाले न फोड़ें; साफ़ रखें और न चिपकने वाली पट्टी से ढकें",
+     "kn": "ಗುಳ್ಳೆಗಳನ್ನು ಒಡೆಯಬೇಡಿ; ಸ್ವಚ್ಛವಾಗಿಟ್ಟು ಅಂಟದ ಪಟ್ಟಿಯಿಂದ ಮುಚ್ಚಿ"
+    },
+    {
+     "en": "watch for pus, spreading redness or fever",
+     "hi": "मवाद, फैलती लाली या बुखार पर नज़र रखें",
+     "kn": "ಕೀವು, ಹರಡುವ ಕೆಂಪು ಅಥವಾ ಜ್ವರದ ಮೇಲೆ ಗಮನವಿಡಿ"
+    }
+   ],
+   "sources": [
+    "NHS: Bullous pemphigoid",
+    "NHS: Pemphigus vulgaris",
+    "DermNet: Bullous pemphigoid"
+   ]
+  },
+  "granulomatous": {
+   "group": "spots",
+   "summary": {
+    "en": "Conditions where small clusters of immune cells form in the skin, such as granuloma annulare or sarcoidosis. In India, leprosy and skin tuberculosis are important causes to rule out.",
+    "hi": "ऐसी स्थितियाँ जिनमें त्वचा में प्रतिरक्षा कोशिकाओं के छोटे गुच्छे बनते हैं, जैसे ग्रैन्युलोमा एन्युलेयर या सार्कॉइडोसिस। भारत में कुष्ठ रोग और त्वचा की टीबी को जाँचकर बाहर करना ज़रूरी है।",
+    "kn": "ಚರ್ಮದಲ್ಲಿ ರೋಗನಿರೋಧಕ ಕೋಶಗಳ ಸಣ್ಣ ಗುಂಪುಗಳು ರೂಪುಗೊಳ್ಳುವ ಸ್ಥಿತಿಗಳು, ಉದಾ. ಗ್ರ್ಯಾನ್ಯುಲೋಮಾ ಆನ್ಯುಲೇರ್ ಅಥವಾ ಸಾರ್ಕಾಯ್ಡೋಸಿಸ್. ಭಾರತದಲ್ಲಿ ಕುಷ್ಠರೋಗ ಮತ್ತು ಚರ್ಮದ ಕ್ಷಯವನ್ನು ಪರೀಕ್ಷಿಸಿ ತಳ್ಳಿಹಾಕುವುದು ಮುಖ್ಯ."
+   },
+   "signs": [
+    {
+     "en": "rings or bumps that are skin-coloured, red or brown",
+     "hi": "त्वचा के रंग के, लाल या भूरे छल्ले या उभार",
+     "kn": "ಚರ್ಮದ ಬಣ್ಣದ, ಕೆಂಪು ಅಥವಾ ಕಂದು ಉಂಗುರಗಳು ಅಥವಾ ಗುಳ್ಳೆಗಳು"
+    },
+    {
+     "en": "firm patches that grow slowly over weeks to months",
+     "hi": "सख़्त धब्बे जो हफ़्तों-महीनों में धीरे-धीरे बढ़ें",
+     "kn": "ವಾರಗಳಿಂದ ತಿಂಗಳುಗಳಲ್ಲಿ ನಿಧಾನವಾಗಿ ಬೆಳೆಯುವ ಗಟ್ಟಿ ಕಲೆಗಳು"
+    },
+    {
+     "en": "a patch with less feeling — needs a leprosy check",
+     "hi": "कम संवेदना वाला धब्बा — कुष्ठ रोग की जाँच ज़रूरी",
+     "kn": "ಕಡಿಮೆ ಸಂವೇದನೆಯ ಕಲೆ — ಕುಷ್ಠರೋಗ ಪರೀಕ್ಷೆ ಅಗತ್ಯ"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "any patch with less feeling to touch, heat or pain",
+     "hi": "छूने, गर्मी या दर्द की कम संवेदना वाला कोई भी धब्बा",
+     "kn": "ಸ್ಪರ್ಶ, ಶಾಖ ಅಥವಾ ನೋವಿನ ಸಂವೇದನೆ ಕಡಿಮೆ ಇರುವ ಯಾವುದೇ ಕಲೆ"
+    },
+    {
+     "en": "lumps or patches that keep growing or do not go away",
+     "hi": "गाँठें या धब्बे जो बढ़ते रहें या न जाएँ",
+     "kn": "ಬೆಳೆಯುತ್ತಲೇ ಇರುವ ಅಥವಾ ಹೋಗದ ಗಡ್ಡೆ ಅಥವಾ ಕಲೆಗಳು"
+    },
+    {
+     "en": "cough, weight loss, fever, or eye or breathing problems as well",
+     "hi": "साथ में खाँसी, वज़न घटना, बुखार, या आँख या साँस की तकलीफ़",
+     "kn": "ಜೊತೆಗೆ ಕೆಮ್ಮು, ತೂಕ ಇಳಿಕೆ, ಜ್ವರ, ಅಥವಾ ಕಣ್ಣು ಅಥವಾ ಉಸಿರಾಟದ ತೊಂದರೆ"
+    }
+   ],
+   "care": [
+    {
+     "en": "use the touch test on the result screen and show the answer to a doctor",
+     "hi": "नतीजे वाली स्क्रीन पर छूने की जाँच करें और जवाब डॉक्टर को दिखाएँ",
+     "kn": "ಫಲಿತಾಂಶ ಪರದೆಯಲ್ಲಿ ಸ್ಪರ್ಶ ಪರೀಕ್ಷೆ ಮಾಡಿ, ಉತ್ತರವನ್ನು ವೈದ್ಯರಿಗೆ ತೋರಿಸಿ"
+    },
+    {
+     "en": "leprosy and tuberculosis are curable, with free treatment at government health centres",
+     "hi": "कुष्ठ रोग और टीबी ठीक हो सकते हैं; सरकारी स्वास्थ्य केंद्रों पर इलाज मुफ़्त है",
+     "kn": "ಕುಷ್ಠರೋಗ ಮತ್ತು ಕ್ಷಯ ಗುಣಪಡಿಸಬಹುದಾದವು; ಸರ್ಕಾರಿ ಆರೋಗ್ಯ ಕೇಂದ್ರಗಳಲ್ಲಿ ಉಚಿತ ಚಿಕಿತ್ಸೆ"
+    }
+   ],
+   "sources": [
+    "WHO: Leprosy",
+    "DermNet: Granuloma annulare",
+    "DermNet: Cutaneous sarcoidosis"
+   ]
+  },
+  "rosacea": {
+   "group": "rash",
+   "summary": {
+    "en": "A long-term condition causing flushing, redness and sometimes spots on the central face. On brown and dark skin it can be harder to see and may show as warmth, dryness or bumps.",
+    "hi": "लंबे समय की स्थिति जिसमें चेहरे के बीच के हिस्से पर लाली, तमतमाहट और कभी दाने होते हैं। भूरी और गहरी त्वचा पर यह कम दिखती है और गर्माहट, रूखापन या उभार के रूप में हो सकती है।",
+    "kn": "ಮುಖದ ಮಧ್ಯಭಾಗದಲ್ಲಿ ಕೆಂಪಾಗುವಿಕೆ, ಕೆಂಪು ಮತ್ತು ಕೆಲವೊಮ್ಮೆ ಗುಳ್ಳೆಗಳನ್ನು ತರುವ ದೀರ್ಘಕಾಲದ ಸ್ಥಿತಿ. ಕಂದು ಮತ್ತು ಗಾಢ ಚರ್ಮದಲ್ಲಿ ಕಾಣಿಸುವುದು ಕಷ್ಟ; ಬಿಸಿ, ಒಣತನ ಅಥವಾ ಗುಳ್ಳೆಗಳಾಗಿ ಕಾಣಬಹುದು."
+   },
+   "signs": [
+    {
+     "en": "flushing and lasting redness of the cheeks, nose, chin or forehead",
+     "hi": "गालों, नाक, ठोड़ी या माथे पर तमतमाहट और टिकने वाली लाली",
+     "kn": "ಕೆನ್ನೆ, ಮೂಗು, ಗಲ್ಲ ಅಥವಾ ಹಣೆಯ ಮೇಲೆ ಕೆಂಪಾಗುವಿಕೆ ಮತ್ತು ಉಳಿಯುವ ಕೆಂಪು"
+    },
+    {
+     "en": "small red bumps or pus spots, without blackheads",
+     "hi": "छोटे लाल उभार या मवाद वाले दाने, बिना ब्लैकहेड के",
+     "kn": "ಬ್ಲ್ಯಾಕ್‌ಹೆಡ್ ಇಲ್ಲದ ಸಣ್ಣ ಕೆಂಪು ಗುಳ್ಳೆಗಳು ಅಥವಾ ಕೀವು ಗುಳ್ಳೆಗಳು"
+    },
+    {
+     "en": "burning or stinging skin; gritty or sore eyes",
+     "hi": "त्वचा में जलन या चुभन; आँखों में किरकिरी या दर्द",
+     "kn": "ಚರ್ಮದಲ್ಲಿ ಉರಿ ಅಥವಾ ಚುಚ್ಚುವಿಕೆ; ಕಣ್ಣಿನಲ್ಲಿ ಮರಳಿನಂತಹ ಅನುಭವ ಅಥವಾ ನೋವು"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "eye pain, red eyes or blurred vision",
+     "hi": "आँखों में दर्द, लाल आँखें या धुंधला दिखना",
+     "kn": "ಕಣ್ಣು ನೋವು, ಕೆಂಪು ಕಣ್ಣು ಅಥವಾ ಮಸುಕಾದ ದೃಷ್ಟಿ"
+    },
+    {
+     "en": "thickening skin on the nose",
+     "hi": "नाक की त्वचा का मोटा होना",
+     "kn": "ಮೂಗಿನ ಚರ್ಮ ದಪ್ಪವಾಗುವುದು"
+    },
+    {
+     "en": "it began after long use of a steroid cream on the face",
+     "hi": "यह चेहरे पर लंबे समय तक स्टेरॉयड क्रीम लगाने के बाद शुरू हुआ",
+     "kn": "ಮುಖಕ್ಕೆ ದೀರ್ಘಕಾಲ ಸ್ಟೀರಾಯ್ಡ್ ಕ್ರೀಮ್ ಹಚ್ಚಿದ ನಂತರ ಶುರುವಾದರೆ"
+    }
+   ],
+   "care": [
+    {
+     "en": "notice and avoid triggers: sun, heat, spicy food, hot drinks, alcohol",
+     "hi": "ट्रिगर पहचानें और बचें: धूप, गर्मी, तीखा भोजन, गर्म पेय, शराब",
+     "kn": "ಪ್ರಚೋದಕಗಳನ್ನು ಗುರುತಿಸಿ ತಪ್ಪಿಸಿ: ಬಿಸಿಲು, ಶಾಖ, ಖಾರ ಆಹಾರ, ಬಿಸಿ ಪಾನೀಯ, ಮದ್ಯ"
+    },
+    {
+     "en": "daily sunscreen and gentle, fragrance-free skin care; no steroid creams on the face",
+     "hi": "रोज़ सनस्क्रीन और हल्की, बिना ख़ुशबू की देखभाल; चेहरे पर स्टेरॉयड क्रीम नहीं",
+     "kn": "ಪ್ರತಿದಿನ ಸನ್‌ಸ್ಕ್ರೀನ್ ಮತ್ತು ಸೌಮ್ಯ, ಸುಗಂಧವಿಲ್ಲದ ಆರೈಕೆ; ಮುಖಕ್ಕೆ ಸ್ಟೀರಾಯ್ಡ್ ಕ್ರೀಮ್ ಬೇಡ"
+    }
+   ],
+   "sources": [
+    "NHS: Rosacea",
+    "AAD: Rosacea",
+    "DermNet: Rosacea"
+   ]
+  },
+  "keratosis_xerosis": {
+   "group": "rash",
+   "summary": {
+    "en": "Very dry, rough or scaly skin, and keratosis pilaris — tiny rough bumps on the upper arms, thighs or cheeks. Harmless and very common, worse in dry weather.",
+    "hi": "बहुत रूखी, खुरदरी या पपड़ीदार त्वचा, और केराटोसिस पिलारिस — ऊपरी बाँहों, जाँघों या गालों पर छोटे खुरदरे उभार। हानिरहित और बहुत आम, सूखे मौसम में बढ़ते हैं।",
+    "kn": "ತುಂಬಾ ಒಣ, ಒರಟು ಅಥವಾ ಪೊರೆಯಂತಹ ಚರ್ಮ, ಮತ್ತು ಕೆರಟೋಸಿಸ್ ಪಿಲಾರಿಸ್ — ಮೇಲ್ತೋಳು, ತೊಡೆ ಅಥವಾ ಕೆನ್ನೆಯ ಮೇಲೆ ಸಣ್ಣ ಒರಟು ಗುಳ್ಳೆಗಳು. ಹಾನಿಯಿಲ್ಲ, ತುಂಬಾ ಸಾಮಾನ್ಯ, ಒಣ ಹವಾಮಾನದಲ್ಲಿ ಹೆಚ್ಚು."
+   },
+   "signs": [
+    {
+     "en": "dry, tight, flaky or cracked skin, often on the legs and hands",
+     "hi": "रूखी, खिंची हुई, पपड़ीदार या फटी त्वचा, अक्सर पैरों और हाथों पर",
+     "kn": "ಒಣ, ಬಿಗಿಯಾದ, ಪೊರೆ ಏಳುವ ಅಥವಾ ಬಿರುಕು ಬಿಟ್ಟ ಚರ್ಮ, ಅನೇಕ ಬಾರಿ ಕಾಲು ಮತ್ತು ಕೈಗಳಲ್ಲಿ"
+    },
+    {
+     "en": "tiny rough 'goose bump' spots on the upper arms and thighs",
+     "hi": "ऊपरी बाँहों और जाँघों पर छोटे खुरदरे, रोंगटे जैसे दाने",
+     "kn": "ಮೇಲ್ತೋಳು ಮತ್ತು ತೊಡೆಯ ಮೇಲೆ ಸಣ್ಣ ಒರಟು, ರೋಮಾಂಚನದಂತಹ ಚುಕ್ಕೆಗಳು"
+    },
+    {
+     "en": "mild itch, worse after hot baths",
+     "hi": "हल्की खुजली, गर्म पानी से नहाने के बाद ज़्यादा",
+     "kn": "ಸೌಮ್ಯ ತುರಿಕೆ, ಬಿಸಿ ನೀರಿನ ಸ್ನಾನದ ನಂತರ ಹೆಚ್ಚು"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "deep painful cracks or bleeding",
+     "hi": "गहरी दर्द वाली दरारें या ख़ून आना",
+     "kn": "ಆಳವಾದ ನೋವಿನ ಬಿರುಕು ಅಥವಾ ರಕ್ತ ಬರುವುದು"
+    },
+    {
+     "en": "itch that disturbs sleep, or a red inflamed rash",
+     "hi": "नींद बिगाड़ने वाली खुजली, या लाल सूजे दाने",
+     "kn": "ನಿದ್ದೆ ಕೆಡಿಸುವ ತುರಿಕೆ, ಅಥವಾ ಕೆಂಪು ಉರಿಯೂತದ ದದ್ದು"
+    },
+    {
+     "en": "very dry skin all over with tiredness or weight change",
+     "hi": "पूरे शरीर पर बहुत रूखी त्वचा के साथ थकान या वज़न में बदलाव",
+     "kn": "ಇಡೀ ದೇಹದಲ್ಲಿ ತುಂಬಾ ಒಣ ಚರ್ಮ ಜೊತೆಗೆ ಆಯಾಸ ಅಥವಾ ತೂಕ ಬದಲಾವಣೆ"
+    }
+   ],
+   "care": [
+    {
+     "en": "short lukewarm baths; pat the skin dry",
+     "hi": "छोटा गुनगुना स्नान; त्वचा को थपथपाकर सुखाएँ",
+     "kn": "ಕಡಿಮೆ ಸಮಯದ ಉಗುರುಬೆಚ್ಚಗಿನ ಸ್ನಾನ; ಚರ್ಮವನ್ನು ತಟ್ಟಿ ಒಣಗಿಸಿ"
+    },
+    {
+     "en": "a thick, plain, fragrance-free moisturiser within 3 minutes of bathing",
+     "hi": "नहाने के 3 मिनट के अंदर गाढ़ा, सादा, बिना ख़ुशबू का मॉइस्चराइज़र",
+     "kn": "ಸ್ನಾನದ 3 ನಿಮಿಷದೊಳಗೆ ದಪ್ಪ, ಸರಳ, ಸುಗಂಧವಿಲ್ಲದ ಮಾಯಿಶ್ಚರೈಸರ್"
+    }
+   ],
+   "sources": [
+    "AAD: Dry skin",
+    "NHS: Keratosis pilaris",
+    "DermNet: Keratosis pilaris"
+   ]
+  },
+  "other_pigmentary": {
+   "group": "spots",
+   "summary": {
+    "en": "Changes in skin colour such as melasma (brown patches on the cheeks, forehead or upper lip) and dark marks left after spots or injury. Common on brown skin and usually harmless.",
+    "hi": "त्वचा के रंग में बदलाव, जैसे मेलाज़्मा (गालों, माथे या ऊपरी होंठ पर भूरे धब्बे) और दानों या चोट के बाद बचे गहरे निशान। भूरी त्वचा पर आम और आमतौर पर हानिरहित।",
+    "kn": "ಚರ್ಮದ ಬಣ್ಣದ ಬದಲಾವಣೆಗಳು, ಉದಾ. ಮೆಲಾಸ್ಮಾ (ಕೆನ್ನೆ, ಹಣೆ ಅಥವಾ ಮೇಲ್ತುಟಿಯ ಮೇಲೆ ಕಂದು ಕಲೆಗಳು) ಮತ್ತು ಗುಳ್ಳೆ ಅಥವಾ ಗಾಯದ ನಂತರ ಉಳಿಯುವ ಗಾಢ ಗುರುತುಗಳು. ಕಂದು ಚರ್ಮದಲ್ಲಿ ಸಾಮಾನ್ಯ, ಸಾಮಾನ್ಯವಾಗಿ ಹಾನಿಯಿಲ್ಲ."
+   },
+   "signs": [
+    {
+     "en": "flat brown or grey-brown patches, often on both cheeks",
+     "hi": "चपटे भूरे या स्लेटी-भूरे धब्बे, अक्सर दोनों गालों पर",
+     "kn": "ಚಪ್ಪಟೆ ಕಂದು ಅಥವಾ ಬೂದು-ಕಂದು ಕಲೆಗಳು, ಅನೇಕ ಬಾರಿ ಎರಡೂ ಕೆನ್ನೆಗಳ ಮೇಲೆ"
+    },
+    {
+     "en": "darker marks where acne, bites or rashes have healed",
+     "hi": "जहाँ मुहाँसे, काटे या दाने भरे वहाँ गहरे निशान",
+     "kn": "ಮೊಡವೆ, ಕಚ್ಚು ಅಥವಾ ದದ್ದು ವಾಸಿಯಾದ ಜಾಗದಲ್ಲಿ ಗಾಢ ಗುರುತುಗಳು"
+    },
+    {
+     "en": "patches that get darker in the sun",
+     "hi": "धूप में गहरे होने वाले धब्बे",
+     "kn": "ಬಿಸಿಲಿನಲ್ಲಿ ಗಾಢವಾಗುವ ಕಲೆಗಳು"
+    }
+   ],
+   "doctor": [
+    {
+     "en": "a patch that is raised, growing, bleeding or changing",
+     "hi": "उभरा, बढ़ता, ख़ून वाला या बदलता धब्बा",
+     "kn": "ಉಬ್ಬಿದ, ಬೆಳೆಯುತ್ತಿರುವ, ರಕ್ತ ಬರುವ ಅಥವಾ ಬದಲಾಗುತ್ತಿರುವ ಕಲೆ"
+    },
+    {
+     "en": "a pale patch with less feeling (needs a leprosy check)",
+     "hi": "कम संवेदना वाला हल्का धब्बा (कुष्ठ रोग की जाँच ज़रूरी)",
+     "kn": "ಕಡಿಮೆ ಸಂವೇದನೆಯ ತಿಳಿ ಕಲೆ (ಕುಷ್ಠರೋಗ ಪರೀಕ್ಷೆ ಅಗತ್ಯ)"
+    },
+    {
+     "en": "patches that began after a new cream or medicine",
+     "hi": "किसी नई क्रीम या दवा के बाद शुरू हुए धब्बे",
+     "kn": "ಹೊಸ ಕ್ರೀಮ್ ಅಥವಾ ಔಷಧಿಯ ನಂತರ ಶುರುವಾದ ಕಲೆಗಳು"
+    }
+   ],
+   "care": [
+    {
+     "en": "daily broad-spectrum sunscreen, again when outdoors",
+     "hi": "रोज़ ब्रॉड-स्पेक्ट्रम सनस्क्रीन, बाहर रहें तो दोबारा",
+     "kn": "ಪ್ರತಿದಿನ ಬ್ರಾಡ್-ಸ್ಪೆಕ್ಟ್ರಮ್ ಸನ್‌ಸ್ಕ್ರೀನ್, ಹೊರಗಿದ್ದರೆ ಮತ್ತೆ"
+    },
+    {
+     "en": "avoid bleaching or 'fairness' creams that contain steroids or mercury; marks fade over months",
+     "hi": "स्टेरॉयड या पारे वाली ब्लीच या 'गोरेपन' की क्रीम से बचें; निशान महीनों में हल्के होते हैं",
+     "kn": "ಸ್ಟೀರಾಯ್ಡ್ ಅಥವಾ ಪಾದರಸ ಇರುವ ಬ್ಲೀಚ್ ಅಥವಾ 'ಬಿಳುಪು' ಕ್ರೀಮ್ ಬೇಡ; ಗುರುತುಗಳು ತಿಂಗಳುಗಳಲ್ಲಿ ಮಾಸುತ್ತವೆ"
+    }
+   ],
+   "sources": [
+    "AAD: Melasma",
+    "DermNet: Melasma",
+    "DermNet: Postinflammatory hyperpigmentation"
+   ]
+  }
+ }
+}

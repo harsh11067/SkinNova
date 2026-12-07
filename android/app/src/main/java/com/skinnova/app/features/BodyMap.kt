@@ -47,9 +47,10 @@ object BodyMap {
 fun BodyMapView(selected: String?, marks: Map<String, Int>, onPick: ((String) -> Unit)?) {
     val sn = LocalSn.current; val ctx = LocalContext.current
     Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        val res = androidx.compose.ui.platform.LocalResources.current   // follows a language change (LocalContext resources do not)
         listOf(BodyMap.FRONT to R.string.bm_front, BodyMap.BACK to R.string.bm_back).forEach { (view, label) ->
             val name = stringResource(label)
-            val desc = name + ". " + (selected?.let { ctx.getString(siteNameRes(it)) } ?: "") + " " + marks.entries.joinToString(", ") { ctx.getString(siteNameRes(it.key)) + " " + it.value }
+            val desc = name + ". " + (selected?.let { res.getString(siteNameRes(it)) } ?: "") + " " + marks.entries.joinToString(", ") { res.getString(siteNameRes(it.key)) + " " + it.value }
             Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
                 Canvas(Modifier.fillMaxWidth().aspectRatio(BodyMap.ASPECT).semantics { contentDescription = desc }
                     .then(if (onPick == null) Modifier else Modifier.pointerInput(view) { detectTapGestures { p -> BodyMap.hit(view, p.x / size.width, p.y / size.height)?.let(onPick) } })) {

@@ -32,6 +32,17 @@ import com.skinnova.app.ui.components.SpeakButton
 import com.skinnova.app.ui.theme.LocalSn
 import com.skinnova.app.ui.theme.SnType
 
+/** Whether [ReliefCard] has anything to show for this result: the same inputs, so the "More for you" row is never empty. */
+@Composable
+fun reliefAvailable(vm: SessionViewModel, r: FinalResult, tier: Tier): Boolean {
+    val people by vm.c.profiles.people.collectAsState(); val profile = people.forResult(r.person)
+    val top = r.output.possibleCategories.firstOrNull() ?: return false
+    return remember(r.createdAt, profile, tier) {
+        runCatching { ReliefPlanner.plan(vm.c.relief, top.key, top.likelihood, r.cvTop3.firstOrNull { it.key == top.key }?.p ?: 0.0,
+            r.output.possibleCategories.map { it.key }.toSet(), tier, r.answers, profile) }.getOrNull() != null
+    }
+}
+
 /** Result §6b: home care, food & lifestyle, pharmacy relief — from assets/care/relief.json via [ReliefPlanner]. */
 @Composable
 fun ReliefCard(vm: SessionViewModel, r: FinalResult, tier: Tier, tts: Boolean, lang: String) {
@@ -67,7 +78,7 @@ fun ReliefCard(vm: SessionViewModel, r: FinalResult, tier: Tier, tts: Boolean, l
     SnCard(framed = false) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(title, style = SnType.title, color = sn.ink, modifier = Modifier.weight(1f))
+                com.skinnova.app.ui.components.CardTitle(title, Modifier.weight(1f))
                 if (tts) SpeakButton({ spoken }, lang)
             }
             plan.contagious?.let { Section(stringResource(R.string.rl_contagious), listOf(it.get(lang))) }

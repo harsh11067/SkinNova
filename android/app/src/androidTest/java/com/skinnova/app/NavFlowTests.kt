@@ -88,7 +88,7 @@ class NavFlowTest {
         deleteEverything(vm, alsoModel = false)
     }
 
-    private fun showResult() = compose.setContent { SkinNovaTheme(false) { App(vm, TimelineViewModel(app), startRoute = Routes.RESULT) } }
+    private fun showResult() { val tl = TimelineViewModel(app); compose.setContent { SkinNovaTheme(false) { App(vm, tl, startRoute = Routes.RESULT) } } }
     private fun tap(text: Int) = compose.onNodeWithText(s(text)).performScrollTo().performClick()
 
     @Test fun learnMoreOpensInsights() {

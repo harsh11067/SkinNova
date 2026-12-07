@@ -85,7 +85,7 @@ class ProgressiveResultTest {
                 vm.setPhoto(bmp); vm.update { Draft("arm", "1_4w", 2, 0, "no", false, false, false, false, "18_39", safety = emptySet()) }
             }
             withTimeout(20_000) { vm.cv.first { it.isNotEmpty() } }
-            compose.setContent { SkinNovaTheme(c.settings.dark.value) { App(vm, TimelineViewModel(app), startRoute = Routes.ANALYZING) } }
+            val tl = TimelineViewModel(app); compose.setContent { SkinNovaTheme(c.settings.dark.value) { App(vm, tl, startRoute = Routes.ANALYZING) } }
             val t0 = System.currentTimeMillis()
             InstrumentationRegistry.getInstrumentation().runOnMainSync { vm.analyze() }
             try {

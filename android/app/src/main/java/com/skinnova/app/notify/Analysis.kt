@@ -68,6 +68,8 @@ object Notifier {
             .setPriority(if (quiet) NotificationCompat.PRIORITY_LOW else NotificationCompat.PRIORITY_HIGH).setCategory(NotificationCompat.CATEGORY_STATUS)
             .setContentIntent(open(ctx)).setAutoCancel(true)
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE).setPublicVersion(neutral(ctx, CH_READY, R.string.ntf_ready_title)).build()
+        // Android 13+: posting needs the runtime permission; checked here so a refusal is a quiet no-op, not a SecurityException
+        if (android.os.Build.VERSION.SDK_INT >= 33 && androidx.core.content.ContextCompat.checkSelfPermission(ctx, android.Manifest.permission.POST_NOTIFICATIONS) != android.content.pm.PackageManager.PERMISSION_GRANTED) return
         runCatching { NotificationManagerCompat.from(ctx).notify(ID_READY, n) }
     }
 

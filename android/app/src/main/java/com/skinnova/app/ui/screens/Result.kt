@@ -1,6 +1,24 @@
 package com.skinnova.app.ui.screens
 
 import kotlinx.coroutines.launch
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
+import com.skinnova.app.ui.components.AiDots
+import com.skinnova.app.ui.components.AiSpark
+import com.skinnova.app.ui.components.CardTitle
+import com.skinnova.app.ui.components.GrowBar
+import com.skinnova.app.ui.components.MoreTile
+import com.skinnova.app.ui.components.RevealOnce
+import com.skinnova.app.ui.components.TypewriterText
+import com.skinnova.app.ui.components.reduceMotion
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.Image
@@ -114,14 +132,15 @@ fun AnalyzingScreen(vm: SessionViewModel, onDone: () -> Unit, onCancel: () -> Un
                 }
             }
         }
-        Spacer(Modifier.height(14.dp))
+        Spacer(Modifier.height(12.dp))
+        if (st !is AnalysisState.Failed) { AiDots(null); Spacer(Modifier.height(12.dp)) }
         val early by vm.early.collectAsState()
         early?.let { EarlyLookCard(it) }
         if (looking && st is AnalysisState.Classifying) Text(stringResource(R.string.big_looking), style = SnType.body, color = sn.ink)
         when (val s = st) {
             AnalysisState.LoadingModel -> Text(stringResource(R.string.an_loading_model), style = SnType.caption, color = sn.mut)
-            is AnalysisState.Generating -> if (s.partialText.isEmpty()) Text(stringResource(R.string.an_reading), style = SnType.caption, color = sn.mut)
-                else Text(s.partialText.takeLast(240), style = SnType.micro, color = sn.mut, maxLines = 5)
+            // never the model's raw, unchecked text: only validated output reaches the screen (V7)
+            is AnalysisState.Generating -> Text(stringResource(if (s.partialText.isEmpty()) R.string.an_reading else R.string.wb_writing), style = SnType.caption, color = sn.mut)
             is AnalysisState.Failed -> Text(s.message, style = SnType.caption, color = sn.urgent)
             else -> {}
         }
@@ -139,60 +158,80 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
     val photo by vm.photo.collectAsState()
     val history by vm.c.settings.history.collectAsState()
     val tts by vm.c.settings.tts.collectAsState()
+    val appLang by vm.c.settings.lang.collectAsState()
+    val pending by vm.pending.collectAsState()
+    val updated by vm.updatedTop.collectAsState()
+    // screen-lifetime state, kept across the early → full swap: cards that made their entrance, open "More for you" rows, their inner state
+    val seen = remember { HashSet<String>() }; val startedAt = remember { android.os.SystemClock.uptimeMillis() }
+    val openRows = remember { mutableStateMapOf<String, Boolean>() }
+    val holder = rememberSaveableStateHolder()
+    var watchedWriting by remember { mutableStateOf(false) }   // the user saw the model write: its explanation types itself in when it lands
+    LaunchedEffect(pending) { if (pending) watchedWriting = true }
+    val still = reduceMotion()
     val r: FinalResult = res ?: return
     var showHi by remember(r.createdAt) { mutableStateOf(r.localized != null && r.lang == "hi") }   // re-read when the full result swaps in
     var saved by remember(r.createdAt) { mutableStateOf(vm.savedId != null) }
     var askSave by remember { mutableStateOf(false) }
+    LaunchedEffect(r.localized) { if (r.localized != null && !showHi) showHi = true }
     val loc = if (showHi) r.localized else null
     val lang = if (showHi) "hi" else "en"
     val topOther = r.output.possibleCategories.firstOrNull()?.key == "other"
     val uncertain = topOther || r.output.uncertainty.level == "high" || (r.cvTop3.firstOrNull()?.p ?: 0.0) < 0.5
     val tier = Tier.parse(r.finalTier) ?: Tier.MODERATE
     val p = r.cvTop3.associate { it.key to it.p }
-    Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().padding(horizontal = 18.dp, vertical = 8.dp)) {
-        TopBar(stringResource(R.string.res_title), onHome)
-        val pending by vm.pending.collectAsState()
-        val updated by vm.updatedTop.collectAsState()
-        if (pending) { WritingBanner(vm); Spacer(Modifier.height(12.dp)) }
-        if (updated) {
+    // everything a list item needs from resources or composables is read here (the list builder itself is not composable)
+    val msgs = r.ruleMessages.mapNotNull { k -> ruleMessageRes(k)?.let { if (k.startsWith("rf_t")) stringResource(it, "") else stringResource(it) } }
+    val careSummary = stringResource(R.string.care_summary, stringResource(tierRes(r.finalTier)),
+        r.output.possibleCategories.map { stringResource(categoryNameRes(it.key)) }.joinToString(", "), answerChips(r).joinToString(", "))
+    val household = com.skinnova.app.features.Household.planFor(r) != null
+    val growth = com.skinnova.app.ml.V4View.growthWarning(tier, r.cvTop3, r.leaves, r.answers)
+    val keepPhoto = com.skinnova.app.share.Privacy.keepPhoto(r.answers.bodySite)
+    val hasRelief = reliefAvailable(vm, r, tier)
+    val hasExamples = !r.noPhoto && com.skinnova.app.features.exampleRows(r).isNotEmpty()
+    val pre = vm.c.cv.pre?.let { q -> if (r.photoModel == com.skinnova.app.ml.BigPair.NAME) vm.c.big.spec?.let { q.copy(t_leaf = it.t_leaf, t_group = it.t_group) } else q }
+    LazyColumn(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(),
+        contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        var order = 0
+        fun card(key: String, content: @Composable () -> Unit) { val o = order++; item(key = key) {
+            Box(if (still) Modifier else Modifier.animateItem(fadeInSpec = tween(320), fadeOutSpec = tween(180))) { RevealOnce(key, o, seen, startedAt) { content() } } } }
+        fun more(key: String, title: Int, teaser: Int, glyph: String, content: @Composable () -> Unit) = card(key) {
+            MoreTile(key, stringResource(title), stringResource(teaser), glyph, openRows[key] == true, { openRows[key] = openRows[key] != true }, holder, content) }
+
+        item(key = "top") { TopBar(stringResource(R.string.res_title), onHome) }
+        if (pending) card("writing") { WritingBanner(vm) }
+        if (updated) card("updated") {
             Box(Modifier.clip(RoundedCornerShape(12.dp)).background(sn.surf2).border(1.dp, sn.acc, RoundedCornerShape(12.dp))
                 .padding(horizontal = 12.dp, vertical = 6.dp)) { Text("✦ " + stringResource(R.string.res_updated), style = SnType.caption, color = sn.accT) }
-            Spacer(Modifier.height(10.dp))
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            photo?.let {
-                Box(Modifier.size(112.dp).clip(RoundedCornerShape(26.dp)).border(1.5.dp, sn.acc, RoundedCornerShape(26.dp)).padding(4.dp)) {
-                    Image(it.asImageBitmap(), null, Modifier.fillMaxSize().clip(RoundedCornerShape(21.dp)), contentScale = ContentScale.Crop)
+        card("photo") {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                photo?.let {
+                    Box(Modifier.size(112.dp).clip(RoundedCornerShape(26.dp)).border(1.5.dp, sn.acc, RoundedCornerShape(26.dp)).padding(4.dp)) {
+                        Image(it.asImageBitmap(), null, Modifier.fillMaxSize().clip(RoundedCornerShape(21.dp)), contentScale = ContentScale.Crop)
+                    }
+                }
+                Spacer(Modifier.width(14.dp))
+                FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Text(stringResource(R.string.res_answers), style = SnType.overline.copy(fontSize = 10.sp), color = sn.mut, modifier = Modifier.fillMaxWidth())
+                    answerChips(r).forEach { SmallTag(it) }
                 }
             }
-            Spacer(Modifier.width(14.dp))
-            FlowRow(Modifier.weight(1f), horizontalArrangement = Arrangement.spacedBy(6.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(stringResource(R.string.res_answers), style = SnType.overline.copy(fontSize = 10.sp), color = sn.mut, modifier = Modifier.fillMaxWidth())
-                answerChips(r).forEach { SmallTag(it) }
-            }
         }
-        Spacer(Modifier.height(14.dp))
         // 1 red flags (strings.xml, never LLM text)
-        val msgs = r.ruleMessages.mapNotNull { k -> ruleMessageRes(k)?.let { if (k.startsWith("rf_t")) stringResource(it, "") else stringResource(it) } }
-        if (msgs.isNotEmpty()) { RedFlagBanner(msgs); Spacer(Modifier.height(12.dp)) }
+        if (msgs.isNotEmpty()) card("flags") { RedFlagBanner(msgs) }
         // 2 triage
-        TriageCard(tier)
-        WhyTierText(r)
-        Spacer(Modifier.height(12.dp))
-        if (r.mode == Mode.basic && !r.noPhoto && r.fallbackReason != com.skinnova.app.ml.AnalysisPipeline.PENDING) {
+        card("triage") { Column { TriageCard(tier); WhyTierText(r) } }
+        if (r.mode == Mode.basic && !r.noPhoto && r.fallbackReason != com.skinnova.app.ml.AnalysisPipeline.PENDING) card("basic") {
             Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(sn.surf2).padding(14.dp)) {
                 Text(stringResource(if (r.fallbackReason == com.skinnova.app.ml.AnalysisPipeline.STOPPED) R.string.res_stopped else R.string.res_basic_mode),
                     style = SnType.caption, color = sn.mut)
             }
-            Spacer(Modifier.height(12.dp))
         }
-        // 2a where to go (MODERATE and above) and the touch test for pale / reddish patches
-        val careSummary = stringResource(R.string.care_summary, stringResource(tierRes(r.finalTier)),
-            r.output.possibleCategories.map { stringResource(categoryNameRes(it.key)) }.joinToString(", "), answerChips(r).joinToString(", "))
-        if (tier != Tier.LOW) { CareNavCard(tier, careSummary); Spacer(Modifier.height(12.dp)) }
-        com.skinnova.app.features.HouseholdCard(r, tts, vm.c.settings.lang.value).also { if (com.skinnova.app.features.Household.planFor(r) != null) Spacer(Modifier.height(12.dp)) }
+        // 2a where to go (MODERATE and above); household plan (scabies) when it applies
+        if (tier != Tier.LOW) card("carenav") { CareNavCard(tier, careSummary) }
+        if (household) card("household") { com.skinnova.app.features.HouseholdCard(r, tts, appLang) }
         // 2b no clear match: "other" leads → say what that means and show the closest known conditions (never a dead end)
-        if (topOther && !r.noPhoto) {
+        if (topOther && !r.noPhoto) card("nomatch") {
             SnCard(framed = true) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(stringResource(R.string.res_nomatch_title), style = SnType.title, color = sn.ink)
@@ -203,135 +242,135 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
                     OutlineButton(stringResource(R.string.res_nomatch_retake), Modifier.fillMaxWidth()) { onRetake() }
                 }
             }
-            Spacer(Modifier.height(12.dp))
         }
         // 3 possible categories (likelihood words; bar = calibrated image-model score, no big numbers)
-        SnCard {
-            Column {
-                Text(stringResource(R.string.res_possible), style = SnType.title, color = sn.ink)
-                Spacer(Modifier.height(4.dp))
-                Text(stringResource(R.string.res_possible_sub), style = SnType.caption, color = sn.mut)
-                Spacer(Modifier.height(14.dp))
-                // "other" first and fewer than 3 rows → add the image model's next closest known conditions (as less likely)
-                val shown = r.output.possibleCategories.map { it.key }.toSet()
-                val extra = if (!topOther) emptyList() else r.cvTop3.filter { it.key !in shown && it.key != "other" }
-                    .take(3 - r.output.possibleCategories.size.coerceAtMost(3))
-                    .map { com.skinnova.app.model.Category(it.key, "less_likely", stringResource(R.string.res_nomatch_why)) }
-                (r.output.possibleCategories + extra).forEachIndexed { k, c ->
-                    Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button) { onLearn(c.key) }.padding(vertical = 8.dp, horizontal = 4.dp)) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            Box(Modifier.defaultMinSize(26.dp, 26.dp).clip(CircleShape).border(1.dp, sn.line, CircleShape), contentAlignment = Alignment.Center) {
-                                Text("${k + 1}", fontSize = 10.sp, color = sn.mut)
+        card("possible") {
+            SnCard {
+                Column {
+                    Text(stringResource(R.string.res_possible), style = SnType.title, color = sn.ink)
+                    Spacer(Modifier.height(4.dp))
+                    Text(stringResource(R.string.res_possible_sub), style = SnType.caption, color = sn.mut)
+                    Spacer(Modifier.height(14.dp))
+                    // "other" first and fewer than 3 rows → add the image model's next closest known conditions (as less likely)
+                    val shown = r.output.possibleCategories.map { it.key }.toSet()
+                    val extra = if (!topOther) emptyList() else r.cvTop3.filter { it.key !in shown && it.key != "other" }
+                        .take(3 - r.output.possibleCategories.size.coerceAtMost(3))
+                        .map { com.skinnova.app.model.Category(it.key, "less_likely", stringResource(R.string.res_nomatch_why)) }
+                    (r.output.possibleCategories + extra).forEachIndexed { k, c ->
+                        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button) { onLearn(c.key) }.padding(vertical = 8.dp, horizontal = 4.dp)) {
+                            Row(verticalAlignment = Alignment.CenterVertically) {
+                                Box(Modifier.defaultMinSize(26.dp, 26.dp).clip(CircleShape).border(1.dp, sn.line, CircleShape), contentAlignment = Alignment.Center) {
+                                    Text("${k + 1}", fontSize = 10.sp, color = sn.mut)
+                                }
+                                Spacer(Modifier.width(10.dp))
+                                Text(stringResource(categoryNameRes(c.key)), style = SnType.label, color = sn.ink, modifier = Modifier.weight(1f))
+                                LikelihoodPill(c.likelihood)
                             }
-                            Spacer(Modifier.width(10.dp))
-                            Text(stringResource(categoryNameRes(c.key)), style = SnType.label, color = sn.ink, modifier = Modifier.weight(1f))
-                            LikelihoodPill(c.likelihood)
+                            Spacer(Modifier.height(7.dp))
+                            GrowBar(((p[c.key] ?: 0.0)).toFloat().coerceAtLeast(0.03f), modifier = Modifier.padding(start = 32.dp))
+                            Spacer(Modifier.height(6.dp))
+                            Text(loc?.categoryWhy?.get(c.key) ?: c.why, style = SnType.caption, color = sn.mut, modifier = Modifier.padding(start = 32.dp))
                         }
-                        Spacer(Modifier.height(7.dp))
-                        Bar(((p[c.key] ?: 0.0)).toFloat().coerceAtLeast(0.03f), modifier = Modifier.padding(start = 32.dp))
-                        Spacer(Modifier.height(6.dp))
-                        Text(loc?.categoryWhy?.get(c.key) ?: c.why, style = SnType.caption, color = sn.mut, modifier = Modifier.padding(start = 32.dp))
                     }
                 }
             }
         }
-        Spacer(Modifier.height(12.dp))
-        if (com.skinnova.app.ml.V4View.growthWarning(tier, r.cvTop3, r.leaves, r.answers)) {
+        if (growth) card("growth") {
             SnCard(framed = false, border = sn.moderate) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(stringResource(R.string.growth_title), style = SnType.title, color = sn.ink)
                     Text(stringResource(R.string.growth_body), style = SnType.body, color = sn.ink)
                 }
             }
-            Spacer(Modifier.height(12.dp))
         }
-        PhotoOnlyCard(r, vm.c.cv.pre?.let { p -> if (r.photoModel == com.skinnova.app.ml.BigPair.NAME) vm.c.big.spec?.let { p.copy(t_leaf = it.t_leaf, t_group = it.t_group) } else p })
+        if (photoOnlyShown(r, pre)) card("photoonly") { PhotoOnlyCard(r, pre) }
         // 4 uncertainty
-        val lvl = r.output.uncertainty.level
-        SnCard(framed = false) {
-            Column {
-                Row { Text(stringResource(R.string.res_uncertainty), style = SnType.title, color = sn.ink, modifier = Modifier.weight(1f))
-                    Text(stringResource(when (lvl) { "low" -> R.string.res_unc_low; "moderate" -> R.string.res_unc_moderate; else -> R.string.res_unc_high }), style = SnType.label, color = sn.accT) }
-                Spacer(Modifier.height(10.dp))
-                Bar(when (lvl) { "low" -> .85f; "moderate" -> .5f; else -> .2f })
-                Spacer(Modifier.height(10.dp))
-                r.output.uncertainty.reasons.forEach { Text("• $it", style = SnType.caption, color = sn.mut) }
-                if (r.output.disagreementWithImageModel) Text("• " + stringResource(R.string.res_disagree), style = SnType.caption, color = sn.mut)
+        card("uncertainty") {
+            val lvl = r.output.uncertainty.level
+            SnCard(framed = false) {
+                Column {
+                    Row { Text(stringResource(R.string.res_uncertainty), style = SnType.title, color = sn.ink, modifier = Modifier.weight(1f))
+                        Text(stringResource(when (lvl) { "low" -> R.string.res_unc_low; "moderate" -> R.string.res_unc_moderate; else -> R.string.res_unc_high }), style = SnType.label, color = sn.accT) }
+                    Spacer(Modifier.height(10.dp))
+                    GrowBar(when (lvl) { "low" -> .85f; "moderate" -> .5f; else -> .2f })
+                    Spacer(Modifier.height(10.dp))
+                    r.output.uncertainty.reasons.forEach { Text("• $it", style = SnType.caption, color = sn.mut) }
+                    if (r.output.disagreementWithImageModel) Text("• " + stringResource(R.string.res_disagree), style = SnType.caption, color = sn.mut)
+                }
             }
         }
-        Spacer(Modifier.height(12.dp))
-        // 5 explanation (+ language toggle, read aloud)
-        SnCard(framed = false) {
-            Column {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.res_explanation), style = SnType.title, color = sn.ink, modifier = Modifier.weight(1f))
-                    if (r.localized != null) {
-                        SmallTag(if (showHi) stringResource(R.string.res_lang_en) else stringResource(R.string.res_lang_hi))
-                        Spacer(Modifier.width(4.dp))
-                        val switchLabel = stringResource(if (showHi) R.string.res_lang_en else R.string.res_lang_hi)
-                        Box(Modifier.size(48.dp).semantics { contentDescription = switchLabel }.clickable(role = Role.Button) { showHi = !showHi },
-                            contentAlignment = Alignment.Center) { Text("⇄", color = sn.accT) }
+        // 5 explanation (+ language toggle, read aloud); the model's text types itself in when it lands
+        card("explanation") {
+            SnCard(framed = false, modifier = if (still) Modifier else Modifier.animateContentSize(tween(300))) {
+                Column {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.res_explanation), style = SnType.title, color = sn.ink, modifier = Modifier.weight(1f))
+                        if (r.localized != null) {
+                            SmallTag(if (showHi) stringResource(R.string.res_lang_en) else stringResource(R.string.res_lang_hi))
+                            Spacer(Modifier.width(4.dp))
+                            val switchLabel = stringResource(if (showHi) R.string.res_lang_en else R.string.res_lang_hi)
+                            Box(Modifier.size(48.dp).semantics { contentDescription = switchLabel }.clickable(role = Role.Button) { showHi = !showHi },
+                                contentAlignment = Alignment.Center) { Text("⇄", color = sn.accT) }
+                        }
+                        if (tts) SpeakButton({ loc?.explanation ?: r.output.explanation }, lang)
                     }
-                    if (tts) SpeakButton({ loc?.explanation ?: r.output.explanation }, lang)
-                }
-                // on-demand Hindi from the fine-tuned model (only full results: Basic mode has no LLM text to translate)
-                if (r.localized == null && r.mode == Mode.full && vm.c.llm.available && !pending) {
-                    val busy by vm.translating.collectAsState()
-                    val failMsg = stringResource(R.string.res_translate_fail)
-                    val ctx2 = androidx.compose.ui.platform.LocalContext.current
-                    Box(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp)).clickable(enabled = !busy, role = Role.Button) {
-                        vm.translateResult { android.widget.Toast.makeText(ctx2, failMsg, android.widget.Toast.LENGTH_LONG).show() }
-                    }.padding(horizontal = 4.dp), contentAlignment = Alignment.CenterStart) {
-                        Text(if (busy) stringResource(R.string.res_translating) else "अ  " + stringResource(R.string.res_translate),
-                            style = SnType.label, color = sn.accT)
+                    if (pending) Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
+                        AiSpark(sn.accT); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.res_exp_writing), style = SnType.caption, color = sn.accT)
                     }
+                    // on-demand Hindi from the fine-tuned model (only full results: Basic mode has no LLM text to translate)
+                    if (r.localized == null && r.mode == Mode.full && vm.c.llm.available && !pending) {
+                        val busy by vm.translating.collectAsState()
+                        val failMsg = stringResource(R.string.res_translate_fail)
+                        val ctx2 = androidx.compose.ui.platform.LocalContext.current
+                        Box(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp)).clickable(enabled = !busy, role = Role.Button) {
+                            vm.translateResult { android.widget.Toast.makeText(ctx2, failMsg, android.widget.Toast.LENGTH_LONG).show() }
+                        }.padding(horizontal = 4.dp), contentAlignment = Alignment.CenterStart) {
+                            Text(if (busy) stringResource(R.string.res_translating) else "अ  " + stringResource(R.string.res_translate),
+                                style = SnType.label, color = sn.accT)
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
+                    TypewriterText(loc?.explanation ?: r.output.explanation, animate = watchedWriting && r.mode == Mode.full, style = SnType.bodyL, color = sn.ink)
                 }
-                androidx.compose.runtime.LaunchedEffect(r.localized) { if (r.localized != null && !showHi) showHi = true }
-                Spacer(Modifier.height(8.dp))
-                Text(loc?.explanation ?: r.output.explanation, style = SnType.bodyL, color = sn.ink)
             }
         }
-        Spacer(Modifier.height(12.dp))
-        BulletCard(stringResource(R.string.res_help), loc?.whatWouldHelp ?: r.output.whatWouldHelp, tts, lang)
-        Spacer(Modifier.height(12.dp))
-        BulletCard(stringResource(R.string.res_care), loc?.selfCareInfo ?: r.output.selfCareInfo, tts, lang)
-        Spacer(Modifier.height(12.dp))
+        if ((loc?.whatWouldHelp ?: r.output.whatWouldHelp).isNotEmpty()) card("help") { BulletCard(stringResource(R.string.res_help), loc?.whatWouldHelp ?: r.output.whatWouldHelp, tts, lang) }
+        if ((loc?.selfCareInfo ?: r.output.selfCareInfo).isNotEmpty()) card("selfcare") { BulletCard(stringResource(R.string.res_care), loc?.selfCareInfo ?: r.output.selfCareInfo, tts, lang) }
+        // 6 More for you: secondary tools as one quiet list of rows that open in place (V7: the screen read as a crowded library)
+        item(key = "more_header") { Box(if (still) Modifier else Modifier.animateItem()) { com.skinnova.app.ui.components.Overline(stringResource(R.string.res_more)) } }
+        if (!pending && vm.c.llm.available) more("more_ask", R.string.ask_title, R.string.ask_sub, "?") { AskCard(vm, tts, lang) }
+        if (!pending && hasExamples) more("more_examples", R.string.ex_title, R.string.ex_sub, "▦") { com.skinnova.app.features.ExamplesCard(r) }
         // 6b home care, food and pharmacy relief: curated + cited (assets/care/relief.json), never LLM text
-        ReliefCard(vm, r, tier, tts, lang)
-        Spacer(Modifier.height(12.dp))
-        LeprosyCheckCard { p2, f, n -> vm.applyLeprosy(p2, f, n) }
-        Spacer(Modifier.height(12.dp))
-        if (!pending) { com.skinnova.app.features.CreamCard(vm, r); Spacer(Modifier.height(12.dp)) }
-        if (!pending && vm.savedId != null) { com.skinnova.app.features.FollowUpCard(vm, r); Spacer(Modifier.height(12.dp)) }
-        if (!pending && !r.noPhoto) { com.skinnova.app.features.ExamplesCard(r); Spacer(Modifier.height(12.dp)) }
-        if (!pending && photo != null && com.skinnova.app.share.Privacy.keepPhoto(r.answers.bodySite)) { com.skinnova.app.features.ContributeCard(vm, r); Spacer(Modifier.height(12.dp)) }
-        // 6c Ask SkinNova: follow-up questions, answered on the phone by Gemma (guarded)
-        if (!pending) AskCard(vm, tts, lang)
-        Spacer(Modifier.height(12.dp))
-        if (!pending) { DoctorPageCard(vm, r); Spacer(Modifier.height(12.dp)); DoctorQrCard(r); Spacer(Modifier.height(12.dp)) }
-        if (!com.skinnova.app.share.Privacy.keepPhoto(r.answers.bodySite)) { Text(stringResource(R.string.private_note), style = SnType.caption, color = sn.mut); Spacer(Modifier.height(12.dp)) }
-        Disclaimer()
-        Spacer(Modifier.height(16.dp))
-        if (uncertain) {   // the honest way to a surer answer: a better photo (a 2nd photo of the same spot added < 2 pts top-3 on val)
+        if (hasRelief) more("more_relief", R.string.rl_title, R.string.rl_sub, "✚") { ReliefCard(vm, r, tier, tts, lang) }
+        more("more_leprosy", R.string.lep_title, R.string.lep_intro, "◌") { LeprosyCheckCard { p2, f, n -> vm.applyLeprosy(p2, f, n) } }
+        if (!pending) more("more_cream", R.string.cream_title, R.string.cream_sub, "◍") { com.skinnova.app.features.CreamCard(vm, r) }
+        if (!pending) more("more_doctor", R.string.dp_title, R.string.dp_body, "▤") { DoctorPageCard(vm, r) }
+        if (!pending) more("more_qr", R.string.qr_title, R.string.qr_body, "▣") { DoctorQrCard(r) }
+        if (!pending && vm.savedId != null) more("more_followup", R.string.ci_title, R.string.ci_later, "↻") { com.skinnova.app.features.FollowUpCard(vm, r) }
+        if (!pending && photo != null && keepPhoto) more("more_share", R.string.ct_title, R.string.ct_body, "⇪") { com.skinnova.app.features.ContributeCard(vm, r) }
+        if (!keepPhoto) item(key = "private") { Text(stringResource(R.string.private_note), style = SnType.caption, color = sn.mut) }
+        item(key = "disclaimer") { Disclaimer() }
+        if (uncertain) item(key = "retake_tip") {   // the honest way to a surer answer: a better photo (a 2nd photo of the same spot added < 2 pts top-3 on val)
             Text(stringResource(R.string.res_retake_tip), style = SnType.caption, color = sn.mut)
-            Spacer(Modifier.height(10.dp))
         }
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlineButton(stringResource(R.string.res_learn), Modifier.weight(1f)) { onLearn(r.output.possibleCategories.first().key) }
-            OutlineButton(stringResource(if (saved) R.string.res_saved else R.string.res_save), Modifier.weight(1f)) {
-                when {
-                    saved -> {}
-                    history -> { vm.save(); saved = true }
-                    else -> askSave = true   // history is opt-in: one tap explains it, turns it on and saves
+        item(key = "buttons") {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    OutlineButton(stringResource(R.string.res_learn), Modifier.weight(1f)) { onLearn(r.output.possibleCategories.first().key) }
+                    OutlineButton(stringResource(if (saved) R.string.res_saved else R.string.res_save), Modifier.weight(1f)) {
+                        when {
+                            saved -> {}
+                            history -> { vm.save(); saved = true }
+                            else -> askSave = true   // history is opt-in: one tap explains it, turns it on and saves
+                        }
+                    }
+                }
+                Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                    OutlineButton(stringResource(R.string.res_track), Modifier.weight(1f)) { onTrack() }
+                    OutlineButton(stringResource(R.string.res_retake), Modifier.weight(1f)) { onRetake() }
                 }
             }
         }
-        Spacer(Modifier.height(10.dp))
-        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-            OutlineButton(stringResource(R.string.res_track), Modifier.weight(1f)) { onTrack() }
-            OutlineButton(stringResource(R.string.res_retake), Modifier.weight(1f)) { onRetake() }
-        }
-        Spacer(Modifier.height(24.dp))
     }
     if (!com.skinnova.app.ui.LocalAppLocked.current && askSave) AlertDialog(onDismissRequest = { askSave = false },
         title = { Text(stringResource(R.string.res_save_title)) },
@@ -344,7 +383,7 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
 @Composable
 private fun WhyTierText(r: FinalResult) {
     val sn = LocalSn.current; val why = remember(r) { com.skinnova.app.ml.WhyTier.sources(r) }; if (why.isEmpty()) return
-    var open by remember(r.createdAt) { mutableStateOf(false) }
+    var open by androidx.compose.runtime.saveable.rememberSaveable(r.createdAt) { mutableStateOf(false) }
     Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button) { open = !open }.padding(horizontal = 6.dp), contentAlignment = Alignment.CenterStart) {
         Text((if (open) "▾  " else "▸  ") + stringResource(R.string.why_title), style = SnType.label, color = sn.accT) }
     if (open) Column(Modifier.padding(horizontal = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -361,7 +400,7 @@ private fun DoctorPageCard(vm: SessionViewModel, r: FinalResult) {
     fun make(then: (java.io.File) -> Unit) { failed = false; scope.launch { try { then(kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { com.skinnova.app.share.DoctorPage.build(ctx, r, if (canPhoto) photo else null, withPhoto) }) } catch (e: kotlinx.coroutines.CancellationException) { throw e } catch (e: Exception) { failed = true } } }
     SnCard(framed = false) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(stringResource(R.string.dp_title), style = SnType.title, color = sn.ink)
+            CardTitle(stringResource(R.string.dp_title))
             Text(stringResource(R.string.dp_body), style = SnType.caption, color = sn.mut)
             if (canPhoto) com.skinnova.app.ui.components.Chip((if (withPhoto) "☑  " else "☐  ") + stringResource(R.string.dp_photo), withPhoto, { withPhoto = !withPhoto })
             OutlineButton(stringResource(R.string.dp_share), Modifier.fillMaxWidth()) { make { vm.c.lock.expectExternal(); com.skinnova.app.features.share(ctx, it, "application/pdf") } }
@@ -375,11 +414,11 @@ private fun DoctorPageCard(vm: SessionViewModel, r: FinalResult) {
 @Composable
 private fun DoctorQrCard(r: FinalResult) {
     val sn = LocalSn.current
-    var open by remember(r.createdAt) { mutableStateOf(false) }
+    var open by androidx.compose.runtime.saveable.rememberSaveable(r.createdAt) { mutableStateOf(false) }
     val text = remember(r) { com.skinnova.app.share.CaseSummary.text(r) }
     SnCard(framed = false) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(stringResource(R.string.qr_title), style = SnType.title, color = sn.ink)
+            CardTitle(stringResource(R.string.qr_title))
             Text(stringResource(R.string.qr_body), style = SnType.caption, color = sn.mut)
             if (!open) OutlineButton(stringResource(R.string.qr_show), Modifier.fillMaxWidth()) { open = true }
             else {
@@ -399,7 +438,7 @@ private fun DoctorQrCard(r: FinalResult) {
 /** v4 selective answer: up to three names, a family, or "not enough to tell". Never one headline diagnosis; the tier is untouched by this card. */
 @Composable
 private fun PhotoOnlyCard(r: FinalResult, pre: com.skinnova.app.ml.CvPreprocess?) {
-    if (r.leaves.isEmpty() || pre?.old == null || r.leaves.any { it.key !in pre.groups }) return
+    if (!photoOnlyShown(r, pre) || pre == null) return
     val sn = LocalSn.current
     val a = remember(r.createdAt) { com.skinnova.app.ml.V4View.decide(r.leaves, pre.groups, pre.t_leaf, pre.t_group) }
     SnCard(framed = false) {
@@ -418,8 +457,9 @@ private fun PhotoOnlyCard(r: FinalResult, pre: com.skinnova.app.ml.CvPreprocess?
             }
         }
     }
-    Spacer(Modifier.height(12.dp))
 }
+
+private fun photoOnlyShown(r: FinalResult, pre: com.skinnova.app.ml.CvPreprocess?) = !(r.leaves.isEmpty() || pre?.old == null || r.leaves.any { it.key !in pre.groups })
 
 @Composable
 private fun LikelihoodPill(l: String) {
@@ -508,7 +548,11 @@ private fun EarlyLookCard(e: com.skinnova.app.ui.EarlyLook) {
     }
 }
 
-/** Result screen while Gemma writes: phase, pixel progress, honest time left, and Stop (keeps the early result). */
+/**
+ * Result screen while Gemma writes (V7): a breathing spark, a dot-matrix strip that is both the progress bar and the "AI at work" wave
+ * (~10 fps: the decoder shares the GPU), the phase with an honest time left, and one reviewed skin tip at a time (assets/features/lessons.json,
+ * never model text) so the wait teaches something. Stop keeps the early result.
+ */
 @Composable
 private fun WritingBanner(vm: SessionViewModel) {
     val sn = LocalSn.current
@@ -521,16 +565,43 @@ private fun WritingBanner(vm: SessionViewModel) {
         com.skinnova.app.ui.GenPhase.TRANSLATING -> stringResource(R.string.wb_translating)
         else -> stringResource(R.string.wb_reading)
     }
+    val lang by vm.c.settings.lang.collectAsState()
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val tips = remember(lang) { lessonTips(ctx, lang) }
+    var tip by remember { mutableIntStateOf(0) }
+    if (tips.size > 1) LaunchedEffect(tips) { while (true) { kotlinx.coroutines.delay(9000); tip = (tip + 1) % tips.size } }
+    val still = reduceMotion()
     SnCard(framed = true) {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
+                AiSpark(sn.accT)
+                Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.wb_title), style = SnType.label, color = sn.ink, modifier = Modifier.weight(1f))
                 Box(Modifier.heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button) { vm.cancel() }
                     .padding(horizontal = 10.dp), contentAlignment = Alignment.Center) { Text(stringResource(R.string.wb_stop), style = SnType.caption, color = sn.mut) }
             }
-            com.skinnova.app.ui.components.PixelProgressBar(p?.fraction)
+            AiDots(p?.fraction)
             Text(phase, style = SnType.caption, color = sn.accT)
+            if (tips.isNotEmpty()) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(sn.surf2)
+                .then(if (still) Modifier else Modifier.animateContentSize(tween(300))).padding(12.dp)) {
+                Text(stringResource(R.string.wb_wait), style = SnType.overline, color = sn.mut)
+                Spacer(Modifier.height(4.dp))
+                androidx.compose.animation.Crossfade(tip % tips.size, animationSpec = tween(if (still) 0 else 600), label = "tip") { i ->
+                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                        Text(tips[i].first, style = SnType.label, color = sn.ink)
+                        Text(tips[i].second, style = SnType.caption, color = sn.mut)
+                    }
+                }
+            }
             Text(stringResource(R.string.wb_sub), style = SnType.micro, color = sn.mut)
         }
     }
 }
+
+/** Every point of every reviewed lesson as (lesson title, point), in the app language, shuffled once per screen. */
+private fun lessonTips(ctx: android.content.Context, lang: String): List<Pair<String, String>> = runCatching {
+    com.skinnova.app.features.FeatureContent.load(ctx, "lessons")["lessons"]!!.jsonArray.flatMap { l ->
+        val o = l.jsonObject; val t = com.skinnova.app.features.FeatureContent.t(o["title"]!!.jsonObject, lang)
+        o["points"]!!.jsonArray.map { t to com.skinnova.app.features.FeatureContent.t(it.jsonObject, lang) }
+    }.shuffled()
+}.getOrDefault(emptyList())

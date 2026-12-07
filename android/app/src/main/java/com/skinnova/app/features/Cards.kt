@@ -77,7 +77,7 @@ fun CreamCard(vm: SessionViewModel, r: FinalResult) {
     var out by remember(r.createdAt) { mutableStateOf<CreamCheck.Out?>(null) }
     SnCard(framed = false) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.cream_title), style = SnType.title, color = sn.ink)
+            com.skinnova.app.ui.components.CardTitle(stringResource(R.string.cream_title))
             if (!open) { Text(stringResource(R.string.cream_sub), style = SnType.caption, color = sn.mut); OutlineButton(stringResource(R.string.cream_open), Modifier.fillMaxWidth()) { open = true } }
             else {
                 OutlinedTextField(text, { text = it.take(600); out = null }, Modifier.fillMaxWidth(), label = { Text(stringResource(R.string.cream_field)) }, minLines = 2)
@@ -108,7 +108,7 @@ fun FollowUpCard(vm: SessionViewModel, r: FinalResult) {
     var says by rememberSaveable(r.createdAt) { mutableStateOf(r.doctorSays ?: "") }
     SnCard(framed = false) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.ci_title), style = SnType.title, color = sn.ink)
+            com.skinnova.app.ui.components.CardTitle(stringResource(R.string.ci_title))
             if (r.checkIns.isEmpty() && days < 1) Text(stringResource(R.string.ci_later), style = SnType.caption, color = sn.mut)
             else {
                 r.checkIns.forEach { Text(stringResource(R.string.ci_row, it.days, stringResource(ciRes(it.answer))), style = SnType.caption, color = sn.mut) }
@@ -136,16 +136,28 @@ object Examples {
 
 @Composable
 fun ExamplesCard(r: FinalResult) {
-    val sn = LocalSn.current; val ctx = LocalContext.current
-    val credits = remember { SnJson.parseToJsonElement(ctx.assets.open("library/credits.json").bufferedReader().readText()).jsonObject }
-    val keys = r.output.possibleCategories.map { it.key }.filter { it != "other" }.distinct()
-    val rows = remember(r.createdAt, keys) { keys.map { k -> k to Examples.of(credits, k, r.answers.skinTone).map { ctx.resources.getIdentifier(it.res, "drawable", ctx.packageName) }.filter { it != 0 }.take(3) }.filter { it.second.isNotEmpty() } }
+    val rows = exampleRows(r)
     if (rows.isEmpty()) return
     var open by rememberSaveable(r.createdAt) { mutableStateOf(false) }
+    ExamplesBody(rows, open || com.skinnova.app.ui.components.LocalCardFlat.current) { open = true }   // opened from "More for you": show the photos at once
+}
+
+/** Example photos per listed condition (drawable ids, up to 3, matched to the user's skin tone); empty = the card is not shown. */
+@Composable
+fun exampleRows(r: FinalResult): List<Pair<String, List<Int>>> {
+    val ctx = LocalContext.current
+    val credits = remember { SnJson.parseToJsonElement(ctx.assets.open("library/credits.json").bufferedReader().readText()).jsonObject }
+    val keys = r.output.possibleCategories.map { it.key }.filter { it != "other" }.distinct()
+    return remember(r.createdAt, keys) { keys.map { k -> k to Examples.of(credits, k, r.answers.skinTone).map { ctx.resources.getIdentifier(it.res, "drawable", ctx.packageName) }.filter { it != 0 }.take(3) }.filter { it.second.isNotEmpty() } }
+}
+
+@Composable
+private fun ExamplesBody(rows: List<Pair<String, List<Int>>>, open: Boolean, onOpen: () -> Unit) {
+    val sn = LocalSn.current
     SnCard(framed = false) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.ex_title), style = SnType.title, color = sn.ink); Text(stringResource(R.string.ex_sub), style = SnType.caption, color = sn.mut)
-            if (!open) OutlineButton(stringResource(R.string.ex_show), Modifier.fillMaxWidth()) { open = true }
+            com.skinnova.app.ui.components.CardTitle(stringResource(R.string.ex_title)); Text(stringResource(R.string.ex_sub), style = SnType.caption, color = sn.mut)
+            if (!open) OutlineButton(stringResource(R.string.ex_show), Modifier.fillMaxWidth()) { onOpen() }
             else rows.forEach { (k, l) ->
                 val name = stringResource(categoryNameRes(k)); Text(name, style = SnType.label, color = sn.ink)
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) { l.forEach { Image(painterResource(it), name, Modifier.weight(1f).aspectRatio(1f).clip(RoundedCornerShape(14.dp)), contentScale = ContentScale.Crop) }; repeat(3 - l.size) { androidx.compose.foundation.layout.Spacer(Modifier.weight(1f)) } }
@@ -161,7 +173,7 @@ fun ContributeCard(vm: SessionViewModel, r: FinalResult) {
     var open by rememberSaveable(r.createdAt) { mutableStateOf(false) }; var care by rememberSaveable(r.createdAt) { mutableStateOf(false) }; var improve by rememberSaveable(r.createdAt) { mutableStateOf(false) }; var seen by rememberSaveable(r.createdAt) { mutableStateOf(false) }; var fail by remember { mutableStateOf(false) }
     SnCard(framed = false) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.ct_title), style = SnType.title, color = sn.ink); Text(stringResource(R.string.ct_body), style = SnType.caption, color = sn.mut)
+            com.skinnova.app.ui.components.CardTitle(stringResource(R.string.ct_title)); Text(stringResource(R.string.ct_body), style = SnType.caption, color = sn.mut)
             if (!open) OutlineButton(stringResource(R.string.ct_open), Modifier.fillMaxWidth()) { open = true }
             else {
                 Chip((if (care) "✓  " else "○  ") + stringResource(R.string.ct_care), care, { care = !care }, Modifier.fillMaxWidth())

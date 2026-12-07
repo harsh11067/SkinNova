@@ -56,7 +56,7 @@ fun AskCard(vm: SessionViewModel, tts: Boolean, lang: String) {
     if (!vm.c.llm.available) return
     val sn = LocalSn.current
     val turns by vm.chat.collectAsState()
-    var q by remember { mutableStateOf("") }
+    var q by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf("") }
     val busy = turns.lastOrNull()?.answer == null && turns.isNotEmpty()
     fun send(text: String) { if (!busy && text.isNotBlank()) { vm.ask(text); q = "" } }
     val ctx = androidx.compose.ui.platform.LocalContext.current
@@ -72,7 +72,7 @@ fun AskCard(vm: SessionViewModel, tts: Boolean, lang: String) {
     SnCard(framed = true) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Text(stringResource(R.string.ask_title), style = SnType.title, color = sn.ink, modifier = Modifier.weight(1f))
+                com.skinnova.app.ui.components.CardTitle(stringResource(R.string.ask_title), Modifier.weight(1f))
                 com.skinnova.app.ui.components.SmallTag(stringResource(R.string.ask_badge), sn.accT)
             }
             if (listening) Text(stringResource(R.string.ask_listening), style = SnType.caption, color = sn.accT)

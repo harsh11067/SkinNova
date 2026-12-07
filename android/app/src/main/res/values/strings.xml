@@ -263,6 +263,8 @@
     <string name="lib_infection">Infections</string>
     <string name="lib_spots">Spots</string>
     <string name="lib_quote">Knowledge is a\nform of care.</string>
+    <string name="lib_more">More conditions</string>
+    <string name="lib_more_sub">Other conditions SkinNova\'s photo models can name. Short notes from trusted health sources — not a diagnosis.</string>
 
     <!-- History / Journey -->
     <string name="hist_title">Your Journey</string>
@@ -346,7 +348,7 @@
     <string name="about_sources">Data sources and licenses</string>
     <string name="about_sources_body">The image model was trained on DermaCon-IN (Indian clinics, CC BY-NC-SA 4.0), SCIN by Google Research and Stanford Medicine (CC BY 4.0), Fitzpatrick17k (CC BY-NC-SA 3.0), PAD-UFES-20 (CC BY 4.0), SkinDisNet (CC BY-NC 4.0), MSLD v2 (CC BY-NC 4.0), DermNet images via a Kaggle mirror (non-commercial) and the mgmitesh Kaggle set (CC BY 4.0). The skin check was trained on human-parsing, MINC, COCO, DTD and Imagenette photos. Not for commercial use. Language model: Gemma 4 E2B (Apache-2.0), fine-tuned for SkinNova. Condition notes summarise AAD, NHS, DermNet and WHO public pages in our own words.</string>
     <string name="about_limits">Limitations</string>
-    <string name="about_limits_body">The image model knows 35 groups of conditions. On 505 validation photos from the Indian clinics it learned from, the recorded condition was its first answer in 60% and in its top three in 82%; at a new clinic expect clearly less. It names a condition only for about one photo in four. Skin cancer: on an outside set of biopsied lesions it flagged 73% of cancers and also 58% of harmless ones, and on dark skin it was no better than chance. Signs such as scaling are right about 4 times in 5 when shown. The explanation model works from the image model\'s scores and your answers, not from the photo itself. Spot tracking measures size best with a coin in both photos (typical error about 6%, sometimes much larger). Voice input in languages other than Hindi and English is beta. Nothing here has been checked in a clinical study.</string>
+    <string name="about_limits_body" formatted="false">The image model knows 35 groups of conditions. On 505 validation photos from the Indian clinics it learned from, the recorded condition was its first answer in 60% and in its top three in 82%; at a new clinic expect clearly less. It names a condition only for about one photo in four. Skin cancer: on an outside set of biopsied lesions it flagged 73% of cancers and also 58% of harmless ones, and on dark skin it was no better than chance. Signs such as scaling are right about 4 times in 5 when shown. The explanation model works from the image model\'s scores and your answers, not from the photo itself. Spot tracking measures size best with a coin in both photos (typical error about 6%, sometimes much larger). Voice input in languages other than Hindi and English is beta. Nothing here has been checked in a clinical study.</string>
     <string name="about_version">Version %1$s · prompts %2$s · model %3$s (%4$s)</string>
     <string name="beta">beta</string>
 
@@ -477,6 +479,12 @@
     <string name="wb_translating">Translating…</string>
     <string name="wb_sub">This result is already safe to read — the AI adds its explanation here when it\'s done. You can leave the app; we\'ll notify you.</string>
     <string name="wb_stop">Stop</string>
+    <string name="res_more">More for you</string>
+    <string name="more_expanded">Expanded</string>
+    <string name="more_collapsed">Collapsed</string>
+    <string name="rl_sub">Home care, food and pharmacy steps for the top condition, from trusted health sources.</string>
+    <string name="res_exp_writing">SkinNova is writing this in plain words…</string>
+    <string name="wb_wait">While you wait</string>
     <string name="opt_title">Optimising SkinNova for your phone</string>
     <string name="opt_sub">One time after installing or updating — about 2 minutes. Please keep the app open; afterwards each analysis starts much faster.</string>
     <string name="opt_elapsed">Preparing the on-device AI… %1$d s</string>

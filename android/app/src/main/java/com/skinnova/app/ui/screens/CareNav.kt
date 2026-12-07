@@ -64,14 +64,15 @@ fun CareNavCard(tier: Tier, summary: String) {
 @Composable
 fun LeprosyCheckCard(onDone: (Boolean, String, Boolean) -> Unit) {
     val sn = LocalSn.current
-    var open by remember { mutableStateOf(false) }
-    var patch by remember { mutableStateOf<Boolean?>(null) }
-    var feeling by remember { mutableStateOf<String?>(null) }
-    var nerve by remember { mutableStateOf<Boolean?>(null) }
-    var done by remember { mutableStateOf(false) }
+    // saveable: the card lives in a lazy list and a collapsible row; scrolling away must not erase the answers
+    var open by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var patch by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Boolean?>(null) }
+    var feeling by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<String?>(null) }
+    var nerve by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf<Boolean?>(null) }
+    var done by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     SnCard(framed = false) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(stringResource(R.string.lep_title), style = SnType.title, color = sn.ink)
+            com.skinnova.app.ui.components.CardTitle(stringResource(R.string.lep_title))
             Text(stringResource(R.string.lep_intro), style = SnType.caption, color = sn.mut)
             if (!open) OutlineButton(stringResource(R.string.lep_start), Modifier.fillMaxWidth()) { open = true }
             else {

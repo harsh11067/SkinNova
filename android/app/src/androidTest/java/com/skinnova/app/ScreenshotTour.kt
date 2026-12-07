@@ -57,7 +57,7 @@ class ScreenshotTour {
         }
         compose.waitUntil(20_000) { vm.cv.value.isNotEmpty() }
         InstrumentationRegistry.getInstrumentation().runOnMainSync { vm.analyze() }
-        compose.setContent { SkinNovaTheme(dark()) { App(vm, TimelineViewModel(app), startRoute = Routes.ANALYZING) } }
+        val tl = TimelineViewModel(app); compose.setContent { SkinNovaTheme(dark()) { App(vm, tl, startRoute = Routes.ANALYZING) } }
         compose.waitUntil(30_000) { compose.onAllNodesWithText(s(R.string.an_early_title)).fetchSemanticsNodes().isNotEmpty() }
         shot("01_analyzing_early_look")
         compose.waitUntil(300_000) { compose.onAllNodesWithText(s(R.string.res_title)).fetchSemanticsNodes().isNotEmpty() }

@@ -80,6 +80,11 @@ fun TopBar(title: String, onBack: () -> Unit, trailing: @Composable () -> Unit =
 fun SnCard(modifier: Modifier = Modifier, framed: Boolean = true, border: Color? = null, radius: Dp = 24.dp, onClick: (() -> Unit)? = null,
            content: @Composable () -> Unit) {
     val sn = LocalSn.current
+    if (LocalCardFlat.current) {   // inside a "More for you" row: the row is the surface; nested cards are drawn normally again
+        Box(if (onClick != null) modifier.clickable(role = Role.Button, onClick = onClick) else modifier) {
+            androidx.compose.runtime.CompositionLocalProvider(LocalCardFlat provides false) { content() } }
+        return
+    }
     var m = modifier.snCard(sn, radius, framed, border)
     if (onClick != null) m = m.clickable(role = Role.Button, onClick = onClick)
     Box(m.padding(if (framed) 15.dp else 18.dp)) { content() }
