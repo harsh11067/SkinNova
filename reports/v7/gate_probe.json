@@ -1,0 +1,83 @@
+{
+ "gate_sha256": "ee59ba261e97dcc2a83be7fa73774e419701c29fddaa4c0fe2b9f2ca69be812d",
+ "t_block": 0.060000000000000005,
+ "t_pass": 0.934,
+ "kinds": {
+  "flat_skin_colour": {
+   "n": 10,
+   "blocked": 10,
+   "confirm": 0,
+   "PASSED": 0,
+   "max_p": 0.01636502519249916
+  },
+  "gradient_skin_colour": {
+   "n": 10,
+   "blocked": 9,
+   "confirm": 1,
+   "PASSED": 0,
+   "max_p": 0.062183529138565063
+  },
+  "noise_skin_colour": {
+   "n": 10,
+   "blocked": 10,
+   "confirm": 0,
+   "PASSED": 0,
+   "max_p": 0.031269680708646774
+  },
+  "streaks_skin_colour": {
+   "n": 10,
+   "blocked": 10,
+   "confirm": 0,
+   "PASSED": 0,
+   "max_p": 0.0008555643144063652
+  },
+  "flat_other_colour": {
+   "n": 6,
+   "blocked": 5,
+   "confirm": 1,
+   "PASSED": 0,
+   "max_p": 0.12733890116214752
+  },
+  "document_text": {
+   "n": 12,
+   "blocked": 9,
+   "confirm": 3,
+   "PASSED": 0,
+   "max_p": 0.10085312277078629
+  },
+  "screenshot_ui": {
+   "n": 12,
+   "blocked": 12,
+   "confirm": 0,
+   "PASSED": 0,
+   "max_p": 0.006738597527146339
+  },
+  "qr_code": {
+   "n": 8,
+   "blocked": 8,
+   "confirm": 0,
+   "PASSED": 0,
+   "max_p": 0.007651356980204582
+  },
+  "cartoon_face": {
+   "n": 10,
+   "blocked": 10,
+   "confirm": 0,
+   "PASSED": 0,
+   "max_p": 0.011197427287697792
+  },
+  "random_noise": {
+   "n": 10,
+   "blocked": 10,
+   "confirm": 0,
+   "PASSED": 0,
+   "max_p": 0.0030460490379482508
+  }
+ },
+ "all": {
+  "n": 98,
+  "blocked": 93,
+  "confirm": 5,
+  "PASSED": 0
+ }
+}

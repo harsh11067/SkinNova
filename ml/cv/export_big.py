@@ -6,7 +6,7 @@ import numpy as np
 R = Path(__file__).resolve().parents[2]
 def main():
     open("/proc/self/oom_score_adj", "w").write("1000")      # if memory runs short this process dies first, never the training
-    a = argparse.ArgumentParser(); a.add_argument("--ckpt", required=True); a.add_argument("--out", required=True); a.add_argument("--n", type=int, default=40); a = a.parse_args(); os.nice(15)
+    a = argparse.ArgumentParser(); a.add_argument("--ckpt", required=True); a.add_argument("--out", required=True); a.add_argument("--n", type=int, default=40); a.add_argument("--report", default=str(R / "reports/v6/big_export.json")); a = a.parse_args(); os.nice(15)
     import pandas as pd, timm, torch
     from PIL import Image
     torch.set_num_threads(4); k = torch.load(a.ckpt, map_location="cpu", weights_only=True) if a.ckpt.endswith(".w.pt") else torch.load(a.ckpt, map_location="cpu", weights_only=False)
@@ -16,7 +16,15 @@ def main():
     class N(torch.nn.Module):                                   # input NHWC 0..1, like the shipped model
         def __init__(s): super().__init__(); s.m = m; s.register_buffer("mean", torch.tensor(k["mean"]).view(1, 1, 1, 3)); s.register_buffer("std", torch.tensor(k["std"]).view(1, 1, 1, 3))
         def forward(s, x): return s.m(((x - s.mean) / s.std).permute(0, 3, 1, 2)).softmax(-1)
-    net = N().eval(); S = k["size"]; x = torch.rand(1, S, S, 3); import litert_torch
+    net = N().eval()
+    cj = json.loads((R / "data/splits/v4/classes.json").read_text()); C = json.loads((R / "reports/v4/classes_v4b0.json").read_text())["classes"]
+    if list(k["classes"]) != C:                                 # V7-FINAL: a 48-class model sums into the app's 35 classes inside the file
+        assert list(k["classes"]) == cj["classes"]; M = torch.zeros(len(cj["classes"]), len(C))
+        for i, c in enumerate(cj["classes"]): t = cj["to_champion"][c]; M[i, C.index(t if t in C else "other_skin")] = 1
+        class S35(torch.nn.Module):
+            def __init__(s): super().__init__(); s.n = net; s.register_buffer("M", M)
+            def forward(s, x): return s.n(x) @ s.M
+        net = S35().eval(); S = k["size"]; x = torch.rand(1, S, S, 3); import litert_torch
     t0 = time.time(); e = litert_torch.convert(net, (x,)); f32 = Path(a.out + "_f32.tflite"); e.export(str(f32)); print("f32", f32.stat().st_size, round(time.time() - t0), "s", flush=True); del e
     out = {"arch": k["arch"], "size": S, "classes": len(k["classes"]), "ckpt_sha256": hashlib.sha256(Path(a.ckpt).read_bytes()).hexdigest()}
     files = {"f32": f32}
@@ -33,5 +41,5 @@ def main():
         it = Interpreter(str(f), num_threads=4); it.allocate_tensors(); i, o = it.get_input_details()[0], it.get_output_details()[0]; P = []; t0 = time.time()
         for v in X: it.set_tensor(i["index"], v); it.invoke(); P.append(it.get_tensor(o["index"])[0].copy())
         P = np.stack(P); out[n] = {"bytes": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "max_abs_dp": float(np.abs(P - ref).max()), "top1_same": int((P.argmax(1) == ref.argmax(1)).sum()), "top3_set_same": int(sum(set(np.argsort(-p)[:3]) == set(np.argsort(-q)[:3]) for p, q in zip(P, ref))), "n": len(X), "pc_s_per_photo_busy": (time.time() - t0) / len(X)}; print(n, out[n], flush=True); del it
-    (R / "reports/v6/big_export.json").write_text(json.dumps(out, indent=1))
+    Path(a.report).write_text(json.dumps(out, indent=1))
 if __name__ == "__main__": main()

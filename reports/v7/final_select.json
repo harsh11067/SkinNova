@@ -1,0 +1,390 @@
+{
+ "rule": "V7-FINAL selection",
+ "dino48_file": "/home/hash/mini/SkinNova/skinnova/models/cv/teacher_logits_t5_dinov2b.npz",
+ "temperatures": {
+  "dinov2b35": 0.9280938855671594,
+  "monet35": 0.9520694644483568,
+  "dinov2b48": 0.8597293177340679,
+  "monet48": 0.8819388251926963,
+  "medsiglip": 0.8380791032870009
+ },
+ "v4b0": {
+  "top1": 0.5242463958060288,
+  "top3": 0.6933158584534731,
+  "family": 0.6107470511140236
+ },
+ "best_top3": 0.8256880733944955,
+ "pick": {
+  "members": [
+   "dinov2b35",
+   "dinov2b48",
+   "medsiglip"
+  ],
+  "n": 3,
+  "medsiglip": true,
+  "top1": 0.6068152031454783,
+  "top3": 0.8230668414154653,
+  "family": 0.6880733944954128
+ },
+ "all": [
+  {
+   "members": [
+    "dinov2b35",
+    "dinov2b48",
+    "monet48",
+    "medsiglip"
+   ],
+   "n": 4,
+   "medsiglip": true,
+   "top1": 0.6186107470511141,
+   "top3": 0.8256880733944955,
+   "family": 0.6920052424639581
+  },
+  {
+   "members": [
+    "monet35",
+    "dinov2b48",
+    "monet48",
+    "medsiglip"
+   ],
+   "n": 4,
+   "medsiglip": true,
+   "top1": 0.6120576671035387,
+   "top3": 0.8243774574049804,
+   "family": 0.6854521625163827
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "dinov2b48",
+    "medsiglip"
+   ],
+   "n": 3,
+   "medsiglip": true,
+   "top1": 0.6068152031454783,
+   "top3": 0.8230668414154653,
+   "family": 0.6880733944954128
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "monet35",
+    "dinov2b48",
+    "monet48",
+    "medsiglip"
+   ],
+   "n": 5,
+   "medsiglip": true,
+   "top1": 0.617300131061599,
+   "top3": 0.8230668414154653,
+   "family": 0.6854521625163827
+  },
+  {
+   "members": [
+    "dinov2b48",
+    "monet48",
+    "medsiglip"
+   ],
+   "n": 3,
+   "medsiglip": true,
+   "top1": 0.6133682830930537,
+   "top3": 0.8204456094364351,
+   "family": 0.6893840104849279
+  },
+  {
+   "members": [
+    "monet35",
+    "dinov2b48",
+    "medsiglip"
+   ],
+   "n": 3,
+   "medsiglip": true,
+   "top1": 0.6133682830930537,
+   "top3": 0.8191349934469201,
+   "family": 0.690694626474443
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "monet35",
+    "dinov2b48",
+    "medsiglip"
+   ],
+   "n": 4,
+   "medsiglip": true,
+   "top1": 0.6146788990825688,
+   "top3": 0.8191349934469201,
+   "family": 0.6880733944954128
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "monet35",
+    "dinov2b48"
+   ],
+   "n": 3,
+   "medsiglip": false,
+   "top1": 0.6107470511140236,
+   "top3": 0.8125819134993447,
+   "family": 0.6841415465268676
+  },
+  {
+   "members": [
+    "dinov2b48",
+    "medsiglip"
+   ],
+   "n": 2,
+   "medsiglip": true,
+   "top1": 0.6041939711664482,
+   "top3": 0.8112712975098296,
+   "family": 0.672346002621232
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "dinov2b48",
+    "monet48"
+   ],
+   "n": 3,
+   "medsiglip": false,
+   "top1": 0.6199213630406291,
+   "top3": 0.8112712975098296,
+   "family": 0.6867627785058977
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "monet35",
+    "dinov2b48",
+    "monet48"
+   ],
+   "n": 4,
+   "medsiglip": false,
+   "top1": 0.6159895150720839,
+   "top3": 0.8112712975098296,
+   "family": 0.6802096985583224
+  },
+  {
+   "members": [
+    "monet35",
+    "dinov2b48"
+   ],
+   "n": 2,
+   "medsiglip": false,
+   "top1": 0.6028833551769331,
+   "top3": 0.8099606815203145,
+   "family": 0.6841415465268676
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "dinov2b48"
+   ],
+   "n": 2,
+   "medsiglip": false,
+   "top1": 0.5897771952817824,
+   "top3": 0.8086500655307994,
+   "family": 0.6736566186107471
+  },
+  {
+   "members": [
+    "dinov2b48",
+    "monet48"
+   ],
+   "n": 2,
+   "medsiglip": false,
+   "top1": 0.5963302752293578,
+   "top3": 0.8073394495412844,
+   "family": 0.6788990825688074
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "monet48",
+    "medsiglip"
+   ],
+   "n": 3,
+   "medsiglip": true,
+   "top1": 0.6081258191349934,
+   "top3": 0.8060288335517694,
+   "family": 0.6710353866317169
+  },
+  {
+   "members": [
+    "monet35",
+    "dinov2b48",
+    "monet48"
+   ],
+   "n": 3,
+   "medsiglip": false,
+   "top1": 0.6055045871559633,
+   "top3": 0.8060288335517694,
+   "family": 0.6775884665792923
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "monet35",
+    "monet48",
+    "medsiglip"
+   ],
+   "n": 4,
+   "medsiglip": true,
+   "top1": 0.6041939711664482,
+   "top3": 0.8034076015727392,
+   "family": 0.6788990825688074
+  },
+  {
+   "members": [
+    "dinov2b48"
+   ],
+   "n": 1,
+   "medsiglip": false,
+   "top1": 0.5845347313237221,
+   "top3": 0.7981651376146789,
+   "family": 0.6749672346002621
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "monet35"
+   ],
+   "n": 2,
+   "medsiglip": false,
+   "top1": 0.5897771952817824,
+   "top3": 0.7981651376146789,
+   "family": 0.6631716906946264
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "medsiglip"
+   ],
+   "n": 2,
+   "medsiglip": true,
+   "top1": 0.5910878112712975,
+   "top3": 0.7968545216251638,
+   "family": 0.6815203145478375
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "monet35",
+    "monet48"
+   ],
+   "n": 3,
+   "medsiglip": false,
+   "top1": 0.6002621231979031,
+   "top3": 0.7968545216251638,
+   "family": 0.6736566186107471
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "monet35",
+    "medsiglip"
+   ],
+   "n": 3,
+   "medsiglip": true,
+   "top1": 0.6094364351245085,
+   "top3": 0.7955439056356488,
+   "family": 0.6762778505897772
+  },
+  {
+   "members": [
+    "monet35",
+    "monet48",
+    "medsiglip"
+   ],
+   "n": 3,
+   "medsiglip": true,
+   "top1": 0.5950196592398427,
+   "top3": 0.7942332896461337,
+   "family": 0.6579292267365662
+  },
+  {
+   "members": [
+    "dinov2b35",
+    "monet48"
+   ],
+   "n": 2,
+   "medsiglip": false,
+   "top1": 0.6041939711664482,
+   "top3": 0.7903014416775884,
+   "family": 0.672346002621232
+  },
+  {
+   "members": [
+    "monet48",
+    "medsiglip"
+   ],
+   "n": 2,
+   "medsiglip": true,
+   "top1": 0.5950196592398427,
+   "top3": 0.7824377457404981,
+   "family": 0.6618610747051114
+  },
+  {
+   "members": [
+    "monet35",
+    "medsiglip"
+   ],
+   "n": 2,
+   "medsiglip": true,
+   "top1": 0.5845347313237221,
+   "top3": 0.7785058977719528,
+   "family": 0.6500655307994757
+  },
+  {
+   "members": [
+    "monet35",
+    "monet48"
+   ],
+   "n": 2,
+   "medsiglip": false,
+   "top1": 0.5937090432503277,
+   "top3": 0.7745740498034076,
+   "family": 0.6553079947575361
+  },
+  {
+   "members": [
+    "dinov2b35"
+   ],
+   "n": 1,
+   "medsiglip": false,
+   "top1": 0.5910878112712975,
+   "top3": 0.7693315858453473,
+   "family": 0.6566186107470511
+  },
+  {
+   "members": [
+    "monet35"
+   ],
+   "n": 1,
+   "medsiglip": false,
+   "top1": 0.564875491480996,
+   "top3": 0.7614678899082569,
+   "family": 0.6408912188728703
+  },
+  {
+   "members": [
+    "monet48"
+   ],
+   "n": 1,
+   "medsiglip": false,
+   "top1": 0.5753604193971167,
+   "top3": 0.7588466579292268,
+   "family": 0.6566186107470511
+  },
+  {
+   "members": [
+    "medsiglip"
+   ],
+   "n": 1,
+   "medsiglip": true,
+   "top1": 0.5163826998689384,
+   "top3": 0.72870249017038,
+   "family": 0.6081258191349934
+  }
+ ]
+}

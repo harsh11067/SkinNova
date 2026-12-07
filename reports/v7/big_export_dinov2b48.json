@@ -1,0 +1,24 @@
+{
+ "arch": "vit_base_patch14_reg4_dinov2.lvd142m",
+ "size": 448,
+ "classes": 48,
+ "ckpt_sha256": "fdb8d922ad624ffbd0d7727ac3c79aa67cc46d956cef2cdf27db9ff18b7bd2c9",
+ "f32": {
+  "bytes": 345554568,
+  "sha256": "52798d2efe2e1629ef9e9ce3bb586236b1c8769dad5ba920c6bdcded30392c28",
+  "max_abs_dp": 6.16908073425293e-06,
+  "top1_same": 40,
+  "top3_set_same": 40,
+  "n": 40,
+  "pc_s_per_photo_busy": 1.5548870801925658
+ },
+ "int8": {
+  "bytes": 90283216,
+  "sha256": "c8a9f7979de406987c61ee9b2be14ff12462cf28b2c73fbead0356dd7d91df00",
+  "max_abs_dp": 0.12701047956943512,
+  "top1_same": 37,
+  "top3_set_same": 25,
+  "n": 40,
+  "pc_s_per_photo_busy": 0.6570515632629395
+ }
+}

@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 
 R = Path(__file__).resolve().parents[2]; D = Path(os.environ.get("SKINNOVA_DATA", Path.home() / "skinnova-data")); OUT = D / "data/processed/v6/big"
-SETS = ("india_val", "val", "fitz_val", "isic_val"); P90_S, PEAK_MB = 14.0, 1228.8; MIN_FREE_MB = 1500
+SETS = ("india_val", "val", "fitz_val", "isic_val"); MODELS = ["dinov2b", "monet", "dinov2b48", "medsiglip"]; SEEN = {"scin", "pad_ufes20"}; P90_S, PEAK_MB = 14.0, 1228.8; MIN_FREE_MB = 1500
 
 
 def sha(p): return hashlib.sha256(Path(p).read_bytes()).hexdigest()
@@ -145,12 +145,44 @@ def judge(a):
     (R / "reports/v6/big_ladder.json").write_text(json.dumps(out, indent=1)); print(json.dumps({"missing": missing, **{k: {x: v[x] for x in ("replace_champion", "items", "not_measured", "V5_lesion_ok")} for k, v in out["candidates"].items()}}, indent=1))
 
 
+def judge_pack(a):
+    """V7-FINAL: any members, equal weights, on the files' own predictions. With MedSigLIP in the pack, SCIN and PAD-UFES-20 rows are left out (V6-MED)."""
+    try: open("/proc/self/oom_score_adj", "w").write("1000")
+    except OSError: pass
+    import pandas as pd
+    from ml.cv.ladder_v5 import lesion
+    from ml.eval import scorecard as sc
+    cc = json.loads((R / "reports/v4/classes_v4b0.json").read_text()); C = cc["classes"]; pc = [f"p_{c}" for c in C]; dev = json.loads(Path(a.device).read_text()) if a.device else {}
+    champ = {s: pd.read_csv(D / f"data/processed/v5/preds/v4b0/{s}.csv", low_memory=False).drop_duplicates("img").set_index("img") for s in SETS}
+    ms = a.members.split(","); med = "medsiglip" in ms; raw, shas, T = {}, {}, {}
+    for m in ms:
+        raw[m], shas[m] = load_model(m); assert raw[m]["val"][1].shape[1] == len(C), m; im, p = raw[m]["val"]; v = champ["val"].loc[im]
+        k = ~v.source.isin(SEEN).values if m == "medsiglip" else np.ones(len(v), bool); T[m] = fit_T(p[k], [C.index(x) for x in v.y[k]]); raw[m] = {s: (i, temper(q, T[m])) for s, (i, q) in raw[m].items()}
+    q = {s: blend([raw[m][s] for m in ms]) for s in SETS}; old, new = {}, {}
+    for s in ("india_val", "val", "fitz_val"):
+        im, p = q[s]; o = champ[s].loc[im].reset_index(); w = ~o.source.isin(SEEN).values if med else np.ones(len(o), bool); o = o[w].reset_index(drop=True); p = p[w]
+        n = o[["img", "case_id", "y", "tone", "source"]].copy(); n[pc] = p; old[s], new[s] = sc.load(o, cc), sc.load(n, cc)
+        if s == "val" and not med: w2 = (o.source == "scin").values; old["scin_val"], new["scin_val"] = sc.load(o[w2].reset_index(drop=True), cc), sc.load(n[w2].reset_index(drop=True), cc)
+    r = sc.ladder(old, new, fixtures_under_triage=a.fixtures_under_triage, parity_ok=True, latency_ok=device_ok(dev.get(a.name))); L = {}
+    im, p = q["isic_val"]; o = champ["isic_val"].loc[im].reset_index(); L["isic_val"] = {"champion": lesion(o, o[pc].to_numpy(np.float64), C, o.case_id.values), "challenger": lesion(o, p, C, o.case_id.values)}
+    for t in ("fitz_1_2", "fitz_3_4", "fitz_5_6", "unknown"):
+        w = (old["val"]["d"].tone == t).values; L[f"val_{t}"] = {x: lesion(v["d"][w], v["P"][w], C, v["d"].case_id.values[w]) for x, v in (("champion", old["val"]), ("challenger", new["val"]))}
+    fine = lambda v, need: v["champion"] is None or min(v["champion"]["n_malignant"], v["champion"]["n_benign"]) < need or v["challenger"]["auroc"] >= v["champion"]["auroc"] - 1e-9
+    lo = bool(fine(L["isic_val"], 10) and all(fine(v, 50) for x, v in L.items() if x != "isic_val")); M = ("leaf_top1", "leaf_top3", "group_top1", "nll")
+    out = {"rule": "V7-FINAL", "members": ms, "scin_pad_left_out": med, "temperature": T, "files_sha256": shas, "views": 1, "champion": "v4b0",
+           **r, "replace_champion": final(r["items"], lo), "V5_lesion_ok": lo, "lesion_auroc": L, "rows": {s: len(v["y"]) for s, v in old.items()},
+           "scores": {s: {m: {"champion": sc.score(old[s])[m]["value"], "challenger": sc.score(new[s])[m]["value"]} for m in M} for s in old}}
+    f = R / f"reports/v7/{a.name}_ladder.json"; f.write_text(json.dumps(out, indent=1)); print(json.dumps({x: out[x] for x in ("replace_champion", "items", "not_measured", "V5_lesion_ok", "india_val_top3", "tone_gap_top3", "suspicious_recall_p15")}, indent=1))
+
+
 def main():
-    a = argparse.ArgumentParser(); s = a.add_subparsers(dest="cmd", required=True); p = s.add_parser("predict"); j = s.add_parser("judge"); g = s.add_parser("import-kaggle")
+    a = argparse.ArgumentParser(); s = a.add_subparsers(dest="cmd", required=True); p = s.add_parser("predict"); j = s.add_parser("judge"); g = s.add_parser("import-kaggle"); k = s.add_parser("judge-pack")
     for x in ("--npz", "--file", "--report"): g.add_argument(x, required=True)
-    g.add_argument("--model", required=True, choices=["dinov2b", "monet"])
-    p.add_argument("--model", required=True, choices=["dinov2b", "monet"]); p.add_argument("--file", required=True); p.add_argument("--sets", default=",".join(SETS)); p.add_argument("--threads", type=int, default=4)
-    j.add_argument("--fixtures-under-triage", type=int, default=None); j.add_argument("--device", default=""); a = a.parse_args(); {"predict": predict, "judge": judge, "import-kaggle": import_kaggle}[a.cmd](a)
+    g.add_argument("--model", required=True, choices=MODELS)
+    p.add_argument("--model", required=True, choices=MODELS); p.add_argument("--file", required=True); p.add_argument("--sets", default=",".join(SETS)); p.add_argument("--threads", type=int, default=4)
+    j.add_argument("--fixtures-under-triage", type=int, default=None); j.add_argument("--device", default="")
+    k.add_argument("--members", required=True); k.add_argument("--name", required=True); k.add_argument("--fixtures-under-triage", type=int, default=None); k.add_argument("--device", default="")
+    a = a.parse_args(); {"predict": predict, "judge": judge, "import-kaggle": import_kaggle, "judge-pack": judge_pack}[a.cmd](a)
 
 
 if __name__ == "__main__":
