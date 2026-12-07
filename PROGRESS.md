@@ -170,6 +170,7 @@ Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). 
 - MedSigLIP judge pinned before output: `ml/eval/med_ft_judge.py` (dry run reproduces 79.8 / 75.9 / 69.3).
 - 2026-12-07 08:15 Kaggle V7 session COMPLETE (all outputs in ~/skinnova-data/kaggle_out/v7). V7-L `_v7s35l`: NOT adopted (India top 3 +5.0 but tone gap 6.2 pts, val lesion AUROC 0.9463 -> 0.9388).
   V7-MED-FT: fine-tuned MedSigLIP JOINS the 48-class teachers (+1.31 pts added to DINOv2-48 + MONET-48; alone 72.9 %). PASSION effect: +25 pts on PASSION val, -1.0 on India. Details: rules.md "V7-L and V7-MED-FT results".
+- **After a PC/WSL restart: `bash scripts/resume_v7.sh`** (restarts only the unfinished V7-SSL chain; Kaggle is unaffected). Paused for a restart 2026-12-07 12:35 while Kaggle `skinnova-v7-ssl` was RUNNING.
 - DONE (kept for reruns): `scripts/chain_v7k.sh` (waits for Kaggle `skinnova-v7-student-med`, downloads to ~/skinnova-data/kaggle_out/v7, ladder `_v7s35l`, PASSION val, `med_ft_judge`; log `logs/chain_v7k.log`)
   and `scripts/chain_v7med.sh` (safety net: redoes failed judging; if the Kaggle session was cut before copying MedSigLIP's final files, rebuilds them from last_t7_med.pt when epoch 3 finished, else no verdict; waits for free GPU memory)
   and `scripts/chain_v7ssl.sh` (waits for Kaggle `skinnova-v7-ssl`, downloads to kaggle_out/v7_ssl; exit 2 "NEED_RESUME" if < 25 epochs; else fine-tunes `_t7_ssl` on `data/splits/v4pre` (~10-15 h), `ssl_judge`; log `logs/chain_v7ssl.log`).
