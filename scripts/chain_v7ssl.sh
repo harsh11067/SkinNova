@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
-# V7-SSL after Kaggle: download the pre-trained backbone, fine-tune with the exact _t5_dinov2b recipe on the same (pre-PASSION) training set, judge. Restart-safe.
-cd /home/hash/mini/SkinNova/skinnova; set -a; . ./.env; set +a; K=~/.local/bin/kaggle; O=~/skinnova-data/kaggle_out/v7_ssl; export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+# V7-SSL after Kaggle (2026-12-07: first run stopped at epoch 22 by the 12 h limit; default now the resume kernel skinnova-v7-ssl-resume -> kaggle_out/v7_ssl_resume): download the pre-trained backbone, fine-tune with the exact _t5_dinov2b recipe on the same (pre-PASSION) training set, judge. Restart-safe.
+cd /home/hash/mini/SkinNova/skinnova; set -a; . ./.env; set +a; K=~/.local/bin/kaggle; KN=${SSL_KERNEL:-skinnova-v7-ssl-resume}; O=~/skinnova-data/kaggle_out/${SSL_OUT:-v7_ssl_resume}; export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 if ! ls $O/**/ssl_backbone_e*.pt $O/ssl_backbone_e*.pt >/dev/null 2>&1; then
-  while timeout 60 $K kernels status harsh11067/skinnova-v7-ssl 2>&1 | grep -q "RUNNING\|QUEUED"; do sleep 900; done
-  timeout 60 $K kernels status harsh11067/skinnova-v7-ssl 2>&1 | grep -v outdated; mkdir -p $O; timeout 7200 $K kernels output harsh11067/skinnova-v7-ssl -p $O 2>&1 | grep -v outdated | tail -2
+  while timeout 60 $K kernels status harsh11067/$KN 2>&1 | grep -q "RUNNING\|QUEUED"; do sleep 900; done
+  timeout 60 $K kernels status harsh11067/$KN 2>&1 | grep -v outdated; mkdir -p $O; timeout 7200 $K kernels output harsh11067/$KN -p $O 2>&1 | grep -v outdated | tail -2
 fi
 BB=$(find $O -name "ssl_backbone_e*.pt" | sort -V | tail -1); [ -n "$BB" ] || { echo NO_BACKBONE; exit 1; }
 E=$(basename "$BB" .pt | sed 's/.*_e//'); echo "backbone $BB epoch $E"; tail -2 $(find $O -name log.jsonl | head -1) | cut -c1-300
