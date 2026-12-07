@@ -25,7 +25,7 @@ Built-in model on DermaCon-IN's own 8 groups: first guess 71.4 %, among two 90.4
 
 ## Status of the large pack
 
-Judged by the project's rules (`reports/v7/v7pack_ladder.json`): **not adopted as the default.** It passes accuracy, skin tone (top-3 gap light minus dark 0.61 -> -0.17 points) and continuity. It narrowly fails the lesion rule (cancer AUROC never below the built-in model's): 0.9428 against 0.9431 on the 1882 mixed-set lesions without a skin type, and it misses the phone limits (below). It is an optional add-on on the owner's phone only, by the owner's decision (docs/rules.md, V6-BIG-own); its MedSigLIP file is never published.
+Judged by the project's rules (`reports/v7/v7pack_ladder.json`): **not adopted as the default.** It passes accuracy, skin tone (top-3 gap light minus dark 0.61 -> -0.17 points) and continuity. It narrowly fails the lesion rule (cancer AUROC never below the built-in model's): 0.9428 against 0.9431 on the 1882 mixed-set lesions without a skin type, and it misses the phone limits (below). It is an optional download that each user can import and switch on or off in the app; the built-in model stays the default (owner's decision, docs/rules.md V7-PACK-PUBLIC).
 With the safety guard it can add a cancer alert and never remove one: suspicious spots flagged 91.8 % -> 94.3 % of 756 (none newly missed; without the guard 15 would be), harmless ones flagged 15.3 % -> 18.9 %. Biopsied lesions (ISIC): AUROC 0.81 -> 0.87.
 It names conditions on 51.1 % of Indian photos and is right on 84.4 % of those (cross-fitted by patient); for the rest it says it cannot tell.
 
@@ -51,4 +51,4 @@ Gate v3 on its test photos: non-skin let through without a question 0.29 % of 14
 
 - 48-condition DINOv2 (teacher only): Indian top 3 79.8 % in the same 35 conditions. Three teachers with MedSigLIP: 81.1 %.
 - 48-condition small student: Indian top 3 75.8 %, rejected because it flags fewer suspicious spots (90.4 % against 92.5 %).
-- MedSigLIP: numbers only; nothing derived from it is published (Health AI Developer Foundations terms).
+- MedSigLIP: the fine-tuned file is published only inside the optional large pack, under the Health AI Developer Foundations terms (the notice, a copy of the terms and the use restrictions come with it).

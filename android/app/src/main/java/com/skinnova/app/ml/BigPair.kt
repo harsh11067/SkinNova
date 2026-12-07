@@ -10,7 +10,7 @@ import java.nio.ByteBuffer
 import java.nio.ByteOrder
 
 @Serializable data class BigModel(val file: String, val size: Int, val bytes: Long, val sha256: String, val temperature: Double)
-/** assets/cv/big.json (ml/eval/big_app.py): the two large photo models this build accepts, their calibration and the selective thresholds measured for the pair. */
+/** assets/cv/big.json (ml/eval/big_app.py): the large photo models this build accepts (the V7 pack), their calibration and the selective thresholds measured for them. */
 @Serializable data class BigSpec(val version: Int, val classes: List<String>, val t_leaf: Double?, val t_group: Double?, val models: List<BigModel>)
 
 /** Pure parts (JVM-tested). */
@@ -24,9 +24,11 @@ object BigMath {
         val t = com.skinnova.app.model.Tier.parse(r.finalTier) ?: com.skinnova.app.model.Tier.LOW; val m = (r.ruleMessages + messages).distinct(); if (least <= t) return if (m == r.ruleMessages) r else r.copy(ruleMessages = m)
         return r.copy(finalTier = least.name, ruleMessages = m, output = r.output.copy(triage = r.output.triage.copy(tier = least.name)), tierParts = if (r.tierParts.isEmpty()) r.tierParts else r.tierParts + (WhyTier.PHOTO to least.name))
     }
-    /** The pair needs about 0.9 GB at its peak (measured 863 MB): with less than this much free memory the idle language model gives way first. */
+    /** The pack needs about 1.5 GB above the app (measured 1,466 MB, reports/device/v7): with less than this much free memory the idle language model gives way first. */
     const val NEED_MB = 1800
     fun releaseFirst(freeMb: Long) = freeMb < NEED_MB
+    /** Which of the pack's files a picked file is: by its exact size (the pack's sizes are distinct, checked by a test); the hash decides after copying. */
+    fun match(s: BigSpec, bytes: Long): BigModel? = s.models.firstOrNull { it.bytes == bytes }
     /** The pair may add a cancer alert and never remove one: when only the app's own model reaches the rule's threshold, its value is what the rules read. Other classes are untouched. */
     fun guard(pair: List<CvScore>, app: List<CvScore>): List<CvScore> {
         val a = app.firstOrNull { it.key == SUSPICIOUS }?.p ?: return pair; val b = pair.firstOrNull { it.key == SUSPICIOUS }?.p ?: return pair
@@ -34,24 +36,64 @@ object BigMath {
     }
 }
 
-/** Two large photo models (about 400 MB) kept in the app's private storage, optional. One after the other, each closed again before the next: the peak stays near one model. Anything wrong with a file → not available, and the app's own model is used. */
+/** The large photo models (the V7 pack: three files, about 620 MB) kept in the app's private storage, optional and switchable. One after the other, each closed again before the next: the peak stays near one model. Anything wrong with a file → not available, and the app's own model is used. */
 class BigPair(private val ctx: Context, private val oldKeys: List<String>, private val own: () -> CvPreprocess?) {
     val spec: BigSpec? by lazy { runCatching { SnJson.decodeFromString(BigSpec.serializer(), ctx.assets.open("cv/big.json").bufferedReader().readText()) }.getOrNull() }
     private val dir = File(ctx.filesDir, "cvbig")
+    private val prefs by lazy { ctx.getSharedPreferences("big_models", Context.MODE_PRIVATE) }
     private fun ok(m: BigModel) = File(dir, m.file).let { it.isFile && it.length() == m.bytes && File(dir, m.file + ".sha256").let { s -> s.isFile && s.readText() == m.sha256 } }
     val available: Boolean get() = spec?.let { s -> s.models.isNotEmpty() && s.models.all(::ok) } ?: false
+    /** How many of the pack's files are installed and verified (0 when this build has no pack). */
+    val installed: Int get() = spec?.models?.count(::ok) ?: 0
+    /** The user's choice: use the large models when they are installed (on by default, since installing them is a choice already). */
+    var enabled: Boolean
+        get() = prefs.getBoolean("use", true)
+        set(v) { prefs.edit().putBoolean("use", v).apply() }
+    /** What the analysis reads: installed, verified and switched on. */
+    val inUse: Boolean get() = enabled && available
 
-    /** Takes over files put into Android/data/<app>/files/cvbig: hash checked while copying into private storage; a wrong or incomplete file is never installed. Returns true when both models are ready. */
+    /** Copy while hashing into private storage; installed only when the hash matches. A wrong or incomplete file is never installed. */
+    private fun install(m: BigModel, input: java.io.InputStream): Boolean {
+        dir.mkdirs(); if (dir.usableSpace < m.bytes + 300_000_000L) return false
+        val part = File(dir, m.file + ".part"); val md = java.security.MessageDigest.getInstance("SHA-256")
+        val done = runCatching { part.outputStream().use { o -> val b = ByteArray(1 shl 20); while (true) { val n = input.read(b); if (n < 0) break; md.update(b, 0, n); o.write(b, 0, n) }; o.fd.sync() } }.isSuccess
+        if (done && md.digest().joinToString("") { "%02x".format(it) } == m.sha256 && part.renameTo(File(dir, m.file))) { File(dir, m.file + ".sha256").writeText(m.sha256); return true }
+        part.delete(); return false
+    }
+
+    /** Takes over files put into Android/data/<app>/files/cvbig (adb): same check as an import. Returns true when every model is ready. */
     @Synchronized fun scan(): Boolean {
         val s = spec ?: return false; val src = File(ctx.getExternalFilesDir(null) ?: return available, "cvbig")
         for (m in s.models) {
             val f = File(src, m.file); if (ok(m) || !f.isFile || f.length() != m.bytes) continue
-            dir.mkdirs(); if (dir.usableSpace < m.bytes + 300_000_000L) continue
-            val part = File(dir, m.file + ".part"); val md = java.security.MessageDigest.getInstance("SHA-256")
-            val done = runCatching { f.inputStream().use { i -> part.outputStream().use { o -> val b = ByteArray(1 shl 20); while (true) { val n = i.read(b); if (n < 0) break; md.update(b, 0, n); o.write(b, 0, n) }; o.fd.sync() } } }.isSuccess
-            if (done && md.digest().joinToString("") { "%02x".format(it) } == m.sha256 && part.renameTo(File(dir, m.file))) { File(dir, m.file + ".sha256").writeText(m.sha256); f.delete() } else part.delete()
+            if (runCatching { f.inputStream().use { install(m, it) } }.getOrDefault(false)) f.delete()
         }
         return available
+    }
+
+    /** Result of an import: files installed (or already there), files that are not this pack's or failed their check, files skipped for lack of space. */
+    data class Imported(val installed: Int, val wrong: Int, val noSpace: Int)
+
+    /** Import files the user picked (system file picker): each is matched to a pack model by its exact size, then installed only if its SHA-256 matches. [onFile] gets (n, of) before each file. */
+    @Synchronized fun import(uris: List<android.net.Uri>, onFile: (Int, Int) -> Unit = { _, _ -> }): Imported {
+        val s = spec ?: return Imported(0, uris.size, 0); var good = 0; var wrong = 0; var space = 0
+        uris.forEachIndexed { i, u ->
+            onFile(i + 1, uris.size)
+            val m = BigMath.match(s, sizeOf(u))
+            when {
+                m == null -> wrong++
+                ok(m) -> good++
+                dir.apply { mkdirs() }.usableSpace < m.bytes + 300_000_000L -> space++
+                runCatching { ctx.contentResolver.openInputStream(u)!!.use { install(m, it) } }.getOrDefault(false) -> good++
+                else -> wrong++
+            }
+        }
+        return Imported(good, wrong, space)
+    }
+    private fun sizeOf(u: android.net.Uri): Long {
+        val fd = runCatching { ctx.contentResolver.openAssetFileDescriptor(u, "r")?.use { it.length } }.getOrNull() ?: -1L
+        if (fd >= 0) return fd
+        return runCatching { ctx.contentResolver.query(u, arrayOf(android.provider.OpenableColumns.SIZE), null, null, null)?.use { c -> if (c.moveToFirst() && !c.isNull(0)) c.getLong(0) else -1L } }.getOrNull() ?: -1L
     }
     fun remove() { dir.deleteRecursively() }
 

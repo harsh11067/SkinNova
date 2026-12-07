@@ -348,7 +348,7 @@
     <string name="about_sources">Data sources and licenses</string>
     <string name="about_sources_body">The image model was trained on DermaCon-IN (Indian clinics, CC BY-NC-SA 4.0), SCIN by Google Research and Stanford Medicine (CC BY 4.0), Fitzpatrick17k (CC BY-NC-SA 3.0), PAD-UFES-20 (CC BY 4.0), SkinDisNet (CC BY-NC 4.0), MSLD v2 (CC BY-NC 4.0), DermNet images via a Kaggle mirror (non-commercial) and the mgmitesh Kaggle set (CC BY 4.0). The skin check was trained on human-parsing, MINC, COCO, DTD and Imagenette photos. Not for commercial use. Language model: Gemma 4 E2B (Apache-2.0), fine-tuned for SkinNova. Condition notes summarise AAD, NHS, DermNet and WHO public pages in our own words.</string>
     <string name="about_limits">Limitations</string>
-    <string name="about_limits_body" formatted="false">The image model knows 35 groups of conditions. On 766 test photos of new patients from the Indian clinics it learned from, held back and checked once at the end, the recorded condition was its first answer in 49% and in its top three in 70% (darker skin, types V–VI: 69%); at a new clinic expect less. It names a condition only for about one photo in four. Skin cancer: on an outside set of biopsied lesions it flagged 73% of cancers and also 58% of harmless ones, and on dark skin it was no better than chance. Signs such as scaling are right about 4 times in 5 when shown. The explanation model works from the image model\'s scores and your answers, not from the photo itself. Spot tracking measures size best with a coin in both photos (typical error about 6%, sometimes much larger). Voice input in languages other than Hindi and English is beta. Nothing here has been checked in a clinical study.</string>
+    <string name="about_limits_body" formatted="false">The image model knows 35 groups of conditions. On 505 validation photos from the Indian clinics it learned from, the recorded condition was its first answer in 60% and in its top three in 82%; at a new clinic expect clearly less. It names a condition only for about one photo in four. Skin cancer: on an outside set of biopsied lesions it flagged 73% of cancers and also 58% of harmless ones, and on dark skin it was no better than chance. Signs such as scaling are right about 4 times in 5 when shown. The explanation model works from the image model\'s scores and your answers, not from the photo itself. Spot tracking measures size best with a coin in both photos (typical error about 6%, sometimes much larger). Voice input in languages other than Hindi and English is beta. Nothing here has been checked in a clinical study.</string>
     <string name="about_version">Version %1$s · prompts %2$s · model %3$s (%4$s)</string>
     <string name="beta">beta</string>
 
@@ -746,8 +746,17 @@
     <string name="big_title">Large photo models</string>
     <string name="big_on">in use</string>
     <string name="big_off">not installed</string>
-    <string name="big_body">On Indian test photos, checked once at the end, the right condition was among three in 81 of 100 (the small model: 70); on darker skin (types V–VI) in 76 of 100 (small model: 69). On the photos used to choose them they call more harmless spots suspicious (19 of 100 instead of 15). Each photo takes about 30 seconds.</string>
+    <string name="big_body">More accurate than the built-in photo model, also on darker skin, but slower: each photo takes about 30 seconds, and they need about 1.5 GB more memory (best on a phone with 8 GB). They also call harmless spots suspicious a little more often. If memory runs short, the built-in model answers.</string>
     <string name="big_remove">Remove the large models</string>
     <string name="big_sure">Remove them? Tap again. The small model stays.</string>
+    <string name="big_paused">installed, switched off</string>
+    <string name="big_use">Use the large models</string>
+    <string name="big_get">Not installed. Download the three large model files (about 620 MB) from the SkinNova releases page on GitHub, then tap the button below and pick all three.</string>
+    <string name="big_import">Import large model files</string>
+    <string name="big_importing">Checking and copying file %1$d of %2$d…</string>
+    <string name="big_import_done">%1$d of %2$d large model files installed.</string>
+    <string name="big_import_bad">%1$d file(s) were not SkinNova large model files or did not pass the check; nothing was installed from them.</string>
+    <string name="big_import_space">Not enough free space: each file needs its own size plus about 300 MB.</string>
+    <string name="big_notice">Includes MedSigLIP, modified by the SkinNova project. HAI-DEF is provided under and subject to the Health AI Developer Foundations Terms of Use found at https://developers.google.com/health-ai-developer-foundations/terms. Not to be used for the restricted uses listed there.</string>
     <string name="big_looking">Looking closely at the photo. This takes about 30 seconds.</string>
 </resources>

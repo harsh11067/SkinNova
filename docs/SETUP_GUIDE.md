@@ -10,6 +10,11 @@ Needs: Android 8+ (the arm64 APK for phones; the x86_64 APK for emulators and x8
 
 1. **Install the app.** On the phone open **https://github.com/harsh11067/SkinNova/releases/latest**, download
    `SkinNova-<version>-arm64-v8a.apk` (the `x86_64` one is for emulators), open it, allow "install unknown apps" for your browser when Android asks, Install.
+   *Optional, phones with 8 GB:* the **large photo models** (`big_dinov2b_int8.tflite`, `big_dinov2b48_int8.tflite`,
+   `big_medsiglip_int8.tflite`, about 620 MB together) are on the same release page. Download all three, then in the app open
+   *Library → Large photo models → Import large model files* and pick them; each is checked by SHA-256. They are slower
+   (about 30 s per photo) and need about 1.5 GB more memory, but are more accurate; a switch turns them off. The MedSigLIP
+   file comes under Google's Health AI Developer Foundations terms (`NOTICE.txt` and a copy of the terms on the release).
 2. **Get the AI model file (3.9 GB, once).** The app runs a fine-tuned Gemma 4 E2B on the phone; it is not inside the
    APK. In the phone's browser:
    - **Fine-tuned SkinNova model (best):** https://huggingface.co/kumarharsh11067/skinnova-gemma4-e2b-litertlm →

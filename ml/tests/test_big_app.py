@@ -31,11 +31,13 @@ def test_the_report_says_it_is_not_adopted():
 
 
 def test_screen_text_carries_the_measured_numbers():
-    """Test numbers from the final exam (india_test, run once); harmless-spot alerts from validation (india_test has 4 cancers only)."""
-    t = (REPO / "android/app/src/main/res/values/strings.xml").read_text(); s = t[t.index('name="big_body"'):].split("</string>")[0]
-    E = json.loads((REPO / "reports/v7/final_exam.json").read_text()); dark = E["top3_by_tone"]["fitz_5_6"]; f = A["suspicious_val"]["flagged_others"]
-    for v in (E["pack"]["leaf_top3"]["value"], E["v4b0"]["leaf_top3"]["value"], dark["pack_top3"], dark["v4b0_top3"], f["pair_with_guard"], f["app"]): assert f"{round(100 * v)}" in s
-    assert "test photos" in s
+    """The choice is explained without percentages (owner, 2026-12-08): time and memory come from the phone run, the download size from the files."""
+    t = (REPO / "android/app/src/main/res/values/strings.xml").read_text(); g = lambda k: t[t.index(f'name="{k}"'):].split("</string>")[0]
+    s, d = g("big_body"), g("big_get"); ph = json.loads((REPO / "reports/device/v7/big_time.json").read_text())
+    assert "%" not in s and "more accurate" in s.lower() and "suspicious" in s
+    assert f"about {round(ph['median_s'], -1):.0f} seconds" in s and f"about {(ph['peak_mb'] - ph['before_mb']) / 1000:.1f} GB" in s
+    assert f"about {round(sum(m['bytes'] for m in B['models']) / 1e7) * 10} MB" in d
+    assert "HAI-DEF is provided under and subject to the Health AI Developer Foundations Terms of Use found at https://developers.google.com/health-ai-developer-foundations/terms" in g("big_notice")
 
 
 def test_temper_is_identity_at_one(): p = np.array([[.5, .3, .2]]); assert np.allclose(temper(p, 1.0), p)

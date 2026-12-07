@@ -28,7 +28,7 @@ No internet. No account. Nothing leaves the device.
 | 🔒 | **100 % on-device.** The `offline` build ships with *no internet permission at all* (verified on the built APK) | [`reports/apk_check.json`](reports/apk_check.json) |
 | 🧠 | **Fine-tuned Gemma 4 E2B beats stock Gemma** on the same frozen test cases: valid structured output **76.7 % → 99.3 %** (100 % after one self-repair), right condition in the top 3 **66 % → 93 %**, suspicious lesions surfaced **27 % → 100 %** | [`reports/llm_arms.json`](reports/llm_arms.json) |
 | 🛡️ | **Safety that cannot be talked out of a referral:** 0 of 32 high-risk cases under-triaged, **30/30 prompt-injection attacks** neutralised, **60/60** red-flag rules, suspicious-lesion recall **91.9 %** | [`reports/safety.json`](reports/safety.json) |
-| 📷 | **Skin-image classifier, 35 conditions:** on Indian **test** photos (766, kept out of every choice and scored once) the right condition is the first guess in **49 %** and among three in **70 %**. Optional large pack on the owner's phone: **61 %** and **81 %** (the goal set before the exam was 82 %: not met) | [`docs/accuracy.md`](docs/accuracy.md), [`reports/v7/final_exam.json`](reports/v7/final_exam.json) |
+| 📷 | **Skin-image classifier, 35 conditions:** on Indian **test** photos (766, kept out of every choice and scored once) the right condition is the first guess in **49 %** and among three in **70 %**. Optional large pack (download, then switch it on in the app): **61 %** and **81 %** (the goal set before the exam was 82 %: not met) | [`docs/accuracy.md`](docs/accuracy.md), [`reports/v7/final_exam.json`](reports/v7/final_exam.json) |
 | 🎯 | **Every conversion verified:** PyTorch → TFLite max Δp **8.4e-5**; fine-tuned model → phone format within **2.5 points** of the original | [`reports/cv_parity.json`](reports/cv_parity.json), [`reports/parity_l6_skinnova_v2.json`](reports/parity_l6_skinnova_v2.json) |
 | 📈 | **SkinTimeline** tracks a spot over weeks: **97 %** photo alignment, **5.6 %** median size error with a coin for scale, colour change measured to **~1 ΔE** under changing light | [`reports/timeline_eval_v8.json`](reports/timeline_eval_v8.json) |
 | 🚫 | **Skin or something else:** the v3 gate lets **0.29 %** of 14,951 non-skin test photos through without a question and blocks **0.10 %** of 6,156 real skin photos | [`reports/v4/skin_gate_v3.json`](reports/v4/skin_gate_v3.json) |
@@ -93,8 +93,9 @@ flowchart LR
 - **Image model** — EfficientNet-B0 at 384 px, temperature-calibrated, averaged over 4 views, exported to TFLite (16 MB,
   bundled), with a small head that points out four visible signs. A separate MobileNetV3 gate decides skin / not skin.
 - **Optional large pack** — DINOv2-B 35 classes (90 MB), DINOv2-B 48 classes (90 MB) and a fine-tuned MedSigLIP (435 MB),
-  int8, copied to the owner's phone by hand and checked by SHA-256 (nothing derived from MedSigLIP is published). They look
-  at the photo one after the other while the questions are answered. They can add a cancer alert and never remove one, and
+  int8: an optional download from Releases, imported in the app (*Library → Large photo models*) and checked by SHA-256;
+  each user can switch them on or off. The MedSigLIP file is shared under Google's Health AI Developer Foundations terms
+  (notice and a copy of the terms come with it). They look at the photo one after the other while the questions are answered. They can add a cancer alert and never remove one, and
   any failure falls back to the built-in model. Not adopted as the default: too slow on the phone (p90 35 s, limit 14 s) and
   the lesion rule is missed by 0.0003 AUROC ([`docs/rules.md`](docs/rules.md), V7-FINAL).
 - **Language model** — Gemma 4 E2B, LoRA (r = 16) trained on Kaggle T4 with Unsloth on 3.8 k task records (analysis,
@@ -129,6 +130,8 @@ flowchart LR
    **[kumarharsh11067/skinnova-gemma4-e2b-litertlm](https://huggingface.co/kumarharsh11067/skinnova-gemma4-e2b-litertlm)**
    (ask the owner for access) — or Google's public stock [Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm), which the app also accepts.
 3. In SkinNova tap **Import model file** and pick it. The app verifies the SHA-256 and runs fully offline from then on.
+4. Optional, for phones with 8 GB: download the three `big_*.tflite` files (about 620 MB) from the same release and import them in
+   *Library → Large photo models*. Slower (about 30 s per photo) and about 1.5 GB more memory, but more accurate; switch them off any time.
 
 **Complete guide (phone, developer setup, where every file lives): [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md).**
 

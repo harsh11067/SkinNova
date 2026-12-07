@@ -17,5 +17,7 @@ class BigPairTest {
         assertTrue(s >= pb); if (pa >= BigMath.FLAG || pb >= BigMath.FLAG) assertTrue("$pa $pb", s >= BigMath.FLAG) else assertEquals(pb, s, 0.0); assertEquals(1 - pb, g.first { it.key == "tinea" }.p, 0.0); assertEquals(g.sortedByDescending { it.p }, g) } }
     @Test fun guardWithoutThatClassChangesNothing() { val p = listOf(CvScore("tinea", 1.0)); assertEquals(p, BigMath.guard(p, listOf(CvScore(S, .9)))); assertEquals(p, BigMath.guard(p, emptyList())) }
     @Test fun flagIsTheRulesOwnThreshold() { assertEquals(com.skinnova.app.safety.RedFlagRules.CLASS_FLOOR_P, BigMath.FLAG, 0.0) }
+    /** Import matches a picked file to a pack model by its exact size before hashing: the sizes must be distinct. */
+    @Test fun importMatchesByDistinctSize() { assertEquals(spec.models.size, spec.models.map { it.bytes }.toSet().size); spec.models.forEach { assertEquals(it, BigMath.match(spec, it.bytes)) }; assertNull(BigMath.match(spec, 12345L)); assertNull(BigMath.match(spec, -1L)) }
     @Test fun specFitsThisApp() { assertEquals(pre.classes, spec.classes); V4View.checkMap(pre.old!!, spec.classes, labels.keys); assertEquals(3, spec.models.size); assertEquals(spec.models.size, spec.models.map { it.file }.toSet().size); spec.models.forEach { m -> assertTrue(m.sha256.matches(Regex("[0-9a-f]{64}")) && m.bytes > 50_000_000 && m.temperature in .5..2.0 && m.size % 14 == 0) }; assertTrue(spec.t_leaf!! in .3.. .99) }
 }

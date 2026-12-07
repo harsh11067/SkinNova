@@ -109,7 +109,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     private var bigJob: kotlinx.coroutines.Deferred<com.skinnova.app.ml.CvOut?>? = null
     private val _bigLooking = MutableStateFlow(false); val bigLooking: StateFlow<Boolean> = _bigLooking
     private fun startBig(b: Bitmap, rgb: com.skinnova.app.ml.Rgb, out: com.skinnova.app.ml.CvOut) {
-        if (!c.big.available || out.scores.isEmpty()) return
+        if (!c.big.inUse || out.scores.isEmpty()) return
         _bigLooking.value = true
         if (c.engineHolder.isLoaded && com.skinnova.app.ml.BigMath.releaseFirst(com.skinnova.app.setup.freeMemMb(c.ctx))) c.engineHolder.releaseIfIdle()      // the language model is loaded again after the pair
         bigJob = viewModelScope.async(Dispatchers.Default) { try { c.big.answer(rgb, out) { _photo.value !== b } } finally { if (_photo.value === b) { _bigLooking.value = false; withContext(kotlinx.coroutines.NonCancellable + Dispatchers.Main) { warmUp() } } } }      // a replaced photo must not end the waiting of the new one
@@ -153,7 +153,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         _result.value = null; savedId = null; _cv.value = emptyList(); leaves = emptyList(); concepts = emptyList(); _chat.value = emptyList(); _early.value = null
         _draft.value = Draft(ageBand = prof.ageBand, skinTone = prof.skinTone)
         photoModel = ""; bigJob = null; _bigLooking.value = false
-        if (!c.big.available) warmUp()   // v2.1 item 5: load the language model while the user answers; with the large photo models it waits for them (memory)
+        if (!c.big.inUse) warmUp()   // v2.1 item 5: load the language model while the user answers; with the large photo models it waits for them (memory)
         viewModelScope.launch(Dispatchers.Default) {
             val rgb = b.toRgb()
             // skin detector first; the image model runs now (not at analysis time) so its scores are ready for the early look

@@ -9,6 +9,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.selection.toggleable
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
@@ -397,7 +400,7 @@ fun ProfileScreen(vm: SessionViewModel, onReplayIntro: () -> Unit, onSetup: () -
                 Spacer(Modifier.height(12.dp))
                 KV(stringResource(R.string.prof_runtime), "LiteRT-LM")
                 KV(stringResource(R.string.prof_vision), cvInfo?.let { "SkinNova CV · ${it.classes.size} classes" } ?: "—")
-                KV(stringResource(R.string.big_title), stringResource(if (c.big.available) R.string.big_on else R.string.big_off))
+                KV(stringResource(R.string.big_title), stringResource(when { c.big.inUse -> R.string.big_on; c.big.available -> R.string.big_paused; else -> R.string.big_off }))
                 KV(stringResource(R.string.prof_backend), c.engineHolder.backendName)
                 KV(stringResource(R.string.prof_network), stringResource(R.string.prof_network_none))
             }
@@ -560,17 +563,43 @@ private fun PeopleSection(c: com.skinnova.app.di.AppContainer) {
     Spacer(Modifier.height(12.dp))
 }
 
-/** The two large photo models, when this phone has them: what they change, in numbers, and a way back. */
+/** The large photo models: what choosing them means (slower, more accurate, more memory), a switch when they are installed, an import otherwise, and a way back. */
 @Composable
 private fun BigSection(c: com.skinnova.app.di.AppContainer) {
-    val sn = LocalSn.current; var on by remember { mutableStateOf(c.big.available) }; var ask by remember { mutableStateOf(false) }; val scope = rememberCoroutineScope()
-    if (!on) return
+    if (c.big.spec == null) return
+    val sn = LocalSn.current; val scope = rememberCoroutineScope()
+    var have by remember { mutableStateOf(c.big.available) }; var use by remember { mutableStateOf(c.big.enabled) }; var ask by remember { mutableStateOf(false) }
+    var busy by remember { mutableStateOf<Pair<Int, Int>?>(null) }; var last by remember { mutableStateOf<com.skinnova.app.ml.BigPair.Imported?>(null) }
+    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+        if (uris.isNotEmpty()) scope.launch {
+            busy = 0 to uris.size
+            last = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.big.import(uris) { n, of -> busy = n to of } }
+            busy = null; have = c.big.available
+        }
+    }
     Spacer(Modifier.height(10.dp))
     SnCard(framed = false) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.big_title), style = SnType.title, color = sn.ink)
             Text(stringResource(R.string.big_body), style = SnType.caption, color = sn.mut)
-            com.skinnova.app.ui.components.OutlineButton(stringResource(if (ask) R.string.big_sure else R.string.big_remove), Modifier.fillMaxWidth()) { if (ask) scope.launch { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.big.remove() }; on = c.big.available } else ask = true }
+            if (have) {
+                Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).toggleable(value = use, role = Role.Switch) { use = it; c.big.enabled = it }, verticalAlignment = Alignment.CenterVertically) {
+                    Text(stringResource(R.string.big_use), style = SnType.bodyL, color = sn.ink, modifier = Modifier.weight(1f)); com.skinnova.app.ui.components.Toggle(use)
+                }
+                com.skinnova.app.ui.components.OutlineButton(stringResource(if (ask) R.string.big_sure else R.string.big_remove), Modifier.fillMaxWidth()) { if (ask) scope.launch { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.big.remove() }; have = c.big.available; ask = false; last = null } else ask = true }
+            } else {
+                Text(stringResource(R.string.big_get), style = SnType.caption, color = sn.mut)
+                val b = busy
+                if (b != null) Text(stringResource(R.string.big_importing, b.first, b.second), style = SnType.caption, color = sn.ink)
+                else com.skinnova.app.ui.components.OutlineButton(stringResource(R.string.big_import), Modifier.fillMaxWidth()) { picker.launch(arrayOf("*/*")) }
+            }
+            last?.let { r ->
+                val of = c.big.spec?.models?.size ?: 0
+                Text(stringResource(R.string.big_import_done, c.big.installed, of), style = SnType.caption, color = sn.ink)
+                if (r.wrong > 0) Text(stringResource(R.string.big_import_bad, r.wrong), style = SnType.caption, color = sn.mut)
+                if (r.noSpace > 0) Text(stringResource(R.string.big_import_space), style = SnType.caption, color = sn.mut)
+            }
+            Text(stringResource(R.string.big_notice), style = SnType.micro, color = sn.mut)
         }
     }
 }
