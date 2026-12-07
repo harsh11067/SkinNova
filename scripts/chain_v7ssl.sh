@@ -8,7 +8,8 @@ fi
 BB=$(find $O -name "ssl_backbone_e*.pt" | sort -V | tail -1); [ -n "$BB" ] || { echo NO_BACKBONE; exit 1; }
 E=$(basename "$BB" .pt | sed 's/.*_e//'); echo "backbone $BB epoch $E"; tail -2 $(find $O -name log.jsonl | head -1) | cut -c1-300
 [ "$E" -ge 25 ] || { echo "NEED_RESUME (epoch $E of 25)"; exit 2; }
-until grep -q CHAIN_END logs/chain_v7k.log 2>/dev/null; do sleep 300; done        # GPU free of the V7-L / MedSigLIP judging
+until grep -q CHAIN_END logs/chain_v7med.log 2>/dev/null; do sleep 300; done        # GPU free of the V7-L / MedSigLIP judging
+until [ "$(nvidia-smi --query-gpu=memory.free --format=csv,noheader,nounits | head -1)" -ge 5000 ]; do sleep 300; done   # the 448-px fine-tune needs the whole 6 GB card
 L=logs/train_t7_ssl.log
 A="--split v4pre --backbone $BB --arch vit_base_patch14_reg4_dinov2.lvd142m --size 448 --bs 8 --lr 2.5e-5 --layer-decay 0.75 --wd 0.05 --drop 0.1 --workers 4 --ckpt-blocks --epochs 7 --mix 0.4 --tag _t7_ssl"
 n=0; while ! grep -q "TRAIN_DONE _t7_ssl" $L 2>/dev/null; do
