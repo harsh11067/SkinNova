@@ -70,7 +70,7 @@ com.skinnova.app
 
 Build config:
 - `productFlavors { offline {}; online {} }`. INTERNET permission only in `src/online/AndroidManifest.xml`. ModelDownloader is in `src/online/` only, so it can't be called from offline.
-- `abiFilters "arm64-v8a"` (smaller APK; nearly all phones from the last ~6 years).
+- ABI splits: two APKs, `arm64-v8a` (phones) and `x86_64` (emulators, x86 tablets and Chromebooks); owner decision 2026-12-07, was arm64 only. Each APK carries only its own native libraries (`ml/eval/check_apk.py` checks).
 - `aaptOptions.noCompress += ["tflite"]` so the CV model is memory-mapped from the APK.
 - `minSdk`: use what LiteRT-LM requires (check AAR manifest; record in resources §7). `targetSdk`/`compileSdk`: latest stable.
 

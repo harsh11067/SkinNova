@@ -12,6 +12,10 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollToNode
+import com.skinnova.app.ui.screens.RESULT_LIST
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
@@ -89,7 +93,9 @@ class NavFlowTest {
     }
 
     private fun showResult() { val tl = TimelineViewModel(app); compose.setContent { SkinNovaTheme(false) { App(vm, tl, startRoute = Routes.RESULT) } } }
-    private fun tap(text: Int) = compose.onNodeWithText(s(text)).performScrollTo().performClick()
+    /** The result is a lazy list: rows below the screen exist only once the list is scrolled to them. */
+    private fun onResult(text: Int) = compose.onNodeWithTag(RESULT_LIST).performScrollToNode(hasText(s(text))).let { compose.onNodeWithText(s(text)) }
+    private fun tap(text: Int) = onResult(text).performClick()
 
     @Test fun learnMoreOpensInsights() {
         showResult(); tap(R.string.res_learn)
@@ -122,8 +128,8 @@ class NavFlowTest {
 
     @Test fun reliefAndAskShown() {
         showResult()
-        compose.onNodeWithText(s(R.string.rl_title)).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText(s(R.string.ask_title)).performScrollTo().assertIsDisplayed()
+        onResult(R.string.rl_title).assertIsDisplayed()
+        onResult(R.string.ask_title).assertIsDisplayed()
     }
 
     @Test fun lockHidesEveryRouteUntilPin() {

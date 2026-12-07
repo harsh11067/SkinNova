@@ -6,7 +6,7 @@ Two ways in: **A** just use the app on an Android phone (no computer), **B** wor
 
 ## A. Use the app on your phone (no computer needed)
 
-Needs: Android 8+ (arm64), ~6 GB free storage, 6–8 GB RAM recommended.
+Needs: Android 8+ (the arm64 APK for phones; the x86_64 APK for emulators and x86 devices), ~6 GB free storage, 6–8 GB RAM recommended.
 
 1. **Install the app.** On the phone open **https://github.com/harsh11067/SkinNova/releases/latest**, download
    `SkinNova-<version>.apk`, open it, allow "install unknown apps" for your browser when Android asks, Install.

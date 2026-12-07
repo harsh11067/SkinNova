@@ -30,7 +30,7 @@ skinnova/
 ├── docs/      plan.md architecture.md contracts.md resources.md test.md diy.md decisions.md
 ├── design/    DESIGN_BRIEF.md screens/ html/ tokens.json
 ├── tests/fixtures/  redflag_cases.json validator_cases.json tier_cases.json intake_cases.json metrics_cases.json
-├── android/   (packages per architecture.md §2; flavors offline/online; arm64 only)
+├── android/   (packages per architecture.md §2; flavors offline/online; two APKs: arm64-v8a + x86_64)
 │   └── app/src/main/assets/  cv/{skin_cls.tflite,labels.json,preprocess.json}
 │                             prompts/*.txt  prompts/condition_cards.json  safety/rx_terms.txt  model_manifest.json
 ├── ml/        common/ data/ cv/ llm/ timeline/ voice/ eval/   (architecture.md §11)

@@ -18,7 +18,16 @@ android {
         versionCode = 3
         versionName = "0.3.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        ndk { abiFilters += "arm64-v8a" }   // architecture.md §2: arm64 only
+    }
+
+    // Two APKs (owner, 2026-12-07; architecture.md §2): arm64-v8a for phones, x86_64 for emulators and x86 tablets/Chromebooks.
+    splits {
+        abi {
+            isEnable = true
+            reset()
+            include("arm64-v8a", "x86_64")
+            isUniversalApk = false
+        }
     }
 
     // offline: no INTERNET permission at all (verifiable privacy claim). online: adds one-time model download.
@@ -40,6 +49,9 @@ android {
         }
     }
     buildTypes {
+        // -Pskinnova.qa: a separate test copy (com.skinnova.app.qa) next to the real app, so tests that need an empty app
+        // never touch a tester's history, spots, profile or PIN (scripts/device_tests.sh QA=1)
+        debug { if (project.hasProperty("skinnova.qa")) applicationIdSuffix = ".qa" }
         release {
             isMinifyEnabled = false
             val rel = signingConfigs.getByName("release")

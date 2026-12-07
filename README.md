@@ -10,7 +10,7 @@ A fine-tuned **Gemma 4 E2B** and a skin-image classifier running **entirely on a
 ranked possible conditions, a plain-language explanation, triage advice and a doctor-ready summary out.
 No internet. No account. Nothing leaves the device.
 
-![Android](https://img.shields.io/badge/Android-arm64-3DDC84?logo=android&logoColor=white)
+![Android](https://img.shields.io/badge/Android-arm64%20%7C%20x86__64-3DDC84?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
 ![Gemma](https://img.shields.io/badge/Gemma%204%20E2B-LoRA%20fine--tuned-4285F4?logo=google&logoColor=white)
 ![LiteRT-LM](https://img.shields.io/badge/LiteRT--LM-on--device-FF6F00)
