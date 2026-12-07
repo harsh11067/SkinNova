@@ -85,6 +85,10 @@ class ProgressiveResultTest {
                 vm.setPhoto(bmp); vm.update { Draft("arm", "1_4w", 2, 0, "no", false, false, false, false, "18_39", safety = emptySet()) }
             }
             withTimeout(20_000) { vm.cv.first { it.isNotEmpty() } }
+            if (c.big.available) {   // the optional large pair looks at the photo while the user answers (about 10 s on a vivo V2059);
+                withTimeout(5_000) { vm.bigLooking.first { it } }   // the result-first budget below starts once it is done, as for a user
+                withTimeout(60_000) { vm.bigLooking.first { !it } }   // who answers the questions
+            }
             val tl = TimelineViewModel(app); compose.setContent { SkinNovaTheme(c.settings.dark.value) { App(vm, tl, startRoute = Routes.ANALYZING) } }
             val t0 = System.currentTimeMillis()
             InstrumentationRegistry.getInstrumentation().runOnMainSync { vm.analyze() }

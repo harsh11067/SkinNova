@@ -61,6 +61,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.contentDescription
@@ -86,6 +87,9 @@ import com.skinnova.app.ui.components.categoryNameRes
 import com.skinnova.app.ui.components.ruleMessageRes
 import com.skinnova.app.ui.theme.LocalSn
 import com.skinnova.app.ui.theme.SnType
+
+/** The result list's test tag: it is lazy, so tests scroll it with performScrollToNode (rows off screen are not composed). */
+const val RESULT_LIST = "result_list"
 
 @Composable
 fun AnalyzingScreen(vm: SessionViewModel, onDone: () -> Unit, onCancel: () -> Unit) {
@@ -189,7 +193,7 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
     val hasRelief = reliefAvailable(vm, r, tier)
     val hasExamples = !r.noPhoto && com.skinnova.app.features.exampleRows(r).isNotEmpty()
     val pre = vm.c.cv.pre?.let { q -> if (r.photoModel == com.skinnova.app.ml.BigPair.NAME) vm.c.big.spec?.let { q.copy(t_leaf = it.t_leaf, t_group = it.t_group) } else q }
-    LazyColumn(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding(),
+    LazyColumn(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding().testTag(RESULT_LIST),
         contentPadding = PaddingValues(start = 18.dp, end = 18.dp, top = 8.dp, bottom = 24.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         var order = 0
         fun card(key: String, content: @Composable () -> Unit) { val o = order++; item(key = key) {

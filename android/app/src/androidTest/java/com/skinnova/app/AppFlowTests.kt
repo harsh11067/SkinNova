@@ -14,6 +14,13 @@ import androidx.compose.ui.test.printToString
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.hasText
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performSemanticsAction
+import androidx.compose.ui.semantics.SemanticsActions
+import com.skinnova.app.ui.screens.RESULT_LIST
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.semantics.getOrNull
 import androidx.compose.ui.unit.Density
@@ -128,8 +135,12 @@ class ResultFlowTest {
         assertTrue("rules lift the LLM's LOW", Tier.parse(r.finalTier)!! >= Tier.MODERATE)
         compose.setContent { SkinNovaTheme(false) { ResultScreen(vm, {}, {}, {}, {}) } }
         compose.onNodeWithText(s(R.string.rf_r5), substring = true).assertExists()
-        compose.onAllNodesWithText(s(R.string.cat_eczema_atopic), substring = true).onFirst().assertExists()   // also named in the explanation
-        compose.onNodeWithText(s(R.string.disclaimer)).performScrollTo().assertIsDisplayed()
+        // the result is a lazy list: rows below the screen are not composed until scrolled to
+        val list = compose.onNodeWithTag(RESULT_LIST)
+        list.performScrollToNode(hasText(s(R.string.cat_eczema_atopic), substring = true))
+        compose.onAllNodesWithText(s(R.string.cat_eczema_atopic), substring = true).onFirst().assertIsDisplayed()   // also named in the explanation
+        list.performScrollToNode(hasText(s(R.string.disclaimer)))
+        compose.onNodeWithText(s(R.string.disclaimer)).assertIsDisplayed()
     }
 
     /** A7: history is off by default; once on, a result is stored; "delete everything" removes DB rows and image files. */
@@ -162,16 +173,27 @@ class ResultFlowTest {
                 SkinNovaTheme(false) { ResultScreen(vm, {}, {}, {}, {}) }
             }
         }
-        compose.onNodeWithText(s(R.string.disclaimer)).performScrollTo().assertIsDisplayed()   // nothing clipped away at 1.5×
+        val list = compose.onNodeWithTag(RESULT_LIST)
+        list.performScrollToNode(hasText(s(R.string.disclaimer)))
+        compose.onNodeWithText(s(R.string.disclaimer)).assertIsDisplayed()   // nothing clipped away at 1.5×
         val minPx = 48 * density - 1
-        // the node's own size: boundsInRoot is clipped to the visible screen, so off-screen buttons read as 0×0
-        val small = compose.onAllNodes(hasClickAction()).fetchSemanticsNodes().filter { n ->
-            n.size.width < minPx || n.size.height < minPx
-        }.map { n ->
-            val label = n.config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
-                ?: n.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString() ?: "?"
-            "$label ${(n.size.width / density).toInt()}x${(n.size.height / density).toInt()}dp"
+        // a lazy list composes only the rows on screen: walk it from the top, one screenful at a time, and check every
+        // clickable seen. The node's own size: boundsInRoot is clipped to the visible screen, so off-screen buttons read as 0×0
+        list.performScrollToIndex(0)
+        val small = linkedSetOf<String>(); var sawEnd = false; var steps = 0
+        val step = list.fetchSemanticsNode().size.height * 0.7f
+        while (true) {
+            compose.onAllNodes(hasClickAction()).fetchSemanticsNodes().filter { n -> n.size.width < minPx || n.size.height < minPx }.forEach { n ->
+                val label = n.config.getOrNull(SemanticsProperties.Text)?.joinToString { it.text }
+                    ?: n.config.getOrNull(SemanticsProperties.ContentDescription)?.joinToString() ?: "?"
+                small += "$label ${(n.size.width / density).toInt()}x${(n.size.height / density).toInt()}dp"
+            }
+            if (compose.onAllNodesWithText(s(R.string.disclaimer)).fetchSemanticsNodes().isNotEmpty()) sawEnd = true
+            val before = list.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value()
+            list.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, step) }; compose.waitForIdle()
+            if (list.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange].value() <= before || ++steps > 80) break
         }
+        assertTrue("the walk reached the end of the result ($steps screens)", sawEnd)
         assertTrue("touch targets below 48 dp: $small", small.isEmpty())
     }
 }
