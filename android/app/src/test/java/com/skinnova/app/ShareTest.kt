@@ -56,9 +56,9 @@ class ShareTest {
         fun j(p: String) = kotlinx.serialization.json.Json.parseToJsonElement(File("../../reports/$p").readText()) as kotlinx.serialization.json.JsonObject
         fun kotlinx.serialization.json.JsonObject.o(k: String) = this[k] as kotlinx.serialization.json.JsonObject
         fun kotlinx.serialization.json.JsonObject.d(k: String) = (this[k] as kotlinx.serialization.json.JsonPrimitive).content.toDouble()
-        val n = j("v4/compare_v4b0.json").o("v4_old_mapping").o("india_val").o("all").o("named_only"); val ddi = j("v5/ddi_v4b0.json").o("all"); val pct = { x: Double -> Math.round(x * 100).toString() + "%" }
+        val e = j("v7/final_exam.json"); val v = e.o("v4b0"); val dark = e.o("top3_by_tone").o("fitz_5_6"); val ddi = j("v5/ddi_v4b0.json").o("all"); val pct = { x: Double -> Math.round(x * 100).toString() + "%" }
         for (f in listOf("values", "values-hi")) { val t = Regex("name=\"about_limits_body\"[^>]*>(.*?)</string>", RegexOption.DOT_MATCHES_ALL).find(File("src/main/res/$f/strings.xml").readText())!!.groupValues[1]
-            for (x in listOf(n.d("n").toInt().toString(), pct(n.d("top1")), pct(n.d("top3")), pct(ddi.d("flagged_malignant")), pct(ddi.d("flagged_benign")), "35")) assertTrue("$f $x", x in t) }
+            for (x in listOf(e.d("n").toInt().toString(), pct(v.o("leaf_top1").d("value")), pct(v.o("leaf_top3").d("value")), pct(dark.d("v4b0_top3")), pct(ddi.d("flagged_malignant")), pct(ddi.d("flagged_benign")), "35")) assertTrue("$f $x", x in t) }
         val pre = kotlinx.serialization.json.Json.parseToJsonElement(File("src/main/assets/cv/preprocess.json").readText()) as kotlinx.serialization.json.JsonObject; assertEquals(35, (pre["classes"] as kotlinx.serialization.json.JsonArray).size)
     }
 }

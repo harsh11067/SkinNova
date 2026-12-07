@@ -184,3 +184,9 @@ Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). 
   - Final exam ready, not run: `ml/eval/final_exam.py` (once, after the files are fixed; v4b0 needs `ml.cv.dump_preds --tag _v4b0 --test --confirm-once` first).
   - Needs Harsh: phone connected for pack install/timing/parity (V6-BIG-own), and the OK for rollout (gate.sh + GitHub release; MedSigLIP files never in git or a release).
   - Kaggle CPU limit is 5 sessions; the CLI cannot cancel (only delete).
+- 2026-12-08 **V7 closed** (rules.md has every result; nothing chosen again):
+  - Final exam, run once (`reports/v7/final_exam.json`, india_test 766 photos / 415 patients): pack top 3 80.5 % (CI 76.9-83.8), built-in v4b0 70.1 %; +10.4 pts. **Goal 82.0 % not met** (validation had shown 82.3 %).
+  - Pack on the vivo (`reports/device/v7`): p90 34.7 s, +1,466 MB, parity 20/20 top 1, max 0.045 -> optional owner pack, not default; installed on the owner's phone; v4b0 stays the app's model.
+  - AI answer time: KV 2048 and LiteRT-LM 0.20.1 both measured, neither >= 5 % faster -> keep 4096 + 0.17.1 (decode-bound, ~65 of 80 s).
+  - App texts (About, Library pack, en/hi/kn), README and `docs/accuracy.md` carry the test numbers. Version 0.4.0 (code 4), two APKs (arm64-v8a, x86_64).
+  - Not in git on purpose: `expected_big.json` (per-photo pack outputs incl. MedSigLIP), phone screenshots `reports/device/**/*.jpg`; unpushed history was rewritten to drop them before the first push.

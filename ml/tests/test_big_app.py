@@ -31,9 +31,11 @@ def test_the_report_says_it_is_not_adopted():
 
 
 def test_screen_text_carries_the_measured_numbers():
-    t = (REPO / "android/app/src/main/res/values/strings.xml").read_text(); s = t[t.index('name="big_body"'):].split("</string>")[0]; c = L["candidates"]["both"]["scores"]["india_val"]["leaf_top3"]; f = A["suspicious_val"]["flagged_others"]
-    for v in (c["challenger"], c["champion"], f["pair_with_guard"], f["app"]): assert f"{round(100 * v)}" in s
-    assert "did not pass" in s
+    """Test numbers from the final exam (india_test, run once); harmless-spot alerts from validation (india_test has 4 cancers only)."""
+    t = (REPO / "android/app/src/main/res/values/strings.xml").read_text(); s = t[t.index('name="big_body"'):].split("</string>")[0]
+    E = json.loads((REPO / "reports/v7/final_exam.json").read_text()); dark = E["top3_by_tone"]["fitz_5_6"]; f = A["suspicious_val"]["flagged_others"]
+    for v in (E["pack"]["leaf_top3"]["value"], E["v4b0"]["leaf_top3"]["value"], dark["pack_top3"], dark["v4b0_top3"], f["pair_with_guard"], f["app"]): assert f"{round(100 * v)}" in s
+    assert "test photos" in s
 
 
 def test_temper_is_identity_at_one(): p = np.array([[.5, .3, .2]]); assert np.allclose(temper(p, 1.0), p)

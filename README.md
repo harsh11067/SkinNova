@@ -28,20 +28,20 @@ No internet. No account. Nothing leaves the device.
 | 🔒 | **100 % on-device.** The `offline` build ships with *no internet permission at all* (verified on the built APK) | [`reports/apk_check.json`](reports/apk_check.json) |
 | 🧠 | **Fine-tuned Gemma 4 E2B beats stock Gemma** on the same frozen test cases: valid structured output **76.7 % → 99.3 %** (100 % after one self-repair), right condition in the top 3 **66 % → 93 %**, suspicious lesions surfaced **27 % → 100 %** | [`reports/llm_arms.json`](reports/llm_arms.json) |
 | 🛡️ | **Safety that cannot be talked out of a referral:** 0 of 32 high-risk cases under-triaged, **30/30 prompt-injection attacks** neutralised, **60/60** red-flag rules, suspicious-lesion recall **91.9 %** | [`reports/safety.json`](reports/safety.json) |
-| 📷 | **Skin-image classifier, 35 conditions:** on Indian clinic photos the right condition is the first guess in **52 %** and among three in **69 %** (the earlier 11-class model: 39 % and 66 % on the easier 11 classes). Optional large pair on the phone: **60 %** and **79 %** | [`docs/accuracy.md`](docs/accuracy.md), [`reports/v6/big_ladder.json`](reports/v6/big_ladder.json) |
+| 📷 | **Skin-image classifier, 35 conditions:** on Indian **test** photos (766, kept out of every choice and scored once) the right condition is the first guess in **49 %** and among three in **70 %**. Optional large pack on the owner's phone: **61 %** and **81 %** (the goal set before the exam was 82 %: not met) | [`docs/accuracy.md`](docs/accuracy.md), [`reports/v7/final_exam.json`](reports/v7/final_exam.json) |
 | 🎯 | **Every conversion verified:** PyTorch → TFLite max Δp **8.4e-5**; fine-tuned model → phone format within **2.5 points** of the original | [`reports/cv_parity.json`](reports/cv_parity.json), [`reports/parity_l6_skinnova_v2.json`](reports/parity_l6_skinnova_v2.json) |
 | 📈 | **SkinTimeline** tracks a spot over weeks: **97 %** photo alignment, **5.6 %** median size error with a coin for scale, colour change measured to **~1 ΔE** under changing light | [`reports/timeline_eval_v8.json`](reports/timeline_eval_v8.json) |
 | 🚫 | **Skin or something else:** the v3 gate lets **0.29 %** of 14,951 non-skin test photos through without a question and blocks **0.10 %** of 6,156 real skin photos | [`reports/v4/skin_gate_v3.json`](reports/v4/skin_gate_v3.json) |
-| 🤷 | **Says when it cannot tell:** the built-in model names conditions on 23 % of Indian photos at 85 % right, the large pair on 49 % at 86 % right; otherwise it says the photo alone is not enough | [`reports/v6/big_app.json`](reports/v6/big_app.json) |
-| 📱 | **Large models on a mid-range phone:** both look at the photo while the questions are answered, so the result is there **0.1 s** after *Analyze* (13 s if analysed at once), with no late frames and 863 MB at the peak; red flags never wait for them | [`reports/device/v6/`](reports/device/v6) |
-| 🩺 | **Honest about skin cancer:** on biopsy-proven photos (DDI) the cancer signal is weak (AUROC 0.61, with the large pair 0.64; chance on the darkest skin for both). The app never rules cancer out, and its rules can only raise the advice | [`reports/v5/ddi_v4b0.json`](reports/v5/ddi_v4b0.json), [`reports/v6/ddi_big.json`](reports/v6/ddi_big.json) |
+| 🤷 | **Says when it cannot tell:** the built-in model names conditions on 23 % of Indian photos at 85 % right, the large pack on 51 % at 84 % right; otherwise it says the photo alone is not enough | [`scorecard_v4b0_india_val.json`](reports/v5/scorecard_v4b0_india_val.json), [`reports/v7/v7pack_app.json`](reports/v7/v7pack_app.json) |
+| 📱 | **Large models on a mid-range phone:** the pack's three models look at the photo while the questions are answered; after 15 s of answering the result is there **15 s** after *Analyze* (30 s if analysed at once), with no late frames; red flags never wait for them. Too slow and too heavy (+1.5 GB) to be the default | [`reports/device/v7/`](reports/device/v7) |
+| 🩺 | **Honest about skin cancer:** on biopsy-proven photos (DDI) the built-in model's cancer signal is weak (AUROC 0.61; chance on the darkest skin). The app never rules cancer out, and its rules can only raise the advice | [`reports/v5/ddi_v4b0.json`](reports/v5/ddi_v4b0.json) |
 | ⚡ | **Result in about a second:** the safety-checked result (image model + rules + condition notes) appears ~1 s after *Analyze*; the fine-tuned Gemma's personalised explanation swaps in when it is written, with a pixel progress bar and an honest time-left estimate — the advice level can only go up | [`V21Tests.kt`](android/app/src/androidTest/java/com/skinnova/app/V21Tests.kt) |
 | 📸 | **Capture coach + best-of-3:** the shutter turns green when light, focus and skin checks pass; each tap keeps the sharpest of 3 frames — under hand-shake blur top-1 **60.9 → 65.4 %**, top-3 back to clean-photo level | [`reports/capture_burst.json`](reports/capture_burst.json) |
 | 💬 | **Ask SkinNova:** follow-up questions about a result, answered on the phone by the fine-tuned Gemma in English or Hindi, grounded in reviewed notes; danger signs always trigger a fixed "get care today" line; medicine names, doses and diagnoses are filtered out | [`reports/chat_probe_v2.json`](reports/chat_probe_v2.json) |
 | 🌿 | **Home care & relief:** cited home remedies, food & lifestyle notes and common pharmacy options (EN + HI), tailored to age, pregnancy, allergies and health conditions — never self-treatment when a doctor should look first | [`assets/care/relief.json`](android/app/src/main/assets/care/relief.json) |
 | 🗣️ | **Bhasha voice intake:** speak symptoms in Hindi or English; **94 %** of fields extracted correctly on held-out test transcripts, and a field is kept only if its quote is in what you said *and* about the right topic | [`reports/llm_litertlm_select_v2.json`](reports/llm_litertlm_select_v2.json) |
 
-**Current accuracy, with its limits: [`docs/accuracy.md`](docs/accuracy.md)** (generated from the report files). Earlier milestones: [`reports/final_report.md`](reports/final_report.md). The language-model, voice and timeline rows above are from October 2026 and were not re-measured since; photo accuracies are validation figures, and the final Indian test set is still unopened.
+**Current accuracy, with its limits: [`docs/accuracy.md`](docs/accuracy.md)** (generated from the report files). Earlier milestones: [`reports/final_report.md`](reports/final_report.md). The language-model, voice and timeline rows above are from October 2026 and were not re-measured since; the photo accuracies in the 📷 row are from the final Indian test set, opened once on 2026-12-07; the other photo figures are from validation.
 
 ## What it does
 
@@ -92,10 +92,11 @@ flowchart LR
 
 - **Image model** — EfficientNet-B0 at 384 px, temperature-calibrated, averaged over 4 views, exported to TFLite (16 MB,
   bundled), with a small head that points out four visible signs. A separate MobileNetV3 gate decides skin / not skin.
-- **Optional large pair** — DINOv2-B (90 MB) and MONET ViT-L (309 MB), int8, copied to the phone by hand and checked by
-  SHA-256. They look at the photo one after the other while the questions are answered. They can add a cancer alert and
-  never remove one, and any failure falls back to the built-in model. Not adopted as the default: they fail the project's
-  skin-tone rule by 0.3 points ([`docs/rules.md`](docs/rules.md), V6-BIG).
+- **Optional large pack** — DINOv2-B 35 classes (90 MB), DINOv2-B 48 classes (90 MB) and a fine-tuned MedSigLIP (435 MB),
+  int8, copied to the owner's phone by hand and checked by SHA-256 (nothing derived from MedSigLIP is published). They look
+  at the photo one after the other while the questions are answered. They can add a cancer alert and never remove one, and
+  any failure falls back to the built-in model. Not adopted as the default: too slow on the phone (p90 35 s, limit 14 s) and
+  the lesion rule is missed by 0.0003 AUROC ([`docs/rules.md`](docs/rules.md), V7-FINAL).
 - **Language model** — Gemma 4 E2B, LoRA (r = 16) trained on Kaggle T4 with Unsloth on 3.8 k task records (analysis,
   disagreement, red flags, voice extraction, timeline narration, Hindi translation, injection resistance), merged and
   exported to a 3.9 GB `.litertlm` with litert-torch. On the phone it reasons over the image model's calibrated scores
@@ -112,8 +113,9 @@ flowchart LR
 - **Parity at every conversion** — PyTorch ↔ TFLite ↔ Kotlin preprocessing, HF ↔ `.litertlm`, Python ↔ Kotlin timeline.
 - **One source of truth** for prompts, condition cards and safety terms, shared by training and the app (tested).
 - **Reproducible numbers** — each report carries the git commit, dataset revision and model hash.
-- **Safety rules outrank accuracy** — in v6 three more accurate photo models (two small students and the large pair) were
-  rejected as the default because they missed suspicious spots, or failed the lesion or skin-tone rule.
+- **Safety rules outrank accuracy** — in v6 and v7 more accurate photo models (two small students, the large pair and the
+  large pack) were rejected as the default because they missed suspicious spots, failed the lesion or skin-tone rule, or
+  were too slow on the phone.
 - **Rules that said no are kept** — phone-photo recalibration, a conformal short list, symptom fusion and a smaller KV
   cache were all measured and *not* adopted by their pre-set rules ([`cv_calibration_phone.json`](reports/cv_calibration_phone.json),
   [`fusion.json`](reports/fusion.json), [`token_budget.json`](reports/token_budget.json)).
@@ -121,7 +123,8 @@ flowchart LR
 ## Getting started
 
 ### Run it on a phone (no computer needed)
-1. Download the APK from **[Releases](https://github.com/harsh11067/SkinNova/releases/latest)** on the phone and install it.
+1. Download the APK from **[Releases](https://github.com/harsh11067/SkinNova/releases/latest)** on the phone and install it:
+   `SkinNova-<version>-arm64-v8a.apk` for phones, `SkinNova-<version>-x86_64.apk` for the Android emulator on a PC.
 2. Download the model `skinnova-e2b-v2.litertlm` (3.9 GB) from the private Hugging Face repo
    **[kumarharsh11067/skinnova-gemma4-e2b-litertlm](https://huggingface.co/kumarharsh11067/skinnova-gemma4-e2b-litertlm)**
    (ask the owner for access) — or Google's public stock [Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm), which the app also accepts.
@@ -156,7 +159,8 @@ tests/     shared JSON fixtures used by both pytest and JUnit
 
 - **More Indian photos of the weak conditions** (with consent): the large models have reached their ceiling on today's data
   ([`docs/plan_v7.md`](docs/plan_v7.md)).
-- **Explanation within 14 s**: the written explanation still takes about 80 s on a mid-range phone.
+- **Explanation within 14 s**: the written explanation still takes about 80 s on a mid-range phone, most of it writing;
+  a smaller KV cache and LiteRT-LM 0.20.1 were measured and did not help ([`docs/rules.md`](docs/rules.md)).
 - Field study with voice recordings and two-phone airplane-mode runs.
 
 ## Responsible use & licences

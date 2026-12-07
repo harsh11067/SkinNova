@@ -9,7 +9,7 @@ Two ways in: **A** just use the app on an Android phone (no computer), **B** wor
 Needs: Android 8+ (the arm64 APK for phones; the x86_64 APK for emulators and x86 devices), ~6 GB free storage, 6–8 GB RAM recommended.
 
 1. **Install the app.** On the phone open **https://github.com/harsh11067/SkinNova/releases/latest**, download
-   `SkinNova-<version>.apk`, open it, allow "install unknown apps" for your browser when Android asks, Install.
+   `SkinNova-<version>-arm64-v8a.apk` (the `x86_64` one is for emulators), open it, allow "install unknown apps" for your browser when Android asks, Install.
 2. **Get the AI model file (3.9 GB, once).** The app runs a fine-tuned Gemma 4 E2B on the phone; it is not inside the
    APK. In the phone's browser:
    - **Fine-tuned SkinNova model (best):** https://huggingface.co/kumarharsh11067/skinnova-gemma4-e2b-litertlm →
@@ -53,9 +53,9 @@ cp .env.example .env            # put your own HF_TOKEN / KAGGLE_* here — neve
 ```bash
 cd android
 ./gradlew :app:testOfflineDebugUnitTest          # 34 JVM tests (rules, validators, app lock, care notes, chat safety…)
-./gradlew :app:assembleOfflineRelease            # → app/build/outputs/apk/offline/release/app-offline-release.apk
+./gradlew :app:assembleOfflineRelease            # → app/build/outputs/apk/offline/release/app-offline-{arm64-v8a,x86_64}-release.apk
 ./gradlew :app:assembleOfflineDebug :app:assembleOfflineDebugAndroidTest   # for on-device tests
-adb install -r -g app/build/outputs/apk/offline/release/app-offline-release.apk
+adb install -r -g app/build/outputs/apk/offline/release/app-offline-arm64-v8a-release.apk   # x86_64 on an emulator
 ```
 - `offline` flavor = no INTERNET permission at all (the privacy claim). `online` adds a one-time model download.
 - Without your own keystore the release APK is signed with the debug key (fine for testing and sharing). For a store

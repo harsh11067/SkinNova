@@ -40,3 +40,5 @@ android/app/src/androidTest/assets/gate_fixtures/
 
 # per-photo outputs of the owner pack (include MedSigLIP outputs): local only (docs/accuracy.md, docs/rules.md)
 android/app/src/androidTest/assets/cv_fixtures/expected_big.json
+# phone/emulator screenshots: kept on the PC, never in git (scripts/push_checked.sh refuses photos)
+reports/device/**/*.jpg
