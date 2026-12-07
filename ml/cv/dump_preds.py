@@ -30,8 +30,8 @@ def main():
     if a.test:
         old = d / "val.csv"   # same method as the saved validation files: their probabilities must come back
         if old.exists():
-            o = pd.read_csv(old, low_memory=False); pv = (Lv / T).softmax(1).numpy(); idx = {x: i for i, x in enumerate(va.img)}; k = [idx[x] for x in o.img]
-            dp = float(abs(pv[k] - o[[f"p_{c}" for c in cl]].to_numpy()).max()); print("REPRO val rows", len(k), "max |dp|", dp, "T", float(T), flush=True); assert dp < 1e-3, "not the method of the saved val files"
+            o = pd.read_csv(old, low_memory=False); pv = (Lv / T).softmax(1).numpy(); idx = {x: i for i, x in enumerate(va.img)}; rows = [idx[x] for x in o.img]
+            dp = float(abs(pv[rows] - o[[f"p_{c}" for c in cl]].to_numpy()).max()); print("REPRO val rows", len(rows), "max |dp|", dp, "T", float(T), flush=True); assert dp < 1e-3, "not the method of the saved val files"
         t = get("india_test"); write("india_test", t, lg(t)); return
     write("val", va, Lv); s = (va.source == "scin").values; write("scin_val", va[s], Lv[s])
     for n in ("india_val", "fitz_val"):
