@@ -169,5 +169,6 @@ Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). 
   failed on tone gap (0.6 -> 2.4 pts; both light and dark skin improved, widening CI -6.0..+10.1) and V5-lesion (val unknown-tone AUROC 0.9463 -> 0.9448). Large pair on PASSION val: 39.9 % (information).
 - MedSigLIP judge pinned before output: `ml/eval/med_ft_judge.py` (dry run reproduces 79.8 / 75.9 / 69.3).
 - RUNNING (setsid, restart-safe, rerun after a reboot): `scripts/chain_v7k.sh` (waits for Kaggle `skinnova-v7-student-med`, downloads to ~/skinnova-data/kaggle_out/v7, ladder `_v7s35l`, PASSION val, `med_ft_judge`; log `logs/chain_v7k.log`)
+  and `scripts/chain_v7med.sh` (safety net: redoes failed judging; if the Kaggle session was cut before copying MedSigLIP's final files, rebuilds them from last_t7_med.pt when epoch 3 finished, else no verdict; waits for free GPU memory)
   and `scripts/chain_v7ssl.sh` (waits for Kaggle `skinnova-v7-ssl`, downloads to kaggle_out/v7_ssl; exit 2 "NEED_RESUME" if < 25 epochs; else fine-tunes `_t7_ssl` on `data/splits/v4pre` (~10-15 h), `ssl_judge`; log `logs/chain_v7ssl.log`).
 - Next: link best_v7s35l.pt into models/cv/ckpt, copy train_v7s35l.json to reports/v4, `ml.cv.ladder_v5 --tag _v7s35l`; `ml.eval.med_ft_judge --npz .../teacher_logits_t7_med_judge.npz`; SSL backbone -> `train_v4 --backbone ... --tag _t7_ssl` (t5 recipe).
