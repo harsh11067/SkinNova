@@ -93,7 +93,7 @@ flowchart LR
 - **Image model** — EfficientNet-B0 at 384 px, temperature-calibrated, averaged over 4 views, exported to TFLite (16 MB,
   bundled), with a small head that points out four visible signs. A separate MobileNetV3 gate decides skin / not skin.
 - **Optional large pack** — DINOv2-B 35 classes (90 MB), DINOv2-B 48 classes (90 MB) and a fine-tuned MedSigLIP (435 MB),
-  int8: an optional download from Releases, imported in the app (*Library → Large photo models*) and checked by SHA-256;
+  int8: an optional download from Releases, imported in the app (*Profile → Large photo models*) and checked by SHA-256;
   each user can switch them on or off. The MedSigLIP file is shared under Google's Health AI Developer Foundations terms
   (notice and a copy of the terms come with it). They look at the photo one after the other while the questions are answered. They can add a cancer alert and never remove one, and
   any failure falls back to the built-in model. Not adopted as the default: too slow on the phone (p90 35 s, limit 14 s) and
@@ -131,7 +131,7 @@ flowchart LR
    (ask the owner for access) — or Google's public stock [Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm), which the app also accepts.
 3. In SkinNova tap **Import model file** and pick it. The app verifies the SHA-256 and runs fully offline from then on.
 4. Optional, for phones with 8 GB: download the three `big_*.tflite` files (about 620 MB) from the same release and import them in
-   *Library → Large photo models*. Slower (about 30 s per photo) and about 1.5 GB more memory, but more accurate; switch them off any time.
+   *Profile → Large photo models*. Slower (about 30 s per photo) and about 1.5 GB more memory, but more accurate; switch them off any time.
 
 **Complete guide (phone, developer setup, where every file lives): [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md).**
 
