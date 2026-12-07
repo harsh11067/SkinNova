@@ -167,6 +167,7 @@ class V21DeviceBench {
             if (k == 0) firstOut = text
             out.appendText(SnJson.encodeToString(kotlinx.serialization.json.JsonObject.serializer(), kotlinx.serialization.json.buildJsonObject {
                 put("bench", kotlinx.serialization.json.JsonPrimitive("greedy")); put("case", kotlinx.serialization.json.JsonPrimitive(cs["id"]!!.jsonPrimitive.content))
+                put("max_tokens", kotlinx.serialization.json.JsonPrimitive(c.engineHolder.maxNumTokens)); put("backend", kotlinx.serialization.json.JsonPrimitive(c.engineHolder.backendName))
                 put("repeat", kotlinx.serialization.json.JsonPrimitive(repeatOf != null))
                 put("identical_to_pc", kotlinx.serialization.json.JsonPrimitive(text.trim() == pc.trim()))
                 put("identical_to_first_run", kotlinx.serialization.json.JsonPrimitive(if (repeatOf != null) text == firstOut else null))
