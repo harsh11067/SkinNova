@@ -46,7 +46,8 @@ class BigImportDeviceTest {
 
         // Importing again changes nothing; the switch alone decides whether analyses use them.
         assertEquals(spec.models.size, c.big.import(files.map { Uri.fromFile(it) }).installed)
-        c.big.enabled = false; assertFalse(c.big.inUse)
+        val tick = c.big.changes.value
+        c.big.enabled = false; assertFalse(c.big.inUse); assertTrue("screens are told about the switch", c.big.changes.value > tick)
         c.big.enabled = true; assertTrue(c.big.inUse)
         c.big.remove(); assertFalse(c.big.inUse)
     }

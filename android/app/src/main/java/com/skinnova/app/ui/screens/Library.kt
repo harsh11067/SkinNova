@@ -400,7 +400,7 @@ fun ProfileScreen(vm: SessionViewModel, onReplayIntro: () -> Unit, onSetup: () -
                 Spacer(Modifier.height(12.dp))
                 KV(stringResource(R.string.prof_runtime), "LiteRT-LM")
                 KV(stringResource(R.string.prof_vision), cvInfo?.let { "SkinNova CV · ${it.classes.size} classes" } ?: "—")
-                KV(stringResource(R.string.big_title), stringResource(when { c.big.inUse -> R.string.big_on; c.big.available -> R.string.big_paused; else -> R.string.big_off }))
+                KV(stringResource(R.string.big_title), stringResource(when { c.big.changes.collectAsState().value.let { c.big.inUse } -> R.string.big_on; c.big.available -> R.string.big_paused; else -> R.string.big_off }))
                 KV(stringResource(R.string.prof_backend), c.engineHolder.backendName)
                 KV(stringResource(R.string.prof_network), stringResource(R.string.prof_network_none))
             }

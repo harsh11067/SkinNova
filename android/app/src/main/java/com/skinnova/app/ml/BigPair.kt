@@ -48,7 +48,10 @@ class BigPair(private val ctx: Context, private val oldKeys: List<String>, priva
     /** The user's choice: use the large models when they are installed (on by default, since installing them is a choice already). */
     var enabled: Boolean
         get() = prefs.getBoolean("use", true)
-        set(v) { prefs.edit().putBoolean("use", v).apply() }
+        set(v) { prefs.edit().putBoolean("use", v).apply(); changed() }
+    /** Bumped whenever the switch, an import or a removal changes what [inUse] returns: screens collect it to redraw. */
+    val changes = kotlinx.coroutines.flow.MutableStateFlow(0)
+    private fun changed() { changes.value = changes.value + 1 }
     /** What the analysis reads: installed, verified and switched on. */
     val inUse: Boolean get() = enabled && available
 
@@ -88,14 +91,14 @@ class BigPair(private val ctx: Context, private val oldKeys: List<String>, priva
                 else -> wrong++
             }
         }
-        return Imported(good, wrong, space)
+        changed(); return Imported(good, wrong, space)
     }
     private fun sizeOf(u: android.net.Uri): Long {
         val fd = runCatching { ctx.contentResolver.openAssetFileDescriptor(u, "r")?.use { it.length } }.getOrNull() ?: -1L
         if (fd >= 0) return fd
         return runCatching { ctx.contentResolver.query(u, arrayOf(android.provider.OpenableColumns.SIZE), null, null, null)?.use { c -> if (c.moveToFirst() && !c.isNull(0)) c.getLong(0) else -1L } }.getOrNull() ?: -1L
     }
-    fun remove() { dir.deleteRecursively() }
+    fun remove() { dir.deleteRecursively(); changed() }
 
     /** Leaf probabilities of the pair, or null when it cannot run (missing, damaged, out of memory, cancelled): the caller then keeps the app's own answer. */
     @Synchronized fun run(src: Rgb, stop: () -> Boolean = { false }): DoubleArray? {
