@@ -175,3 +175,12 @@ Nothing on the PC: every chain finished (`scripts/resume.sh` reports all done). 
   and `scripts/chain_v7med.sh` (safety net: redoes failed judging; if the Kaggle session was cut before copying MedSigLIP's final files, rebuilds them from last_t7_med.pt when epoch 3 finished, else no verdict; waits for free GPU memory)
   and `scripts/chain_v7ssl.sh` (waits for Kaggle `skinnova-v7-ssl`, downloads to kaggle_out/v7_ssl; exit 2 "NEED_RESUME" if < 25 epochs; else fine-tunes `_t7_ssl` on `data/splits/v4pre` (~10-15 h), `ssl_judge`; log `logs/chain_v7ssl.log`).
 - Next: link best_v7s35l.pt into models/cv/ckpt, copy train_v7s35l.json to reports/v4, `ml.cv.ladder_v5 --tag _v7s35l`; `ml.eval.med_ft_judge --npz .../teacher_logits_t7_med_judge.npz`; SSL backbone -> `train_v4 --backbone ... --tag _t7_ssl` (t5 recipe).
+- 2026-12-07 16:20 **V7 final round state** (commits 2e3d699, 515e959, 8ad7961, f836cdc; nothing pushed). **After a restart: `bash scripts/resume_v7.sh`.**
+  - V7-SSL: Kaggle run stopped at epoch 22/25 (12 h limit, clean); resume kernel `skinnova-v7-ssl-resume` running; `chain_v7ssl.sh` then fine-tunes `_t7_ssl` here (~10-15 h) and runs `ssl_judge`.
+    If adopted, DINOv2-48 is replaced: rerun `final_select --dino48 <t7_ssl logits>`, re-export (export_big), re-predict, re-judge.
+  - V7-FINAL pack (DINOv2-35 + DINOv2-48 + MedSigLIP): export correction in rules.md (48->35 sum kept float). DINOv2-48 v2 file sha 8b066d44 (local predictor + Kaggle `skinnova-v7-d48q`);
+    MedSigLIP export run 4 on Kaggle; `chain_v7pack.sh` pushes `skinnova-v7-medq-q1..q3`, merges, imports, runs `judge-pack` -> reports/v7/v7pack_ladder.json. Old files kept as *.v1_int8sum.
+  - Expected on the phone (to measure): MedSigLIP ~4.2x DINOv2 on the PC -> pack ~27-29 s, over the 14 s limit -> by the rule an optional pack (V6-BIG-own), built-in v4b0 stays the default.
+  - Final exam ready, not run: `ml/eval/final_exam.py` (once, after the files are fixed; v4b0 needs `ml.cv.dump_preds --tag _v4b0 --test --confirm-once` first).
+  - Needs Harsh: phone connected for pack install/timing/parity (V6-BIG-own), and the OK for rollout (gate.sh + GitHub release; MedSigLIP files never in git or a release).
+  - Kaggle CPU limit is 5 sessions; the CLI cannot cancel (only delete).
