@@ -37,7 +37,7 @@
   "normal_skin",
   "other_skin"
  ],
- "t_leaf": 0.626182128577602,
+ "t_leaf": 0.5388984882031447,
  "t_group": null,
  "models": [
   {
@@ -48,11 +48,18 @@
    "temperature": 0.9280938855671594
   },
   {
-   "file": "big_monet_int8.tflite",
-   "size": 336,
-   "bytes": 309094032,
-   "sha256": "089e91feaf95867811027b5f3def4a7df1934870d4180471f190e4695b06d996",
-   "temperature": 0.9520694644483568
+   "file": "big_dinov2b48_int8.tflite",
+   "size": 448,
+   "bytes": 90287824,
+   "sha256": "8b066d44294985f5048b6cfbf5807227854b9fa80108cf6da7b3da2090c46e46",
+   "temperature": 0.8819388251926963
+  },
+  {
+   "file": "big_medsiglip_int8.tflite",
+   "size": 448,
+   "bytes": 435458416,
+   "sha256": "0776cb1ac5f80f156be8535b70b6d2fca0dd63224d8ab4ea4169aaaf32a00582",
+   "temperature": 0.8819388251926963
   }
  ]
 }

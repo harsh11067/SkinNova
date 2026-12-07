@@ -37,3 +37,6 @@ d2y.md
 
 # v4 gate fixtures contain DermaCon-IN / COCO photos: rebuilt locally by ml.cv.export_gate, never committed
 android/app/src/androidTest/assets/gate_fixtures/
+
+# per-photo outputs of the owner pack (include MedSigLIP outputs): local only (docs/accuracy.md, docs/rules.md)
+android/app/src/androidTest/assets/cv_fixtures/expected_big.json

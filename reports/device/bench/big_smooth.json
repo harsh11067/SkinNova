@@ -1,1 +1,1 @@
-{"idle":{"frames":476,"late_share":0.0,"worst_ms":33.503334,"p99_ms":16.81669},"models_running":{"frames":477,"late_share":0.0,"worst_ms":16.871366,"p99_ms":16.82111}}
+{"idle":{"frames":475,"late_share":0.002105263157894737,"worst_ms":50.257866,"p99_ms":16.802809},"models_running":{"frames":477,"late_share":0.0,"worst_ms":17.043314,"p99_ms":16.877722}}

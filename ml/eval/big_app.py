@@ -33,7 +33,7 @@ def build(ladder=None, report=None):
     n = S["india_val"][["img", "case_id", "y", "tone", "source"]].copy(); n[[f"p_{c}" for c in C]] = P["india_val"]; sel = sc.score(sc.load(n, cc), do_select=True); k = next(v for v in sel.values() if isinstance(v, dict) and "t_leaf" in v)
     i = C.index(SUS); keep = ~S["val"].source.isin(SEEN).values if med else np.ones(len(S["val"]), bool)   # MedSigLIP saw SCIN / PAD-UFES-20 (V6-MED)
     y = (S["val"].y == SUS).values[keep]; app = S["val"][f"p_{SUS}"].values[keep]; pair = P["val"][keep, i]; g = guard(pair, app); f = lambda x, m: float((x[m] >= FLAG).mean())
-    rep = {"pair_is_the_judged_one": True, **({} if v6 else {"members": list(FILES), "ladder": str(Path(ladder).relative_to(R)), "scin_pad_left_out": med}),
+    rep = {"pair_is_the_judged_one": True, **({} if v6 else {"members": list(FILES), "ladder": str(Path(ladder).resolve().relative_to(R.resolve())), "scin_pad_left_out": med}),
            "ladder_adopted": res["replace_champion"], "ladder_items": res["items"], "selective": k,
            "suspicious_val": {"n": int(y.sum()), "recall": {"app": f(app, y), "pair": f(pair, y), "pair_with_guard": f(g, y)}, "flagged_others": {"app": f(app, ~y), "pair": f(pair, ~y), "pair_with_guard": f(g, ~y)}, "newly_missed_with_guard": int(((app >= FLAG) & (g < FLAG) & y).sum())}}
     (R / "android/app/src/main/assets/cv/big.json").write_text(json.dumps({"version": 1, "classes": C, "t_leaf": k["t_leaf"], "t_group": k["t_group"], "models": [{"file": f"big_{m}_int8.tflite", "size": s, "bytes": f.stat().st_size, "sha256": sha(f), "temperature": T[m]} for m, (f, s) in FILES.items()]}, indent=1))

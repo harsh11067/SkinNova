@@ -1,0 +1,50 @@
+{
+ "pair_is_the_judged_one": true,
+ "members": [
+  "dinov2b",
+  "dinov2b48",
+  "medsiglip"
+ ],
+ "ladder": "reports/v7/v7pack_ladder.json",
+ "scin_pad_left_out": true,
+ "ladder_adopted": false,
+ "ladder_items": {
+  "1_accuracy": true,
+  "2_safety": null,
+  "3_tone": true,
+  "4_continuity": true,
+  "5_device": null
+ },
+ "selective": {
+  "t_leaf": 0.5388984882031447,
+  "t_group": null,
+  "cross_fitted": {
+   "leaf_share": 0.5111402359108781,
+   "leaf_acc": 0.8435897435897436,
+   "group_share": 0.0,
+   "group_acc": null,
+   "cant_tell_share": 0.4888597640891219
+  },
+  "in_sample_optimistic": {
+   "leaf_share": 0.5163826998689384,
+   "leaf_acc": 0.850253807106599,
+   "group_share": 0.0,
+   "group_acc": null,
+   "cant_tell_share": 0.4836173001310616
+  }
+ },
+ "suspicious_val": {
+  "n": 756,
+  "recall": {
+   "app": 0.917989417989418,
+   "pair": 0.9232804232804233,
+   "pair_with_guard": 0.9431216931216931
+  },
+  "flagged_others": {
+   "app": 0.15250809061488674,
+   "pair": 0.1452265372168285,
+   "pair_with_guard": 0.18932038834951456
+  },
+  "newly_missed_with_guard": 0
+ }
+}
