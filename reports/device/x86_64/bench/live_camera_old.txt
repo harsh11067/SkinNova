@@ -1,0 +1,4 @@
+old live_hints=4 first=[NOT_SKIN]
+shot=0 768x1024 burst_ms=6477 issues=[] sharp=655 gate=NOT_SKIN p_skin=0.0009 coverage=0.00 gate_ms=726
+shot=1 768x1024 burst_ms=6081 issues=[] sharp=651 gate=NOT_SKIN p_skin=0.0008 coverage=0.00 gate_ms=752
+shot=2 768x1024 burst_ms=4849 issues=[] sharp=685 gate=NOT_SKIN p_skin=0.0007 coverage=0.00 gate_ms=1505
