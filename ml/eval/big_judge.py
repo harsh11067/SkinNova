@@ -96,7 +96,7 @@ def import_kaggle(a):
     import pandas as pd
     z = zipfile.ZipFile(a.npz); h = sha(a.file); want = json.loads(Path(a.report).read_text())["int8_sha256"]; q = np.load(a.npz, allow_pickle=False); OUT.mkdir(parents=True, exist_ok=True)
     if h != want: raise ValueError("model file differs from the kernel's report")
-    for s in SETS:
+    for s in (a.sets.split(",") if getattr(a, "sets", "") else SETS):
         if f"P_{s}" not in q.files: print("NOT IN FILE", s); continue
         im = read_names(z, f"img_{s}"); f = OUT / f"{a.model}_{s}.npz"
         if im != pd.read_csv(D / f"data/splits/v4/{s}.csv", usecols=["img"]).img.astype(str).tolist(): raise ValueError(f"{s}: other photos or another order")
@@ -178,7 +178,7 @@ def judge_pack(a):
 def main():
     a = argparse.ArgumentParser(); s = a.add_subparsers(dest="cmd", required=True); p = s.add_parser("predict"); j = s.add_parser("judge"); g = s.add_parser("import-kaggle"); k = s.add_parser("judge-pack")
     for x in ("--npz", "--file", "--report"): g.add_argument(x, required=True)
-    g.add_argument("--model", required=True, choices=MODELS)
+    g.add_argument("--model", required=True, choices=MODELS); g.add_argument("--sets", default="", help="only these sets (default: every set in the file)")
     p.add_argument("--model", required=True, choices=MODELS); p.add_argument("--file", required=True); p.add_argument("--sets", default=",".join(SETS)); p.add_argument("--threads", type=int, default=4)
     j.add_argument("--fixtures-under-triage", type=int, default=None); j.add_argument("--device", default="")
     k.add_argument("--members", required=True); k.add_argument("--name", required=True); k.add_argument("--fixtures-under-triage", type=int, default=None); k.add_argument("--device", default="")

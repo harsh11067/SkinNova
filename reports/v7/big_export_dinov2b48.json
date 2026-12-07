@@ -10,15 +10,19 @@
   "top1_same": 40,
   "top3_set_same": 40,
   "n": 40,
-  "pc_s_per_photo_busy": 1.5548870801925658
+  "pc_s_per_photo_busy": 0.555742061138153
  },
  "int8": {
-  "bytes": 90283216,
-  "sha256": "c8a9f7979de406987c61ee9b2be14ff12462cf28b2c73fbead0356dd7d91df00",
-  "max_abs_dp": 0.12701047956943512,
+  "bytes": 90287824,
+  "sha256": "8b066d44294985f5048b6cfbf5807227854b9fa80108cf6da7b3da2090c46e46",
+  "max_abs_dp": 0.12632015347480774,
   "top1_same": 37,
-  "top3_set_same": 25,
+  "top3_set_same": 33,
   "n": 40,
-  "pc_s_per_photo_busy": 0.6570515632629395
+  "pc_s_per_photo_busy": 0.23005380630493164
+ },
+ "sum_op": {
+  "op": "FULLY_CONNECTED",
+  "weights": "float32"
  }
 }

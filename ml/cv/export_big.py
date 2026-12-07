@@ -18,6 +18,7 @@ def main():
         def forward(s, x): return s.m(((x - s.mean) / s.std).permute(0, 3, 1, 2)).softmax(-1)
     net = N().eval()
     cj = json.loads((R / "data/splits/v4/classes.json").read_text()); C = json.loads((R / "reports/v4/classes_v4b0.json").read_text())["classes"]
+    wrapped = list(k["classes"]) != C
     if list(k["classes"]) != C:                                 # V7-FINAL: a 48-class model sums into the app's 35 classes inside the file
         assert list(k["classes"]) == cj["classes"]; M = torch.zeros(len(cj["classes"]), len(C))
         for i, c in enumerate(cj["classes"]): t = cj["to_champion"][c]; M[i, C.index(t if t in C else "other_skin")] = 1
@@ -30,7 +31,10 @@ def main():
     files = {"f32": f32}
     try:
         from ai_edge_quantizer import quantizer, recipe
-        q8 = Path(a.out + "_int8.tflite"); q = quantizer.Quantizer(str(f32)); q.load_quantization_recipe(recipe.dynamic_wi8_afp32()); r = q.quantize(); q8.unlink(missing_ok=True); r.export_model(str(q8)); files["int8"] = q8; print("int8", q8.stat().st_size, flush=True)
+        q8 = Path(a.out + "_int8.tflite"); q = quantizer.Quantizer(str(f32)); q.load_quantization_recipe(recipe.dynamic_wi8_afp32())
+        if wrapped:   # rules V7-FINAL export correction: the 48 -> 35 sum stays float (an int8 hybrid op rounded the probabilities before adding them)
+            from ai_edge_quantizer import qtyping; q.update_quantization_recipe(regex="serving_default_output_0", operation_name=qtyping.TFLOperationName.FULLY_CONNECTED, algorithm_key="no_quantize")
+        r = q.quantize(); q8.unlink(missing_ok=True); r.export_model(str(q8)); files["int8"] = q8; print("int8", q8.stat().st_size, flush=True)
     except Exception as ex: out["int8_error"] = repr(ex)[:300]; print(out["int8_error"], flush=True)
     from ml.cv.dataset import center_square
     iv = pd.read_csv(R / "data/splits/v4/india_val.csv", low_memory=False).sample(a.n, random_state=3407); X = []
@@ -41,5 +45,8 @@ def main():
         it = Interpreter(str(f), num_threads=4); it.allocate_tensors(); i, o = it.get_input_details()[0], it.get_output_details()[0]; P = []; t0 = time.time()
         for v in X: it.set_tensor(i["index"], v); it.invoke(); P.append(it.get_tensor(o["index"])[0].copy())
         P = np.stack(P); out[n] = {"bytes": f.stat().st_size, "sha256": hashlib.sha256(f.read_bytes()).hexdigest(), "max_abs_dp": float(np.abs(P - ref).max()), "top1_same": int((P.argmax(1) == ref.argmax(1)).sum()), "top3_set_same": int(sum(set(np.argsort(-p)[:3]) == set(np.argsort(-q)[:3]) for p, q in zip(P, ref))), "n": len(X), "pc_s_per_photo_busy": (time.time() - t0) / len(X)}; print(n, out[n], flush=True); del it
+    if wrapped and "int8" in files:   # the summing op must be float: exact sums
+        it = Interpreter(str(files["int8"])); last = it._get_ops_details()[-1]; td = {t["index"]: t for t in it.get_tensor_details()}
+        out["sum_op"] = {"op": last["op_name"], "weights": td[last["inputs"][1]]["dtype"].__name__}; assert out["sum_op"] == {"op": "FULLY_CONNECTED", "weights": "float32"}, out["sum_op"]
     Path(a.report).write_text(json.dumps(out, indent=1))
 if __name__ == "__main__": main()

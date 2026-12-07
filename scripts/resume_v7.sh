@@ -1,9 +1,18 @@
 #!/usr/bin/env bash
-# After a PC/WSL restart during the V7 round: restarts only what is not finished. Kaggle (skinnova-v7-ssl) runs in the cloud and is not affected.
+# After a PC/WSL restart during the V7 round: restarts only what is not finished. Kaggle runs in the cloud and is not affected.
+#   chain_v7ssl.sh   Kaggle SSL resume -> local fine-tune _t7_ssl -> ssl_judge
+#   chain_v7pack.sh  phone-file predictions (Kaggle + local) -> import -> judge-pack (reports/v7/v7pack_ladder.json)
+#   predict_v7pack.sh dinov2b48   local DINOv2-48 predictions (pause while a training runs)
 cd /home/hash/mini/SkinNova/skinnova
-if grep -q CHAIN_END logs/chain_v7ssl.log 2>/dev/null; then echo "V7-SSL already judged: reports/v7/ssl_judge.json"; exit 0; fi
-if ps -eo args | grep -q "[c]hain_v7ssl.sh"; then echo "chain_v7ssl already running"; exit 0; fi
+start() {   # <process name> <log> <command...>: not if its log says it finished, not twice
+  local name=$1 log=$2; shift 2
+  if grep -q "CHAIN_END\|PREDICT_END" "$log" 2>/dev/null; then echo "$name: finished"; return; fi
+  if ps -eo args | grep -q "[${name:0:1}]${name:1}"; then echo "$name: already running"; return; fi
+  echo "--- restarted $(date '+%F %T')" >> "$log"; setsid nohup "$@" >> "$log" 2>&1 < /dev/null & echo "started: $*"
+}
 grep -q CHAIN_END logs/chain_v7med.log 2>/dev/null || { echo "chain_v7med not finished: starting it"; setsid nohup bash scripts/chain_v7med.sh > logs/chain_v7med.log 2>&1 < /dev/null & }
-echo "--- restarted $(date '+%F %T')" >> logs/chain_v7ssl.log
-setsid nohup bash scripts/chain_v7ssl.sh >> logs/chain_v7ssl.log 2>&1 < /dev/null &
-sleep 2; ps -eo pid,args | grep "[c]hain_v7" | cut -c1-80; echo "logs: logs/chain_v7ssl.log, logs/train_t7_ssl.log (the fine-tune resumes from its last saved epoch)"
+start chain_v7ssl.sh logs/chain_v7ssl.log bash scripts/chain_v7ssl.sh
+start chain_v7pack.sh logs/chain_v7pack.log bash scripts/chain_v7pack.sh
+start "predict_v7pack.sh dinov2b48" logs/predict_dinov2b48_v2.log bash scripts/predict_v7pack.sh dinov2b48
+sleep 2; ps -eo pid,args | grep "[c]hain_v7\|[p]redict_v7pack" | cut -c1-80
+echo "logs: logs/chain_v7ssl.log, logs/train_t7_ssl.log (resumes from its last saved epoch), logs/chain_v7pack.log, logs/predict_dinov2b48_v2.log"
