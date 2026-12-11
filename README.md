@@ -126,9 +126,9 @@ flowchart LR
 ### Run it on a phone (no computer needed)
 1. Download the APK from **[Releases](https://github.com/harsh11067/SkinNova/releases/latest)** on the phone and install it:
    `SkinNova-<version>-arm64-v8a.apk` for phones, `SkinNova-<version>-x86_64.apk` for the Android emulator on a PC.
-2. Download the model `skinnova-e2b-v2.litertlm` (3.9 GB) from the private Hugging Face repo
+2. Download the model `skinnova-e2b-v2.litertlm` (3.9 GB) from the public Hugging Face repo
    **[kumarharsh11067/skinnova-gemma4-e2b-litertlm](https://huggingface.co/kumarharsh11067/skinnova-gemma4-e2b-litertlm)**
-   (ask the owner for access) — or Google's public stock [Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm), which the app also accepts.
+   (direct link: https://huggingface.co/kumarharsh11067/skinnova-gemma4-e2b-litertlm/resolve/main/skinnova-e2b-v2.litertlm) — or Google's public stock [Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm), which the app also accepts.
 3. In SkinNova tap **Import model file** and pick it. The app verifies the SHA-256 and runs fully offline from then on.
 4. Optional, for phones with 8 GB: download the three `big_*.tflite` files (about 620 MB) from the same release and import them in
    *Profile → Large photo models*. Slower (about 30 s per photo) and about 1.5 GB more memory, but more accurate; switch them off any time.

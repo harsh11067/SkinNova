@@ -86,7 +86,7 @@ adb install -r -g app/build/outputs/apk/offline/release/app-offline-arm64-v8a-re
 | Image-model training / export | `ml/cv/` (`train.py`, `eval_cv.py`, `tta_eval.py`, `skin_gate.py`, `export_tflite.py`) |
 | Gemma fine-tuning (Kaggle notebooks) | `ml/llm/notebooks/` (`gemma4_e2b_lora_full.ipynb`, `export_*`), SFT builder `ml/llm/` |
 | LoRA adapters | Kaggle datasets `harsh11067/skinnova-lora-v1`, `harsh11067/skinnova-lora-v2` |
-| Phone model file | HF `kumarharsh11067/skinnova-gemma4-e2b-litertlm` (private) |
+| Phone model file | HF `kumarharsh11067/skinnova-gemma4-e2b-litertlm` (public) |
 | SkinTimeline (spot tracking) | `ml/timeline/` (Python) ≡ `android/.../timeline/Timeline.kt` |
 | Every number in the README | `reports/*.json`, summary `reports/final_report.md` |
 | Run log, architecture, contracts | `PROGRESS.md` · `docs/architecture.md` · `docs/contracts.md` (adoption rules are stated inside each `reports/*adoption*.json`) |
