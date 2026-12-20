@@ -1,9 +1,9 @@
 {
  "rule": "LLM-SCOPE",
- "git_sha": "31974fb",
+ "git_sha": "5ec2acc",
  "dataset_rev": "v4",
  "model_sha": "dinov2b:960bddb4d52efef37cb0c1646ce8b26252a80a2688dc4add107af1d8d63451cb,dinov2b48:8b066d44294985f5048b6cfbf5807227854b9fa80108cf6da7b3da2090c46e46,v4b0:scorecard CSVs",
- "created_at": "2026-12-20T20:39:32+00:00",
+ "created_at": "2026-12-20T21:37:18+00:00",
  "trained": [
   "eczema_atopic",
   "contact_dermatitis",
