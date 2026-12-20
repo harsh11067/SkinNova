@@ -104,12 +104,57 @@ object RedFlagRules {
     }
 }
 
+/** assets/safety/leaf_floors.json (ml/eval/leaf_floors.py): each photo-model class, the app key it folds into, and its own floor. */
+@kotlinx.serialization.Serializable
+data class LeafFloors(val p: Double, val guard: Double, val old: Map<String, String>, val floor: Map<String, String>) {
+    companion object { val NONE = LeafFloors(RedFlagRules.CLASS_FLOOR_P, 0.03, emptyMap(), emptyMap()) }
+}
+
 object TierResolver {
-    /** tier_floor of any class in top-3 with calibrated p ≥ 0.15. */
-    fun classFloor(cv: List<CvScore>, labels: Labels): Tier =
+    /**
+     * tier_floor of any class in top-3 with calibrated p ≥ 0.15. With the photo model's own classes ([leaves]) the folded key "other"
+     * adds the floors of its classes that reach p ≥ 0.15 instead of its own MODERATE; MODERATE stays when none does, the classes are
+     * unknown, or a serious class (floor HIGH) has p ≥ 0.03. Every other key is unchanged. Twin of ml/eval/redflags.py class_floor (tests/fixtures/leaf_floor_cases.json).
+     */
+    fun classFloor(cv: List<CvScore>, labels: Labels, leaves: List<CvScore> = emptyList(), floors: LeafFloors = LeafFloors.NONE): Tier =
         RedFlagRules.top3(cv).filter { it.p >= RedFlagRules.CLASS_FLOOR_P }
-            .mapNotNull { labels.byKey(it.key)?.let { c -> Tier.parse(c.tierFloor) } }
+            .mapNotNull { s -> labels.byKey(s.key)?.let { c -> Tier.parse(c.tierFloor)?.let { f -> if (s.key == "other") otherFloor(leaves, floors, f) else f } } }
             .fold(Tier.LOW) { acc, t -> Tier.max(acc, t) }
+
+    fun otherFloor(leaves: List<CvScore>, floors: LeafFloors, default: Tier): Tier {
+        if (leaves.isEmpty() || floors.floor.isEmpty() || leaves.any { it.key !in floors.floor }) return default
+        val own = leaves.filter { floors.old[it.key] == "other" && it.p >= floors.p }.mapNotNull { Tier.parse(floors.floor.getValue(it.key)) }
+        if (own.isEmpty()) return default
+        val out = own.fold(Tier.LOW) { a, t -> Tier.max(a, t) }
+        val serious = leaves.any { floors.floor[it.key] == "HIGH" && it.p >= floors.guard }   // never lower while a serious class is plausible
+        return if (serious && out < default) default else out
+    }
+
+    /** The condition that set [classFloor] (a photo-model class when "other" was read class by class), for "Why this advice level"; null when LOW. */
+    fun floorKey(cv: List<CvScore>, labels: Labels, leaves: List<CvScore> = emptyList(), floors: LeafFloors = LeafFloors.NONE): String? {
+        val floor = classFloor(cv, labels, leaves, floors); if (floor == Tier.LOW) return null
+        val known = leaves.isNotEmpty() && floors.floor.isNotEmpty() && leaves.all { it.key in floors.floor }
+        val cands = RedFlagRules.top3(cv).filter { it.p >= RedFlagRules.CLASS_FLOOR_P }.mapNotNull { s ->
+            val f = labels.byKey(s.key)?.let { Tier.parse(it.tierFloor) } ?: return@mapNotNull null
+            if (s.key != "other") return@mapNotNull Triple(s.key, f, s.p)
+            val of = otherFloor(leaves, floors, f)
+            val leaf = if (!known) null else leaves.filter { floors.old[it.key] == "other" && it.p >= floors.p && Tier.parse(floors.floor.getValue(it.key)) == of }.maxByOrNull { it.p }
+            Triple(leaf?.key ?: "other", of, leaf?.p ?: s.p)
+        }
+        return cands.filter { it.second == floor }.maxByOrNull { it.third }?.first
+    }
+
+    /**
+     * The language model's tier, except a MODERATE that only repeats the folded "other" key's old floor (it was trained on that view):
+     * dropped when the class-by-class floor is lower and none of its own categories has a floor of MODERATE or more. HIGH and URGENT
+     * always stand, and it still can never lower anything. Twin of redflags.llm_tier.
+     */
+    fun llmTier(tier: Tier?, llmKeys: List<String>, cv: List<CvScore>, labels: Labels, leaves: List<CvScore>, floors: LeafFloors): Tier? {
+        if (tier != Tier.MODERATE || leaves.isEmpty() || floors.floor.isEmpty()) return tier
+        if (classFloor(cv, labels) != Tier.MODERATE || classFloor(cv, labels, leaves, floors) >= Tier.MODERATE) return tier
+        if (llmKeys.any { k -> k != "other" && (labels.byKey(k)?.let { Tier.parse(it.tierFloor) } ?: Tier.LOW) >= Tier.MODERATE }) return tier
+        return null
+    }
 
     /** Monotone max: the LLM can raise but never lower. */
     fun resolve(llm: Tier?, rule: Tier, floor: Tier, timeline: Tier? = null): Tier = Tier.max(rule, floor, llm, timeline)

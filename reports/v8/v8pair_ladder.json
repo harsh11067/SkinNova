@@ -15,18 +15,15 @@
  },
  "views": 1,
  "champion": "v4b0",
- "replace_champion": false,
+ "replace_champion": true,
  "items": {
   "1_accuracy": true,
-  "2_safety": null,
+  "2_safety": true,
   "3_tone": true,
   "4_continuity": true,
-  "5_device": null
+  "5_device": true
  },
- "not_measured": [
-  "2_safety",
-  "5_device"
- ],
+ "not_measured": [],
  "india_val_top3": {
   "gain": 0.11009174311926606,
   "ci95": [

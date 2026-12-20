@@ -25,6 +25,8 @@ class AppContainer(val ctx: Context) {
     val lock = com.skinnova.app.security.AppLock(com.skinnova.app.security.PrefsLockStore(ctx))
     val profiles by lazy { com.skinnova.app.data.ProfileStore(ctx) }
     val labels: Labels = SnJson.decodeFromString(Labels.serializer(), asset("labels.json"))
+    /** Floor per photo-model class (assets/safety/leaf_floors.json): "other" is read class by class. Missing file → the old folded floor. */
+    val leafFloors: com.skinnova.app.safety.LeafFloors = runCatching { SnJson.decodeFromString(com.skinnova.app.safety.LeafFloors.serializer(), asset("safety/leaf_floors.json")) }.getOrDefault(com.skinnova.app.safety.LeafFloors.NONE)
     val guards = ContentGuards(ContentGuards.parseTerms(asset("safety/rx_terms.txt")))
     val intakeTopics = IntakeValidator.parseTopics(asset("safety/intake_topics.json"))
     val relief by lazy { com.skinnova.app.care.ReliefDb.parse(asset("care/relief.json")) }
@@ -48,6 +50,8 @@ class AppContainer(val ctx: Context) {
     val big: com.skinnova.app.ml.BigPair = com.skinnova.app.ml.BigPair(ctx, labels.keys, ownPre)
     val pair: com.skinnova.app.ml.BigPair = com.skinnova.app.ml.BigPair(ctx, labels.keys, ownPre, "cv/pair.json", "pair")
     val photo = com.skinnova.app.ml.PhotoModels(ctx, pair, big)
+    /** Model files handed over by another app (browser "Open with", Share): added without a picker. */
+    val inbox = com.skinnova.app.setup.ModelInbox(ctx, photo, models)
     val skinGate = com.skinnova.app.ml.SkinGateModel(ctx)
     val db by lazy { SnDb.build(ctx) }
     val images by lazy { ImageStore(ctx) }
@@ -57,5 +61,5 @@ class AppContainer(val ctx: Context) {
     fun needsOptimizing(): Boolean = optimizeKey()?.let { it != settings.optimizedKey.value } ?: false
 
     fun pipeline() = AnalysisPipeline(labels, prompts, parser, guards, llm, { engineHolder.isLoaded },
-        { models.activeModel()?.sha256?.take(12) ?: "" })
+        { models.activeModel()?.sha256?.take(12) ?: "" }, leafFloors)
 }

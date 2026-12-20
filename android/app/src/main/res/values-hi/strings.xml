@@ -108,7 +108,7 @@
     <string name="res_unc_low">काफ़ी हद तक मेल खाता है</string>
     <string name="res_unc_moderate">कुछ अनिश्चित</string>
     <string name="res_unc_high">बहुत अनिश्चित</string>
-    <string name="res_explanation">समझाइश</string>
+    <string name="res_explanation">विश्लेषण</string>
     <string name="res_help">क्या मदद करेगा</string>
     <string name="res_care">सामान्य देखभाल की जानकारी</string>
     <string name="res_basic_mode">बेसिक मोड: AI समझाइश उपलब्ध नहीं है, इसलिए यह नतीजा केवल इमेज मॉडल, जानकारी कार्ड और सुरक्षा नियमों पर आधारित है।</string>
@@ -118,11 +118,11 @@
     <string name="disclaimer">यह निदान नहीं है। SkinNova शुरुआती, शैक्षिक जानकारी देता है। सही निदान के लिए त्वचा रोग विशेषज्ञ (डर्मेटोलॉजिस्ट) से मिलें।</string>
 
     <string name="tier_LOW">कम चिंता</string>
-    <string name="tier_MODERATE">जल्द डॉक्टर को दिखाएँ</string>
+    <string name="tier_MODERATE">मध्यम चिंता</string>
     <string name="tier_HIGH">इसी हफ़्ते डॉक्टर को दिखाएँ</string>
     <string name="tier_URGENT">आज ही इलाज लें</string>
     <string name="tier_adv_LOW">ध्यान रखें और हल्की देखभाल करें। अगर यह फैले, दर्द करे या 2 हफ़्ते में ठीक न हो तो डॉक्टर को दिखाएँ।</string>
-    <string name="tier_adv_MODERATE">1–2 हफ़्ते में डॉक्टर से मिलें, बिगड़े तो पहले।</string>
+    <string name="tier_adv_MODERATE">आपातकाल नहीं है। नीचे दिए देखभाल के कदम अभी शुरू करें, और 1–2 हफ़्ते में डॉक्टर से मिलने की योजना बनाएँ — बिगड़े तो पहले।</string>
     <string name="tier_adv_HIGH">कृपया कुछ ही दिनों में डॉक्टर या त्वचा विशेषज्ञ को दिखाएँ।</string>
     <string name="tier_adv_URGENT">कृपया आज ही डॉक्टर के पास जाएँ। बहुत ज़्यादा तबीयत खराब हो तो इमरजेंसी में जाएँ।</string>
 
@@ -671,8 +671,8 @@
     <string name="con_scale">पपड़ी</string>
     <string name="con_plaque">उभरा हुआ चपटा हिस्सा</string>
     <string name="con_redness">लाली</string>
-    <string name="pk_title">फोटो मॉडल</string>
-    <string name="pk_builtin">ऐप के अंदर का मॉडल इस्तेमाल हो रहा है।</string>
+    <string name="pk_title">Compact मॉडल के अपडेट</string>
+    <string name="pk_builtin">SkinNova Compact वही संस्करण है जो ऐप के साथ आया था।</string>
     <string name="pk_version">मॉडल पैक %1$d इस्तेमाल हो रहा है।</string>
     <string name="pk_install">फाइल से अपडेट करें</string>
     <string name="pk_back">पिछले मॉडल पर लौटें</string>
@@ -732,7 +732,7 @@
     <string name="pm_title">फ़ोटो मॉडल</string>
     <string name="pm_title_short">फ़ोटो मॉडल</string>
     <string name="pm_body">चुनें कि कौन सा मॉडल आपकी फ़ोटो देखे। बड़े मॉडल ज़्यादा सटीक हैं, पर धीमे हैं और ज़्यादा मेमोरी लेते हैं। आप कभी भी बदल सकते हैं।</string>
-    <string name="pm_compact">SkinNova Compact (EfficientNet-B0)</string>
+    <string name="pm_compact">SkinNova Compact</string>
     <string name="pm_pair">SkinNova Advanced (DINOv2)</string>
     <string name="pm_full">SkinNova Max (DINOv2 + MedSigLIP)</string>
     <string name="pm_compact_sub">मूल, ऐप में शामिल मॉडल: छोटा और तेज़। हर फ़ोन पर चलता है और जल्दी पहली झलक देता है।</string>
@@ -745,7 +745,7 @@
     <string name="pm_suggested">इस फ़ोन के लिए सुझाया गया</string>
     <string name="pm_builtin">ऐप में शामिल</string>
     <string name="pm_ready">डाउनलोड हो गया, तैयार</string>
-    <string name="pm_need">डाउनलोड करना है: %1$s (%2$d फ़ाइलें)</string>
+    <string name="pm_need">डाउनलोड करना है: %1$s (फ़ाइलें: %2$d)</string>
     <string name="pm_download">फ़ाइल %1$d / %2$d डाउनलोड करें (%3$s)</string>
     <string name="pm_import">डाउनलोड की गई फ़ाइलें इम्पोर्ट करें</string>
     <string name="pm_use">यह मॉडल इस्तेमाल करें</string>
@@ -753,9 +753,9 @@
     <string name="pm_fallback">आपका चुना मॉडल अभी पूरा नहीं है, इसलिए अगला तैयार मॉडल आपकी फ़ोटो देखता है।</string>
     <string name="pm_no_browser">डाउनलोड खोलने के लिए कोई ब्राउज़र नहीं मिला। किसी भी डिवाइस पर GitHub पर SkinNova का रिलीज़ पेज खोलें।</string>
     <string name="pm_import_done">%1$d फ़ाइल(ें) जाँची और इंस्टॉल की गईं।</string>
-    <string name="pm_how">कैसे काम करता है: हर डाउनलोड बटन फ़ाइल को आपके ब्राउज़र में खोलता है — SkinNova खुद कभी इंटरनेट इस्तेमाल नहीं करता। डाउनलोड पूरे होने पर \"डाउनलोड की गई फ़ाइलें इम्पोर्ट करें\" दबाएँ और Downloads में उन्हें चुनें। हर फ़ाइल इस्तेमाल से पहले जाँची जाती है। नया चुनाव आपकी अगली फ़ोटो से लागू होता है।</string>
+    <string name="pm_how">कैसे काम करता है: डाउनलोड बटन फ़ाइल को आपके ब्राउज़र में खोलता है (SkinNova खुद कभी इंटरनेट इस्तेमाल नहीं करता)। डाउनलोड पूरा होने पर Open या \"डाउनलोड पूरा\" सूचना दबाएँ और \"SkinNova में जोड़ें\" चुनें: फ़ाइल अपने-आप जाँची और जोड़ी जाती है। दूसरा तरीका: \"डाउनलोड की गई फ़ाइलें इम्पोर्ट करें\"। नया चुनाव आपकी अगली फ़ोटो से लागू होता है।</string>
     <string name="setup_browser">अपने ब्राउज़र में डाउनलोड करें (%1$s)</string>
-    <string name="setup_browser_hint">SkinNova के पास इंटरनेट नहीं है, इसलिए फ़ाइल आपका ब्राउज़र डाउनलोड करता है। पूरा होने पर वापस आएँ, \"मॉडल फ़ाइल इम्पोर्ट करें\" दबाएँ और Downloads में उसे चुनें।</string>
+    <string name="setup_browser_hint">SkinNova के पास इंटरनेट नहीं है, इसलिए फ़ाइल आपका ब्राउज़र डाउनलोड करता है। पूरा होने पर Open (या डाउनलोड की सूचना) दबाएँ और \"SkinNova में जोड़ें\" चुनें: मॉडल अपने-आप जाँचा और जोड़ा जाता है। या वापस आकर \"मॉडल फ़ाइल इम्पोर्ट करें\" दबाएँ।</string>
     <string name="upd_title">अपडेट</string>
     <string name="upd_body">आपके पास संस्करण %1$s है। SkinNova बिना इंटरनेट चलता है, इसलिए यह खुद नए संस्करण नहीं देख सकता।</string>
     <string name="upd_check">अपडेट देखें (GitHub खुलेगा)</string>
@@ -784,4 +784,29 @@
     <string name="ab_when_raised">इस स्थिति के लिए सामान्य से जल्दी, आपके जवाबों और फ़ोटो के कारण।</string>
     <string name="ab_doctor_ok">चिंता हो तो डॉक्टर को दिखाना हमेशा ठीक है — इंतज़ार की ज़रूरत नहीं।</string>
     <string name="ab_draft">DermNet, NHS, AAD और WHO के पेजों पर आधारित ड्राफ़्ट; अभी डॉक्टर ने नहीं जाँचा।</string>
+    <string name="inbox_label">SkinNova में जोड़ें</string>
+    <string name="inbox_title">मॉडल फ़ाइल जोड़ी जा रही है</string>
+    <string name="inbox_photo_work">फ़ोटो मॉडल फ़ाइल जाँची और कॉपी की जा रही है…</string>
+    <string name="inbox_ai_work">AI मॉडल जाँचा और कॉपी किया जा रहा है… %1$d %%</string>
+    <string name="inbox_keep">पूरा होने तक यह स्क्रीन खुली रखें (AI मॉडल के लिए 2 मिनट तक)।</string>
+    <string name="inbox_photo_ready">%1$s तैयार है और अब इस्तेमाल हो रहा है। इसे प्रोफ़ाइल → फ़ोटो मॉडल में बदल सकते हैं।</string>
+    <string name="inbox_photo_more">फ़ाइल जुड़ गई। %1$s के लिए अभी और फ़ाइलें चाहिए: %2$d। उन्हें प्रोफ़ाइल → फ़ोटो मॉडल में उसके कार्ड से डाउनलोड करें।</string>
+    <string name="inbox_ai_ready">AI मॉडल तैयार है। SkinNova खोलें: वह एक बार आपके फ़ोन के लिए मॉडल तैयार करेगा (लगभग 2 मिनट)।</string>
+    <string name="inbox_delete">SkinNova अपनी कॉपी रखता है, इसलिए जगह खाली करने के लिए Downloads से डाउनलोड की गई फ़ाइल हटा सकते हैं।</string>
+    <string name="inbox_not_model">यह SkinNova की मॉडल फ़ाइल नहीं है। कुछ नहीं जोड़ा गया।</string>
+    <string name="inbox_wrong">यह फ़ाइल जाँच में पास नहीं हुई (डाउनलोड के दौरान खराब हुई या बदल गई)। कुछ नहीं जोड़ा गया। कृपया फिर से डाउनलोड करें।</string>
+    <string name="inbox_space">इस फ़ोन में पर्याप्त खाली जगह नहीं है। लगभग %1$s चाहिए।</string>
+    <string name="inbox_io">फ़ाइल पढ़ी नहीं जा सकी। फिर कोशिश करें, या प्रोफ़ाइल → फ़ोटो मॉडल में इम्पोर्ट इस्तेमाल करें।</string>
+    <string name="inbox_open">SkinNova खोलें</string>
+    <string name="inbox_done">हो गया</string>
+    <string name="res_leaf_why">फ़ोटो में सबसे करीबी मेल। आम लक्षण: %1$s।</string>
+    <string name="an_looks_high">फ़ोटो में सबसे करीबी मेल: %1$s। फ़ोटो मॉडल इसे लेकर काफ़ी पक्का है।</string>
+    <string name="an_looks_mid">फ़ोटो में सबसे करीबी मेल: %1$s। फ़ोटो मॉडल पूरी तरह पक्का नहीं है।</string>
+    <string name="an_looks_low">फ़ोटो %1$s के सबसे करीब है, पर फ़ोटो मॉडल पक्का नहीं है, इसलिए इसे मोटा अंदाज़ा मानें।</string>
+    <string name="an_signs">आम लक्षण: %1$s।</string>
+    <string name="an_also">यह भी हो सकता है: %1$s।</string>
+    <string name="an_healthy">फ़ोटो में त्वचा स्वस्थ दिखती है। अगर कुछ परेशान कर रहा है जो फ़ोटो में नहीं दिखता, तो ठीक उसी जगह की पास से फ़ोटो लें।</string>
+    <string name="why_photo_named">फ़ोटो से इसे पक्के तौर पर नकारा नहीं जा सकता: %1$s। इसे हमेशा कम से कम यह स्तर मिलता है, ताकि डॉक्टर इसे जाँच सकें।</string>
+    <string name="why_photo_compact">तेज़ फ़ोटो मॉडल (SkinNova Compact), जो हर फ़ोटो दोबारा जाँचता है, इसे नकार नहीं पाता: %1$s। इसे हमेशा कम से कम यह स्तर मिलता है, ताकि डॉक्टर इसे जाँच सकें।</string>
+    <string name="an_level_because">सलाह का स्तर इससे अकेले जितना चाहिए उससे ऊँचा है, क्योंकि फ़ोटो से इसे नकारा नहीं जा सकता: %1$s (नीचे देखें)।</string>
 </resources>

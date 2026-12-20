@@ -27,6 +27,8 @@ class PhotoModelsTest {
         assertEquals(PhotoModels.Choice.FULL, PhotoChoice.default(pairBundled = true, hadFullOn = true))      // 0.4.x users keep what they installed
         assertEquals(PhotoModels.Choice.PAIR, PhotoChoice.default(pairBundled = true, hadFullOn = false))
         assertEquals(PhotoModels.Choice.COMPACT, PhotoChoice.default(pairBundled = false, hadFullOn = false))
+        assertEquals(PhotoModels.Choice.COMPACT, PhotoChoice.default(pairBundled = true, hadFullOn = false, ramMb = 3_000))   // a 3 GB phone starts on Compact
+        assertEquals(PhotoModels.Choice.PAIR, PhotoChoice.default(pairBundled = true, hadFullOn = false, ramMb = 6_000))
     }
     @Test fun suggestion() { assertEquals(PhotoModels.Choice.COMPACT, PhotoChoice.suggest(3_000)); assertEquals(PhotoModels.Choice.PAIR, PhotoChoice.suggest(6_000)); assertEquals(PhotoModels.Choice.PAIR, PhotoChoice.suggest(0)) }
     /** Import: one file picker for every set, a file is matched by its exact size before hashing, so every accepted file has its own size. */
@@ -65,4 +67,32 @@ class PhotoModelsTest {
         assertEquals("serious", about["suspicious_lesion"]!!.jsonObject["level"]!!.jsonPrimitive.content)
     }
     @Test fun aboutKeys() { assertEquals(listOf("a", "b", "c"), AboutMath.keys(listOf("a", "b"), listOf("b", "c", "d"), setOf("a", "b", "c", "d"))); assertEquals(listOf("b"), AboutMath.keys(listOf("x", "b"), emptyList(), setOf("b"))) }
+
+    /** A file handed over by the browser switches on the largest set it completes, and nothing while that set still misses files. */
+    @Test fun anAddedFileSwitchesOnTheSetItCompletes() {
+        val pair = setOf("big_dinov2b_int8.tflite", "big_dinov2b48_int8.tflite"); val full = pair + "big_medsiglip_int8.tflite"
+        assertEquals(PhotoModels.Choice.FULL, PhotoChoice.completes("big_medsiglip_int8.tflite", pair, full, pairOk = true, fullOk = true))
+        assertNull(PhotoChoice.completes("big_medsiglip_int8.tflite", pair, full, pairOk = false, fullOk = false))
+        assertEquals(PhotoModels.Choice.PAIR, PhotoChoice.completes("big_dinov2b_int8.tflite", pair, full, pairOk = true, fullOk = false))
+        assertEquals(PhotoModels.Choice.FULL, PhotoChoice.completes("big_dinov2b_int8.tflite", pair, full, pairOk = true, fullOk = true))
+        assertNull(PhotoChoice.completes("big_dinov2b_int8.tflite", pair, full, pairOk = false, fullOk = false))
+        assertNull(PhotoChoice.completes("other.bin", pair, full, pairOk = true, fullOk = true))
+    }
+
+    /** "Other" is replaced by the photo model's own classes inside it that stand out; a spread-out "other" stays. */
+    @Test fun otherIsNamedWhenSomethingStandsOut() {
+        val old = mapOf("urticaria" to "other", "warts" to "other", "acne" to "acne", "insect_bite" to "other", "normal_skin" to "other")
+        val cats = listOf(Category("other", "higher", "x"), Category("acne", "possible", "y"))
+        val cv = listOf(CvScore("other", 0.8), CvScore("acne", 0.2))
+        val rows = com.skinnova.app.features.ShownRows.of(cats, cv, listOf(CvScore("urticaria", 0.55), CvScore("insect_bite", 0.2), CvScore("acne", 0.2), CvScore("warts", 0.05)), old)
+        assertEquals(listOf("urticaria", "insect_bite", "acne"), rows.map { it.key })
+        assertEquals(listOf("higher", "possible"), rows.take(2).map { it.likelihood })
+        assertTrue(rows[0].leaf && !rows[2].leaf)
+        assertFalse(com.skinnova.app.features.ShownRows.unplaced(rows))
+        val spread = com.skinnova.app.features.ShownRows.of(cats, cv, listOf(CvScore("urticaria", 0.1), CvScore("insect_bite", 0.1), CvScore("warts", 0.1), CvScore("normal_skin", 0.1), CvScore("acne", 0.6)), old)
+        assertTrue(com.skinnova.app.features.ShownRows.unplaced(spread))
+        val unknown = com.skinnova.app.features.ShownRows.of(cats, cv, listOf(CvScore("new_class", 0.9), CvScore("acne", 0.1)), old)
+        assertEquals("other", unknown.first().key)
+        assertEquals(listOf("other", "acne"), com.skinnova.app.features.ShownRows.of(cats, cv, emptyList(), old).map { it.key })
+    }
 }

@@ -56,5 +56,9 @@
    "temperature": 0.8819388251926963,
    "url": "https://github.com/harsh11067/SkinNova/releases/download/v0.4.1/big_dinov2b48_int8.tflite"
   }
- ]
+ ],
+ "extra_mb": 236,
+ "need_mb": 300,
+ "secs": 11,
+ "device_run": "reports/device/v8"
 }

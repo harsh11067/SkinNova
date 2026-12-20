@@ -10,16 +10,18 @@ Needs: Android 8+ (the arm64 APK for phones; the x86_64 APK for emulators and x8
 
 1. **Install the app.** On the phone open **https://github.com/harsh11067/SkinNova/releases/latest**, download
    `SkinNova-<version>-arm64-v8a.apk` (the `x86_64` one is for emulators), open it, allow "install unknown apps" for your browser when Android asks, Install.
-   *Optional: a more accurate photo model.* In the app open *Profile → Photo model*. Three choices, one card each:
-   - **SkinNova Compact (EfficientNet-B0)**: built in, fastest, works on every phone.
-   - **SkinNova Advanced (DINOv2)**: 2 files (`big_dinov2b_int8.tflite`, `big_dinov2b48_int8.tflite`, 180 MB). More accurate
-     than Compact on the Indian test photos.
-   - **SkinNova Max (DINOv2 + MedSigLIP)**: the two DINOv2 files plus `big_medsiglip_int8.tflite` (620 MB together); about
-     30 s per photo and about 1.5 GB more memory. Phones with 8 GB.
-   Tap **Download** on a card: the browser opens the file on this release page (the app itself never uses the internet).
-   When it has finished, tap **Import** on the same card: the file picker opens in Downloads; pick the files. Each is checked
-   by SHA-256, then **Use this model**. Switch or remove a model any time; if a chosen model's files are missing the app
-   uses the next smaller one. The MedSigLIP file comes under Google's Health AI Developer Foundations terms (`NOTICE.txt`
+   *Photo model.* In the app open *Profile → Photo model*. Three choices, one card each:
+   - **SkinNova Advanced (DINOv2)**: built in and the default since 0.5.0. Two DINOv2 models; on the Indian test photos the
+     right category is in its top 3 for 79.9 % (Compact 70.1 %). About 11 s per photo on a vivo V2059, usually finished
+     while you answer the questions.
+   - **SkinNova Compact**: built in, fastest (under 1 s per photo); SkinNova also falls back to it.
+   - **SkinNova Max (DINOv2 + MedSigLIP)**: adds `big_medsiglip_int8.tflite` (435 MB); about 30 s per photo and about 1.5 GB
+     more memory. Phones with 8 GB.
+   For Max, tap **Download** on its card: the browser opens the file on the v0.4.1 release page (the app itself never uses the
+   internet). When it has finished, tap **Open** in the browser (or the "Download complete" notification) and choose
+   **Add to SkinNova**: the file is checked by SHA-256, copied and switched on by itself; keep that screen open until it says
+   ready. (Or tap **Import** on the same card: the file picker opens in Downloads.) Switch or remove it any time; if a chosen model's files are missing the app uses the
+   next smaller one. The MedSigLIP file comes under Google's Health AI Developer Foundations terms (`NOTICE.txt`
    and a copy of the terms on the release).
    *Updates:* SkinNova is offline, so it cannot look for updates by itself. *Profile → Updates → Check for updates* opens
    the release page, and a monthly reminder (on by default, switch in the same place) asks you to look.

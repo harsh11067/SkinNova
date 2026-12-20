@@ -22,6 +22,7 @@ import kotlinx.serialization.json.intOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import kotlinx.serialization.json.contentOrNull
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -205,5 +206,26 @@ class SharedFixtureTest {
         pre.concepts.forEach { assertTrue(it.name, com.skinnova.app.ui.components.conceptNameRes(it.name) != null && it.t.isFinite()) }; assertTrue("outputs must differ in size", pre.concepts.isEmpty() || pre.concepts.size !in setOf(1, pre.classes.size))
         val par = SnJson.parseToJsonElement(File("../../reports/v5/cv_parity_v4b0.json").readText()).jsonObject; if (par["tflite_sha256"]!!.jsonPrimitive.content == sha) { assertTrue(par["C3_pass"]!!.jsonPrimitive.booleanOrNull!!); assertEquals(par["concepts"]!!.jsonArray.map { it.jsonPrimitive.content }, pre.concepts.map { it.name }) }
         listOfNotNull(pre.t_leaf, pre.t_group).forEach { assertTrue(it > 0.5 && it < 1.0) }
+    }
+
+    /** Class-by-class floor of the folded key "other": the same hand-written cases as ml/tests/test_safety.py. */
+    @Test fun leafFloorTwin() {
+        val o = SnJson.parseToJsonElement(javaClass.classLoader!!.getResource("leaf_floor_cases.json")!!.readText()).jsonObject
+        val floors = SnJson.decodeFromString(com.skinnova.app.safety.LeafFloors.serializer(), asset("safety/leaf_floors.json"))
+        for (c in o["floor"]!!.jsonArray.map { it.jsonObject }) {
+            val name = c["name"]!!.jsonPrimitive.content
+            assertEquals(name, c["old_floor"]!!.jsonPrimitive.content, TierResolver.classFloor(cv(c["cv"]!!), labels).name)
+            assertEquals(name, c["floor"]!!.jsonPrimitive.content, TierResolver.classFloor(cv(c["cv"]!!), labels, cv(c["leaves"]!!), floors).name)
+        }
+        val named = mapOf("hives lead the folded part -> LOW (was MODERATE)" to null, "folded part spread out, none >= 0.15 -> keeps MODERATE" to "other",
+            "blistering disease -> HIGH (raised)" to "bullous", "psoriasis keeps its own MODERATE" to "psoriasis", "two folded classes: the higher floor wins" to "other_viral",
+            "suspicious spot keeps HIGH next to warts" to "suspicious_lesion")
+        for (c in o["floor"]!!.jsonArray.map { it.jsonObject }) { val n = c["name"]!!.jsonPrimitive.content; if (n in named)
+            assertEquals(n, named[n], TierResolver.floorKey(cv(c["cv"]!!), labels, cv(c["leaves"]!!), floors)) }
+        for (c in o["llm"]!!.jsonArray.map { it.jsonObject }) {
+            val t = (c["tier"] as? JsonPrimitive)?.contentOrNull?.let { Tier.parse(it) }
+            val got = TierResolver.llmTier(t, c["keys"]!!.jsonArray.map { it.jsonPrimitive.content }, cv(c["cv"]!!), labels, cv(c["leaves"]!!), floors)
+            assertEquals(c["name"]!!.jsonPrimitive.content, (c["expect"] as? JsonPrimitive)?.contentOrNull, got?.name)
+        }
     }
 }

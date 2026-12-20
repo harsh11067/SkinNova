@@ -1,0 +1,663 @@
+{
+ "_doc": "Twin cases for the class-by-class floor of the folded key 'other' (ml/eval/redflags.py class_floor/llm_tier, TierResolver.kt). Floors from assets/safety/leaf_floors.json, labels from assets/labels.json. Expected values written by hand.",
+ "floor": [
+  {
+   "name": "hives lead the folded part -> LOW (was MODERATE)",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.8
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.1
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    }
+   ],
+   "leaves": [
+    {
+     "key": "urticaria",
+     "p": 0.6
+    },
+    {
+     "key": "insect_bite",
+     "p": 0.1
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.1
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    },
+    {
+     "key": "warts",
+     "p": 0.1
+    }
+   ],
+   "floor": "LOW",
+   "old_floor": "MODERATE"
+  },
+  {
+   "name": "folded part spread out, none >= 0.15 -> keeps MODERATE",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.7
+    },
+    {
+     "key": "tinea",
+     "p": 0.3
+    }
+   ],
+   "leaves": [
+    {
+     "key": "urticaria",
+     "p": 0.1
+    },
+    {
+     "key": "warts",
+     "p": 0.1
+    },
+    {
+     "key": "insect_bite",
+     "p": 0.1
+    },
+    {
+     "key": "rosacea",
+     "p": 0.1
+    },
+    {
+     "key": "normal_skin",
+     "p": 0.1
+    },
+    {
+     "key": "candidiasis",
+     "p": 0.1
+    },
+    {
+     "key": "keratosis_xerosis",
+     "p": 0.1
+    },
+    {
+     "key": "tinea",
+     "p": 0.3
+    }
+   ],
+   "floor": "MODERATE",
+   "old_floor": "MODERATE"
+  },
+  {
+   "name": "blistering disease -> HIGH (raised)",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.7
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.3
+    }
+   ],
+   "leaves": [
+    {
+     "key": "bullous",
+     "p": 0.5
+    },
+    {
+     "key": "urticaria",
+     "p": 0.2
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.3
+    }
+   ],
+   "floor": "HIGH",
+   "old_floor": "MODERATE"
+  },
+  {
+   "name": "no photo-model classes -> old floor",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.8
+    },
+    {
+     "key": "acne",
+     "p": 0.2
+    }
+   ],
+   "leaves": [],
+   "floor": "MODERATE",
+   "old_floor": "MODERATE"
+  },
+  {
+   "name": "psoriasis keeps its own MODERATE",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.6
+    },
+    {
+     "key": "psoriasis",
+     "p": 0.4
+    }
+   ],
+   "leaves": [
+    {
+     "key": "urticaria",
+     "p": 0.6
+    },
+    {
+     "key": "psoriasis",
+     "p": 0.4
+    }
+   ],
+   "floor": "MODERATE",
+   "old_floor": "MODERATE"
+  },
+  {
+   "name": "a class the table does not know -> old floor",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.9
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    }
+   ],
+   "leaves": [
+    {
+     "key": "something_new",
+     "p": 0.9
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    }
+   ],
+   "floor": "MODERATE",
+   "old_floor": "MODERATE"
+  },
+  {
+   "name": "other below 0.15 adds nothing",
+   "cv": [
+    {
+     "key": "acne",
+     "p": 0.9
+    },
+    {
+     "key": "other",
+     "p": 0.1
+    }
+   ],
+   "leaves": [
+    {
+     "key": "acne",
+     "p": 0.9
+    },
+    {
+     "key": "bullous",
+     "p": 0.1
+    }
+   ],
+   "floor": "LOW",
+   "old_floor": "LOW"
+  },
+  {
+   "name": "a skin change the model cannot place -> MODERATE",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.9
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    }
+   ],
+   "leaves": [
+    {
+     "key": "other_skin",
+     "p": 0.5
+    },
+    {
+     "key": "warts",
+     "p": 0.4
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    }
+   ],
+   "floor": "MODERATE",
+   "old_floor": "MODERATE"
+  },
+  {
+   "name": "suspicious spot keeps HIGH next to warts",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.8
+    },
+    {
+     "key": "suspicious_lesion",
+     "p": 0.2
+    }
+   ],
+   "leaves": [
+    {
+     "key": "warts",
+     "p": 0.8
+    },
+    {
+     "key": "suspicious_lesion",
+     "p": 0.2
+    }
+   ],
+   "floor": "HIGH",
+   "old_floor": "HIGH"
+  },
+  {
+   "name": "two folded classes: the higher floor wins",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.9
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    }
+   ],
+   "leaves": [
+    {
+     "key": "urticaria",
+     "p": 0.5
+    },
+    {
+     "key": "other_viral",
+     "p": 0.4
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    }
+   ],
+   "floor": "MODERATE",
+   "old_floor": "MODERATE"
+  },
+  {
+   "name": "warts lead but a suspicious spot is plausible (5 %) -> keeps MODERATE",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.85
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    },
+    {
+     "key": "suspicious_lesion",
+     "p": 0.05
+    }
+   ],
+   "leaves": [
+    {
+     "key": "warts",
+     "p": 0.85
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    },
+    {
+     "key": "suspicious_lesion",
+     "p": 0.05
+    }
+   ],
+   "floor": "MODERATE",
+   "old_floor": "MODERATE"
+  },
+  {
+   "name": "warts lead, serious classes under 3 % -> LOW",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.88
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    },
+    {
+     "key": "suspicious_lesion",
+     "p": 0.02
+    }
+   ],
+   "leaves": [
+    {
+     "key": "warts",
+     "p": 0.88
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    },
+    {
+     "key": "suspicious_lesion",
+     "p": 0.02
+    }
+   ],
+   "floor": "LOW",
+   "old_floor": "MODERATE"
+  }
+ ],
+ "llm": [
+  {
+   "name": "MODERATE that only repeats 'other' -> dropped",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.8
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.1
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    }
+   ],
+   "leaves": [
+    {
+     "key": "urticaria",
+     "p": 0.6
+    },
+    {
+     "key": "insect_bite",
+     "p": 0.1
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.1
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    },
+    {
+     "key": "warts",
+     "p": 0.1
+    }
+   ],
+   "tier": "MODERATE",
+   "keys": [
+    "other",
+    "eczema_atopic"
+   ],
+   "expect": null
+  },
+  {
+   "name": "model names psoriasis -> its MODERATE stands",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.8
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.1
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    }
+   ],
+   "leaves": [
+    {
+     "key": "urticaria",
+     "p": 0.6
+    },
+    {
+     "key": "insect_bite",
+     "p": 0.1
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.1
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    },
+    {
+     "key": "warts",
+     "p": 0.1
+    }
+   ],
+   "tier": "MODERATE",
+   "keys": [
+    "other",
+    "psoriasis"
+   ],
+   "expect": "MODERATE"
+  },
+  {
+   "name": "HIGH always stands",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.8
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.1
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    }
+   ],
+   "leaves": [
+    {
+     "key": "urticaria",
+     "p": 0.6
+    },
+    {
+     "key": "insect_bite",
+     "p": 0.1
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.1
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    },
+    {
+     "key": "warts",
+     "p": 0.1
+    }
+   ],
+   "tier": "HIGH",
+   "keys": [
+    "other"
+   ],
+   "expect": "HIGH"
+  },
+  {
+   "name": "spread-out folded part: MODERATE stands",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.7
+    },
+    {
+     "key": "tinea",
+     "p": 0.3
+    }
+   ],
+   "leaves": [
+    {
+     "key": "urticaria",
+     "p": 0.1
+    },
+    {
+     "key": "warts",
+     "p": 0.1
+    },
+    {
+     "key": "insect_bite",
+     "p": 0.1
+    },
+    {
+     "key": "rosacea",
+     "p": 0.1
+    },
+    {
+     "key": "normal_skin",
+     "p": 0.1
+    },
+    {
+     "key": "candidiasis",
+     "p": 0.1
+    },
+    {
+     "key": "keratosis_xerosis",
+     "p": 0.1
+    },
+    {
+     "key": "tinea",
+     "p": 0.3
+    }
+   ],
+   "tier": "MODERATE",
+   "keys": [
+    "other"
+   ],
+   "expect": "MODERATE"
+  },
+  {
+   "name": "no photo-model classes: unchanged",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.8
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.1
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    }
+   ],
+   "leaves": [],
+   "tier": "MODERATE",
+   "keys": [
+    "other"
+   ],
+   "expect": "MODERATE"
+  },
+  {
+   "name": "LOW unchanged",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.8
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.1
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    }
+   ],
+   "leaves": [
+    {
+     "key": "urticaria",
+     "p": 0.6
+    },
+    {
+     "key": "insect_bite",
+     "p": 0.1
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.1
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    },
+    {
+     "key": "warts",
+     "p": 0.1
+    }
+   ],
+   "tier": "LOW",
+   "keys": [
+    "other"
+   ],
+   "expect": "LOW"
+  },
+  {
+   "name": "no tier stays none",
+   "cv": [
+    {
+     "key": "other",
+     "p": 0.8
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.1
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    }
+   ],
+   "leaves": [
+    {
+     "key": "urticaria",
+     "p": 0.6
+    },
+    {
+     "key": "insect_bite",
+     "p": 0.1
+    },
+    {
+     "key": "eczema_atopic",
+     "p": 0.1
+    },
+    {
+     "key": "acne",
+     "p": 0.1
+    },
+    {
+     "key": "warts",
+     "p": 0.1
+    }
+   ],
+   "tier": null,
+   "keys": [
+    "other"
+   ],
+   "expect": null
+  }
+ ]
+}

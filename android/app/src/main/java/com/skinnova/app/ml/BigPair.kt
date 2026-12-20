@@ -24,9 +24,9 @@ object BigMath {
     fun temper(p: FloatArray, t: Double): DoubleArray { require(t > 0 && p.all { it.isFinite() && it >= 0 }); val l = DoubleArray(p.size) { Math.log(p[it].toDouble().coerceIn(1e-12, 1.0)) / t }; val m = l.max(); val e = DoubleArray(p.size) { Math.exp(l[it] - m) }; val s = e.sum(); return DoubleArray(p.size) { e[it] / s } }
     fun blend(ps: List<DoubleArray>): DoubleArray { require(ps.isNotEmpty() && ps.all { it.size == ps[0].size }); return DoubleArray(ps[0].size) { i -> ps.sumOf { it[i] } / ps.size } }
     /** The advice and its messages can only grow when the pair answers: never below what the app's own model and the rules gave for the same photo and answers. */
-    fun atLeast(r: com.skinnova.app.model.FinalResult, least: com.skinnova.app.model.Tier, messages: List<String>): com.skinnova.app.model.FinalResult {
+    fun atLeast(r: com.skinnova.app.model.FinalResult, least: com.skinnova.app.model.Tier, messages: List<String>, leastKey: String? = null): com.skinnova.app.model.FinalResult {
         val t = com.skinnova.app.model.Tier.parse(r.finalTier) ?: com.skinnova.app.model.Tier.LOW; val m = (r.ruleMessages + messages).distinct(); if (least <= t) return if (m == r.ruleMessages) r else r.copy(ruleMessages = m)
-        return r.copy(finalTier = least.name, ruleMessages = m, output = r.output.copy(triage = r.output.triage.copy(tier = least.name)), tierParts = if (r.tierParts.isEmpty()) r.tierParts else r.tierParts + (WhyTier.PHOTO to least.name))
+        return r.copy(finalTier = least.name, ruleMessages = m, output = r.output.copy(triage = r.output.triage.copy(tier = least.name)), tierParts = if (r.tierParts.isEmpty()) r.tierParts else r.tierParts + (WhyTier.PHOTO to least.name) + listOfNotNull(leastKey?.let { WhyTier.PHOTO_KEY to it }, leastKey?.let { WhyTier.PHOTO_BY to "compact" }))
     }
     /** The pack needs about 1.5 GB above the app (measured 1,466 MB, reports/device/v7): with less than this much free memory the idle language model gives way first. */
     const val NEED_MB = 1800

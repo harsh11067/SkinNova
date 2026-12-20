@@ -56,6 +56,7 @@ class AnalysisPipeline(
     private val llm: Llm,
     private val isModelLoaded: () -> Boolean = { true },
     private val modelSha: () -> String = { "" },
+    private val floors: com.skinnova.app.safety.LeafFloors = com.skinnova.app.safety.LeafFloors.NONE,
 ) {
     suspend fun run(
         answers: QuestionnaireAnswers, cv: List<CvScore>, qualityForced: Boolean, imagePath: String?, lang: String,
@@ -63,7 +64,7 @@ class AnalysisPipeline(
     ): FinalResult {
         emit(AnalysisState.Rules)
         val rules = RedFlagRules.evaluate(answers, cv, labels, qualityForced)
-        val floor = TierResolver.classFloor(cv, labels)
+        val floor = TierResolver.classFloor(cv, labels, leaves, floors)
         val top3 = RedFlagRules.top3(cv)
         val top1p = top3.firstOrNull()?.p
         val basicTier = TierResolver.resolve(null, rules.tier, floor)
@@ -72,7 +73,7 @@ class AnalysisPipeline(
             if (rules.forceUncertaintyHigh) b = b.copy(uncertainty = b.uncertainty.copy(level = "high"))
             emit(AnalysisState.Preliminary(FinalResult(output = b, cvTop3 = top3, ruleMessages = rules.messages, rulesFired = rules.fired,
                 finalTier = basicTier.name, mode = Mode.basic, fallbackReason = PENDING, promptVersion = prompts.version, modelSha = modelSha(),
-                lang = lang, answers = answers, qualityForced = qualityForced, leaves = leaves.take(LEAVES_KEPT), concepts = concepts, tierParts = WhyTier.parts(rules.tier, floor, null))))
+                lang = lang, answers = answers, qualityForced = qualityForced, leaves = leaves.take(LEAVES_KEPT), concepts = concepts, tierParts = WhyTier.parts(rules.tier, floor, null, TierResolver.floorKey(cv, labels, leaves, floors)))))
         }
 
         var output: AnalysisOutput? = null
@@ -98,7 +99,7 @@ class AnalysisPipeline(
                 reason = FallbackReason.ENGINE_ERROR
             }
         }
-        val llmTier = output?.let { Tier.parse(it.triage.tier) }
+        val llmTier = output?.let { o -> TierResolver.llmTier(Tier.parse(o.triage.tier), o.possibleCategories.map { it.key }, cv, labels, leaves, floors) }
         val finalTier = Tier.max(TierResolver.resolve(llmTier, rules.tier, floor), basicTier)   // never below the early result
         var out = output ?: Fallback.build(answers, top3, prompts.cards, rules.forceUncertaintyHigh, finalTier)
         if (rules.forceUncertaintyHigh && out.uncertainty.level != "high")
@@ -113,7 +114,7 @@ class AnalysisPipeline(
         return FinalResult(
             output = out, cvTop3 = top3, ruleMessages = rules.messages, rulesFired = rules.fired, finalTier = finalTier.name,
             mode = if (output != null) Mode.full else Mode.basic, fallbackReason = reason?.name, promptVersion = prompts.version,
-            modelSha = modelSha(), lang = lang, localized = localized, answers = answers, qualityForced = qualityForced, leaves = leaves.take(LEAVES_KEPT), concepts = concepts, tierParts = WhyTier.parts(rules.tier, floor, said),
+            modelSha = modelSha(), lang = lang, localized = localized, answers = answers, qualityForced = qualityForced, leaves = leaves.take(LEAVES_KEPT), concepts = concepts, tierParts = WhyTier.parts(rules.tier, floor, said, TierResolver.floorKey(cv, labels, leaves, floors)),
         )
     }
 
@@ -181,16 +182,15 @@ object Fallback {
             if (top1 != null && top1.p < 0.5) add("The image model is not confident")
             if (forcedHigh) add("Photo quality was poor")
         }
-        val dur = mapOf("lt_1w" to "less than a week", "1_4w" to "1–4 weeks", "1_6m" to "1–6 months", "gt_6m" to "more than 6 months")[a.duration] ?: a.duration
-        val explanation = "You said this has been there for $dur, with itch ${a.itch} of 3 and pain ${a.pain} of 3. " +
-            "The categories above are the image model's closest matches, shown with general notes for each. " +
-            "Read the 'see a doctor if' points for the top match and follow the advice level shown."
+        // no longer the answers read back (owner 2026-12-20): the screen writes the analysis from the photo model; this text is what is stored
+        val explanation = "The conditions above are the photo model's closest matches. " +
+            "'About these possibilities' gives the usual signs, what you can do now and how soon to see a doctor for each."
         val care = top1?.let { (cards[it.key] as? JsonObject)?.get("general_care")?.jsonArray?.map { e -> e.jsonPrimitive.content } } ?: emptyList()
         return AnalysisOutput(
             possibleCategories = cats,
             uncertainty = Uncertainty(unc, reasons),
             explanation = explanation,
-            whatWouldHelp = listOf("A clear photo in daylight, 15–20 cm away", "A doctor's examination if you are unsure"),
+            whatWouldHelp = listOf("A clear photo in daylight, 15–20 cm away", "Answering every question, including where it is and how long it has been there"),
             selfCareInfo = care,
             triage = Triage(tier.name, ""),
             disagreementWithImageModel = false,

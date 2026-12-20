@@ -1,0 +1,16 @@
+{
+ "v8pair": {
+  "n": 24,
+  "p90_s": 11.452,
+  "median_s": 11.249,
+  "peak_mb": 236,
+  "peak_mb_is": "memory above the app before the models load (process peak - before), the V6/V7 device item",
+  "phone": "vivo V2059, Android 13, 8 GB",
+  "source": "reports/device/v8/big_time.json",
+  "parity": {
+   "n": 20,
+   "top1_match": 20,
+   "max_abs_dprob": 0.040252526910904224
+  }
+ }
+}

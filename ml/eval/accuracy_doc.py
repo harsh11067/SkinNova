@@ -4,6 +4,23 @@ from pathlib import Path
 R = Path(__file__).resolve().parents[2]; J = lambda p: json.loads((R / p).read_text()); P = lambda v: f"{100 * v:.1f} %"
 CI = lambda x: f"{P(x['value'])} ({100 * x['ci95'][0]:.1f}–{100 * x['ci95'][1]:.1f})"
 GOAL = 0.82   # docs/rules.md V7-FINAL: the pack's india_test top 3 (final_exam.json "goal")
+def v8():
+    """The default photo model since 0.5.0, SkinNova Advanced (DINOv2 pair, docs/rules.md V8-PAIR): its exam, ladder verdict and phone run."""
+    x = J("reports/v8/v8pair_exam.json"); lad = J("reports/v8/v8pair_ladder.json"); t = J("reports/device/v8/big_time.json"); par = J("reports/device/v8/big_parity.json")
+    fl = [json.loads(z) for z in (R / "reports/device/v8/big_flow.txt").read_text().splitlines() if z.startswith("{")]; tn = x["top3_by_tone"]; FZ = ("fitz_3", "fitz_4", "fitz_5_6")
+    assert lad["replace_champion"] is True and not lad["not_measured"]
+    ex = lambda n, k: f"| {n} | {CI(x['v4b0'][k])} | {CI(x['pack'][k])} |"
+    return ["## Default photo model since 0.5.0: SkinNova Advanced (two DINOv2-B models, int8, bundled)", "",
+            f"Adopted by the project's pre-registered rule V8-PAIR (`reports/v8/v8pair_ladder.json`: every item passed, nothing unmeasured). Indian test photos, scored once ({x['n']} photos, {x['patients']} patients):", "",
+            "| 35 conditions (95 % CI) | SkinNova Compact | SkinNova Advanced (DINOv2 pair) |", "|---|---|---|",
+            ex("First guess", "leaf_top1"), ex("Right one among three", "leaf_top3"), ex("Right family", "group_top1"),
+            "| Among three on Fitzpatrick III / IV / V–VI | " + " / ".join(P(tn[f]["v4b0_top3"]) for f in FZ) + " | " + " / ".join(P(tn[f]["pack_top3"]) for f in FZ) + " |", "",
+            f"Gain among three: {100 * x['pack_minus_v4b0_top3']['gain']:.1f} points (CI {100 * x['pack_minus_v4b0_top3']['ci95'][0]:.1f} to {100 * x['pack_minus_v4b0_top3']['ci95'][1]:.1f}). "
+            f"On the vivo V2059: photo to result median {t['median_s']:.1f} s, p90 {t['p90_s']:.1f} s over {t['n']} runs (limit 14 s), {t['peak_mb'] - t['before_mb']} MB above the app before it (limit 1,229 MB); "
+            f"after {fl[1]['waited_s']} s of answering questions the result appears {fl[1]['analyse_to_result_s']:.1f} s after Analyze. Same first guess as the PC on {par['top1_match']}/{par['n']} photos (largest probability difference {par['max_abs_dprob']:.3f}). "
+            "The sections below are the earlier V7 round: \"Built-in model\" there is SkinNova Compact and \"Large pack\" is SkinNova Max.", ""]
+
+
 def text():
     l = J("reports/v7/v7pack_ladder.json"); s = l["scores"]; a = J("reports/v7/v7pack_app.json"); sv = a["suspicious_val"]; e = J("reports/v7/final_exam.json"); bj = J("android/app/src/main/assets/cv/big.json")
     d4 = J("reports/v5/ddi_v4b0.json"); g = J("reports/v4/skin_gate_v3.json"); g8 = J("reports/v6/groups8.json"); m = J("reports/v6/med_head.json"); s48 = J("reports/v5/ladder_v6s48.json"); t48 = J("reports/v6/teacher_v5_dinov2b.json")
@@ -13,7 +30,7 @@ def text():
     row = lambda n, k: f"| {n} | {P(s[k]['leaf_top1']['champion'])} / {P(s[k]['leaf_top3']['champion'])} / {P(s[k]['group_top1']['champion'])} | {P(s[k]['leaf_top1']['challenger'])} / {P(s[k]['leaf_top3']['challenger'])} / {P(s[k]['group_top1']['challenger'])} |"
     ex = lambda n, k: f"| {n} | {CI(e['v4b0'][k])} | {CI(e['pack'][k])} |"
     o = ["# Accuracy, as measured", "", f"Written by `ml/eval/accuracy_doc.py` from the files in `reports/`. The **final exam** is on `india_test`, photos kept out of every choice and scored once ({e['created_at'][:10]}). Everything else is on **validation** photos that were also used to choose models, so new photos score somewhat lower. SkinNova is not a diagnosis.", "",
-         f"## Final exam: Indian test photos (DermaCon-IN, {e['n']} photos, {e['patients']} patients, run once)", "", "| 35 conditions (95 % CI) | Built-in model (16 MB) | Large pack (optional) |", "|---|---|---|",
+         *v8(), f"## Final exam: Indian test photos (DermaCon-IN, {e['n']} photos, {e['patients']} patients, run once)", "", "| 35 conditions (95 % CI) | Built-in model (16 MB) | Large pack (optional) |", "|---|---|---|",
          ex("First guess", "leaf_top1"), ex("Right one among three", "leaf_top3"), ex("Right family", "group_top1"),
          "| Among three on Fitzpatrick III / IV / V–VI | " + " / ".join(P(tn[t]["v4b0_top3"]) for t in FZ) + " | " + " / ".join(P(tn[t]["pack_top3"]) for t in FZ) + " |", "",
          f"The goal set before the exam, large pack right among three in at least {P(GOAL)}, was **{'met' if e['goal_met'] else 'not met'}**: {P(e['pack_top3'])} (validation had shown {P(s['india_val']['leaf_top3']['challenger'])}). The pack is {100 * e['pack_minus_v4b0_top3']['gain']:.1f} points ahead of the built-in model (CI {100 * e['pack_minus_v4b0_top3']['ci95'][0]:.1f} to {100 * e['pack_minus_v4b0_top3']['ci95'][1]:.1f}). The set holds only {e['suspicious']['pack']['n']} cancers, so it says nothing about cancer alerts.", "",

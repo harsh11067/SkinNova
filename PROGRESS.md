@@ -11,14 +11,28 @@ One-line status: `scripts/status.sh`.
 **After a PC / WSL restart: `cd ~/mini/SkinNova/skinnova && scripts/resume.sh`** (relaunches only unfinished chains).
 
 ## 0.5.0 (2026-12-20, committed locally; not yet released)
-- Photo-model chooser (`ml/PhotoModels.kt`): Compact (EfficientNet-B0, built in) / Advanced (DINOv2 pair) / Max (pair + MedSigLIP);
+- Photo-model chooser (`ml/PhotoModels.kt`): Compact (built in) / Advanced (DINOv2 pair) / Max (pair + MedSigLIP);
   per-card Download (browser, offline flavor keeps no INTERNET) and Import (picker opens in Downloads, SHA-256 checked).
 - Result: "About these possibilities" card (`assets/care/about.json`, 37 conditions, en/hi/kn, DRAFT not reviewed by a doctor):
   how serious, spreads or not, early signs, what to do now, how soon to see a doctor = max(condition, tier).
 - Analysing screen: "we'll notify you" + Explore meanwhile; the ready notification opens the result.
 - Updates: Profile → Updates (button opens releases/latest) + 30-day local reminder, on by default.
 - Fix: crash when an analysis ended within a second (foreground service stopped before startForeground).
-- Open: V8-PAIR phone run (`docs/rules.md`, V8-PAIR results); then `scripts/bundle_pair.sh` if adopted; release v0.5.0.
+- V8-PAIR ADOPTED (phone p90 11.5 s, +236 MB, 20/20; `docs/rules.md`): the DINOv2 pair is bundled (`scripts/bundle_pair.sh`,
+  files gitignored: run it before every APK build) and is the default photo model.
+- Phone latency (vivo V2059, `reports/device/v8/`): Compact photo step median 0.86 s; pair 11.2 s median; Gemma explanation
+  cold 205 s (122 s engine init, first run only), warm 81 s total (S8 budget 60 s missed, as before: 84 s in October).
+- Analysing screen decluttered (owner: "too many things feel cluttered").
+- "Every analysis leads to Other" fixed: 26 of the 35 photo-model classes folded into "other" (floor MODERATE), which led 47 %
+  of india_val photos. Floor now read class by class (`assets/safety/leaf_floors.json`, guard 0.03 for serious classes;
+  `reports/v8/leaf_floor_effect.json`, `docs/rules.md` LEAF-FLOOR: 8/1,209 serious val photos lowered vs 188 raised, so its own
+  zero bar is not met on val; 0 on the other sets). Gemma's learned "other → MODERATE" echo dropped (HIGH/URGENT always stand).
+- Result screen: conditions named instead of "Other", an analysis of the photo instead of the answers read back, precautions
+  and "how soon" right after it, "Where can I go?" lower (URGENT keeps it on top), MODERATE = "Moderate concern".
+- "Add to SkinNova": a downloaded model file opened from the browser or the download notification is checked, copied and
+  switched on by itself (Android 13 phone, API 37 emulator). Phones under ~4 GB default to Compact.
+- "EfficientNet-B0" no longer appears in the app or README: the built-in model is "SkinNova Compact". The generic
+  "Compact model updates" card is hidden unless an update pack is installed (owner: keep only the specific model cards).
 
 ## Done (verified on disk, 2026-10-06)
 - Data: v2 with SCIN (CC BY 4.0) — frozen v1 splits kept, 0 v1 images moved; data card. PacificRM `Unknown_Normal` (1,471,

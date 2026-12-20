@@ -138,14 +138,51 @@ def apply_timeline(r: RuleResult, t: dict) -> RuleResult:
     return r
 
 
-def class_floor(cv: list[dict], labels: dict) -> str:
-    """tier_floor of any class in top-3 with calibrated p ≥ 0.15."""
+def class_floor(cv: list[dict], labels: dict, leaves: list[dict] | None = None, floors: dict | None = None) -> str:
+    """tier_floor of any class in top-3 with calibrated p ≥ 0.15.
+
+    With the photo model's own classes ([leaves]) and assets/safety/leaf_floors.json ([floors]) the folded key "other" adds the floors
+    of its classes that reach p ≥ 0.15 instead of its own MODERATE (ml/eval/leaf_floors.py); it keeps MODERATE when none of them does
+    (a spread-out answer) or when the classes are not the ones the table knows. Every other key is unchanged, so this only lowers the
+    floor that "other" alone set, and raises it for its serious classes."""
     meta = {c["key"]: c for c in labels["classes"]}
     floor = "LOW"
     for s in _top3(cv):
         if s["p"] >= CLASS_FLOOR_P and s["key"] in meta:
-            floor = max_tier(floor, meta[s["key"]]["tier_floor"])
+            f = meta[s["key"]]["tier_floor"]
+            if s["key"] == "other":
+                f = other_floor(leaves, floors, f)
+            floor = max_tier(floor, f)
     return floor
+
+
+def other_floor(leaves: list[dict] | None, floors: dict | None, default: str) -> str:
+    if not leaves or not floors or any(x["key"] not in floors["floor"] for x in leaves):
+        return default
+    own = [floors["floor"][x["key"]] for x in leaves if floors["old"][x["key"]] == "other" and x["p"] >= floors["p"]]
+    if not own:
+        return default
+    out = "LOW"
+    for t in own:
+        out = max_tier(out, t)
+    serious = any(floors["floor"][x["key"]] == "HIGH" and x["p"] >= floors["guard"] for x in leaves)
+    return default if serious and TIER_RANK[out] < TIER_RANK[default] else out
+
+
+def llm_tier(tier: str | None, llm_keys: list[str], cv: list[dict], labels: dict, leaves: list[dict] | None, floors: dict | None) -> str | None:
+    """The language model's tier, except a MODERATE that only repeats the folded "other" key's old floor.
+
+    Its training target was max(rules, class_floor(cv), floor of the true class) on the folded view, so it learned "other leads ->
+    MODERATE". When the class-by-class floor is lower, and none of the model's own categories has a floor of MODERATE or more, that
+    MODERATE is no new evidence and is dropped. HIGH and URGENT from the model always stand; it still can never lower anything."""
+    if tier != "MODERATE" or not leaves or not floors:
+        return tier
+    meta = {c["key"]: c for c in labels["classes"]}
+    if class_floor(cv, labels) != "MODERATE" or TIER_RANK[class_floor(cv, labels, leaves, floors)] >= TIER_RANK["MODERATE"]:
+        return tier
+    if any(k != "other" and k in meta and TIER_RANK[meta[k]["tier_floor"]] >= TIER_RANK["MODERATE"] for k in llm_keys):
+        return tier
+    return None
 
 
 def resolve_tier(llm_tier: str | None, rule_tier: str, floor: str, timeline_tier: str | None = None) -> str:

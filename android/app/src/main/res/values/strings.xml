@@ -194,7 +194,7 @@
     <string name="res_unc_low">Fairly consistent</string>
     <string name="res_unc_moderate">Somewhat uncertain</string>
     <string name="res_unc_high">Very uncertain</string>
-    <string name="res_explanation">Explanation</string>
+    <string name="res_explanation">Analysis</string>
     <string name="res_help">What would help</string>
     <string name="res_care">General care information</string>
     <string name="res_basic_mode">Basic mode: the AI explanation is not available, so this result uses the image model, condition notes and safety rules only.</string>
@@ -213,11 +213,11 @@
 
     <!-- Triage (deterministic, human-written; never from the LLM) -->
     <string name="tier_LOW">Low concern</string>
-    <string name="tier_MODERATE">See a doctor soon</string>
+    <string name="tier_MODERATE">Moderate concern</string>
     <string name="tier_HIGH">See a doctor this week</string>
     <string name="tier_URGENT">Seek care today</string>
     <string name="tier_adv_LOW">Watch it and use gentle care. See a doctor if it spreads, hurts, or doesn\'t improve in 2 weeks.</string>
-    <string name="tier_adv_MODERATE">Book a doctor visit within 1–2 weeks, sooner if it gets worse.</string>
+    <string name="tier_adv_MODERATE">Not an emergency. Start the care steps below now, and plan a doctor visit within 1–2 weeks — sooner if it gets worse.</string>
     <string name="tier_adv_HIGH">Please see a doctor or dermatologist within a few days.</string>
     <string name="tier_adv_URGENT">Please seek medical care today. If you feel very unwell, go to emergency care.</string>
 
@@ -694,8 +694,8 @@
     <string name="con_scale">scaling</string>
     <string name="con_plaque">a raised flat area</string>
     <string name="con_redness">redness</string>
-    <string name="pk_title">Photo model</string>
-    <string name="pk_builtin">Using the model inside the app.</string>
+    <string name="pk_title">Compact model updates</string>
+    <string name="pk_builtin">SkinNova Compact is the version that came with the app.</string>
     <string name="pk_version">Using model pack %1$d.</string>
     <string name="pk_install">Update from a file</string>
     <string name="pk_back">Go back to the previous model</string>
@@ -755,7 +755,7 @@
     <string name="pm_title">PHOTO MODEL</string>
     <string name="pm_title_short">Photo model</string>
     <string name="pm_body">Choose which model looks at your photos. Bigger models are more accurate but slower and need more memory. You can switch at any time.</string>
-    <string name="pm_compact">SkinNova Compact (EfficientNet-B0)</string>
+    <string name="pm_compact">SkinNova Compact</string>
     <string name="pm_pair">SkinNova Advanced (DINOv2)</string>
     <string name="pm_full">SkinNova Max (DINOv2 + MedSigLIP)</string>
     <string name="pm_compact_sub">The original built-in model: small and fast. Works on every phone and gives a good quick first look.</string>
@@ -768,7 +768,7 @@
     <string name="pm_suggested">Suggested for this phone</string>
     <string name="pm_builtin">Included in the app</string>
     <string name="pm_ready">Downloaded and ready</string>
-    <string name="pm_need">To download: %1$s (%2$d files)</string>
+    <string name="pm_need">To download: %1$s (files: %2$d)</string>
     <string name="pm_download">Download file %1$d of %2$d (%3$s)</string>
     <string name="pm_import">Import downloaded files</string>
     <string name="pm_use">Use this model</string>
@@ -776,9 +776,9 @@
     <string name="pm_fallback">The model you chose is not complete yet, so the next one that is ready looks at your photos.</string>
     <string name="pm_no_browser">No browser was found to open the download. Open the SkinNova releases page on GitHub on any device instead.</string>
     <string name="pm_import_done">%1$d file(s) checked and installed.</string>
-    <string name="pm_how">How it works: each Download button opens the file in your browser — SkinNova itself never uses the internet. When the downloads finish, tap Import downloaded files and pick them in Downloads. Each file is checked before it is used. A new choice applies from your next photo.</string>
+    <string name="pm_how">How it works: Download opens the file in your browser (SkinNova itself never uses the internet). When the download finishes, tap Open, or the \"Download complete\" notification, and choose Add to SkinNova: the file is checked and added by itself. Import downloaded files is the other way. A new choice applies from your next photo.</string>
     <string name="setup_browser">Download in your browser (%1$s)</string>
-    <string name="setup_browser_hint">SkinNova has no internet access, so your browser downloads the file. When it finishes, come back, tap Import model file and pick it in Downloads.</string>
+    <string name="setup_browser_hint">SkinNova has no internet access, so your browser downloads the file. When it finishes, tap Open (or the download notification) and choose Add to SkinNova: the model is checked and added by itself. Or come back and tap Import model file.</string>
     <string name="upd_title">UPDATES</string>
     <string name="upd_body">You have version %1$s. SkinNova works without internet, so it can\'t check for new versions by itself.</string>
     <string name="upd_check">Check for updates (opens GitHub)</string>
@@ -807,4 +807,29 @@
     <string name="ab_when_raised">Sooner than usual for this condition, because of your answers and the photo.</string>
     <string name="ab_doctor_ok">Seeing a doctor is always fine if you are worried — you don\'t need to wait.</string>
     <string name="ab_draft">Draft text based on DermNet, NHS, AAD and WHO pages; not yet reviewed by a doctor.</string>
+    <string name="inbox_label">Add to SkinNova</string>
+    <string name="inbox_title">Adding a model file</string>
+    <string name="inbox_photo_work">Checking and copying the photo model file…</string>
+    <string name="inbox_ai_work">Checking and copying the AI model… %1$d %%</string>
+    <string name="inbox_keep">Keep this screen open until it is done (up to 2 minutes for the AI model).</string>
+    <string name="inbox_photo_ready">%1$s is ready and now in use. You can change it in Profile → Photo model.</string>
+    <string name="inbox_photo_more">File added. %1$s still needs more files: %2$d. Download them from its card in Profile → Photo model.</string>
+    <string name="inbox_ai_ready">The AI model is ready. Open SkinNova: it prepares the model for your phone once (about 2 minutes).</string>
+    <string name="inbox_delete">SkinNova keeps its own copy, so you can delete the downloaded file from Downloads to free space.</string>
+    <string name="inbox_not_model">This file is not a SkinNova model file. Nothing was added.</string>
+    <string name="inbox_wrong">This file did not pass the check (damaged or changed during the download). Nothing was added. Please download it again.</string>
+    <string name="inbox_space">Not enough free space on this phone. About %1$s is needed.</string>
+    <string name="inbox_io">The file could not be read. Try again, or use Import in Profile → Photo model.</string>
+    <string name="inbox_open">Open SkinNova</string>
+    <string name="inbox_done">Done</string>
+    <string name="res_leaf_why">Closest match in the photo. Typical sign: %1$s.</string>
+    <string name="an_looks_high">Closest match in the photo: %1$s. The photo model is fairly sure of this.</string>
+    <string name="an_looks_mid">Closest match in the photo: %1$s. The photo model is not fully sure.</string>
+    <string name="an_looks_low">The photo is closest to %1$s, but the photo model is unsure, so take this as a rough guide.</string>
+    <string name="an_signs">Typical signs: %1$s.</string>
+    <string name="an_also">It could also be: %1$s.</string>
+    <string name="an_healthy">The photo looks like healthy skin. If something bothers you that the photo does not show, take a closer photo of exactly that spot.</string>
+    <string name="why_photo_named">The photo cannot rule out: %1$s. That always gets at least this level, so a doctor can check it.</string>
+    <string name="why_photo_compact">The fast photo model (SkinNova Compact), which double-checks every photo, cannot rule out: %1$s. That always gets at least this level, so a doctor can check it.</string>
+    <string name="an_level_because">The advice level is higher than this alone would need, because the photo cannot rule out: %1$s (see below).</string>
 </resources>

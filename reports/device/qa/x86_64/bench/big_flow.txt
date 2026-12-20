@@ -1,0 +1,2 @@
+{"waited_s":0,"photo_check_s":7.0595629,"safety_look_s":0.3010517,"analyse_to_result_s":13.9708526,"done":true,"photo_model":"pair"}
+{"waited_s":15,"photo_check_s":1.5248519,"safety_look_s":0.0559546,"analyse_to_result_s":0.11942,"done":true,"photo_model":"pair"}

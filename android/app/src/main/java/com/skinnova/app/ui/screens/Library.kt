@@ -406,7 +406,9 @@ fun ProfileScreen(vm: SessionViewModel, onReplayIntro: () -> Unit, onSetup: () -
             }
         }
         PhotoModelSection(c)
-        PackSection(c)
+        // owner 2026-12-20: "remove photo model in general, keep the specific ones": the model cards above are the one place. The pack
+        // card stays only for a phone that already installed a Compact update pack, so it can still go back.
+        if (remember { c.packs.current() } > 0) PackSection(c)
         Overline(stringResource(R.string.prof_privacy))
         SnCard(framed = false) {
             Column {

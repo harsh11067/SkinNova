@@ -5,7 +5,7 @@ import random
 import pytest
 
 from ml.common.paths import FIXTURES
-from ml.common.schema import TIERS, TIER_RANK, load_labels
+from ml.common.schema import TIERS, TIER_RANK, load_labels, max_tier
 from ml.eval import redflags as rf
 from ml.llm.validate import validate
 
@@ -92,3 +92,42 @@ def test_validator(case):
         assert res.data["uncertainty"]["level"] == case["expect_uncertainty"]
     if res.ok and "expect_tier" in case:
         assert res.data["triage"]["tier"] == case["expect_tier"]
+
+
+# Class-by-class floor of the folded key "other" (owner 2026-12-20: "why does every analysis lead to Other"); twin of TierResolver.kt.
+LF = json.loads((FIXTURES / "leaf_floor_cases.json").read_text())
+FLOORS = json.loads((FIXTURES.parent.parent / "android/app/src/main/assets/safety/leaf_floors.json").read_text())
+
+
+@pytest.mark.parametrize("c", LF["floor"], ids=lambda c: c["name"])
+def test_leaf_floor(c):
+    assert rf.class_floor(c["cv"], LABELS) == c["old_floor"]
+    assert rf.class_floor(c["cv"], LABELS, c["leaves"], FLOORS) == c["floor"]
+
+
+@pytest.mark.parametrize("c", LF["llm"], ids=lambda c: c["name"])
+def test_llm_echo(c):
+    assert rf.llm_tier(c["tier"], c["keys"], c["cv"], LABELS, c["leaves"], FLOORS) == c["expect"]
+
+
+def test_leaf_floors_file_is_current():
+    """The asset is what ml/eval/leaf_floors.py builds from about.json and preprocess.json (and reproduces every hand-set floor)."""
+    from ml.eval import leaf_floors
+    assert leaf_floors.build() == FLOORS
+
+
+def test_leaf_floor_never_lowers_a_named_key():
+    """Only the folded key's contribution changes: for every non-"other" key the class-by-class floor is at least the old one."""
+    rng = random.Random(7)
+    leaves_all = list(FLOORS["floor"])
+    for _ in range(3000):
+        w = [rng.random() ** 3 for _ in leaves_all]; t = sum(w); lv = [{"key": k, "p": x / t} for k, x in zip(leaves_all, w)]
+        old = {}
+        for x in lv:
+            old[FLOORS["old"][x["key"]]] = old.get(FLOORS["old"][x["key"]], 0) + x["p"]
+        cv = [{"key": k, "p": p} for k, p in old.items()]
+        named = [s for s in rf._top3(cv) if s["key"] != "other" and s["p"] >= rf.CLASS_FLOOR_P]
+        ref = "LOW"
+        for s in named:
+            ref = max_tier(ref, next(c["tier_floor"] for c in LABELS["classes"] if c["key"] == s["key"]))
+        assert TIER_RANK[rf.class_floor(cv, LABELS, lv, FLOORS)] >= TIER_RANK[ref]

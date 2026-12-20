@@ -64,7 +64,7 @@ sealed interface VoiceState {
 val LocalAppLocked = androidx.compose.runtime.staticCompositionLocalOf { false }
 
 /** Early look while the model writes: image-model top 3 + the safety rules' advice level (final level can only go up). */
-data class EarlyLook(val top3: List<com.skinnova.app.model.CvScore>, val tier: com.skinnova.app.model.Tier, val ruleMessages: List<String>)
+data class EarlyLook(val top3: List<com.skinnova.app.model.CvScore>, val tier: com.skinnova.app.model.Tier, val ruleMessages: List<String>, val floorKey: String? = null)
 
 /** v2.1 item 3: honest progress while Gemma works. [fraction] null = indeterminate; [etaSec] null = unknown yet. */
 enum class GenPhase { LOADING, READING, WRITING, CHECKING, TRANSLATING }
@@ -217,13 +217,13 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
                 if (!c.cv.available) { _state.value = AnalysisState.Failed("Image model not found in this build"); return@launch }
                 val own = _cv.value.ifEmpty { withContext(Dispatchers.Default) { c.cv.classifyWithSkin(rgb) }.also { leaves = it.leaves; concepts = it.concepts }.scores }
                 // early look (same deterministic rules the pipeline runs; the LLM can only raise the level): shown at once from the app's own model, also while the large pair is still looking
-                fun look(cv: List<CvScore>): EarlyLook { val rules = com.skinnova.app.safety.RedFlagRules.evaluate(answers, cv, c.labels, qualityForced)
-                    return EarlyLook(com.skinnova.app.safety.RedFlagRules.top3(cv), com.skinnova.app.model.Tier.max(rules.tier, com.skinnova.app.safety.TierResolver.classFloor(cv, c.labels)), rules.messages) }
-                val first = look(own); _cv.value = own; _early.value = first
+                fun look(cv: List<CvScore>, lv: List<CvScore>): EarlyLook { val rules = com.skinnova.app.safety.RedFlagRules.evaluate(answers, cv, c.labels, qualityForced)
+                    return EarlyLook(com.skinnova.app.safety.RedFlagRules.top3(cv), com.skinnova.app.model.Tier.max(rules.tier, com.skinnova.app.safety.TierResolver.classFloor(cv, c.labels, lv, c.leafFloors)), rules.messages, com.skinnova.app.safety.TierResolver.floorKey(cv, c.labels, lv, c.leafFloors)) }
+                val first = look(own, leaves); _cv.value = own; _early.value = first
                 bigJob?.await()?.let { if (_photo.value === bmp && photoModel.isEmpty()) { leaves = it.leaves; concepts = it.concepts; photoModel = bigName; _cv.value = it.scores } }      // usually finished while the questions were answered
                 val cv = _cv.value
                 val least = if (photoModel.isEmpty()) com.skinnova.app.model.Tier.LOW else first.tier      // the pair can raise the advice, never lower it
-                if (photoModel.isNotEmpty()) _early.value = look(cv).let { it.copy(tier = com.skinnova.app.model.Tier.max(it.tier, least), ruleMessages = (first.ruleMessages + it.ruleMessages).distinct()) }
+                if (photoModel.isNotEmpty()) _early.value = look(cv, leaves).let { it.copy(tier = com.skinnova.app.model.Tier.max(it.tier, least), ruleMessages = (first.ruleMessages + it.ruleMessages).distinct()) }
                 // the photo reaches the LLM only as the image model's scores (EngineHolder.SEND_PHOTO_TO_LLM)
                 val img = if (EngineHolder.SEND_PHOTO_TO_LLM) withContext(Dispatchers.IO) { writeLlmImage(rgb) }.path else null
                 var basic: FinalResult? = null
@@ -231,7 +231,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
                 val res0 = c.pipeline().run(answers, cv, qualityForced, img, c.settings.lang.value, leaves, concepts) { st ->
                     when (st) {
                         is AnalysisState.Preliminary -> {   // result first: the screen switches to it now
-                            val early = com.skinnova.app.ml.BigMath.atLeast(st.result.copy(person = person, photoModel = photoModel), least, if (photoModel.isEmpty()) emptyList() else first.ruleMessages); basic = early; _result.value = early; _pending.value = true; _updatedTop.value = false
+                            val early = com.skinnova.app.ml.BigMath.atLeast(st.result.copy(person = person, photoModel = photoModel), least, if (photoModel.isEmpty()) emptyList() else first.ruleMessages, first.floorKey); basic = early; _result.value = early; _pending.value = true; _updatedTop.value = false
                             if (c.settings.history.value) saveOrUpdate(early)   // a kill no longer loses the result
                         }
                         AnalysisState.LoadingModel -> _progress.value = GenProgress(GenPhase.LOADING,
@@ -251,7 +251,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
                 // the full result replaces the early one in place; its advice level can only be the same or higher
                 var res = basic?.let { b -> res0.copy(finalTier = com.skinnova.app.model.Tier.max(com.skinnova.app.model.Tier.parse(res0.finalTier),
                     com.skinnova.app.model.Tier.parse(b.finalTier)).name) } ?: res0
-                res = com.skinnova.app.ml.BigMath.atLeast(res.copy(person = person, photoModel = photoModel), least, if (photoModel.isEmpty()) emptyList() else first.ruleMessages)
+                res = com.skinnova.app.ml.BigMath.atLeast(res.copy(person = person, photoModel = photoModel), least, if (photoModel.isEmpty()) emptyList() else first.ruleMessages, first.floorKey)
                 _updatedTop.value = basic != null && res.mode == com.skinnova.app.model.Mode.full &&
                     basic!!.output.possibleCategories.firstOrNull()?.key != res.output.possibleCategories.firstOrNull()?.key
                 otherStreak = if (res.output.possibleCategories.firstOrNull()?.key == "other") otherStreak + 1 else 0

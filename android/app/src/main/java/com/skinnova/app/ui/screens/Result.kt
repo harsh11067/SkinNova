@@ -106,7 +106,7 @@ fun AnalyzingScreen(vm: SessionViewModel, onDone: () -> Unit, onCancel: () -> Un
     }
     val early0 by vm.early.collectAsState()
     val looking by vm.bigLooking.collectAsState()
-    val ring = if (early0 != null) 150.dp else 220.dp   // smaller once the early look needs the space
+    val ring = if (early0 != null) 112.dp else 168.dp   // smaller once the early look needs the space
     Column(Modifier.fillMaxSize().verticalScroll(rememberScrollState()).statusBarsPadding().navigationBarsPadding().padding(horizontal = 26.dp, vertical = 24.dp),
         horizontalAlignment = Alignment.CenterHorizontally) {
         Box(Modifier.size(ring), contentAlignment = Alignment.Center) {
@@ -115,13 +115,13 @@ fun AnalyzingScreen(vm: SessionViewModel, onDone: () -> Unit, onCancel: () -> Un
             Box(Modifier.size(ring * 0.84f), contentAlignment = Alignment.Center) { SpinRing(ring * 0.84f, sn.acc, 9000, reverse = true, spinning = !llmBusy) }
             photo?.let { Image(it.asImageBitmap(), null, Modifier.size(ring * 0.65f).clip(CircleShape), contentScale = ContentScale.Crop) }
         }
-        Spacer(Modifier.height(30.dp))
+        Spacer(Modifier.height(20.dp))
         Text(stringResource(R.string.an_title), style = SnType.headline, color = sn.ink)
-        Spacer(Modifier.height(8.dp))
+        Spacer(Modifier.height(6.dp))
         Text(stringResource(R.string.an_sub), style = SnType.caption, color = sn.mut)
-        Spacer(Modifier.height(24.dp))
+        Spacer(Modifier.height(18.dp))
         SnCard(framed = false) {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
                 order.forEachIndexed { k, l ->
                     if (k == 4 && vm.c.settings.lang.value == "en") return@forEachIndexed
                     val done = k < idx; val cur = k == idx
@@ -136,21 +136,15 @@ fun AnalyzingScreen(vm: SessionViewModel, onDone: () -> Unit, onCancel: () -> Un
                 }
             }
         }
-        Spacer(Modifier.height(12.dp))
-        if (st !is AnalysisState.Failed) { AiDots(null); Spacer(Modifier.height(12.dp)) }
-        val early by vm.early.collectAsState()
-        early?.let { EarlyLookCard(it) }
-        if (looking && st is AnalysisState.Classifying) Text(stringResource(R.string.big_looking), style = SnType.body, color = sn.ink)
-        if (st !is AnalysisState.Failed) { Spacer(Modifier.height(12.dp)); NotifyExplore(onExplore) }
-        when (val s = st) {
-            AnalysisState.LoadingModel -> Text(stringResource(R.string.an_loading_model), style = SnType.caption, color = sn.mut)
-            // never the model's raw, unchecked text: only validated output reaches the screen (V7)
-            is AnalysisState.Generating -> Text(stringResource(if (s.partialText.isEmpty()) R.string.an_reading else R.string.wb_writing), style = SnType.caption, color = sn.mut)
-            is AnalysisState.Failed -> Text(s.message, style = SnType.caption, color = sn.urgent)
-            else -> {}
-        }
-        Spacer(Modifier.height(16.dp))
-        KeepRunningTip()
+        // owner 2026-12-20: "too many things feel cluttered" here. One card of steps, the early look when it exists, one wait line, Cancel.
+        // (The screen leaves for the result as soon as the early result exists, so the AI's own progress is shown there, not here.)
+        Spacer(Modifier.height(14.dp))
+        early0?.let { EarlyLookCard(it); Spacer(Modifier.height(4.dp)) }
+        if (looking && st is AnalysisState.Classifying) { Text(stringResource(R.string.big_looking), style = SnType.caption, color = sn.mut); Spacer(Modifier.height(10.dp)) }
+        val failed = st as? AnalysisState.Failed
+        if (failed != null) { Text(failed.message, style = SnType.caption, color = sn.urgent); Spacer(Modifier.height(10.dp)) }
+        else NotifyExplore(onExplore)
+        Spacer(Modifier.height(10.dp))
         OutlineButton(stringResource(R.string.an_cancel), Modifier.fillMaxWidth()) { vm.cancel(); onCancel() }
     }
 }
@@ -181,14 +175,19 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
     LaunchedEffect(r.localized) { if (r.localized != null && !showHi) showHi = true }
     val loc = if (showHi) r.localized else null
     val lang = if (showHi) "hi" else "en"
-    val topOther = r.output.possibleCategories.firstOrNull()?.key == "other"
-    val uncertain = topOther || r.output.uncertainty.level == "high" || (r.cvTop3.firstOrNull()?.p ?: 0.0) < 0.5
+    // "other" folds 26 of the photo model's classes: the ones inside it that stand out are named instead (features/ShownRows.kt)
+    val rows = remember(r.createdAt, r.output.possibleCategories) { com.skinnova.app.features.ShownRows.of(r.output.possibleCategories, r.cvTop3, r.leaves, vm.c.leafFloors.old) }
+    val unplaced = com.skinnova.app.features.ShownRows.unplaced(rows)
+    val uncertain = unplaced || r.output.uncertainty.level == "high" || (r.cvTop3.firstOrNull()?.p ?: 0.0) < 0.5
     val tier = Tier.parse(r.finalTier) ?: Tier.MODERATE
     val p = r.cvTop3.associate { it.key to it.p }
     // everything a list item needs from resources or composables is read here (the list builder itself is not composable)
     val msgs = r.ruleMessages.mapNotNull { k -> ruleMessageRes(k)?.let { if (k.startsWith("rf_t")) stringResource(it, "") else stringResource(it) } }
     val careSummary = stringResource(R.string.care_summary, stringResource(tierRes(r.finalTier)),
-        r.output.possibleCategories.map { stringResource(categoryNameRes(it.key)) }.joinToString(", "), answerChips(r).joinToString(", "))
+        rows.map { rowName(it) }.joinToString(", "), answerChips(r).joinToString(", "))
+    val floorKey = r.tierParts[com.skinnova.app.ml.WhyTier.PHOTO_KEY]?.takeIf { k -> k != "other" && rows.none { it.key == k } }
+    val floorName = floorKey?.let { stringResource(com.skinnova.app.ui.components.leafNameRes(it) ?: categoryNameRes(it)) }
+    val analysis = if (r.noPhoto) null else analysisText(rows, appLang)?.let { a -> if (floorName != null && com.skinnova.app.ml.WhyTier.PHOTO in com.skinnova.app.ml.WhyTier.sources(r)) a + " " + stringResource(R.string.an_level_because, floorName) else a }
     val household = com.skinnova.app.features.Household.planFor(r) != null
     val growth = com.skinnova.app.ml.V4View.growthWarning(tier, r.cvTop3, r.leaves, r.answers)
     val keepPhoto = com.skinnova.app.share.Privacy.keepPhoto(r.answers.bodySite)
@@ -227,17 +226,11 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         if (msgs.isNotEmpty()) card("flags") { RedFlagBanner(msgs) }
         // 2 triage
         card("triage") { Column { TriageCard(tier); WhyTierText(r) } }
-        if (r.mode == Mode.basic && !r.noPhoto && r.fallbackReason != com.skinnova.app.ml.AnalysisPipeline.PENDING) card("basic") {
-            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(sn.surf2).padding(14.dp)) {
-                Text(stringResource(if (r.fallbackReason == com.skinnova.app.ml.AnalysisPipeline.STOPPED) R.string.res_stopped else R.string.res_basic_mode),
-                    style = SnType.caption, color = sn.mut)
-            }
-        }
         // 2a where to go (MODERATE and above); household plan (scabies) when it applies
-        if (tier != Tier.LOW) card("carenav") { CareNavCard(tier, careSummary) }
+        if (tier == Tier.URGENT) card("carenav") { CareNavCard(tier, careSummary) }
         if (household) card("household") { com.skinnova.app.features.HouseholdCard(r, tts, appLang) }
         // 2b no clear match: "other" leads → say what that means and show the closest known conditions (never a dead end)
-        if (topOther && !r.noPhoto) card("nomatch") {
+        if (unplaced && !r.noPhoto) card("nomatch") {
             SnCard(framed = true) {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     Text(stringResource(R.string.res_nomatch_title), style = SnType.title, color = sn.ink)
@@ -257,25 +250,30 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
                     Spacer(Modifier.height(4.dp))
                     Text(stringResource(R.string.res_possible_sub), style = SnType.caption, color = sn.mut)
                     Spacer(Modifier.height(14.dp))
-                    // "other" first and fewer than 3 rows → add the image model's next closest known conditions (as less likely)
-                    val shown = r.output.possibleCategories.map { it.key }.toSet()
-                    val extra = if (!topOther) emptyList() else r.cvTop3.filter { it.key !in shown && it.key != "other" }
-                        .take(3 - r.output.possibleCategories.size.coerceAtMost(3))
-                        .map { com.skinnova.app.model.Category(it.key, "less_likely", stringResource(R.string.res_nomatch_why)) }
-                    (r.output.possibleCategories + extra).forEachIndexed { k, c ->
-                        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button) { onLearn(c.key) }.padding(vertical = 8.dp, horizontal = 4.dp)) {
+                    // still "other" first (nothing specific stood out) and fewer than 3 rows → add the image model's next closest known conditions (as less likely)
+                    val shown = rows.map { it.key }.toSet()
+                    val nomatchWhy = stringResource(R.string.res_nomatch_why)
+                    val extra = if (!unplaced) emptyList() else r.cvTop3.filter { it.key !in shown && it.key != "other" }
+                        .take(3 - rows.size.coerceAtMost(3))
+                        .map { com.skinnova.app.features.ShownRows.Row(it.key, "less_likely", nomatchWhy, it.p, false) }
+                    val ctxRows = androidx.compose.ui.platform.LocalContext.current
+                    (rows + extra).forEachIndexed { k, c ->
+                        val rowMod = if (c.leaf) Modifier else Modifier.clickable(role = Role.Button) { onLearn(c.key) }
+                        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).then(rowMod).padding(vertical = 8.dp, horizontal = 4.dp)) {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Box(Modifier.defaultMinSize(26.dp, 26.dp).clip(CircleShape).border(1.dp, sn.line, CircleShape), contentAlignment = Alignment.Center) {
                                     Text("${k + 1}", fontSize = 10.sp, color = sn.mut)
                                 }
                                 Spacer(Modifier.width(10.dp))
-                                Text(stringResource(categoryNameRes(c.key)), style = SnType.label, color = sn.ink, modifier = Modifier.weight(1f))
+                                Text(rowName(c), style = SnType.label, color = sn.ink, modifier = Modifier.weight(1f))
                                 LikelihoodPill(c.likelihood)
                             }
                             Spacer(Modifier.height(7.dp))
-                            GrowBar(((p[c.key] ?: 0.0)).toFloat().coerceAtLeast(0.03f), modifier = Modifier.padding(start = 32.dp))
+                            GrowBar(c.p.toFloat().coerceAtLeast(0.03f), modifier = Modifier.padding(start = 32.dp))
                             Spacer(Modifier.height(6.dp))
-                            Text(loc?.categoryWhy?.get(c.key) ?: c.why, style = SnType.caption, color = sn.mut, modifier = Modifier.padding(start = 32.dp))
+                            val why = if (c.leaf) remember(c.key, appLang) { com.skinnova.app.care.AboutDb.get(ctxRows, c.key, appLang) }?.signs?.firstOrNull()?.let { stringResource(R.string.res_leaf_why, it) } ?: ""
+                                else loc?.categoryWhy?.get(c.key) ?: c.why ?: ""
+                            if (why.isNotEmpty()) Text(why, style = SnType.caption, color = sn.mut, modifier = Modifier.padding(start = 32.dp))
                         }
                     }
                 }
@@ -289,23 +287,9 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
                 }
             }
         }
-        if (photoOnlyShown(r, pre)) card("photoonly") { PhotoOnlyCard(r, pre) }
-        // 4 uncertainty
-        card("uncertainty") {
-            val lvl = r.output.uncertainty.level
-            SnCard(framed = false) {
-                Column {
-                    Row { Text(stringResource(R.string.res_uncertainty), style = SnType.title, color = sn.ink, modifier = Modifier.weight(1f))
-                        Text(stringResource(when (lvl) { "low" -> R.string.res_unc_low; "moderate" -> R.string.res_unc_moderate; else -> R.string.res_unc_high }), style = SnType.label, color = sn.accT) }
-                    Spacer(Modifier.height(10.dp))
-                    GrowBar(when (lvl) { "low" -> .85f; "moderate" -> .5f; else -> .2f })
-                    Spacer(Modifier.height(10.dp))
-                    r.output.uncertainty.reasons.forEach { Text("• $it", style = SnType.caption, color = sn.mut) }
-                    if (r.output.disagreementWithImageModel) Text("• " + stringResource(R.string.res_disagree), style = SnType.caption, color = sn.mut)
-                }
-            }
-        }
         // 5 explanation (+ language toggle, read aloud); the model's text types itself in when it lands
+        // Basic mode's own text only repeated the answers (owner: "a proper analysis, not my own answers back"): the model's text, or the no-photo text, is shown
+        val modelText = r.mode == Mode.full || r.noPhoto || analysis == null
         card("explanation") {
             SnCard(framed = false, modifier = if (still) Modifier else Modifier.animateContentSize(tween(300))) {
                 Column {
@@ -318,7 +302,7 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
                             Box(Modifier.size(48.dp).semantics { contentDescription = switchLabel }.clickable(role = Role.Button) { showHi = !showHi },
                                 contentAlignment = Alignment.Center) { Text("⇄", color = sn.accT) }
                         }
-                        if (tts) SpeakButton({ loc?.explanation ?: r.output.explanation }, lang)
+                        if (tts) SpeakButton({ listOfNotNull(analysis, (loc?.explanation ?: r.output.explanation).takeIf { modelText }).joinToString(" ") }, lang)
                     }
                     if (pending) Row(Modifier.padding(top = 6.dp), verticalAlignment = Alignment.CenterVertically) {
                         AiSpark(sn.accT); Spacer(Modifier.width(8.dp)); Text(stringResource(R.string.res_exp_writing), style = SnType.caption, color = sn.accT)
@@ -336,13 +320,42 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
                         }
                     }
                     Spacer(Modifier.height(8.dp))
-                    TypewriterText(loc?.explanation ?: r.output.explanation, animate = watchedWriting && r.mode == Mode.full, style = SnType.bodyL, color = sn.ink)
+                    if (analysis != null) Text(analysis, style = SnType.bodyL, color = sn.ink)
+                    if (modelText) {
+                        if (analysis != null) Spacer(Modifier.height(8.dp))
+                        TypewriterText(loc?.explanation ?: r.output.explanation, animate = watchedWriting && r.mode == Mode.full, style = if (analysis != null) SnType.body else SnType.bodyL, color = if (analysis != null) sn.mut else sn.ink)
+                    }
                 }
             }
         }
-        if ((loc?.whatWouldHelp ?: r.output.whatWouldHelp).isNotEmpty()) card("help") { BulletCard(stringResource(R.string.res_help), loc?.whatWouldHelp ?: r.output.whatWouldHelp, tts, lang) }
-        card("about") { AboutCard(r, pre, appLang, tts) }
+        // right after the analysis: how serious, precautions and how soon (owner 2026-12-20: "precautions should come after the analysis")
+        card("about") { AboutCard(r, (rows.map { it.key }.filter { it != "other" || unplaced } + listOfNotNull(r.tierParts[com.skinnova.app.ml.WhyTier.PHOTO_KEY])).distinct(), appLang, tts) }
         if ((loc?.selfCareInfo ?: r.output.selfCareInfo).isNotEmpty()) card("selfcare") { BulletCard(stringResource(R.string.res_care), loc?.selfCareInfo ?: r.output.selfCareInfo, tts, lang) }
+        if ((loc?.whatWouldHelp ?: r.output.whatWouldHelp).isNotEmpty()) card("help") { BulletCard(stringResource(R.string.res_help), loc?.whatWouldHelp ?: r.output.whatWouldHelp, tts, lang) }
+        if (photoOnlyShown(r, pre)) card("photoonly") { PhotoOnlyCard(r, pre) }
+        // 4 uncertainty
+        card("uncertainty") {
+            val lvl = r.output.uncertainty.level
+            SnCard(framed = false) {
+                Column {
+                    Row { Text(stringResource(R.string.res_uncertainty), style = SnType.title, color = sn.ink, modifier = Modifier.weight(1f))
+                        Text(stringResource(when (lvl) { "low" -> R.string.res_unc_low; "moderate" -> R.string.res_unc_moderate; else -> R.string.res_unc_high }), style = SnType.label, color = sn.accT) }
+                    Spacer(Modifier.height(10.dp))
+                    GrowBar(when (lvl) { "low" -> .85f; "moderate" -> .5f; else -> .2f })
+                    Spacer(Modifier.height(10.dp))
+                    r.output.uncertainty.reasons.forEach { Text("• $it", style = SnType.caption, color = sn.mut) }
+                    if (r.output.disagreementWithImageModel) Text("• " + stringResource(R.string.res_disagree), style = SnType.caption, color = sn.mut)
+                }
+            }
+        }
+        // where to go: below the analysis and precautions (owner: "make the doctor part go down"); the advice card on top already says how soon. URGENT keeps it on top.
+        if (tier == Tier.MODERATE || tier == Tier.HIGH) card("carenav") { CareNavCard(tier, careSummary) }
+        if (r.mode == Mode.basic && !r.noPhoto && r.fallbackReason != com.skinnova.app.ml.AnalysisPipeline.PENDING) card("basic") {
+            Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(sn.surf2).padding(14.dp)) {
+                Text(stringResource(if (r.fallbackReason == com.skinnova.app.ml.AnalysisPipeline.STOPPED) R.string.res_stopped else R.string.res_basic_mode),
+                    style = SnType.caption, color = sn.mut)
+            }
+        }
         // 6 More for you: secondary tools as one quiet list of rows that open in place (V7: the screen read as a crowded library)
         item(key = "more_header") { Box(if (still) Modifier else Modifier.animateItem()) { com.skinnova.app.ui.components.Overline(stringResource(R.string.res_more)) } }
         if (!pending && vm.c.llm.available) more("more_ask", R.string.ask_title, R.string.ask_sub, "?") { AskCard(vm, tts, lang) }
@@ -394,7 +407,15 @@ private fun WhyTierText(r: FinalResult) {
     Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(14.dp)).clickable(role = Role.Button) { open = !open }.padding(horizontal = 6.dp), contentAlignment = Alignment.CenterStart) {
         Text((if (open) "▾  " else "▸  ") + stringResource(R.string.why_title), style = SnType.label, color = sn.accT) }
     if (open) Column(Modifier.padding(horizontal = 6.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        why.forEach { Text("• " + stringResource(when (it) { com.skinnova.app.ml.WhyTier.RULES -> R.string.why_rules; com.skinnova.app.ml.WhyTier.PHOTO -> R.string.why_photo; com.skinnova.app.ml.WhyTier.AI -> R.string.why_ai; com.skinnova.app.ml.WhyTier.LATER -> R.string.why_later; else -> R.string.why_nothing }), style = SnType.caption, color = sn.mut) }
+        // the photo's level names its condition (it may be one the list above does not show, e.g. the fast model's cross-check)
+        val key = r.tierParts[com.skinnova.app.ml.WhyTier.PHOTO_KEY]?.takeIf { it != "other" }
+        val keyName = key?.let { stringResource(com.skinnova.app.ui.components.leafNameRes(it) ?: categoryNameRes(it)) }
+        val byCompact = r.tierParts[com.skinnova.app.ml.WhyTier.PHOTO_BY] == "compact"
+        why.forEach { w ->
+            val t = if (w == com.skinnova.app.ml.WhyTier.PHOTO && keyName != null) stringResource(if (byCompact) R.string.why_photo_compact else R.string.why_photo_named, keyName)
+                else stringResource(when (w) { com.skinnova.app.ml.WhyTier.RULES -> R.string.why_rules; com.skinnova.app.ml.WhyTier.PHOTO -> R.string.why_photo; com.skinnova.app.ml.WhyTier.AI -> R.string.why_ai; com.skinnova.app.ml.WhyTier.LATER -> R.string.why_later; else -> R.string.why_nothing })
+            Text("• $t", style = SnType.caption, color = sn.mut)
+        }
     }
 }
 
@@ -483,13 +504,10 @@ private fun LikelihoodPill(l: String) {
  * Draft text from assets/care/about.json. The first condition is open; the others open on tap.
  */
 @Composable
-private fun AboutCard(r: FinalResult, pre: com.skinnova.app.ml.CvPreprocess?, lang: String, tts: Boolean) {
+private fun AboutCard(r: FinalResult, shown: List<String>, lang: String, tts: Boolean) {
     val sn = LocalSn.current; val ctx = androidx.compose.ui.platform.LocalContext.current
     val tier = com.skinnova.app.model.Tier.parse(r.finalTier) ?: com.skinnova.app.model.Tier.MODERATE
-    val keys = remember(r.createdAt, r.output.possibleCategories) {
-        val named = if (pre == null || !photoOnlyShown(r, pre)) emptyList() else com.skinnova.app.ml.V4View.decide(r.leaves, pre.groups, pre.t_leaf, pre.t_group).let { if (it.kind == com.skinnova.app.ml.V4View.Kind.LEAF) it.keys else emptyList() }
-        com.skinnova.app.care.AboutMath.keys(r.output.possibleCategories.map { it.key }, named, com.skinnova.app.care.AboutDb.keys(ctx))
-    }
+    val keys = remember(r.createdAt, shown) { com.skinnova.app.care.AboutMath.keys(shown, emptyList(), com.skinnova.app.care.AboutDb.keys(ctx), max = 4) }
     if (keys.isEmpty()) return
     val open = remember(r.createdAt) { mutableStateMapOf(keys.first() to true) }
     SnCard(framed = false) {
@@ -560,7 +578,7 @@ private fun answerChips(r: FinalResult): List<String> {
 
 /** While the model writes: if the phone may stop SkinNova in the background, offer the "keep running" exemption. */
 @Composable
-fun KeepRunningTip() {
+fun KeepRunningTip(compact: Boolean = false) {
     val sn = LocalSn.current
     val ctx = androidx.compose.ui.platform.LocalContext.current
     var exempt by remember { mutableStateOf(com.skinnova.app.notify.Background.exempt(ctx)) }
@@ -570,6 +588,12 @@ fun KeepRunningTip() {
         lifecycle.lifecycle.addObserver(obs); onDispose { lifecycle.lifecycle.removeObserver(obs) }
     }
     if (exempt && !com.skinnova.app.notify.Background.aggressiveMaker) return
+    var open by remember { mutableStateOf(!compact) }
+    if (!open) {   // compact: one line; the explanation and Allow open on tap
+        Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button) { open = true },
+            contentAlignment = Alignment.CenterStart) { Text(stringResource(R.string.bg_title) + "  ›", style = SnType.caption, color = sn.accT) }
+        return
+    }
     Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(18.dp)).background(sn.surf2).padding(12.dp)) {
         Text(stringResource(R.string.bg_title), style = SnType.label, color = sn.ink)
         Text(stringResource(if (com.skinnova.app.notify.Background.aggressiveMaker) R.string.bg_body_maker else R.string.bg_body), style = SnType.caption, color = sn.mut)
@@ -626,12 +650,6 @@ private fun WritingBanner(vm: SessionViewModel, onExplore: () -> Unit) {
         com.skinnova.app.ui.GenPhase.TRANSLATING -> stringResource(R.string.wb_translating)
         else -> stringResource(R.string.wb_reading)
     }
-    val lang by vm.c.settings.lang.collectAsState()
-    val ctx = androidx.compose.ui.platform.LocalContext.current
-    val tips = remember(lang) { lessonTips(ctx, lang) }
-    var tip by remember { mutableIntStateOf(0) }
-    if (tips.size > 1) LaunchedEffect(tips) { while (true) { kotlinx.coroutines.delay(9000); tip = (tip + 1) % tips.size } }
-    val still = reduceMotion()
     SnCard(framed = true) {
         Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
@@ -643,17 +661,6 @@ private fun WritingBanner(vm: SessionViewModel, onExplore: () -> Unit) {
             }
             AiDots(p?.fraction)
             Text(phase, style = SnType.caption, color = sn.accT)
-            if (tips.isNotEmpty()) Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(sn.surf2)
-                .then(if (still) Modifier else Modifier.animateContentSize(tween(300))).padding(12.dp)) {
-                Text(stringResource(R.string.wb_wait), style = SnType.overline, color = sn.mut)
-                Spacer(Modifier.height(4.dp))
-                androidx.compose.animation.Crossfade(tip % tips.size, animationSpec = tween(if (still) 0 else 600), label = "tip") { i ->
-                    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                        Text(tips[i].first, style = SnType.label, color = sn.ink)
-                        Text(tips[i].second, style = SnType.caption, color = sn.mut)
-                    }
-                }
-            }
             Text(stringResource(R.string.wb_sub), style = SnType.micro, color = sn.mut)
             NotifyExplore(onExplore)
         }
@@ -664,16 +671,41 @@ private fun WritingBanner(vm: SessionViewModel, onExplore: () -> Unit) {
 @Composable
 private fun NotifyExplore(onExplore: () -> Unit) {
     val sn = LocalSn.current
-    Column(Modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("🔔 " + stringResource(R.string.wait_notify), style = SnType.body, color = sn.ink)
-        com.skinnova.app.ui.components.OutlineButton(stringResource(R.string.wait_explore), Modifier.fillMaxWidth()) { onExplore() }
+    Column(Modifier.fillMaxWidth()) {
+        Text("🔔 " + stringResource(R.string.wait_notify), style = SnType.caption, color = sn.mut)
+        Box(Modifier.fillMaxWidth().heightIn(min = 48.dp).clip(RoundedCornerShape(12.dp)).clickable(role = Role.Button) { onExplore() },
+            contentAlignment = Alignment.CenterStart) { Text(stringResource(R.string.wait_explore) + "  →", style = SnType.label, color = sn.accT) }
+        KeepRunningTip(compact = true)   // the notification only arrives if the phone lets SkinNova run in the background
     }
 }
 
-/** Every point of every reviewed lesson as (lesson title, point), in the app language, shuffled once per screen. */
-private fun lessonTips(ctx: android.content.Context, lang: String): List<Pair<String, String>> = runCatching {
-    com.skinnova.app.features.FeatureContent.load(ctx, "lessons")["lessons"]!!.jsonArray.flatMap { l ->
-        val o = l.jsonObject; val t = com.skinnova.app.features.FeatureContent.t(o["title"]!!.jsonObject, lang)
-        o["points"]!!.jsonArray.map { t to com.skinnova.app.features.FeatureContent.t(it.jsonObject, lang) }
-    }.shuffled()
-}.getOrDefault(emptyList())
+
+@Composable
+private fun rowName(r: com.skinnova.app.features.ShownRows.Row): String =
+    stringResource(if (r.leaf) com.skinnova.app.ui.components.leafNameRes(r.key) ?: R.string.grp_other else categoryNameRes(r.key))
+
+/**
+ * The analysis, written by the app from what the photo model found (owner 2026-12-20: "a proper analysis, not my own answers back"):
+ * the closest match and how sure the photo model is, its typical signs, how serious it usually is and whether it spreads, and the
+ * runner-up. Texts from strings.xml and assets/care/about.json (EN/HI/KN). Null when nothing specific stood out ("other" still leads).
+ */
+@Composable
+private fun analysisText(rows: List<com.skinnova.app.features.ShownRows.Row>, lang: String): String? {
+    val top = rows.firstOrNull()?.takeIf { it.key != "other" } ?: return null
+    val ctx = androidx.compose.ui.platform.LocalContext.current
+    val e = remember(top.key, lang) { com.skinnova.app.care.AboutDb.get(ctx, top.key, lang) }
+    val name = rowName(top)
+    val second = rows.getOrNull(1)?.takeIf { it.key != "other" }?.let { rowName(it) }
+    val parts = ArrayList<String>()
+    if (top.key == "normal_skin") parts += stringResource(R.string.an_healthy)
+    else {
+        parts += stringResource(when { top.p >= 0.7 -> R.string.an_looks_high; top.p >= 0.4 -> R.string.an_looks_mid; else -> R.string.an_looks_low }, name)
+        e?.signs?.take(2)?.takeIf { it.isNotEmpty() }?.let { parts += stringResource(R.string.an_signs, it.joinToString("; ")) }
+        if (e != null) {
+            parts += stringResource(when (e.level) { "mild" -> R.string.ab_level_mild; "treat" -> R.string.ab_level_treat; "serious" -> R.string.ab_level_serious; else -> R.string.ab_level_varies })
+            parts += stringResource(when (e.spread) { "yes" -> R.string.ab_spread_yes; "no" -> R.string.ab_spread_no; else -> R.string.ab_spread_some })
+        }
+    }
+    if (second != null) parts += stringResource(R.string.an_also, second)
+    return parts.joinToString(" ")
+}

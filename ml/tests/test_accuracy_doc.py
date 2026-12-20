@@ -6,4 +6,4 @@ def test_accuracy_page_is_what_the_reports_say(): assert (REPO / "docs/accuracy.
 
 
 def test_readme_points_to_it_and_states_the_limits():
-    r = (REPO / "README.md").read_text(); assert "docs/accuracy.md" in r and "never rules cancer out" in r and "Not adopted as the default" in r
+    r = (REPO / "README.md").read_text(); assert "docs/accuracy.md" in r and "never rules cancer out" in r and "Max is not the default" in r and "V8-PAIR" in r

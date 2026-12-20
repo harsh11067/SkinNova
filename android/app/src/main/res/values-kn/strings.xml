@@ -192,7 +192,7 @@
     <string name="res_unc_low">ಸಾಕಷ್ಟು ಹೊಂದಿಕೆಯಾಗಿದೆ</string>
     <string name="res_unc_moderate">ಸ್ವಲ್ಪ ಅನಿಶ್ಚಿತ</string>
     <string name="res_unc_high">ತುಂಬಾ ಅನಿಶ್ಚಿತ</string>
-    <string name="res_explanation">ವಿವರಣೆ</string>
+    <string name="res_explanation">ವಿಶ್ಲೇಷಣೆ</string>
     <string name="res_help">ಏನು ಸಹಾಯ ಮಾಡುತ್ತದೆ</string>
     <string name="res_care">ಸಾಮಾನ್ಯ ಆರೈಕೆ ಮಾಹಿತಿ</string>
     <string name="res_basic_mode">ಮೂಲ ವಿಧಾನ: AI ವಿವರಣೆ ಲಭ್ಯವಿಲ್ಲ, ಆದ್ದರಿಂದ ಈ ಫಲಿತಾಂಶ ಚಿತ್ರ ಮಾದರಿ, ಸಮಸ್ಯೆಗಳ ಟಿಪ್ಪಣಿ ಮತ್ತು ಸುರಕ್ಷತಾ ನಿಯಮಗಳಿಂದ ಮಾತ್ರ.</string>
@@ -209,11 +209,11 @@
     <string name="res_tts_missing">ಕೇಳಲು ಸಿಸ್ಟಮ್ ಸೆಟ್ಟಿಂಗ್ಸ್‌ನಲ್ಲಿ ಧ್ವನಿಯನ್ನು ಸ್ಥಾಪಿಸಿ.</string>
     <string name="disclaimer">ಇದು ರೋಗನಿರ್ಣಯವಲ್ಲ. SkinNova ಪ್ರಾಥಮಿಕ, ಶೈಕ್ಷಣಿಕ ಮಾಹಿತಿ ನೀಡುತ್ತದೆ. ನಿಖರ ನಿರ್ಣಯಕ್ಕೆ ಚರ್ಮರೋಗ ತಜ್ಞರನ್ನು ಸಂಪರ್ಕಿಸಿ.</string>
     <string name="tier_LOW">ಕಡಿಮೆ ಆತಂಕ</string>
-    <string name="tier_MODERATE">ಶೀಘ್ರದಲ್ಲಿ ವೈದ್ಯರನ್ನು ಕಾಣಿ</string>
+    <string name="tier_MODERATE">ಮಧ್ಯಮ ಆತಂಕ</string>
     <string name="tier_HIGH">ಈ ವಾರ ವೈದ್ಯರನ್ನು ಕಾಣಿ</string>
     <string name="tier_URGENT">ಇಂದೇ ಚಿಕಿತ್ಸೆ ಪಡೆಯಿರಿ</string>
     <string name="tier_adv_LOW">ಗಮನಿಸಿ, ಮೃದುವಾಗಿ ಆರೈಕೆ ಮಾಡಿ. ಹರಡಿದರೆ, ನೋವಾದರೆ ಅಥವಾ 2 ವಾರದಲ್ಲಿ ಸುಧಾರಿಸದಿದ್ದರೆ ವೈದ್ಯರನ್ನು ಕಾಣಿ.</string>
-    <string name="tier_adv_MODERATE">1–2 ವಾರದೊಳಗೆ ವೈದ್ಯರನ್ನು ಕಾಣಿ, ಹೆಚ್ಚಾದರೆ ಇನ್ನೂ ಬೇಗ.</string>
+    <string name="tier_adv_MODERATE">ತುರ್ತು ಅಲ್ಲ. ಕೆಳಗಿನ ಆರೈಕೆ ಕ್ರಮಗಳನ್ನು ಈಗಲೇ ಆರಂಭಿಸಿ, 1–2 ವಾರದೊಳಗೆ ವೈದ್ಯರನ್ನು ಕಾಣಲು ಯೋಜಿಸಿ — ಹೆಚ್ಚಾದರೆ ಇನ್ನೂ ಬೇಗ.</string>
     <string name="tier_adv_HIGH">ಕೆಲವೇ ದಿನಗಳಲ್ಲಿ ವೈದ್ಯರನ್ನು ಅಥವಾ ಚರ್ಮರೋಗ ತಜ್ಞರನ್ನು ಕಾಣಿ.</string>
     <string name="tier_adv_URGENT">ಇಂದೇ ವೈದ್ಯಕೀಯ ಚಿಕಿತ್ಸೆ ಪಡೆಯಿರಿ. ತುಂಬಾ ಅಸ್ವಸ್ಥ ಎನಿಸಿದರೆ ತುರ್ತು ಚಿಕಿತ್ಸೆಗೆ ಹೋಗಿ.</string>
     <string name="rf_r1">ನೋವಿರುವ ಅಥವಾ ಹರಡುವ ದದ್ದಿನ ಜೊತೆ ಜ್ವರ ಅಥವಾ ಅಸ್ವಸ್ಥತೆ ಇದ್ದರೆ ಸೋಂಕು ಇರಬಹುದು. ಇಂದೇ ಚಿಕಿತ್ಸೆ ಪಡೆಯಿರಿ.</string>
@@ -672,8 +672,8 @@
     <string name="con_scale">ಹೊಟ್ಟು</string>
     <string name="con_plaque">ಉಬ್ಬಿದ ಚಪ್ಪಟೆ ಜಾಗ</string>
     <string name="con_redness">ಕೆಂಪು</string>
-    <string name="pk_title">ಫೋಟೋ ಮಾದರಿ</string>
-    <string name="pk_builtin">ಆ್ಯಪ್‌ನ ಒಳಗಿನ ಮಾದರಿ ಬಳಸಲಾಗುತ್ತಿದೆ.</string>
+    <string name="pk_title">Compact ಮಾದರಿಯ ನವೀಕರಣಗಳು</string>
+    <string name="pk_builtin">SkinNova Compact ಆ್ಯಪ್‌ನೊಂದಿಗೆ ಬಂದ ಆವೃತ್ತಿ.</string>
     <string name="pk_version">ಮಾದರಿ ಪ್ಯಾಕ್ %1$d ಬಳಸಲಾಗುತ್ತಿದೆ.</string>
     <string name="pk_install">ಫೈಲ್‌ನಿಂದ ನವೀಕರಿಸಿ</string>
     <string name="pk_back">ಹಿಂದಿನ ಮಾದರಿಗೆ ಮರಳಿ</string>
@@ -732,7 +732,7 @@
     <string name="pm_title">ಫೋಟೋ ಮಾದರಿ</string>
     <string name="pm_title_short">ಫೋಟೋ ಮಾದರಿ</string>
     <string name="pm_body">ನಿಮ್ಮ ಫೋಟೋಗಳನ್ನು ಯಾವ ಮಾದರಿ ನೋಡಬೇಕು ಎಂದು ಆಯ್ಕೆಮಾಡಿ. ದೊಡ್ಡ ಮಾದರಿಗಳು ಹೆಚ್ಚು ನಿಖರ, ಆದರೆ ನಿಧಾನ ಮತ್ತು ಹೆಚ್ಚು ಮೆಮೊರಿ ಬೇಕು. ಯಾವಾಗ ಬೇಕಾದರೂ ಬದಲಿಸಬಹುದು.</string>
-    <string name="pm_compact">SkinNova Compact (EfficientNet-B0)</string>
+    <string name="pm_compact">SkinNova Compact</string>
     <string name="pm_pair">SkinNova Advanced (DINOv2)</string>
     <string name="pm_full">SkinNova Max (DINOv2 + MedSigLIP)</string>
     <string name="pm_compact_sub">ಮೂಲ, ಆ್ಯಪ್‌ನಲ್ಲೇ ಇರುವ ಮಾದರಿ: ಚಿಕ್ಕದು ಮತ್ತು ವೇಗ. ಪ್ರತಿ ಫೋನ್‌ನಲ್ಲೂ ನಡೆಯುತ್ತದೆ ಮತ್ತು ಬೇಗ ಮೊದಲ ನೋಟ ಕೊಡುತ್ತದೆ.</string>
@@ -745,7 +745,7 @@
     <string name="pm_suggested">ಈ ಫೋನ್‌ಗೆ ಸೂಚಿಸಲಾಗಿದೆ</string>
     <string name="pm_builtin">ಆ್ಯಪ್‌ನಲ್ಲೇ ಇದೆ</string>
     <string name="pm_ready">ಡೌನ್‌ಲೋಡ್ ಆಗಿದೆ, ಸಿದ್ಧ</string>
-    <string name="pm_need">ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಕು: %1$s (%2$d ಫೈಲ್‌ಗಳು)</string>
+    <string name="pm_need">ಡೌನ್‌ಲೋಡ್ ಮಾಡಬೇಕು: %1$s (ಫೈಲ್‌ಗಳು: %2$d)</string>
     <string name="pm_download">ಫೈಲ್ %1$d / %2$d ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (%3$s)</string>
     <string name="pm_import">ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ಇಂಪೋರ್ಟ್ ಮಾಡಿ</string>
     <string name="pm_use">ಈ ಮಾದರಿ ಬಳಸಿ</string>
@@ -753,9 +753,9 @@
     <string name="pm_fallback">ನೀವು ಆರಿಸಿದ ಮಾದರಿ ಇನ್ನೂ ಪೂರ್ಣವಾಗಿಲ್ಲ, ಆದ್ದರಿಂದ ಸಿದ್ಧವಿರುವ ಮುಂದಿನ ಮಾದರಿ ನಿಮ್ಮ ಫೋಟೋ ನೋಡುತ್ತದೆ.</string>
     <string name="pm_no_browser">ಡೌನ್‌ಲೋಡ್ ತೆರೆಯಲು ಬ್ರೌಸರ್ ಸಿಗಲಿಲ್ಲ. ಯಾವುದೇ ಸಾಧನದಲ್ಲಿ GitHub ನಲ್ಲಿ SkinNova ರಿಲೀಸ್ ಪುಟ ತೆರೆಯಿರಿ.</string>
     <string name="pm_import_done">%1$d ಫೈಲ್(ಗಳು) ಪರಿಶೀಲಿಸಿ ಇನ್‌ಸ್ಟಾಲ್ ಮಾಡಲಾಗಿದೆ.</string>
-    <string name="pm_how">ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ: ಪ್ರತಿ ಡೌನ್‌ಲೋಡ್ ಬಟನ್ ಫೈಲ್ ಅನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ — SkinNova ತಾನೇ ಎಂದೂ ಇಂಟರ್ನೆಟ್ ಬಳಸುವುದಿಲ್ಲ. ಡೌನ್‌ಲೋಡ್ ಮುಗಿದಾಗ "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ಇಂಪೋರ್ಟ್ ಮಾಡಿ" ಒತ್ತಿ, Downloads ನಲ್ಲಿ ಆರಿಸಿ. ಬಳಸುವ ಮೊದಲು ಪ್ರತಿ ಫೈಲ್ ಪರಿಶೀಲಿಸಲಾಗುತ್ತದೆ. ಹೊಸ ಆಯ್ಕೆ ನಿಮ್ಮ ಮುಂದಿನ ಫೋಟೋದಿಂದ ಅನ್ವಯಿಸುತ್ತದೆ.</string>
+    <string name="pm_how">ಹೇಗೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ: ಡೌನ್‌ಲೋಡ್ ಬಟನ್ ಫೈಲ್ ಅನ್ನು ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ತೆರೆಯುತ್ತದೆ (SkinNova ತಾನೇ ಎಂದೂ ಇಂಟರ್ನೆಟ್ ಬಳಸುವುದಿಲ್ಲ). ಡೌನ್‌ಲೋಡ್ ಮುಗಿದಾಗ Open ಅಥವಾ "ಡೌನ್‌ಲೋಡ್ ಪೂರ್ಣ" ಸೂಚನೆ ಒತ್ತಿ, "SkinNova ಗೆ ಸೇರಿಸಿ" ಆರಿಸಿ: ಫೈಲ್ ತಾನಾಗಿಯೇ ಪರಿಶೀಲಿಸಿ ಸೇರಿಸಲಾಗುತ್ತದೆ. ಇನ್ನೊಂದು ದಾರಿ: "ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಫೈಲ್‌ಗಳನ್ನು ಇಂಪೋರ್ಟ್ ಮಾಡಿ". ಹೊಸ ಆಯ್ಕೆ ನಿಮ್ಮ ಮುಂದಿನ ಫೋಟೋದಿಂದ ಅನ್ವಯಿಸುತ್ತದೆ.</string>
     <string name="setup_browser">ನಿಮ್ಮ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ (%1$s)</string>
-    <string name="setup_browser_hint">SkinNova ಗೆ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಬ್ರೌಸರ್ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ. ಮುಗಿದಾಗ ಹಿಂತಿರುಗಿ, "ಮಾದರಿ ಫೈಲ್ ಇಂಪೋರ್ಟ್" ಒತ್ತಿ, Downloads ನಲ್ಲಿ ಆರಿಸಿ.</string>
+    <string name="setup_browser_hint">SkinNova ಗೆ ಇಂಟರ್ನೆಟ್ ಇಲ್ಲ, ಆದ್ದರಿಂದ ನಿಮ್ಮ ಬ್ರೌಸರ್ ಫೈಲ್ ಡೌನ್‌ಲೋಡ್ ಮಾಡುತ್ತದೆ. ಮುಗಿದಾಗ Open (ಅಥವಾ ಡೌನ್‌ಲೋಡ್ ಸೂಚನೆ) ಒತ್ತಿ, "SkinNova ಗೆ ಸೇರಿಸಿ" ಆರಿಸಿ: ಮಾದರಿ ತಾನಾಗಿಯೇ ಪರಿಶೀಲಿಸಿ ಸೇರಿಸಲಾಗುತ್ತದೆ. ಅಥವಾ ಹಿಂತಿರುಗಿ "ಮಾದರಿ ಫೈಲ್ ಇಂಪೋರ್ಟ್" ಒತ್ತಿ.</string>
     <string name="upd_title">ಅಪ್‌ಡೇಟ್‌ಗಳು</string>
     <string name="upd_body">ನಿಮ್ಮಲ್ಲಿ ಆವೃತ್ತಿ %1$s ಇದೆ. SkinNova ಇಂಟರ್ನೆಟ್ ಇಲ್ಲದೆ ಕೆಲಸ ಮಾಡುತ್ತದೆ, ಆದ್ದರಿಂದ ಹೊಸ ಆವೃತ್ತಿಗಳನ್ನು ತಾನೇ ಪರಿಶೀಲಿಸಲು ಆಗುವುದಿಲ್ಲ.</string>
     <string name="upd_check">ಅಪ್‌ಡೇಟ್ ಪರಿಶೀಲಿಸಿ (GitHub ತೆರೆಯುತ್ತದೆ)</string>
@@ -784,6 +784,31 @@
     <string name="ab_when_raised">ನಿಮ್ಮ ಉತ್ತರಗಳು ಮತ್ತು ಫೋಟೋದಿಂದಾಗಿ, ಈ ಸಮಸ್ಯೆಗೆ ಸಾಮಾನ್ಯಕ್ಕಿಂತ ಬೇಗ.</string>
     <string name="ab_doctor_ok">ಚಿಂತೆಯಿದ್ದರೆ ವೈದ್ಯರನ್ನು ಕಾಣುವುದು ಯಾವಾಗಲೂ ಸರಿ — ಕಾಯಬೇಕಿಲ್ಲ.</string>
     <string name="ab_draft">DermNet, NHS, AAD ಮತ್ತು WHO ಪುಟಗಳ ಆಧಾರದ ಕರಡು; ಇನ್ನೂ ವೈದ್ಯರು ಪರಿಶೀಲಿಸಿಲ್ಲ.</string>
+    <string name="inbox_label">SkinNova ಗೆ ಸೇರಿಸಿ</string>
+    <string name="inbox_title">ಮಾದರಿ ಫೈಲ್ ಸೇರಿಸಲಾಗುತ್ತಿದೆ</string>
+    <string name="inbox_photo_work">ಫೋಟೋ ಮಾದರಿ ಫೈಲ್ ಪರಿಶೀಲಿಸಿ ನಕಲಿಸಲಾಗುತ್ತಿದೆ…</string>
+    <string name="inbox_ai_work">AI ಮಾದರಿಯನ್ನು ಪರಿಶೀಲಿಸಿ ನಕಲಿಸಲಾಗುತ್ತಿದೆ… %1$d %%</string>
+    <string name="inbox_keep">ಮುಗಿಯುವವರೆಗೆ ಈ ಪರದೆಯನ್ನು ತೆರೆದಿಡಿ (AI ಮಾದರಿಗೆ 2 ನಿಮಿಷಗಳವರೆಗೆ).</string>
+    <string name="inbox_photo_ready">%1$s ಸಿದ್ಧವಾಗಿದೆ ಮತ್ತು ಈಗ ಬಳಕೆಯಲ್ಲಿದೆ. ಇದನ್ನು ಪ್ರೊಫೈಲ್ → ಫೋಟೋ ಮಾದರಿ ಯಲ್ಲಿ ಬದಲಿಸಬಹುದು.</string>
+    <string name="inbox_photo_more">ಫೈಲ್ ಸೇರಿಸಲಾಗಿದೆ. %1$s ಗೆ ಇನ್ನೂ ಬೇಕಾದ ಫೈಲ್‌ಗಳು: %2$d. ಅವುಗಳನ್ನು ಪ್ರೊಫೈಲ್ → ಫೋಟೋ ಮಾದರಿ ಯಲ್ಲಿ ಅದರ ಕಾರ್ಡ್‌ನಿಂದ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
+    <string name="inbox_ai_ready">AI ಮಾದರಿ ಸಿದ್ಧವಾಗಿದೆ. SkinNova ತೆರೆಯಿರಿ: ಅದು ನಿಮ್ಮ ಫೋನ್‌ಗಾಗಿ ಮಾದರಿಯನ್ನು ಒಮ್ಮೆ ಸಿದ್ಧಪಡಿಸುತ್ತದೆ (ಸುಮಾರು 2 ನಿಮಿಷ).</string>
+    <string name="inbox_delete">SkinNova ತನ್ನದೇ ನಕಲನ್ನು ಇಟ್ಟುಕೊಳ್ಳುತ್ತದೆ, ಆದ್ದರಿಂದ ಜಾಗ ಖಾಲಿ ಮಾಡಲು Downloads ನಿಂದ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿದ ಫೈಲ್ ಅಳಿಸಬಹುದು.</string>
+    <string name="inbox_not_model">ಇದು SkinNova ಮಾದರಿ ಫೈಲ್ ಅಲ್ಲ. ಏನನ್ನೂ ಸೇರಿಸಲಾಗಿಲ್ಲ.</string>
+    <string name="inbox_wrong">ಈ ಫೈಲ್ ಪರಿಶೀಲನೆಯಲ್ಲಿ ಪಾಸಾಗಲಿಲ್ಲ (ಡೌನ್‌ಲೋಡ್ ವೇಳೆ ಹಾಳಾಗಿದೆ ಅಥವಾ ಬದಲಾಗಿದೆ). ಏನನ್ನೂ ಸೇರಿಸಲಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ಮತ್ತೆ ಡೌನ್‌ಲೋಡ್ ಮಾಡಿ.</string>
+    <string name="inbox_space">ಈ ಫೋನ್‌ನಲ್ಲಿ ಸಾಕಷ್ಟು ಖಾಲಿ ಜಾಗವಿಲ್ಲ. ಸುಮಾರು %1$s ಬೇಕು.</string>
+    <string name="inbox_io">ಫೈಲ್ ಓದಲು ಆಗಲಿಲ್ಲ. ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ, ಅಥವಾ ಪ್ರೊಫೈಲ್ → ಫೋಟೋ ಮಾದರಿ ಯಲ್ಲಿ ಇಂಪೋರ್ಟ್ ಬಳಸಿ.</string>
+    <string name="inbox_open">SkinNova ತೆರೆಯಿರಿ</string>
+    <string name="inbox_done">ಮುಗಿದಿದೆ</string>
+    <string name="res_leaf_why">ಫೋಟೋದಲ್ಲಿ ಅತ್ಯಂತ ಹತ್ತಿರದ ಹೊಂದಾಣಿಕೆ. ಸಾಮಾನ್ಯ ಲಕ್ಷಣ: %1$s.</string>
+    <string name="an_looks_high">ಫೋಟೋದಲ್ಲಿ ಅತ್ಯಂತ ಹತ್ತಿರದ ಹೊಂದಾಣಿಕೆ: %1$s. ಫೋಟೋ ಮಾದರಿ ಇದರ ಬಗ್ಗೆ ಸಾಕಷ್ಟು ಖಚಿತವಾಗಿದೆ.</string>
+    <string name="an_looks_mid">ಫೋಟೋದಲ್ಲಿ ಅತ್ಯಂತ ಹತ್ತಿರದ ಹೊಂದಾಣಿಕೆ: %1$s. ಫೋಟೋ ಮಾದರಿ ಸಂಪೂರ್ಣ ಖಚಿತವಾಗಿಲ್ಲ.</string>
+    <string name="an_looks_low">ಫೋಟೋ %1$s ಗೆ ಅತ್ಯಂತ ಹತ್ತಿರವಿದೆ, ಆದರೆ ಫೋಟೋ ಮಾದರಿ ಖಚಿತವಾಗಿಲ್ಲ; ಇದನ್ನು ಸ್ಥೂಲ ಅಂದಾಜು ಎಂದು ತಿಳಿಯಿರಿ.</string>
+    <string name="an_signs">ಸಾಮಾನ್ಯ ಲಕ್ಷಣಗಳು: %1$s.</string>
+    <string name="an_also">ಇದು ಹೀಗೂ ಇರಬಹುದು: %1$s.</string>
+    <string name="an_healthy">ಫೋಟೋದಲ್ಲಿ ಚರ್ಮ ಆರೋಗ್ಯವಾಗಿ ಕಾಣುತ್ತದೆ. ಫೋಟೋದಲ್ಲಿ ಕಾಣದ ಏನಾದರೂ ತೊಂದರೆ ಕೊಡುತ್ತಿದ್ದರೆ, ಆ ಜಾಗದ ಹತ್ತಿರದ ಫೋಟೋ ತೆಗೆಯಿರಿ.</string>
+    <string name="why_photo_named">ಫೋಟೋದಿಂದ ಇದನ್ನು ತಳ್ಳಿಹಾಕಲಾಗದು: %1$s. ಇದಕ್ಕೆ ಯಾವಾಗಲೂ ಕನಿಷ್ಠ ಈ ಮಟ್ಟ ಸಿಗುತ್ತದೆ, ಆದ್ದರಿಂದ ವೈದ್ಯರು ಪರಿಶೀಲಿಸಬಹುದು.</string>
+    <string name="why_photo_compact">ಪ್ರತಿ ಫೋಟೋವನ್ನು ಮರುಪರಿಶೀಲಿಸುವ ವೇಗದ ಫೋಟೋ ಮಾದರಿ (SkinNova Compact) ಇದನ್ನು ತಳ್ಳಿಹಾಕಲಾರದು: %1$s. ಇದಕ್ಕೆ ಯಾವಾಗಲೂ ಕನಿಷ್ಠ ಈ ಮಟ್ಟ ಸಿಗುತ್ತದೆ, ಆದ್ದರಿಂದ ವೈದ್ಯರು ಪರಿಶೀಲಿಸಬಹುದು.</string>
+    <string name="an_level_because">ಸಲಹೆಯ ಮಟ್ಟ ಇದಕ್ಕೆ ಮಾತ್ರ ಬೇಕಾದುದಕ್ಕಿಂತ ಹೆಚ್ಚಿದೆ, ಏಕೆಂದರೆ ಫೋಟೋದಿಂದ ಇದನ್ನು ತಳ್ಳಿಹಾಕಲಾಗದು: %1$s (ಕೆಳಗೆ ನೋಡಿ).</string>
     <string-array name="tips">
         <item>ಪ್ರತಿದಿನ ಸನ್‌ಸ್ಕ್ರೀನ್ ಬಳಸಿ, ಕಿಟಕಿಯ ಬಳಿ ಒಳಗಿದ್ದರೂ.</item>
         <item>ಸ್ನಾನದ 3 ನಿಮಿಷದೊಳಗೆ ಮಾಯಿಶ್ಚರೈಸರ್ ಹಚ್ಚಿ, ತೇವ ಉಳಿಯುತ್ತದೆ.</item>

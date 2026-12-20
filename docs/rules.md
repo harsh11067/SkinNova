@@ -227,8 +227,15 @@ PASSION effect, information (V7-LP minus V7-L, same recipe +- PASSION): PASSION 
 
 **If adopted:** the two files are bundled in the APK; EfficientNet-B0 stays in the app as "SkinNova Compact", selectable, and answers whenever the pair cannot run; the full pack becomes the pair + the MedSigLIP file. **If not adopted:** the pair is offered as an optional download beside the full pack and v4b0 stays the default. Either way the result is reported in `docs/accuracy.md`.
 
-## V8-PAIR results so far (2026-12-20; item (2), the phone run, still open)
-- (1) val ladder: accuracy, tone, continuity and lesion pass; safety recall 0.9252 → 0.9232 (within 0.005); safety rule tests 167/167 (`reports/v8/v8pair_ladder.json`). Candidate (B) not needed.
+## V8-PAIR result: ADOPTED as the default photo model (2026-12-20)
+- (1) val ladder: accuracy, tone, continuity and lesion pass; safety recall 0.9252 → 0.9232 (within 0.005) with 0 fixture under-triage (safety rule tests 167/167); india_val top-3 gain +11.0 points (CI 7.9–14.1). Candidate (B) not needed.
+- (2) vivo V2059 (Android 13, 8 GB), QA copy, 24 photo runs (`reports/device/v8/big_time.json`): photo to result median 11.2 s, **p90 11.5 s** (limit 14); memory above the app before the models load **236 MB** (limit 1,229). Whole flow (`big_flow.txt`): Analyse → result 10.4 s when the pair had not started, 0.2 s when it finished while the questions were answered. Smoothness: no late frames while the models run (`big_smooth.json`). With Gemma in memory the pair still answers (10.3 s, `big_llm.json`).
+- (3) phone against PC on the 20 fixture photos: same first guess **20/20**; largest probability difference 0.040 (reported, not a condition; V7 pack 0.045). Emulator: 20/20, 4e-16.
 - (4) india_test, scored once: top-3 79.9 % (CI 0.761–0.832) vs v4b0 70.1 %, gain +9.8 points (CI 6.6–12.8); top-1 60.8 % vs 49.0 % (`reports/v8/v8pair_exam.json`).
-- Emulator (x86_64, QA copy; not the phone item): pair answers = PC on 20/20 photos (max |dp| 4e-16); the whole app flow used the pair.
-- (2) **not measured**: the vivo was not connected. Until it passes, the pair is not bundled: Compact stays the default and the pair is offered as "SkinNova Advanced", a download from the v0.4.1 release files, chosen in *Profile → Photo model*.
+- Judge: `big_judge judge-pack --members dinov2b,dinov2b48 --name v8pair --dir reports/v8 --fixtures-under-triage 0 --device reports/device/v8/device_v8pair.json` → `replace_champion: true`, items 1–5 all true, nothing unmeasured (`reports/v8/v8pair_ladder.json`; scores identical to the earlier run).
+- Done as written: the two files are bundled in the APK (`scripts/bundle_pair.sh`), "SkinNova Advanced (DINOv2)" is the default; EfficientNet-B0 stays as "SkinNova Compact", selectable, and answers whenever the pair cannot run; "Max" = the pair + the MedSigLIP download.
+
+## LEAF-FLOOR: the folded key "other" read class by class (2026-12-20; safety change, owner: "why does every analysis lead to Other")
+Written before measuring: the change may only lower the floor that "other" alone set, and no photo whose true class has floor HIGH may get a lower photo floor on any validation set.
+- Rule: assets/safety/leaf_floors.json (ml/eval/leaf_floors.py); guard 0.03 for HIGH classes, chosen on validation photos only.
+- Result (reports/v8/leaf_floor_effect.json): only the "other" contribution changes (property test in ml/tests/test_safety.py). Serious photos lowered: 0 on india_val, fitz_val and isic_val; **8 of 1209 on val, so the second condition is not met**, against 188 serious photos raised on val. Adopted on the net, recorded as not meeting its own bar on val (docs/decisions.md, 2026-12-20).

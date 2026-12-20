@@ -4,7 +4,7 @@ import android.content.Context
 
 /**
  * Which photo model answers (owner's request 2026-12-20, docs/rules.md V8-PAIR):
- * - COMPACT: the built-in EfficientNet-B0 (v4b0), small and fast, always present;
+ * - COMPACT: "SkinNova Compact", the built-in v4b0 model, small and fast, always present;
  * - PAIR:    DINOv2-35 + DINOv2-48 (assets/cv/pair.json), bundled in the APK when V8-PAIR adopted it, otherwise downloaded and imported;
  * - FULL:    the pair + MedSigLIP (assets/cv/big.json, the V7 pack).
  * The user picks one in Profile; a set that is not (fully) there falls back to the next smaller one that is, and COMPACT always answers
@@ -21,10 +21,10 @@ class PhotoModels(private val ctx: Context, val pair: BigPair, val full: BigPair
     /** Every file any set accepts, by name (the pair's two files are also the full pack's first two). */
     val known: Map<String, BigModel> get() = (pair.spec?.models.orEmpty() + full.spec?.models.orEmpty()).associateBy { it.file }
 
-    /** The default for a phone that never chose: the pair when this APK carries it, otherwise COMPACT. Users of 0.4.x who had the large models
-     *  switched on keep them (their old switch, prefs "big_models"/"use"). */
+    /** The default for a phone that never chose: the pair when this APK carries it and the phone has 4 GB or more (the same line as [PhotoChoice.suggest]),
+     *  otherwise COMPACT. Users of 0.4.x who had the large models switched on keep them (their old switch, prefs "big_models"/"use"). */
     val default: Choice get() = PhotoChoice.default(pairBundled = pair.spec?.models?.let { ms -> ms.isNotEmpty() && ms.all(pair::bundled) } == true,
-        hadFullOn = ctx.getSharedPreferences("big_models", Context.MODE_PRIVATE).getBoolean("use", true) && full.available)
+        hadFullOn = ctx.getSharedPreferences("big_models", Context.MODE_PRIVATE).getBoolean("use", true) && full.available, ramMb = totalRamMb())
 
     var choice: Choice
         get() = prefs.getString("choice", null)?.let { runCatching { Choice.valueOf(it) }.getOrNull() } ?: default
@@ -70,9 +70,9 @@ class PhotoModels(private val ctx: Context, val pair: BigPair, val full: BigPair
 
 /** Pure parts (JVM-tested). */
 object PhotoChoice {
-    fun default(pairBundled: Boolean, hadFullOn: Boolean): PhotoModels.Choice = when {
+    fun default(pairBundled: Boolean, hadFullOn: Boolean, ramMb: Long = 0): PhotoModels.Choice = when {
         hadFullOn -> PhotoModels.Choice.FULL
-        pairBundled -> PhotoModels.Choice.PAIR
+        pairBundled && suggest(ramMb) == PhotoModels.Choice.PAIR -> PhotoModels.Choice.PAIR
         else -> PhotoModels.Choice.COMPACT
     }
     /** The set that answers: the chosen one if it is there, else the next smaller one that is; COMPACT always is. */
@@ -80,6 +80,12 @@ object PhotoChoice {
         c == PhotoModels.Choice.FULL && full -> PhotoModels.Choice.FULL
         c != PhotoModels.Choice.COMPACT && pair -> PhotoModels.Choice.PAIR
         else -> PhotoModels.Choice.COMPACT
+    }
+    /** After [file] was added from outside (browser "Open with", Share): the set it completes, the larger first; null when that set still misses files. */
+    fun completes(file: String, pairFiles: Set<String>, fullFiles: Set<String>, pairOk: Boolean, fullOk: Boolean): PhotoModels.Choice? = when {
+        file in fullFiles && fullOk -> PhotoModels.Choice.FULL
+        file in pairFiles && pairOk -> PhotoModels.Choice.PAIR
+        else -> null
     }
     /** Which accepted file a picked file is, by its exact size (sizes are distinct, tested); the hash decides after copying. */
     fun match(all: List<BigModel>, bytes: Long): BigModel? = if (bytes <= 0) null else all.firstOrNull { it.bytes == bytes }

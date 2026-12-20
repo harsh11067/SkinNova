@@ -2,6 +2,19 @@
 
 Written by `ml/eval/accuracy_doc.py` from the files in `reports/`. The **final exam** is on `india_test`, photos kept out of every choice and scored once (2026-12-07). Everything else is on **validation** photos that were also used to choose models, so new photos score somewhat lower. SkinNova is not a diagnosis.
 
+## Default photo model since 0.5.0: SkinNova Advanced (two DINOv2-B models, int8, bundled)
+
+Adopted by the project's pre-registered rule V8-PAIR (`reports/v8/v8pair_ladder.json`: every item passed, nothing unmeasured). Indian test photos, scored once (766 photos, 415 patients):
+
+| 35 conditions (95 % CI) | SkinNova Compact | SkinNova Advanced (DINOv2 pair) |
+|---|---|---|
+| First guess | 49.0 % (44.8–53.4) | 60.8 % (56.5–64.8) |
+| Right one among three | 70.1 % (66.1–74.3) | 79.9 % (76.1–83.2) |
+| Right family | 58.5 % (54.3–62.5) | 69.2 % (65.2–73.1) |
+| Among three on Fitzpatrick III / IV / V–VI | 75.8 % / 67.9 % / 68.9 % | 84.7 % / 79.1 % / 76.7 % |
+
+Gain among three: 9.8 points (CI 6.6 to 12.8). On the vivo V2059: photo to result median 11.2 s, p90 11.5 s over 24 runs (limit 14 s), 236 MB above the app before it (limit 1,229 MB); after 15 s of answering questions the result appears 0.2 s after Analyze. Same first guess as the PC on 20/20 photos (largest probability difference 0.040). The sections below are the earlier V7 round: "Built-in model" there is SkinNova Compact and "Large pack" is SkinNova Max.
+
 ## Final exam: Indian test photos (DermaCon-IN, 766 photos, 415 patients, run once)
 
 | 35 conditions (95 % CI) | Built-in model (16 MB) | Large pack (optional) |

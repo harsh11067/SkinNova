@@ -14,7 +14,7 @@ No internet. No account. Nothing leaves the device.
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
 ![Gemma](https://img.shields.io/badge/Gemma%204%20E2B-LoRA%20fine--tuned-4285F4?logo=google&logoColor=white)
 ![LiteRT-LM](https://img.shields.io/badge/LiteRT--LM-on--device-FF6F00)
-![PyTorch](https://img.shields.io/badge/PyTorch-EfficientNet--B0-EE4C2C?logo=pytorch&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-SkinNova_Advanced_%2B_Compact-EE4C2C?logo=pytorch&logoColor=white)
 ![Offline](https://img.shields.io/badge/works-in%20airplane%20mode-111827)
 
 </div>
@@ -51,8 +51,11 @@ No internet. No account. Nothing leaves the device.
    floor: that result is on screen in about a second. The fine-tuned Gemma (greedy decoding, as evaluated) then writes
    ranked possible categories with reasons, uncertainty, what would help and self-care information, and replaces it in place.
    A one-time *Optimising for your phone* step after install/update builds the GPU cache up front.
-4. **Result** — red-flag banner (if any) → triage card (LOW / MODERATE / HIGH / URGENT, icon + text) → possible categories
-   with likelihood → uncertainty → explanation → next steps. Read-aloud and Hindi toggle.
+4. **Result** — red-flag banner (if any) → triage card (LOW / MODERATE / HIGH / URGENT, icon + text; "Why this advice level"
+   names the condition that set it) → possible conditions with likelihood, named among the 35 the photo models know (no
+   longer a catch-all "Other") → an analysis of the photo (closest match, how sure, typical signs, how serious, spreads or
+   not) → *About these possibilities*: precautions, how soon to see a doctor (today / days / 1–2 weeks / watch it) and
+   same-day warning signs → where to go. Read-aloud and Hindi toggle.
 5. **Home care & relief** — home remedies, food & lifestyle notes and pharmacy options for the leading possibility,
    checked against your profile (age, pregnancy, allergies, conditions); read aloud in English or Hindi.
 6. **Ask SkinNova** — ask follow-up questions ("Is it contagious?", "What should I avoid?") and get an on-device answer.
@@ -78,7 +81,7 @@ signs, care and when to see a doctor for each condition.
 ```mermaid
 flowchart LR
     P[📷 Photo] --> Q[Quality gate]
-    Q --> CV[Skin classifier<br/>EfficientNet-B0 · TFLite]
+    Q --> CV[Skin classifier<br/>SkinNova Advanced or Compact · TFLite]
     V[🗣️ Voice] --> T[Gemma transcribe] --> X[Field extraction<br/>evidence + topic checks]
     A[📝 Answers] --> R
     X --> R
@@ -90,14 +93,18 @@ flowchart LR
     TL[📈 Timeline photos] --> M[Align · segment · coin scale] --> TR
 ```
 
-- **Image model** — EfficientNet-B0 at 384 px, temperature-calibrated, averaged over 4 views, exported to TFLite (16 MB,
-  bundled), with a small head that points out four visible signs. A separate MobileNetV3 gate decides skin / not skin.
-- **Optional large pack** — DINOv2-B 35 classes (90 MB), DINOv2-B 48 classes (90 MB) and a fine-tuned MedSigLIP (435 MB),
-  int8: an optional download from Releases, imported in the app (*Profile → Large photo models*) and checked by SHA-256;
-  each user can switch them on or off. The MedSigLIP file is shared under Google's Health AI Developer Foundations terms
-  (notice and a copy of the terms come with it). They look at the photo one after the other while the questions are answered. They can add a cancer alert and never remove one, and
-  any failure falls back to the built-in model. Not adopted as the default: too slow on the phone (p90 35 s, limit 14 s) and
-  the lesion rule is missed by 0.0003 AUROC ([`docs/rules.md`](docs/rules.md), V7-FINAL).
+- **Image model (default since 0.5.0): SkinNova Advanced** — two DINOv2-B models (35 and 48 classes, int8, 90 MB each, 448 px),
+  bundled in the APK. India test top-3 79.9 % vs 70.1 % for SkinNova Compact (gain CI 6.6–12.8 points); on the vivo V2059
+  p90 11.5 s per photo and 236 MB more memory, mostly finished while the questions are answered
+  ([`docs/rules.md`](docs/rules.md), V8-PAIR, adopted 2026-12-20).
+- **SkinNova Compact** — a small convolutional network at 384 px, temperature-calibrated, averaged over 4 views, exported to TFLite (16 MB,
+  bundled), with a small head that points out four visible signs; under 1 s per photo, and the fallback whenever the pair
+  cannot run. A separate MobileNetV3 gate decides skin / not skin.
+- **SkinNova Max (optional)** — the pair plus a fine-tuned MedSigLIP (435 MB, int8), a download from Releases imported in the
+  app and checked by SHA-256. The MedSigLIP file is shared under Google's Health AI Developer Foundations terms (notice and a
+  copy of the terms come with it). Large models can add a cancer alert and never remove one, and any failure falls back to the
+  built-in model. Max is not the default: too slow on the phone (p90 35 s, limit 14 s) and the lesion rule is missed by
+  0.0003 AUROC ([`docs/rules.md`](docs/rules.md), V7-FINAL).
 - **Language model** — Gemma 4 E2B, LoRA (r = 16) trained on Kaggle T4 with Unsloth on 3.8 k task records (analysis,
   disagreement, red flags, voice extraction, timeline narration, Hindi translation, injection resistance), merged and
   exported to a 3.9 GB `.litertlm` with litert-torch. On the phone it reasons over the image model's calibrated scores
@@ -130,10 +137,10 @@ flowchart LR
    **[kumarharsh11067/skinnova-gemma4-e2b-litertlm](https://huggingface.co/kumarharsh11067/skinnova-gemma4-e2b-litertlm)**
    (direct link: https://huggingface.co/kumarharsh11067/skinnova-gemma4-e2b-litertlm/resolve/main/skinnova-e2b-v2.litertlm) — or Google's public stock [Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm), which the app also accepts.
 3. In SkinNova tap **Import model file** and pick it. The app verifies the SHA-256 and runs fully offline from then on.
-4. Optional: choose the photo model in *Profile → Photo model*. **SkinNova Compact (EfficientNet-B0)** is built in and fastest;
-   **SkinNova Advanced (DINOv2)** (2 files, 180 MB) and **SkinNova Max (DINOv2 + MedSigLIP)** (3 files, 620 MB, about 30 s per photo,
-   about 1.5 GB more memory) are more accurate. Each card has a Download button (opens the browser) and an Import button (opens
-   Downloads); files are checked by SHA-256 and you can switch or remove a model any time.
+4. The photo model (*Profile → Photo model*): **SkinNova Advanced (DINOv2)** is built in and the default (about 11 s per photo
+   on a vivo V2059, 236 MB more memory); **SkinNova Compact** is built in too and fastest (under 1 s);
+   **SkinNova Max (DINOv2 + MedSigLIP)** adds one 435 MB download (about 30 s per photo, about 1.5 GB more memory). Its card has a
+   Download button (opens the browser) and an Import button (opens Downloads); the file is checked by SHA-256. Switch any time.
 
 **Complete guide (phone, developer setup, where every file lives): [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md).**
 

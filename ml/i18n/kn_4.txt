@@ -1,5 +1,5 @@
-pk_title=ಫೋಟೋ ಮಾದರಿ
-pk_builtin=ಆ್ಯಪ್‌ನ ಒಳಗಿನ ಮಾದರಿ ಬಳಸಲಾಗುತ್ತಿದೆ.
+pk_title=Compact ಮಾದರಿಯ ನವೀಕರಣಗಳು
+pk_builtin=SkinNova Compact ಆ್ಯಪ್‌ನೊಂದಿಗೆ ಬಂದ ಆವೃತ್ತಿ.
 pk_version=ಮಾದರಿ ಪ್ಯಾಕ್ %1$d ಬಳಸಲಾಗುತ್ತಿದೆ.
 pk_install=ಫೈಲ್‌ನಿಂದ ನವೀಕರಿಸಿ
 pk_back=ಹಿಂದಿನ ಮಾದರಿಗೆ ಮರಳಿ
