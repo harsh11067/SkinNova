@@ -131,3 +131,28 @@ def test_leaf_floor_never_lowers_a_named_key():
         for s in named:
             ref = max_tier(ref, next(c["tier_floor"] for c in LABELS["classes"] if c["key"] == s["key"]))
         assert TIER_RANK[rf.class_floor(cv, LABELS, lv, FLOORS)] >= TIER_RANK[ref]
+
+
+def test_sign_checks():
+    c = json.loads((FIXTURES / "sign_check_cases.json").read_text())
+    for m in c["mole"]:
+        assert rf.mole_check(m["ticks"], m["acral"], m["not_healing"]) == (m["tier"], m["message"]), m
+    for g in c["glass"]:
+        assert rf.glass_check(g["not_fading"], g["unwell"]) == (g["tier"], g["message"]), g
+    for r in c["reaction"]:
+        assert rf.reaction_check(r["mucosa"], r["peeling"]) == (r["tier"], r["message"]), r
+    for w in c["wanted"]:
+        assert rf.signs_wanted(w["leaves"], c["p"], c["guard"]) == w["want"], w
+    import pytest
+    with pytest.raises(ValueError):
+        rf.mole_check(["big"], False, False)
+
+
+def test_sign_check_messages_exist():
+    """Every message a sign check can give is a string in all three languages."""
+    import re
+    keys = {"rf_m1", "rf_m2", "rf_m3", "rf_m4", "rf_g1", "rf_r9", "rf_r10"}
+    for lang in ("values", "values-hi", "values-kn"):
+        xml = (FIXTURES.parents[1] / f"android/app/src/main/res/{lang}/strings.xml").read_text()
+        have = set(re.findall(r'<string name="(rf_[a-z0-9]+)"', xml))
+        assert keys <= have, (lang, keys - have)

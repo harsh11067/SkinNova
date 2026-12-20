@@ -55,7 +55,10 @@ No internet. No account. Nothing leaves the device.
    names the condition that set it) → possible conditions with likelihood, named among the 35 the photo models know (no
    longer a catch-all "Other") → an analysis of the photo (closest match, how sure, typical signs, how serious, spreads or
    not) → *About these possibilities*: precautions, how soon to see a doctor (today / days / 1–2 weeks / watch it) and
-   same-day warning signs → where to go. Read-aloud and Hindi toggle.
+   same-day warning signs → *Early warning signs* when the photo cannot rule out something serious (skin cancer, purpura,
+   a severe medicine reaction, leprosy): what to look for early, with a one-minute check that can only raise the level
+   (moles: the NICE NG12 weighted 7-point checklist; nail lines and spots on palms and soles for darker skin; the glass
+   test) → where to go. Read-aloud and Hindi toggle.
 5. **Home care & relief** — home remedies, food & lifestyle notes and pharmacy options for the leading possibility,
    checked against your profile (age, pregnancy, allergies, conditions); read aloud in English or Hindi.
 6. **Ask SkinNova** — ask follow-up questions ("Is it contagious?", "What should I avoid?") and get an on-device answer.

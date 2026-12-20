@@ -1,0 +1,12 @@
+photo_size [512x336, 512x444, 416x416, 342x512, 339x512] preprocess_ms median 51 all [598, 52, 51, 49, 49]
+app_pair_run_ms median 9710 all [10132, 9489, 9386, 9738, 9710]
+cpu big_dinov2b_int8.tflite threads=2 load+run_ms median 4973
+cpu big_dinov2b_int8.tflite threads=4 load+run_ms median 4891
+cpu big_dinov2b48_int8.tflite threads=2 load+run_ms median 4898
+cpu big_dinov2b48_int8.tflite threads=4 load+run_ms median 4804
+cpu both_at_once_ms median 9637 all [11876, 12284, 9637, 9615, 9588]
+gpu FP16 big_dinov2b_int8.tflite FAILED LiteRtException: Failed to compile model
+gpu FP16 big_dinov2b48_int8.tflite FAILED LiteRtException: Failed to compile model
+gpu FP32 big_dinov2b_int8.tflite FAILED LiteRtException: Failed to compile model
+gpu FP32 big_dinov2b48_int8.tflite FAILED LiteRtException: Failed to compile model
+done

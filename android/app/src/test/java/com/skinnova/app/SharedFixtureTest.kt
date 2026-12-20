@@ -24,6 +24,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.contentOrNull
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import java.io.File
@@ -81,6 +82,24 @@ class SharedFixtureTest {
             assertEquals(o.toString(), o["tier"]!!.jsonPrimitive.content, t.name)
             assertEquals(o.toString(), (o["message"] as? JsonPrimitive)?.takeIf { it !is JsonNull }?.content, m)
         }
+    }
+
+    @Test fun signCheckCases() {   // twin of ml/tests/test_safety.py::test_sign_checks
+        val f = SnJson.parseToJsonElement(javaClass.classLoader!!.getResource("sign_check_cases.json")!!.readText()).jsonObject
+        fun msg(o: kotlinx.serialization.json.JsonObject) = (o["message"] as? JsonPrimitive)?.takeIf { it !is JsonNull }?.content
+        fun b(o: kotlinx.serialization.json.JsonObject, k: String) = o[k]!!.jsonPrimitive.booleanOrNull!!
+        for (c in f["mole"]!!.jsonArray) { val o = c.jsonObject
+            val (t, m) = RedFlagRules.moleCheck(o["ticks"]!!.jsonArray.map { it.jsonPrimitive.content }.toSet(), b(o, "acral"), b(o, "not_healing"))
+            assertEquals(o.toString(), o["tier"]!!.jsonPrimitive.content, t.name); assertEquals(o.toString(), msg(o), m) }
+        for (c in f["glass"]!!.jsonArray) { val o = c.jsonObject; val (t, m) = RedFlagRules.glassCheck(b(o, "not_fading"), b(o, "unwell"))
+            assertEquals(o.toString(), o["tier"]!!.jsonPrimitive.content, t.name); assertEquals(o.toString(), msg(o), m) }
+        for (c in f["reaction"]!!.jsonArray) { val o = c.jsonObject; val (t, m) = RedFlagRules.reactionCheck(b(o, "mucosa"), b(o, "peeling"))
+            assertEquals(o.toString(), o["tier"]!!.jsonPrimitive.content, t.name); assertEquals(o.toString(), msg(o), m) }
+        val lf = com.skinnova.app.safety.LeafFloors(f["p"]!!.jsonPrimitive.doubleOrNull!!, f["guard"]!!.jsonPrimitive.doubleOrNull!!, emptyMap(), emptyMap())
+        for (c in f["wanted"]!!.jsonArray) { val o = c.jsonObject
+            val leaves = o["leaves"]!!.jsonObject.map { CvScore(it.key, it.value.jsonPrimitive.doubleOrNull!!) }
+            assertEquals(o.toString(), o["want"]!!.jsonArray.map { it.jsonPrimitive.content }, RedFlagRules.signsWanted(leaves, lf)) }
+        assertThrows(IllegalArgumentException::class.java) { RedFlagRules.moleCheck(setOf("big"), false, false) }
     }
 
     @Test fun tierCases() {

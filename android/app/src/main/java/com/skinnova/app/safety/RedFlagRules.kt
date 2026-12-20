@@ -90,6 +90,48 @@ object RedFlagRules {
         else -> Tier.LOW to null
     }
 
+    /** Mole / spot check: the weighted 7-point checklist of NICE NG12 (1.7.2; major signs 2 points: grown, uneven or changed shape,
+     *  several or changed colours; minor 1 point: 7 mm or wider, red or swollen around it, oozing or crusting, feels different).
+     *  3 points or more → HIGH (NICE: suspected-cancer referral). A new dark line in a nail or a growing dark spot on a palm or sole
+     *  (acral melanoma, the most common melanoma on darker skin) → HIGH. A sore that has not healed for 4 weeks (NICE NG12 1.7.4–1.7.6,
+     *  squamous / basal cell) → HIGH. 1–2 points → MODERATE. Python twin: redflags.mole_check; cases: tests/fixtures/sign_check_cases.json. */
+    val MOLE_MAJOR = setOf("size", "shape", "colour"); val MOLE_MINOR = setOf("d7", "inflamed", "oozing", "sensation")
+    fun moleScore(ticks: Set<String>): Int = ticks.count { it in MOLE_MAJOR } * 2 + ticks.count { it in MOLE_MINOR }
+    fun moleCheck(ticks: Set<String>, acral: Boolean, notHealing: Boolean): Pair<Tier, String?> {
+        require(ticks.all { it in MOLE_MAJOR || it in MOLE_MINOR }) { "unknown sign in $ticks" }
+        val score = moleScore(ticks)
+        return when {
+            score >= 3 -> Tier.HIGH to "rf_m1"
+            acral -> Tier.HIGH to "rf_m2"
+            notHealing -> Tier.HIGH to "rf_m3"
+            score >= 1 -> Tier.MODERATE to "rf_m4"
+            else -> Tier.LOW to null
+        }
+    }
+
+    /** Glass (tumbler) test: spots that stay visible under a pressed glass, with fever or feeling very unwell → URGENT (the R10 message);
+     *  without → HIGH (unexplained non-fading spots need a blood test within 2 days, NICE NG12 1.10.1). */
+    fun glassCheck(notFading: Boolean, unwell: Boolean): Pair<Tier, String?> = when {
+        notFading && unwell -> Tier.URGENT to "rf_r10"
+        notFading -> Tier.HIGH to "rf_g1"
+        else -> Tier.LOW to null
+    }
+
+    /** Severe medicine reaction: sores in the mouth, eyes or genitals, or blisters / skin peeling off → URGENT (the R9 message). */
+    fun reactionCheck(mucosa: Boolean, peeling: Boolean): Pair<Tier, String?> = if (mucosa || peeling) Tier.URGENT to "rf_r9" else Tier.LOW to null
+
+    /** Which early-warning checks a photo calls for, most urgent first: conditions with floor HIGH that the photo cannot rule out
+     *  (p ≥ [LeafFloors.guard], as the leaf floor's guard) and growths or granulomatous disease the photo shows (p ≥ [LeafFloors.p]). */
+    fun signsWanted(leaves: List<CvScore>, f: LeafFloors = LeafFloors.NONE): List<String> {
+        val p = leaves.associate { it.key to it.p }; fun at(k: String) = p[k] ?: 0.0
+        return buildList {
+            if (at("drug_eruption") >= f.guard || at("bullous") >= f.guard) add("reaction")
+            if (at("vasculitis_purpura") >= f.guard) add("glass")
+            if (at("suspicious_lesion") >= f.guard || at("benign_lesion") >= f.p || at("other_growths") >= f.p) add("mole")
+            if (at("granulomatous") >= f.p) add("leprosy")
+        }
+    }
+
     /** T1–T3. confidence=low disables T1/T2 (contracts §8); T3 still allowed. */
     fun applyTimeline(r0: RuleResult, t: TimelineRuleInput): RuleResult {
         if (!t.alignOk) return r0

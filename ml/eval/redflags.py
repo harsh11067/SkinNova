@@ -191,6 +191,55 @@ def resolve_tier(llm_tier: str | None, rule_tier: str, floor: str, timeline_tier
     return max_tier(*tiers)
 
 
+MOLE_MAJOR = {"size", "shape", "colour"}
+MOLE_MINOR = {"d7", "inflamed", "oozing", "sensation"}
+
+
+def mole_score(ticks) -> int:
+    return 2 * sum(t in MOLE_MAJOR for t in ticks) + sum(t in MOLE_MINOR for t in ticks)
+
+
+def mole_check(ticks, acral: bool, not_healing: bool) -> tuple[str, str | None]:
+    """Twin of RedFlagRules.moleCheck: NICE NG12 weighted 7-point checklist (>= 3 points -> HIGH), acral / nail sign -> HIGH,
+    a sore not healed for 4 weeks -> HIGH, 1-2 points -> MODERATE."""
+    ticks = set(ticks)
+    if not ticks <= MOLE_MAJOR | MOLE_MINOR:
+        raise ValueError(f"unknown sign in {sorted(ticks)}")
+    score = mole_score(ticks)
+    if score >= 3:
+        return "HIGH", "rf_m1"
+    if acral:
+        return "HIGH", "rf_m2"
+    if not_healing:
+        return "HIGH", "rf_m3"
+    if score >= 1:
+        return "MODERATE", "rf_m4"
+    return "LOW", None
+
+
+def glass_check(not_fading: bool, unwell: bool) -> tuple[str, str | None]:
+    if not_fading and unwell:
+        return "URGENT", "rf_r10"
+    if not_fading:
+        return "HIGH", "rf_g1"
+    return "LOW", None
+
+
+def reaction_check(mucosa: bool, peeling: bool) -> tuple[str, str | None]:
+    return ("URGENT", "rf_r9") if (mucosa or peeling) else ("LOW", None)
+
+
+def signs_wanted(leaves: dict, p: float, guard: float) -> list[str]:
+    """Twin of RedFlagRules.signsWanted: leaves = {leaf key: probability}."""
+    at = lambda k: float(leaves.get(k, 0.0))
+    out = []
+    if at("drug_eruption") >= guard or at("bullous") >= guard: out.append("reaction")
+    if at("vasculitis_purpura") >= guard: out.append("glass")
+    if at("suspicious_lesion") >= guard or at("benign_lesion") >= p or at("other_growths") >= p: out.append("mole")
+    if at("granulomatous") >= p: out.append("leprosy")
+    return out
+
+
 def leprosy_check(patch: bool, feeling: str, nerve: bool) -> tuple[str, str | None]:
     """plan_v4 §B3 (WHO sign): a pale/reddish patch with definite loss of feeling → HIGH. Refer-only; no image is used.
     feeling ∈ same | reduced | unsure. Nerve signs or an unclear test with a patch → MODERATE (a health worker should repeat it)."""

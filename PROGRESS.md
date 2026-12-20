@@ -34,6 +34,14 @@ One-line status: `scripts/status.sh`.
 - "EfficientNet-B0" no longer appears in the app or README: the built-in model is "SkinNova Compact". The generic
   "Compact model updates" card is hidden unless an update pack is installed (owner: keep only the specific model cards).
 
+## 0.5.1 (2026-12-20)
+- Early warning signs card: skin cancer (NICE NG12 weighted 7-point checklist, acral/nail signs, non-healing sore), purpura
+  (glass test), severe medicine reaction, leprosy; each check can only raise the level (twins + `tests/fixtures/sign_check_cases.json`).
+- Analysis names non-disease answers: a harmless growth (mole, skin tag, age spot) and dry skin.
+- Speed: measured, nothing faster on the Helio G95 (`reports/device/qa/bench/pair_speed.txt`: 9.7 s pair; GPU cannot compile the
+  int8 files; 2 vs 4 threads and both at once give no gain). Accuracy: V8-BLEND (Compact + Advanced) not adopted (`reports/v8/v8_blend.json`).
+- Installed on the vivo (real app, data kept); emulator check of the card and its URGENT path.
+
 ## Done (verified on disk, 2026-10-06)
 - Data: v2 with SCIN (CC BY 4.0) — frozen v1 splits kept, 0 v1 images moved; data card. PacificRM `Unknown_Normal` (1,471,
   mostly non-skin objects) is mapped to `other` by design (plan T5 / test S5: non-skin → other + high uncertainty).

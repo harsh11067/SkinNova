@@ -310,6 +310,21 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Leprosy sign check on the result screen: can only raise the advice level; saved with the result. */
+    /** Messages a result-screen sign check added (by check), so checking again replaces only its own message, never one the
+     *  analysis rules set (R9 / R10 share their messages with the medicine-reaction and glass checks). The level only goes up. */
+    private var checkAdded: Pair<Long, Map<String, String>> = 0L to emptyMap()
+    fun applyCheck(kind: String, t: com.skinnova.app.model.Tier, msg: String?) {
+        val r = _result.value ?: return
+        val added = if (checkAdded.first == r.createdAt) checkAdded.second else emptyMap()
+        var msgs = r.ruleMessages - listOfNotNull(added[kind]).toSet()
+        val mine = msg?.takeIf { it !in msgs }
+        if (mine != null) msgs = msgs + mine
+        checkAdded = r.createdAt to (added - kind + listOfNotNull(mine?.let { kind to it }))
+        val n = r.copy(finalTier = com.skinnova.app.model.Tier.max(com.skinnova.app.model.Tier.parse(r.finalTier), t).name, ruleMessages = msgs.distinct())
+        _result.value = n
+        if (savedId != null) saveOrUpdate(n)
+    }
+
     fun applyLeprosy(patch: Boolean, feeling: String, nerve: Boolean) {
         val r = _result.value ?: return
         val (t, msg) = com.skinnova.app.safety.RedFlagRules.leprosyCheck(patch, feeling, nerve)

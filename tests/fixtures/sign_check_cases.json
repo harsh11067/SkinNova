@@ -1,0 +1,216 @@
+{
+ "_doc": "RedFlagRules.moleCheck / glassCheck / reactionCheck / signsWanted \u2261 ml/eval/redflags.py; signsWanted with p 0.15, guard 0.03",
+ "p": 0.15,
+ "guard": 0.03,
+ "mole": [
+  {
+   "ticks": [],
+   "acral": false,
+   "not_healing": false,
+   "tier": "LOW",
+   "message": null
+  },
+  {
+   "ticks": [
+    "d7"
+   ],
+   "acral": false,
+   "not_healing": false,
+   "tier": "MODERATE",
+   "message": "rf_m4"
+  },
+  {
+   "ticks": [
+    "d7",
+    "oozing"
+   ],
+   "acral": false,
+   "not_healing": false,
+   "tier": "MODERATE",
+   "message": "rf_m4"
+  },
+  {
+   "ticks": [
+    "size"
+   ],
+   "acral": false,
+   "not_healing": false,
+   "tier": "MODERATE",
+   "message": "rf_m4"
+  },
+  {
+   "ticks": [
+    "size",
+    "d7"
+   ],
+   "acral": false,
+   "not_healing": false,
+   "tier": "HIGH",
+   "message": "rf_m1"
+  },
+  {
+   "ticks": [
+    "d7",
+    "inflamed",
+    "sensation"
+   ],
+   "acral": false,
+   "not_healing": false,
+   "tier": "HIGH",
+   "message": "rf_m1"
+  },
+  {
+   "ticks": [
+    "shape",
+    "colour"
+   ],
+   "acral": true,
+   "not_healing": true,
+   "tier": "HIGH",
+   "message": "rf_m1"
+  },
+  {
+   "ticks": [],
+   "acral": true,
+   "not_healing": false,
+   "tier": "HIGH",
+   "message": "rf_m2"
+  },
+  {
+   "ticks": [
+    "oozing"
+   ],
+   "acral": false,
+   "not_healing": true,
+   "tier": "HIGH",
+   "message": "rf_m3"
+  },
+  {
+   "ticks": [],
+   "acral": false,
+   "not_healing": true,
+   "tier": "HIGH",
+   "message": "rf_m3"
+  }
+ ],
+ "glass": [
+  {
+   "not_fading": false,
+   "unwell": false,
+   "tier": "LOW",
+   "message": null
+  },
+  {
+   "not_fading": false,
+   "unwell": true,
+   "tier": "LOW",
+   "message": null
+  },
+  {
+   "not_fading": true,
+   "unwell": false,
+   "tier": "HIGH",
+   "message": "rf_g1"
+  },
+  {
+   "not_fading": true,
+   "unwell": true,
+   "tier": "URGENT",
+   "message": "rf_r10"
+  }
+ ],
+ "reaction": [
+  {
+   "mucosa": false,
+   "peeling": false,
+   "tier": "LOW",
+   "message": null
+  },
+  {
+   "mucosa": true,
+   "peeling": false,
+   "tier": "URGENT",
+   "message": "rf_r9"
+  },
+  {
+   "mucosa": false,
+   "peeling": true,
+   "tier": "URGENT",
+   "message": "rf_r9"
+  }
+ ],
+ "wanted": [
+  {
+   "leaves": {
+    "urticaria": 0.9
+   },
+   "want": []
+  },
+  {
+   "leaves": {
+    "urticaria": 0.8,
+    "drug_eruption": 0.03
+   },
+   "want": [
+    "reaction"
+   ]
+  },
+  {
+   "leaves": {
+    "urticaria": 0.8,
+    "drug_eruption": 0.029
+   },
+   "want": []
+  },
+  {
+   "leaves": {
+    "bullous": 0.05,
+    "vasculitis_purpura": 0.04
+   },
+   "want": [
+    "reaction",
+    "glass"
+   ]
+  },
+  {
+   "leaves": {
+    "benign_lesion": 0.15
+   },
+   "want": [
+    "mole"
+   ]
+  },
+  {
+   "leaves": {
+    "benign_lesion": 0.14,
+    "other_growths": 0.1
+   },
+   "want": []
+  },
+  {
+   "leaves": {
+    "suspicious_lesion": 0.03,
+    "acne": 0.9
+   },
+   "want": [
+    "mole"
+   ]
+  },
+  {
+   "leaves": {
+    "granulomatous": 0.2,
+    "other_growths": 0.5
+   },
+   "want": [
+    "mole",
+    "leprosy"
+   ]
+  },
+  {
+   "leaves": {
+    "granulomatous": 0.1
+   },
+   "want": []
+  }
+ ]
+}

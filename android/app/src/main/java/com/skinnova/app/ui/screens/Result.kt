@@ -330,6 +330,9 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         }
         // right after the analysis: how serious, precautions and how soon (owner 2026-12-20: "precautions should come after the analysis")
         card("about") { AboutCard(r, (rows.map { it.key }.filter { it != "other" || unplaced } + listOfNotNull(r.tierParts[com.skinnova.app.ml.WhyTier.PHOTO_KEY])).distinct(), appLang, tts) }
+        // early warning signs of the serious conditions the photo cannot rule out, each with a one-minute check that can only raise the level
+        val signs = com.skinnova.app.safety.RedFlagRules.signsWanted(r.leaves, vm.c.leafFloors)   // pure and cheap (35 numbers)
+        if (signs.isNotEmpty()) card("warnsigns") { WarningSignsCard(signs, r.createdAt, { k, t, m -> vm.applyCheck(k, t, m) }) { p2, f, n -> vm.applyLeprosy(p2, f, n) } }
         if ((loc?.selfCareInfo ?: r.output.selfCareInfo).isNotEmpty()) card("selfcare") { BulletCard(stringResource(R.string.res_care), loc?.selfCareInfo ?: r.output.selfCareInfo, tts, lang) }
         if ((loc?.whatWouldHelp ?: r.output.whatWouldHelp).isNotEmpty()) card("help") { BulletCard(stringResource(R.string.res_help), loc?.whatWouldHelp ?: r.output.whatWouldHelp, tts, lang) }
         if (photoOnlyShown(r, pre)) card("photoonly") { PhotoOnlyCard(r, pre) }
@@ -698,6 +701,8 @@ private fun analysisText(rows: List<com.skinnova.app.features.ShownRows.Row>, la
     val second = rows.getOrNull(1)?.takeIf { it.key != "other" }?.let { rowName(it) }
     val parts = ArrayList<String>()
     if (top.key == "normal_skin") parts += stringResource(R.string.an_healthy)
+    else if (top.key == "benign_lesion" && top.p >= 0.4) parts += stringResource(R.string.an_benign)
+    else if (top.key == "keratosis_xerosis" && top.p >= 0.4) parts += stringResource(R.string.an_dry)
     else {
         parts += stringResource(when { top.p >= 0.7 -> R.string.an_looks_high; top.p >= 0.4 -> R.string.an_looks_mid; else -> R.string.an_looks_low }, name)
         e?.signs?.take(2)?.takeIf { it.isNotEmpty() }?.let { parts += stringResource(R.string.an_signs, it.joinToString("; ")) }
