@@ -90,15 +90,27 @@ class AnalysisService : Service() {
     override fun onBind(intent: Intent?): IBinder? = null
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
-        Notifier.ensureChannels(this)
-        val n = Notifier.progress(this)
-        if (Build.VERSION.SDK_INT >= 34) startForeground(Notifier.ID_PROGRESS, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
-        else startForeground(Notifier.ID_PROGRESS, n)
+        // startForeground first, always: a service started with startForegroundService that is stopped before this call makes Android
+        // crash the app (ForegroundServiceDidNotStartInTimeException; seen 2026-12-20 when a basic-mode analysis ended within a second)
+        runCatching {
+            Notifier.ensureChannels(this)
+            val n = Notifier.progress(this)
+            if (Build.VERSION.SDK_INT >= 34) startForeground(Notifier.ID_PROGRESS, n, ServiceInfo.FOREGROUND_SERVICE_TYPE_SPECIAL_USE)
+            else startForeground(Notifier.ID_PROGRESS, n)
+        }.onFailure { stopSelf(); return START_NOT_STICKY }
+        started = true
+        if (stopAsked) { stopForeground(STOP_FOREGROUND_REMOVE); stopSelf() }      // the analysis already ended
         return START_NOT_STICKY
     }
 
+    override fun onDestroy() { started = false; super.onDestroy() }
+
     companion object {
-        fun start(ctx: Context) { runCatching { ContextCompat.startForegroundService(ctx, Intent(ctx, AnalysisService::class.java)) } }
-        fun stop(ctx: Context) { runCatching { ctx.stopService(Intent(ctx, AnalysisService::class.java)) } }
+        /** [started]: startForeground has run; [stopAsked]: the analysis ended. Both volatile, written before the other is read (either side stops it). */
+        @Volatile private var started = false
+        @Volatile private var stopAsked = false
+        fun start(ctx: Context) { stopAsked = false; runCatching { ContextCompat.startForegroundService(ctx, Intent(ctx, AnalysisService::class.java)) } }
+        /** Never stops a service that has not yet called startForeground: it then stops itself right after that call. */
+        fun stop(ctx: Context) { stopAsked = true; if (started) runCatching { ctx.stopService(Intent(ctx, AnalysisService::class.java)) } }
     }
 }
