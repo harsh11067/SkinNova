@@ -45,21 +45,28 @@
    "size": 448,
    "bytes": 90245136,
    "sha256": "960bddb4d52efef37cb0c1646ce8b26252a80a2688dc4add107af1d8d63451cb",
-   "temperature": 0.9280938855671594
+   "temperature": 0.9280938855671594,
+   "url": "https://github.com/harsh11067/SkinNova/releases/download/v0.4.1/big_dinov2b_int8.tflite"
   },
   {
    "file": "big_dinov2b48_int8.tflite",
    "size": 448,
    "bytes": 90287824,
    "sha256": "8b066d44294985f5048b6cfbf5807227854b9fa80108cf6da7b3da2090c46e46",
-   "temperature": 0.8819388251926963
+   "temperature": 0.8819388251926963,
+   "url": "https://github.com/harsh11067/SkinNova/releases/download/v0.4.1/big_dinov2b48_int8.tflite"
   },
   {
    "file": "big_medsiglip_int8.tflite",
    "size": 448,
    "bytes": 435458416,
    "sha256": "0776cb1ac5f80f156be8535b70b6d2fca0dd63224d8ab4ea4169aaaf32a00582",
-   "temperature": 0.8819388251926963
+   "temperature": 0.8819388251926963,
+   "url": "https://github.com/harsh11067/SkinNova/releases/download/v0.4.1/big_medsiglip_int8.tflite"
   }
- ]
+ ],
+ "extra_mb": 1466,
+ "need_mb": 1800,
+ "secs": 32,
+ "device_run": "reports/device/v7"
 }

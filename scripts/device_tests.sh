@@ -20,6 +20,7 @@ TAPK=android/app/build/outputs/apk/androidTest/offline/debug/app-offline-debug-a
 mkdir -p reports/device
 LOG=reports/device/instrument_${SUB:+${SUB//\//_}_}$(date +%Y%m%d_%H%M%S).txt
 ARGS=(); [ -n "${1:-}" ] && ARGS=(-e class "$1")
+[ -n "${SET:-}" ] && ARGS+=(-e set "$SET")      # BigPairDeviceTest: SET=pair measures the DINOv2 pair, default the full pack
 # capture the whole run's logcat on the PC: phone log buffers are small (a crash on 2026-10-07 left no trace on a vivo)
 "$ADB" logcat -c >/dev/null 2>&1 || true
 "$ADB" logcat -v threadtime > "${LOG%.txt}.logcat.txt" 2>&1 & LCPID=$!

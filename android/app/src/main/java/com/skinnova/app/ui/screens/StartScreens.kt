@@ -267,6 +267,12 @@ fun SetupScreen(c: AppContainer, onDone: () -> Unit) {
                 OutlineButton(stringResource(R.string.setup_download), Modifier.fillMaxWidth()) {
                     scope.launch { st = ModelDownload.download(ctx, c.models) { st = it } }
                 }
+            } else c.models.downloadUrl?.let { url ->
+                // offline build: the browser downloads (this app has no internet permission); the file is then imported with the button above
+                Spacer(Modifier.height(10.dp))
+                OutlineButton(stringResource(R.string.setup_browser, Formatter.formatShortFileSize(ctx, c.models.modelBytes)), Modifier.fillMaxWidth()) { openInBrowser(c, ctx, url) }
+                Spacer(Modifier.height(6.dp))
+                Text(stringResource(R.string.setup_browser_hint), style = SnType.caption, color = sn.mut)
             }
             Spacer(Modifier.height(10.dp))
             OutlineButton(stringResource(R.string.setup_skip), Modifier.fillMaxWidth()) { c.settings.setSetupSeen(true); onDone() }

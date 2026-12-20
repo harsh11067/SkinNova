@@ -31,12 +31,16 @@ def test_the_report_says_it_is_not_adopted():
 
 
 def test_screen_text_carries_the_measured_numbers():
-    """The choice is explained without percentages (owner, 2026-12-08): time and memory come from the phone run, the download size from the files."""
+    """The choice is explained without percentages (owner, 2026-12-08 and 2026-12-20): seconds per photo and extra memory are shown from the
+    asset specs, which big_app --finish fills from the phone run (median, peak minus before); never typed by hand."""
     t = (REPO / "android/app/src/main/res/values/strings.xml").read_text(); g = lambda k: t[t.index(f'name="{k}"'):].split("</string>")[0]
-    s, d = g("big_body"), g("big_get"); ph = json.loads((REPO / "reports/device/v7/big_time.json").read_text())
-    assert "%" not in s and "more accurate" in s.lower() and "suspicious" in s
-    assert f"about {round(ph['median_s'], -1):.0f} seconds" in s and f"about {(ph['peak_mb'] - ph['before_mb']) / 1000:.1f} GB" in s
-    assert f"about {round(sum(m['bytes'] for m in B['models']) / 1e7) * 10} MB" in d
+    for k in ("pm_body", "pm_compact_sub", "pm_pair_sub", "pm_full_sub"): assert "%" not in g(k), k
+    assert "suspicious" in g("pm_full_sub") and "%1$d seconds" in g("pm_speed") and "%2$s more memory" in g("pm_speed")
+    for spec, run in (("big.json", "v7"), ("pair.json", "v8")):
+        j = json.loads((REPO / "android/app/src/main/assets/cv" / spec).read_text()); f = REPO / "reports/device" / run / "big_time.json"
+        if "secs" not in j: assert spec == "pair.json" and not f.exists(), f"{spec}: phone run exists but not in the spec"; continue
+        ph = json.loads(f.read_text()); assert j["device_run"] == f"reports/device/{run}" and ph["n"] >= 20
+        assert j["secs"] == round(ph["median_s"]) and j["extra_mb"] == ph["peak_mb"] - ph["before_mb"] and j["need_mb"] == -(-j["extra_mb"] * 12 // 1000) * 100
     assert "HAI-DEF is provided under and subject to the Health AI Developer Foundations Terms of Use found at https://developers.google.com/health-ai-developer-foundations/terms" in g("big_notice")
 
 

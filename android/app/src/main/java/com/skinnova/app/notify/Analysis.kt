@@ -40,7 +40,7 @@ object Notifier {
     }
 
     private fun open(ctx: Context) = PendingIntent.getActivity(ctx, 0,
-        Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+        Intent(ctx, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP).putExtra(OPEN_RESULT, true),
         PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT)
 
     private fun neutral(ctx: Context, ch: String, title: Int) = NotificationCompat.Builder(ctx, ch).setSmallIcon(R.drawable.ic_launcher)
@@ -74,6 +74,8 @@ object Notifier {
     }
 
     fun cancelReady(ctx: Context) = NotificationManagerCompat.from(ctx).cancel(ID_READY)
+    /** Intent extra of the "ready" notification: open the result. */
+    const val OPEN_RESULT = "open_result"
 
     /** True while any SkinNova screen is visible (process lifecycle, debounced ~700 ms by androidx). */
     val appVisible: Boolean get() = ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)

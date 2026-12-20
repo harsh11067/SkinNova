@@ -22,7 +22,7 @@ class BigImportDeviceTest {
     private val app get() = ApplicationProvider.getApplicationContext<Application>() as SkinNovaApp
     private val c get() = app.container
 
-    @Test fun importChecksEveryFileAndTheSwitchDecides() {
+    @Test fun importChecksEveryFileAndTheChooserDecides() {
         assumeTrue("only in the QA copy", app.packageName.endsWith(".qa"))
         val spec = c.big.spec!!
         val files = File(app.getExternalFilesDir(null), "import_test").listFiles { f -> f.name.endsWith(".tflite") }?.sortedBy { it.name }.orEmpty()
@@ -44,11 +44,17 @@ class BigImportDeviceTest {
         assertEquals(files.size + 1, seen); assertEquals(spec.models.size, r.installed); assertEquals(1, r.wrong); assertEquals(0, r.noSpace)
         assertTrue(c.big.available); assertEquals(spec.models.size, c.big.installed)
 
-        // Importing again changes nothing; the switch alone decides whether analyses use them.
-        assertEquals(spec.models.size, c.big.import(files.map { Uri.fromFile(it) }).installed)
-        val tick = c.big.changes.value
-        c.big.enabled = false; assertFalse(c.big.inUse); assertTrue("screens are told about the switch", c.big.changes.value > tick)
-        c.big.enabled = true; assertTrue(c.big.inUse)
-        c.big.remove(); assertFalse(c.big.inUse)
+        // Importing again changes nothing; the chooser alone decides which set analyses use (PhotoModels).
+        assertEquals(spec.models.size, c.photo.import(files.map { Uri.fromFile(it) }).installed)
+        val pm = c.photo; val tick = pm.changes.value; val before = pm.choice
+        try {
+            pm.choice = com.skinnova.app.ml.PhotoModels.Choice.FULL; assertSame(c.big, pm.active); assertTrue("screens are told about the choice", pm.changes.value > tick)
+            pm.choice = com.skinnova.app.ml.PhotoModels.Choice.PAIR; assertTrue(c.pair.available); assertSame(c.pair, pm.active)
+            pm.choice = com.skinnova.app.ml.PhotoModels.Choice.COMPACT; assertNull(pm.active)
+            // removing Max keeps the two DINOv2 files the pair needs; Max chosen without MedSigLIP falls back to the pair
+            pm.choice = com.skinnova.app.ml.PhotoModels.Choice.FULL; pm.remove(com.skinnova.app.ml.PhotoModels.Choice.FULL)
+            assertFalse(c.big.available); assertTrue(c.pair.available); pm.choice = com.skinnova.app.ml.PhotoModels.Choice.FULL; assertSame(c.pair, pm.active)
+        } finally { pm.choice = before }
+        c.big.remove(); assertFalse(c.big.available)
     }
 }

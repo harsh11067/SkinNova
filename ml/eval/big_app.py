@@ -40,11 +40,24 @@ def build(ladder=None, report=None, spec_out=None):
     Path(report or R / "reports/v6/big_app.json").write_text(json.dumps(rep, indent=1)); print(json.dumps(rep, indent=1))
 
 
-def fixtures():
+def finish(spec, device=None, tag="v0.4.1", repo="harsh11067/SkinNova"):
+    """Adds what the app shows and needs to an asset spec, keeping every judged number: each file's download link (a GitHub release asset; the app only
+    opens it in the browser) and, from a phone run (scripts/device_tests.sh -> reports/device/<run>/big_time.json), the median seconds per photo and the
+    memory the set needs above the app: measured peak minus before, plus 20 %, in whole 100 MB (V7: 1,466 MB -> 1,800)."""
+    import math
+    p = Path(spec); j = json.loads(p.read_text())
+    for m in j["models"]: m["url"] = f"https://github.com/{repo}/releases/download/{tag}/{m['file']}"
+    if device:
+        t = json.loads((Path(device) / "big_time.json").read_text()); assert t["n"] >= 20, "fewer than 20 phone runs"
+        j["extra_mb"] = int(t["peak_mb"] - t["before_mb"]); j["need_mb"] = int(math.ceil(j["extra_mb"] * 1.2 / 100) * 100); j["secs"] = int(round(t["median_s"])); j["device_run"] = str(Path(device))
+    p.write_text(json.dumps(j, indent=1)); print({k: v for k, v in j.items() if k != "classes"})
+
+
+def fixtures(spec=None):
     from PIL import Image
     from ai_edge_litert.interpreter import Interpreter
     from ml.cv.dataset import center_square
-    M = json.loads((R / "android/app/src/main/assets/cv/big.json").read_text()); e = R / "android/app/src/androidTest/assets/cv_fixtures"; out = []
+    M = json.loads(Path(spec or R / "android/app/src/main/assets/cv/big.json").read_text()); e = R / "android/app/src/androidTest/assets/cv_fixtures"; out = []
     imgs = [x["file"] for x in json.loads((e / "expected.json").read_text())]; acc = {f: np.zeros(len(M["classes"])) for f in imgs}
     for spec in M["models"]:
         m = spec["file"].removeprefix("big_").removesuffix("_int8.tflite"); f, S = ALL[m]; assert sha(f) == spec["sha256"], f"{m}: not the file in big.json"; it = Interpreter(str(f), num_threads=4); it.allocate_tensors(); a, b = it.get_input_details()[0], it.get_output_details()[0]
@@ -53,5 +66,5 @@ def fixtures():
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--fixtures", action="store_true"); a.add_argument("--ladder", default=None); a.add_argument("--report", default=None); a.add_argument("--spec-out", default=None); a = a.parse_args()
-    fixtures() if a.fixtures else build(a.ladder, a.report, a.spec_out)
+    a = argparse.ArgumentParser(); a.add_argument("--fixtures", action="store_true"); a.add_argument("--ladder", default=None); a.add_argument("--report", default=None); a.add_argument("--spec-out", default=None); a.add_argument("--finish", default=None, help="asset spec to add links and phone numbers to"); a.add_argument("--device", default=None); a.add_argument("--spec", default=None); a = a.parse_args()
+    finish(a.finish, a.device) if a.finish else fixtures(a.spec) if a.fixtures else build(a.ladder, a.report, a.spec_out)

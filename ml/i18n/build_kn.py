@@ -27,7 +27,7 @@ def load():
 
 def check():
     en, kn = keys(RES / "values/strings.xml"), load(); return {"missing": [k for k in en if k not in kn], "unknown": [k for k in kn if k not in en], "placeholders": [k for k in kn if k in en and ph(en[k]) != ph(kn[k])],
-        "no_kannada": [k for k, v in kn.items() if k in en and len(en[k]) > 6 and not re.search("[ಀ-೿]", v) and not re.search("[0-9–]+$|GEMMA|Gemma|LoRA|Developer|SkinNova$", v)], "quotes": [k for k, v in kn.items() if re.search(r"(?<!\\)'", v)]}
+        "no_kannada": [k for k, v in kn.items() if k in en and len(en[k]) > 6 and not re.search("[ಀ-೿]", v) and not re.search("[0-9–]+$|GEMMA|Gemma|LoRA|Developer|SkinNova$|^SkinNova [A-Z]", v)], "quotes": [k for k, v in kn.items() if re.search(r"(?<!\\)'", v)]}
 
 
 if __name__ == "__main__":

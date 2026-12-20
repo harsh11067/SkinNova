@@ -23,6 +23,7 @@ import java.util.concurrent.TimeUnit
 /** "Time to re-check …" — WorkManager periodic job, local notification only (architecture §7). */
 class ReminderWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(ctx, params) {
     override suspend fun doWork(): Result {
+        if (inputData.getBoolean("update", false)) { if (applicationContext.getSharedPreferences("settings", Context.MODE_PRIVATE).getBoolean("updRemind", true)) postUpdate(applicationContext); return Result.success() }
         if (inputData.getInt("checkin", 0) > 0) { notifyCheckIn(applicationContext, inputData.getString("id") ?: "", inputData.getInt("checkin", 0)); return Result.success() }
         inputData.getString("med")?.let { k ->
             if (k in MedReminder.parse(applicationContext.getSharedPreferences("settings", Context.MODE_PRIVATE).getString("medTimes", ""))) post(applicationContext, "med_$k", R.string.med_notif)      // switched off meanwhile → nothing
@@ -60,6 +61,24 @@ class ReminderWorker(ctx: Context, params: WorkerParameters) : CoroutineWorker(c
         }
 
         fun cancel(ctx: Context, spotId: String) = WorkManager.getInstance(ctx).cancelUniqueWork("reminder_$spotId")
+
+        /** Where new versions are published (opened in the browser; the offline app never connects itself). */
+        const val RELEASES = "https://github.com/harsh11067/SkinNova/releases/latest"
+        /** Every 30 days, "Is there a newer SkinNova?": the offline app cannot know, so it only reminds; tapping opens the releases page in the browser. */
+        fun updateReminder(ctx: Context, on: Boolean) {
+            val wm = WorkManager.getInstance(ctx)
+            if (!on) { wm.cancelUniqueWork("update_reminder"); return }
+            val req = PeriodicWorkRequestBuilder<ReminderWorker>(30, TimeUnit.DAYS).setInitialDelay(30, TimeUnit.DAYS).setInputData(workDataOf("update" to true)).build()
+            wm.enqueueUniquePeriodicWork("update_reminder", ExistingPeriodicWorkPolicy.KEEP, req)
+        }
+        private fun postUpdate(ctx: Context) {
+            ctx.getSystemService(NotificationManager::class.java).createNotificationChannel(NotificationChannel(UPD_CHANNEL, ctx.getString(R.string.upd_channel), NotificationManager.IMPORTANCE_DEFAULT))
+            if (ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED && android.os.Build.VERSION.SDK_INT >= 33) return
+            val pi = PendingIntent.getActivity(ctx, 7301, Intent(Intent.ACTION_VIEW, android.net.Uri.parse(RELEASES)), PendingIntent.FLAG_IMMUTABLE)
+            NotificationManagerCompat.from(ctx).notify(7301, NotificationCompat.Builder(ctx, UPD_CHANNEL).setSmallIcon(R.drawable.ic_launcher).setContentTitle(ctx.getString(R.string.upd_notif_title))
+                .setContentText(ctx.getString(R.string.upd_notif_body, com.skinnova.app.BuildConfig.VERSION_NAME)).setContentIntent(pi).setAutoCancel(true).build())
+        }
+        private const val UPD_CHANNEL = "app_updates"
 
         fun notify(ctx: Context, spotId: String, name: String) {
             val nm = ctx.getSystemService(NotificationManager::class.java)

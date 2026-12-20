@@ -162,6 +162,9 @@ class Settings(ctx: Context) {
     fun setLang(v: String) { p.edit().putString("lang", v).apply(); _lang.value = v }
     fun setHistory(v: Boolean) { p.edit().putBoolean("history", v).apply(); _history.value = v }
     fun setTts(v: Boolean) { p.edit().putBoolean("tts", v).apply(); _tts.value = v }
+    /** Monthly local reminder to look for a newer SkinNova (the offline app cannot check by itself). On by default; off in Profile. */
+    private val _updRemind = state(p.getBoolean("updRemind", true)); val updRemind: StateFlow<Boolean> = _updRemind
+    fun setUpdRemind(v: Boolean) { p.edit().putBoolean("updRemind", v).apply(); _updRemind.value = v }
     fun setOnboarded(v: Boolean) { p.edit().putBoolean("onboarded", v).apply(); _onboarded.value = v }
     fun setSetupSeen(v: Boolean) { p.edit().putBoolean("setupSeen", v).apply(); _setupSeen.value = v }
     fun setNotifAsked(v: Boolean) { p.edit().putBoolean("notifAsked", v).apply(); _notifAsked.value = v }

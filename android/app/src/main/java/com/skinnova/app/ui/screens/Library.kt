@@ -400,13 +400,13 @@ fun ProfileScreen(vm: SessionViewModel, onReplayIntro: () -> Unit, onSetup: () -
                 Spacer(Modifier.height(12.dp))
                 KV(stringResource(R.string.prof_runtime), "LiteRT-LM")
                 KV(stringResource(R.string.prof_vision), cvInfo?.let { "SkinNova CV · ${it.classes.size} classes" } ?: "—")
-                KV(stringResource(R.string.big_title), stringResource(when { c.big.changes.collectAsState().value.let { c.big.inUse } -> R.string.big_on; c.big.available -> R.string.big_paused; else -> R.string.big_off }))
+                KV(stringResource(R.string.pm_title_short), stringResource(when (c.photo.changes.collectAsState().value.let { c.photo.active?.name }) { c.photo.pair.name -> R.string.pm_pair; c.photo.full.name -> R.string.pm_full; else -> R.string.pm_compact }))
                 KV(stringResource(R.string.prof_backend), c.engineHolder.backendName)
                 KV(stringResource(R.string.prof_network), stringResource(R.string.prof_network_none))
             }
         }
+        PhotoModelSection(c)
         PackSection(c)
-        BigSection(c)
         Overline(stringResource(R.string.prof_privacy))
         SnCard(framed = false) {
             Column {
@@ -435,6 +435,7 @@ fun ProfileScreen(vm: SessionViewModel, onReplayIntro: () -> Unit, onSetup: () -
                 }
             }
         }
+        UpdateSection(c)
         Overline(stringResource(R.string.prof_about))
         SnCard(framed = false) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -563,43 +564,110 @@ private fun PeopleSection(c: com.skinnova.app.di.AppContainer) {
     Spacer(Modifier.height(12.dp))
 }
 
-/** The large photo models: what choosing them means (slower, more accurate, more memory), a switch when they are installed, an import otherwise, and a way back. */
+/** Download links open in the browser: the offline build has no internet permission and never downloads anything itself. */
+internal fun openInBrowser(c: com.skinnova.app.di.AppContainer, ctx: android.content.Context, url: String): Boolean {
+    c.lock.expectExternal()
+    return runCatching { ctx.startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)) }.isSuccess
+}
+
+/** The system file picker for several files, opening in Downloads where the browser saved them (a hint; the picker may ignore it). */
+internal class PickDownloads : ActivityResultContracts.OpenMultipleDocuments() {
+    override fun createIntent(context: android.content.Context, input: Array<String>): android.content.Intent = super.createIntent(context, input).apply {
+        putExtra(android.provider.DocumentsContract.EXTRA_INITIAL_URI, android.net.Uri.parse("content://com.android.externalstorage.documents/document/primary%3ADownload"))
+    }
+}
+
+/**
+ * Which photo model looks at the photos (PhotoModels): Compact (built in), Advanced (the DINOv2 pair) and Max (the pair + MedSigLIP).
+ * For each: what it is good for, how long a photo takes and how much memory it needs (measured on the test phone; no accuracy numbers here),
+ * whether it is ready, the files still to download (opened in the browser) and one import for all of them. The chosen one is used from the next photo.
+ */
 @Composable
-private fun BigSection(c: com.skinnova.app.di.AppContainer) {
-    if (c.big.spec == null) return
-    val sn = LocalSn.current; val scope = rememberCoroutineScope()
-    var have by remember { mutableStateOf(c.big.available) }; var use by remember { mutableStateOf(c.big.enabled) }; var ask by remember { mutableStateOf(false) }
+private fun PhotoModelSection(c: com.skinnova.app.di.AppContainer) {
+    val sn = LocalSn.current; val scope = rememberCoroutineScope(); val ctx = androidx.compose.ui.platform.LocalContext.current; val pm = c.photo
+    val tick by pm.changes.collectAsState()
+    val choice = remember(tick) { pm.choice }; val active = remember(tick) { com.skinnova.app.ml.PhotoChoice.resolve(choice, pm.pair.available, pm.full.available) }
+    val suggest = remember { com.skinnova.app.ml.PhotoChoice.suggest(pm.totalRamMb()) }
     var busy by remember { mutableStateOf<Pair<Int, Int>?>(null) }; var last by remember { mutableStateOf<com.skinnova.app.ml.BigPair.Imported?>(null) }
-    val picker = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments()) { uris ->
+    var ask by remember { mutableStateOf<com.skinnova.app.ml.PhotoModels.Choice?>(null) }; var noBrowser by remember { mutableStateOf(false) }
+    val picker = rememberLauncherForActivityResult(PickDownloads()) { uris ->
         if (uris.isNotEmpty()) scope.launch {
             busy = 0 to uris.size
-            last = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.big.import(uris) { n, of -> busy = n to of } }
-            busy = null; have = c.big.available
+            last = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { pm.import(uris) { n, of -> busy = n to of } }
+            busy = null
         }
     }
-    Spacer(Modifier.height(10.dp))
+    Overline(stringResource(R.string.pm_title))
+    Text(stringResource(R.string.pm_body), style = SnType.caption, color = sn.mut)
+    Spacer(Modifier.height(8.dp))
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        com.skinnova.app.ml.PhotoModels.Choice.values().forEach { ch ->
+            val set = pm.set(ch); val spec = set?.spec
+            if (ch != com.skinnova.app.ml.PhotoModels.Choice.COMPACT && spec == null) return@forEach
+            val ready = remember(tick) { pm.available(ch) }; val missing = remember(tick) { set?.missing.orEmpty() }
+            val inApk = remember(tick) { spec?.models?.let { ms -> ms.isNotEmpty() && ms.all { set.bundled(it) } } == true }
+            val selected = choice == ch
+            SnCard(framed = true, border = if (active == ch) sn.acc else null, onClick = if (ready && !selected) ({ pm.choice = ch }) else null) {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(when (ch) { com.skinnova.app.ml.PhotoModels.Choice.COMPACT -> R.string.pm_compact; com.skinnova.app.ml.PhotoModels.Choice.PAIR -> R.string.pm_pair; else -> R.string.pm_full }),
+                            style = SnType.title, color = sn.ink, modifier = Modifier.weight(1f))
+                        when {
+                            active == ch -> com.skinnova.app.ui.components.SmallTag("✓ " + stringResource(R.string.pm_in_use), sn.low)
+                            suggest == ch -> com.skinnova.app.ui.components.SmallTag(stringResource(R.string.pm_suggested), sn.accT)
+                        }
+                    }
+                    Text(stringResource(when (ch) { com.skinnova.app.ml.PhotoModels.Choice.COMPACT -> R.string.pm_compact_sub; com.skinnova.app.ml.PhotoModels.Choice.PAIR -> R.string.pm_pair_sub; else -> R.string.pm_full_sub }),
+                        style = SnType.caption, color = sn.mut)
+                    Text(when {
+                        ch == com.skinnova.app.ml.PhotoModels.Choice.COMPACT -> stringResource(R.string.pm_speed_compact)
+                        spec?.secs != null && spec.extra_mb != null -> stringResource(R.string.pm_speed, spec.secs, android.text.format.Formatter.formatShortFileSize(ctx, spec.extra_mb * 1_048_576L))
+                        else -> stringResource(R.string.pm_speed_unmeasured)
+                    }, style = SnType.caption, color = sn.ink)
+                    Text(when {
+                        ch == com.skinnova.app.ml.PhotoModels.Choice.COMPACT || inApk -> stringResource(R.string.pm_builtin)
+                        ready -> stringResource(R.string.pm_ready)
+                        else -> stringResource(R.string.pm_need, android.text.format.Formatter.formatShortFileSize(ctx, missing.sumOf { it.bytes }), missing.size)
+                    }, style = SnType.label, color = if (ready) sn.low else sn.accT)
+                    if (!ready) {
+                        missing.forEachIndexed { i, m -> if (m.url.isNotEmpty()) com.skinnova.app.ui.components.OutlineButton(
+                            stringResource(R.string.pm_download, i + 1, missing.size, android.text.format.Formatter.formatShortFileSize(ctx, m.bytes)), Modifier.fillMaxWidth()) { noBrowser = !openInBrowser(c, ctx, m.url) } }
+                        val b = busy
+                        if (b != null) Text(stringResource(R.string.big_importing, b.first, b.second), style = SnType.caption, color = sn.ink)
+                        else com.skinnova.app.ui.components.OutlineButton(stringResource(R.string.pm_import), Modifier.fillMaxWidth()) { c.lock.expectExternal(); picker.launch(arrayOf("*/*")) }
+                    } else if (!selected) {
+                        com.skinnova.app.ui.components.PrimaryButton(stringResource(R.string.pm_use)) { pm.choice = ch }
+                    }
+                    if (ready && !inApk && ch != com.skinnova.app.ml.PhotoModels.Choice.COMPACT)
+                        com.skinnova.app.ui.components.OutlineButton(stringResource(if (ask == ch) R.string.big_sure else R.string.pm_remove), Modifier.fillMaxWidth()) {
+                            if (ask == ch) { ask = null; scope.launch { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { pm.remove(ch) } } } else ask = ch }
+                    if (ch == com.skinnova.app.ml.PhotoModels.Choice.FULL) Text(stringResource(R.string.big_notice), style = SnType.micro, color = sn.mut)
+                }
+            }
+        }
+    }
+    if (choice != active) { Spacer(Modifier.height(8.dp)); Text(stringResource(R.string.pm_fallback), style = SnType.caption, color = sn.mut) }
+    if (noBrowser) Text(stringResource(R.string.pm_no_browser), style = SnType.caption, color = sn.urgent)
+    last?.let { r ->
+        Spacer(Modifier.height(6.dp))
+        Text(stringResource(R.string.pm_import_done, r.installed), style = SnType.caption, color = sn.ink)
+        if (r.wrong > 0) Text(stringResource(R.string.big_import_bad, r.wrong), style = SnType.caption, color = sn.mut)
+        if (r.noSpace > 0) Text(stringResource(R.string.big_import_space), style = SnType.caption, color = sn.mut)
+    }
+    Spacer(Modifier.height(6.dp))
+    Text(stringResource(R.string.pm_how), style = SnType.micro, color = sn.mut)
+}
+
+/** New versions: the offline app cannot look for them itself. A button opens the releases page in the browser; an optional monthly reminder. */
+@Composable
+private fun UpdateSection(c: com.skinnova.app.di.AppContainer) {
+    val sn = LocalSn.current; val ctx = androidx.compose.ui.platform.LocalContext.current; val on by c.settings.updRemind.collectAsState()
+    Overline(stringResource(R.string.upd_title))
     SnCard(framed = false) {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(stringResource(R.string.big_title), style = SnType.title, color = sn.ink)
-            Text(stringResource(R.string.big_body), style = SnType.caption, color = sn.mut)
-            if (have) {
-                Row(Modifier.fillMaxWidth().heightIn(min = 56.dp).toggleable(value = use, role = Role.Switch) { use = it; c.big.enabled = it }, verticalAlignment = Alignment.CenterVertically) {
-                    Text(stringResource(R.string.big_use), style = SnType.bodyL, color = sn.ink, modifier = Modifier.weight(1f)); com.skinnova.app.ui.components.Toggle(use)
-                }
-                com.skinnova.app.ui.components.OutlineButton(stringResource(if (ask) R.string.big_sure else R.string.big_remove), Modifier.fillMaxWidth()) { if (ask) scope.launch { kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) { c.big.remove() }; have = c.big.available; ask = false; last = null } else ask = true }
-            } else {
-                Text(stringResource(R.string.big_get), style = SnType.caption, color = sn.mut)
-                val b = busy
-                if (b != null) Text(stringResource(R.string.big_importing, b.first, b.second), style = SnType.caption, color = sn.ink)
-                else com.skinnova.app.ui.components.OutlineButton(stringResource(R.string.big_import), Modifier.fillMaxWidth()) { picker.launch(arrayOf("*/*")) }
-            }
-            last?.let { r ->
-                val of = c.big.spec?.models?.size ?: 0
-                Text(stringResource(R.string.big_import_done, c.big.installed, of), style = SnType.caption, color = sn.ink)
-                if (r.wrong > 0) Text(stringResource(R.string.big_import_bad, r.wrong), style = SnType.caption, color = sn.mut)
-                if (r.noSpace > 0) Text(stringResource(R.string.big_import_space), style = SnType.caption, color = sn.mut)
-            }
-            Text(stringResource(R.string.big_notice), style = SnType.micro, color = sn.mut)
+            Text(stringResource(R.string.upd_body, BuildConfig.VERSION_NAME), style = SnType.caption, color = sn.mut)
+            com.skinnova.app.ui.components.OutlineButton(stringResource(R.string.upd_check), Modifier.fillMaxWidth()) { openInBrowser(c, ctx, com.skinnova.app.reminders.ReminderWorker.RELEASES) }
+            ToggleRow(stringResource(R.string.upd_remind), stringResource(R.string.upd_remind_sub), on) { c.settings.setUpdRemind(!on); com.skinnova.app.reminders.ReminderWorker.updateReminder(ctx, !on) }
         }
     }
 }

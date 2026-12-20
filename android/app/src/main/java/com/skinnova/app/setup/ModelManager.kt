@@ -22,8 +22,9 @@ import kotlin.coroutines.coroutineContext
  * assets/model_manifest.json). Sources: (1) adb push → getExternalFilesDir/models, (2) SAF picker → filesDir/models,
  * (3) online flavor download → same as (2).
  */
+/** [url]: where people can download the file; the offline build only opens it in the browser. */
 @Serializable
-data class AcceptedModel(val id: String, val label: String, val bytes: Long, val sha256: String)
+data class AcceptedModel(val id: String, val label: String, val bytes: Long, val sha256: String, val url: String = "")
 
 sealed interface ImportState {
     data object Idle : ImportState
@@ -49,6 +50,8 @@ class ModelManager(private val ctx: Context, private val fs: FileOps = FileOps.R
 
     /** Size of the model the app asks for (first accepted entry: scripts/update_manifest.py --ship puts it there). */
     val modelBytes: Long get() = accepted.firstOrNull()?.bytes ?: 0L
+    /** The download link of the model the app asks for (first accepted entry with one), or null. */
+    val downloadUrl: String? get() = accepted.firstOrNull { it.url.isNotBlank() }?.url
 
     /** Largest expected file + 500 MB headroom (architecture §10). */
     val requiredBytes: Long get() = (accepted.maxOfOrNull { it.bytes } ?: 2_600_000_000L) + 500_000_000L

@@ -43,7 +43,11 @@ class AppContainer(val ctx: Context) {
         packs.install(p); return p.manifest.version
     }
     /** The two large photo models, if they were put on this phone. */
-    val big: com.skinnova.app.ml.BigPair = com.skinnova.app.ml.BigPair(ctx, labels.keys) { if (cv.fromPack) null else cv.pre }
+    private val ownPre: () -> com.skinnova.app.ml.CvPreprocess? = { if (cv.fromPack) null else cv.pre }
+    /** The V7 full pack (DINOv2 x2 + MedSigLIP) and the V8 DINOv2 pair; [photo] says which one answers (docs/rules.md V8-PAIR). */
+    val big: com.skinnova.app.ml.BigPair = com.skinnova.app.ml.BigPair(ctx, labels.keys, ownPre)
+    val pair: com.skinnova.app.ml.BigPair = com.skinnova.app.ml.BigPair(ctx, labels.keys, ownPre, "cv/pair.json", "pair")
+    val photo = com.skinnova.app.ml.PhotoModels(ctx, pair, big)
     val skinGate = com.skinnova.app.ml.SkinGateModel(ctx)
     val db by lazy { SnDb.build(ctx) }
     val images by lazy { ImageStore(ctx) }

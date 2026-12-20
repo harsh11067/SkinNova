@@ -16,7 +16,8 @@
         "converter": "litert-torch 0.9.4 export_hf + ml/llm/notebooks/export_patched.py, dynamic_wi8_emb4_afp32, vision 280",
         "chat_template_sha": "02b3091acf53c0b7",
         "l6_pass": true,
-        "sft_dataset_rev": "544351e"
+        "sft_dataset_rev": "544351e",
+        "url": "https://huggingface.co/kumarharsh11067/skinnova-gemma4-e2b-litertlm/resolve/main/skinnova-e2b-v2.litertlm"
       },
       {
         "id": "skinnova-e2b-v1",

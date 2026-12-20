@@ -81,6 +81,7 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val c = (application as SkinNovaApp).container
+        if (intent?.getBooleanExtra(com.skinnova.app.notify.Notifier.OPEN_RESULT, false) == true) vm.wantResult.value = true
         setContent {
             val dark by c.settings.dark.collectAsState()
             val lockOn by c.lock.on.collectAsState()
@@ -100,6 +101,12 @@ class MainActivity : androidx.fragment.app.FragmentActivity() {
                 androidx.compose.runtime.CompositionLocalProvider(androidx.compose.ui.platform.LocalDensity provides if (big) androidx.compose.ui.unit.Density(den.density, den.fontScale * 1.3f) else den) { App(vm, tvm) }
             }
         }
+    }
+
+    /** The "ready" notification tapped while the app was open (singleTop): open the result. */
+    override fun onNewIntent(intent: android.content.Intent) {
+        super.onNewIntent(intent); setIntent(intent)
+        if (intent.getBooleanExtra(com.skinnova.app.notify.Notifier.OPEN_RESULT, false)) vm.wantResult.value = true
     }
 }
 
@@ -131,6 +138,10 @@ fun App(vm: SessionViewModel, tvm: TimelineViewModel, startRoute: String = Route
     }
     val locked by c.lock.locked.collectAsState()
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    // the "ready" notification was tapped: show the result (only once the app is past its start screens, and only if this result is still here)
+    val want by vm.wantResult.collectAsState()
+    LaunchedEffect(want, route) { if (want && route != null && route !in setOf(Routes.LOADING, Routes.ONBOARD, Routes.SETUP, Routes.OPTIMIZE)) { vm.wantResult.value = false
+        if (vm.result.value != null && route != Routes.RESULT) nav.navigate(Routes.RESULT) { popUpTo(Routes.HOME) } } }
     // on lock: drop keyboard focus (typing must not reach a hidden field) and stop any read-aloud of health text
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
     val keyboard = androidx.compose.ui.platform.LocalSoftwareKeyboardController.current
@@ -156,11 +167,11 @@ fun App(vm: SessionViewModel, tvm: TimelineViewModel, startRoute: String = Route
             composable(Routes.SCAN) { ScanScreen(vm, onBack = { nav.popBackStack() }, onPhotoAccepted = { nav.navigate(Routes.QUESTIONS) }) }
             composable(Routes.QUESTIONS) { QuestionsScreen(vm, onBack = { nav.popBackStack() }, onAnalyze = { if (vm.noPhoto.value) { vm.analyzeNoPhoto(); nav.navigate(Routes.RESULT) { popUpTo(Routes.HOME) } } else { vm.analyze(); nav.navigate(Routes.ANALYZING) } }) }
             composable(Routes.ANALYZING) {
-                AnalyzingScreen(vm, onDone = { nav.navigate(Routes.RESULT) { popUpTo(Routes.HOME) } }, onCancel = { nav.popBackStack() })
+                AnalyzingScreen(vm, onDone = { nav.navigate(Routes.RESULT) { popUpTo(Routes.HOME) } }, onCancel = { nav.popBackStack() }, onExplore = { nav.navigate(Routes.LIBRARY) { popUpTo(Routes.HOME) } })
             }
             composable(Routes.RESULT) {
                 ResultScreen(vm, onHome = { nav.navigate(Routes.HOME) { popUpTo(0) } }, onRetake = { nav.navigate(Routes.SCAN) { popUpTo(Routes.HOME) } },
-                    onLearn = { nav.navigate("insights/$it") }, onTrack = { nav.navigate(Routes.TRACK) })
+                    onLearn = { nav.navigate("insights/$it") }, onTrack = { nav.navigate(Routes.TRACK) }, onExplore = { nav.navigate(Routes.LIBRARY) })
             }
             composable(Routes.INSIGHTS) { e -> InsightsScreen(vm, e.arguments?.getString("key") ?: "other") { nav.popBackStack() } }
             composable(Routes.LIBRARY) { LibraryScreen(vm) { nav.navigate("insights/$it") } }
