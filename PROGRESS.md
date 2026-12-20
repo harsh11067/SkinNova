@@ -10,6 +10,16 @@ Kaggle CLI: `~/.local/bin/kaggle`, env from `.env`. Big Kaggle outputs: `scripts
 One-line status: `scripts/status.sh`.
 **After a PC / WSL restart: `cd ~/mini/SkinNova/skinnova && scripts/resume.sh`** (relaunches only unfinished chains).
 
+## 0.5.0 (2026-12-20, committed locally; not yet released)
+- Photo-model chooser (`ml/PhotoModels.kt`): Compact (EfficientNet-B0, built in) / Advanced (DINOv2 pair) / Max (pair + MedSigLIP);
+  per-card Download (browser, offline flavor keeps no INTERNET) and Import (picker opens in Downloads, SHA-256 checked).
+- Result: "About these possibilities" card (`assets/care/about.json`, 37 conditions, en/hi/kn, DRAFT not reviewed by a doctor):
+  how serious, spreads or not, early signs, what to do now, how soon to see a doctor = max(condition, tier).
+- Analysing screen: "we'll notify you" + Explore meanwhile; the ready notification opens the result.
+- Updates: Profile → Updates (button opens releases/latest) + 30-day local reminder, on by default.
+- Fix: crash when an analysis ended within a second (foreground service stopped before startForeground).
+- Open: V8-PAIR phone run (`docs/rules.md`, V8-PAIR results); then `scripts/bundle_pair.sh` if adopted; release v0.5.0.
+
 ## Done (verified on disk, 2026-10-06)
 - Data: v2 with SCIN (CC BY 4.0) — frozen v1 splits kept, 0 v1 images moved; data card. PacificRM `Unknown_Normal` (1,471,
   mostly non-skin objects) is mapped to `other` by design (plan T5 / test S5: non-skin → other + high uncertainty).
