@@ -130,8 +130,10 @@ flowchart LR
    **[kumarharsh11067/skinnova-gemma4-e2b-litertlm](https://huggingface.co/kumarharsh11067/skinnova-gemma4-e2b-litertlm)**
    (direct link: https://huggingface.co/kumarharsh11067/skinnova-gemma4-e2b-litertlm/resolve/main/skinnova-e2b-v2.litertlm) — or Google's public stock [Gemma 4 E2B](https://huggingface.co/litert-community/gemma-4-E2B-it-litert-lm), which the app also accepts.
 3. In SkinNova tap **Import model file** and pick it. The app verifies the SHA-256 and runs fully offline from then on.
-4. Optional, for phones with 8 GB: download the three `big_*.tflite` files (about 620 MB) from the same release and import them in
-   *Profile → Large photo models*. Slower (about 30 s per photo) and about 1.5 GB more memory, but more accurate; switch them off any time.
+4. Optional: choose the photo model in *Profile → Photo model*. **SkinNova Compact (EfficientNet-B0)** is built in and fastest;
+   **SkinNova Advanced (DINOv2)** (2 files, 180 MB) and **SkinNova Max (DINOv2 + MedSigLIP)** (3 files, 620 MB, about 30 s per photo,
+   about 1.5 GB more memory) are more accurate. Each card has a Download button (opens the browser) and an Import button (opens
+   Downloads); files are checked by SHA-256 and you can switch or remove a model any time.
 
 **Complete guide (phone, developer setup, where every file lives): [`docs/SETUP_GUIDE.md`](docs/SETUP_GUIDE.md).**
 
