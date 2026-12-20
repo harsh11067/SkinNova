@@ -48,8 +48,10 @@ No internet. No account. Nothing leaves the device.
 1. **Capture** — guided photo with live quality checks (focus, light, skin coverage).
 2. **Questions** — one card at a time, or answer by **voice** in Hindi/English; every voice-filled field is shown for confirmation.
 3. **Analyze on-device** — the image model scores 35 conditions (summed into 11 categories for the rules) and deterministic safety rules set a triage
-   floor: that result is on screen in about a second. The fine-tuned Gemma (greedy decoding, as evaluated) then writes
-   ranked possible categories with reasons, uncertainty, what would help and self-care information, and replaces it in place.
+   floor: that result is on screen in about a second. When the photo points at one of the 10 named conditions the fine-tuned
+   Gemma was trained on, it then writes (greedy decoding, as evaluated) ranked possible categories with reasons, uncertainty,
+   what would help and self-care information, and replaces it in place; for anything else it stays quiet rather than guess,
+   and the app's own analysis is the final answer at once ([`reports/v8/llm_scope.json`](reports/v8/llm_scope.json)).
    A one-time *Optimising for your phone* step after install/update builds the GPU cache up front.
 4. **Result** — red-flag banner (if any) → triage card (LOW / MODERATE / HIGH / URGENT, icon + text; "Why this advice level"
    names the condition that set it) → possible conditions with likelihood, named among the 35 the photo models know (no

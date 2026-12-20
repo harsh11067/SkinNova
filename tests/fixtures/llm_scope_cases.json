@@ -1,0 +1,144 @@
+{
+ "old": {
+  "tinea": "tinea",
+  "candidiasis": "other",
+  "urticaria": "other",
+  "eczema_atopic": "eczema_atopic",
+  "other_eczema": "other",
+  "suspicious_lesion": "suspicious_lesion",
+  "benign_lesion": "benign_lesion",
+  "normal_skin": "other",
+  "acne": "acne",
+  "rosacea": "other"
+ },
+ "cases": [
+  {
+   "id": "trained top, trained class",
+   "cv": {
+    "tinea": 0.62,
+    "eczema_atopic": 0.2,
+    "other": 0.18
+   },
+   "leaves": {
+    "tinea": 0.62,
+    "candidiasis": 0.1,
+    "eczema_atopic": 0.2,
+    "urticaria": 0.08
+   },
+   "covers": true
+  },
+  {
+   "id": "other leads",
+   "cv": {
+    "other": 0.5,
+    "eczema_atopic": 0.35,
+    "tinea": 0.15
+   },
+   "leaves": {
+    "eczema_atopic": 0.35,
+    "other_eczema": 0.3,
+    "urticaria": 0.2,
+    "tinea": 0.15
+   },
+   "covers": false
+  },
+  {
+   "id": "trained class top but other sums higher",
+   "cv": {
+    "other": 0.55,
+    "eczema_atopic": 0.45
+   },
+   "leaves": {
+    "eczema_atopic": 0.45,
+    "other_eczema": 0.3,
+    "urticaria": 0.25
+   },
+   "covers": false
+  },
+  {
+   "id": "hives",
+   "cv": {
+    "other": 0.8,
+    "eczema_atopic": 0.1,
+    "contact_dermatitis": 0.1
+   },
+   "leaves": {
+    "urticaria": 0.8,
+    "eczema_atopic": 0.1
+   },
+   "covers": false
+  },
+  {
+   "id": "suspicious spot",
+   "cv": {
+    "suspicious_lesion": 0.55,
+    "benign_lesion": 0.4,
+    "other": 0.05
+   },
+   "leaves": {
+    "suspicious_lesion": 0.55,
+    "benign_lesion": 0.4,
+    "rosacea": 0.05
+   },
+   "covers": true
+  },
+  {
+   "id": "healthy skin folds into other",
+   "cv": {
+    "other": 0.9,
+    "acne": 0.1
+   },
+   "leaves": {
+    "normal_skin": 0.9,
+    "acne": 0.1
+   },
+   "covers": false
+  },
+  {
+   "id": "no classes known (old app path)",
+   "cv": {
+    "acne": 0.6,
+    "other": 0.4
+   },
+   "leaves": {},
+   "covers": true
+  },
+  {
+   "id": "no classes known, other leads",
+   "cv": {
+    "other": 0.6,
+    "acne": 0.4
+   },
+   "leaves": {},
+   "covers": false
+  },
+  {
+   "id": "unknown class on top",
+   "cv": {
+    "acne": 0.6,
+    "other": 0.4
+   },
+   "leaves": {
+    "made_up": 0.7,
+    "acne": 0.3
+   },
+   "covers": false
+  },
+  {
+   "id": "seborrheic (no own class)",
+   "cv": {
+    "seborrheic_dermatitis": 0.5,
+    "other": 0.3,
+    "acne": 0.2
+   },
+   "leaves": {},
+   "covers": true
+  },
+  {
+   "id": "no scores",
+   "cv": {},
+   "leaves": {},
+   "covers": false
+  }
+ ]
+}

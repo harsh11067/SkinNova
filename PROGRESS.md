@@ -41,6 +41,10 @@ One-line status: `scripts/status.sh`.
 - Speed: measured, nothing faster on the Helio G95 (`reports/device/qa/bench/pair_speed.txt`: 9.7 s pair; GPU cannot compile the
   int8 files; 2 vs 4 threads and both at once give no gain). Accuracy: V8-BLEND (Compact + Advanced) not adopted (`reports/v8/v8_blend.json`).
 - Installed on the vivo (real app, data kept); emulator check of the card and its URGENT path.
+- LLM-SCOPE (owner 2026-12-21): Gemma writes only when the photo points at one of the 10 named conditions it was trained on;
+  otherwise the app's own analysis is the final result at once (no 80 s wait, no chat, no background load). india_val: Gemma
+  writes for 53 % of photos, top 1 right 77.5 % there vs 38.8 % on the rest (`reports/v8/llm_scope.json`). Twins + fixture;
+  emulator: hives → instant app-only result with the new note and no chat; tinea → Gemma starts writing.
 
 ## Done (verified on disk, 2026-10-06)
 - Data: v2 with SCIN (CC BY 4.0) — frozen v1 splits kept, 0 v1 images moved; data card. PacificRM `Unknown_Normal` (1,471,

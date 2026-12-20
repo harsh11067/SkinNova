@@ -1,0 +1,111 @@
+{
+ "rule": "LLM-SCOPE",
+ "git_sha": "31974fb",
+ "dataset_rev": "v4",
+ "model_sha": "dinov2b:960bddb4d52efef37cb0c1646ce8b26252a80a2688dc4add107af1d8d63451cb,dinov2b48:8b066d44294985f5048b6cfbf5807227854b9fa80108cf6da7b3da2090c46e46,v4b0:scorecard CSVs",
+ "created_at": "2026-12-20T20:39:32+00:00",
+ "trained": [
+  "eczema_atopic",
+  "contact_dermatitis",
+  "seborrheic_dermatitis",
+  "tinea",
+  "scabies",
+  "acne",
+  "psoriasis",
+  "vitiligo",
+  "benign_lesion",
+  "suspicious_lesion"
+ ],
+ "advanced_pair": {
+  "india_val": {
+   "n": 763,
+   "gemma_writes": 0.5308,
+   "n_writes": 405,
+   "top1_in_scope": 0.7753,
+   "top1_out_of_scope": 0.3883,
+   "top3_in_scope": 0.9111,
+   "top3_out_of_scope": 0.6816,
+   "category_right_when_writing": 0.7753,
+   "truth_is_trained_when_writing": 0.8593
+  },
+  "val": {
+   "n": 4128,
+   "gemma_writes": 0.7117,
+   "n_writes": 2938,
+   "top1_in_scope": 0.8349,
+   "top1_out_of_scope": 0.5882,
+   "top3_in_scope": 0.9735,
+   "top3_out_of_scope": 0.8118,
+   "category_right_when_writing": 0.8349,
+   "truth_is_trained_when_writing": 0.9721
+  },
+  "fitz_val": {
+   "n": 1141,
+   "gemma_writes": 0.3155,
+   "n_writes": 360,
+   "top1_in_scope": 0.7806,
+   "top1_out_of_scope": 0.5493,
+   "top3_in_scope": 0.925,
+   "top3_out_of_scope": 0.7734,
+   "category_right_when_writing": 0.7806,
+   "truth_is_trained_when_writing": 0.9222
+  },
+  "isic_val": {
+   "n": 787,
+   "gemma_writes": 0.9949,
+   "n_writes": 783,
+   "top1_in_scope": 0.834,
+   "top1_out_of_scope": 0.25,
+   "top3_in_scope": 0.9987,
+   "top3_out_of_scope": 0.25,
+   "category_right_when_writing": 0.834,
+   "truth_is_trained_when_writing": 1.0
+  }
+ },
+ "compact": {
+  "india_val": {
+   "n": 763,
+   "gemma_writes": 0.5439,
+   "n_writes": 415,
+   "top1_in_scope": 0.6964,
+   "top1_out_of_scope": 0.319,
+   "top3_in_scope": 0.8241,
+   "top3_out_of_scope": 0.5374,
+   "category_right_when_writing": 0.6964,
+   "truth_is_trained_when_writing": 0.8217
+  },
+  "val": {
+   "n": 4128,
+   "gemma_writes": 0.7095,
+   "n_writes": 2929,
+   "top1_in_scope": 0.8109,
+   "top1_out_of_scope": 0.4871,
+   "top3_in_scope": 0.9539,
+   "top3_out_of_scope": 0.7148,
+   "category_right_when_writing": 0.8109,
+   "truth_is_trained_when_writing": 0.9607
+  },
+  "fitz_val": {
+   "n": 1141,
+   "gemma_writes": 0.3646,
+   "n_writes": 416,
+   "top1_in_scope": 0.7019,
+   "top1_out_of_scope": 0.4676,
+   "top3_in_scope": 0.8606,
+   "top3_out_of_scope": 0.6828,
+   "category_right_when_writing": 0.7019,
+   "truth_is_trained_when_writing": 0.8558
+  },
+  "isic_val": {
+   "n": 787,
+   "gemma_writes": 0.9517,
+   "n_writes": 749,
+   "top1_in_scope": 0.745,
+   "top1_out_of_scope": 0.2105,
+   "top3_in_scope": 0.9947,
+   "top3_out_of_scope": 0.7105,
+   "category_right_when_writing": 0.745,
+   "truth_is_trained_when_writing": 1.0
+  }
+ }
+}

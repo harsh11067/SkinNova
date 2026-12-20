@@ -102,6 +102,16 @@ class SharedFixtureTest {
         assertThrows(IllegalArgumentException::class.java) { RedFlagRules.moleCheck(setOf("big"), false, false) }
     }
 
+    @Test fun llmScopeCases() {   // twin of ml/tests/test_llm_scope.py::test_cases
+        val f = SnJson.parseToJsonElement(javaClass.classLoader!!.getResource("llm_scope_cases.json")!!.readText()).jsonObject
+        val old = f["old"]!!.jsonObject.mapValues { it.value.jsonPrimitive.content }
+        fun scores(e: JsonElement) = e.jsonObject.map { CvScore(it.key, it.value.jsonPrimitive.doubleOrNull!!) }
+        for (c in f["cases"]!!.jsonArray) { val o = c.jsonObject
+            assertEquals(o["id"]!!.jsonPrimitive.content, o["covers"]!!.jsonPrimitive.booleanOrNull!!,
+                com.skinnova.app.ml.AnalysisPipeline.llmCovers(scores(o["cv"]!!), scores(o["leaves"]!!), old)) }
+        assertEquals(labels.keys.toSet() - "other", com.skinnova.app.ml.AnalysisPipeline.LLM_TRAINED)
+    }
+
     @Test fun tierCases() {
         for (c in fixture("tier_cases.json")) {
             val o = c.jsonObject

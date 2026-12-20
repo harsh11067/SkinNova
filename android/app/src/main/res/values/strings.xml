@@ -885,4 +885,5 @@
     <string name="ws_lep_s4">Found early, it is cured with free medicine at government health centres, before any lasting harm.</string>
     <string name="an_benign">This looks most like a harmless growth, such as a mole, a skin tag or an age spot, rather than a disease. Check it against the early warning signs below.</string>
     <string name="an_dry">This looks most like dry or rough skin, which is common and is usually not a disease.</string>
+    <string name="res_app_only">SkinNova wrote this from the photo model and its condition notes. Its AI writer was trained on 10 common conditions, and for anything else it stays quiet rather than guess.</string>
 </resources>

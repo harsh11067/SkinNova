@@ -170,6 +170,27 @@ class CoreTests {
         assertEquals(0.97f, e.fraction(5000))
     }
 
+    /** LLM-SCOPE: a photo that points outside the 10 trained conditions never reaches the model; the app's result is final at once, with no "Basic mode" note. */
+    @Test fun outOfScopeNeverAsksTheModel() = runTest {
+        assertEquals(com.skinnova.app.ml.FallbackReason.OUT_OF_SCOPE.name, AnalysisPipeline.OUT_OF_SCOPE)
+        val states = mutableListOf<AnalysisState>(); val llm = FakeLlm(mutableListOf())
+        val other = listOf(CvScore("other", .6), CvScore("eczema_atopic", .3), CvScore("tinea", .1))
+        val r = pipeline(llm).run(answers, other, false, null, "en") { states += it }
+        assertEquals(0, llm.calls); assertEquals(Mode.basic, r.mode); assertEquals(AnalysisPipeline.OUT_OF_SCOPE, r.fallbackReason)
+        assertTrue(states.none { it is AnalysisState.Preliminary || it is AnalysisState.Generating || it is AnalysisState.LoadingModel })
+        assertFalse(r.output.uncertainty.reasons.any { it.startsWith("Basic mode") })
+        assertEquals("MODERATE", r.finalTier); assertTrue("rf_r7" in r.ruleMessages)                 // the safety rules still run in full
+        assertTrue(parser.parse(SnJson.encodeToString(com.skinnova.app.model.AnalysisOutput.serializer(), r.output)).ok)
+        // the photo model's own top class decides too: "tinea" leads the 11 categories, but the top class is candidiasis (folds into "other")
+        val floors = com.skinnova.app.safety.LeafFloors(0.15, 0.03, mapOf("tinea" to "tinea", "candidiasis" to "other", "urticaria" to "other"), emptyMap())
+        val lv2 = listOf(CvScore("tinea", .5), CvScore("candidiasis", .4), CvScore("urticaria", .1)); val llm2 = FakeLlm(mutableListOf(valid))
+        val r2 = AnalysisPipeline(labels, prompts, parser, guards, llm2, floors = floors).run(answers, cv, false, null, "en", leaves = lv2) {}
+        assertEquals(1, llm2.calls); assertEquals(Mode.full, r2.mode)                                   // top class tinea: trained
+        val lv3 = listOf(CvScore("candidiasis", .5), CvScore("tinea", .4), CvScore("urticaria", .1)); val llm3 = FakeLlm(mutableListOf(valid))
+        val r3 = AnalysisPipeline(labels, prompts, parser, guards, llm3, floors = floors).run(answers, cv, false, null, "en", leaves = lv3) {}
+        assertEquals(0, llm3.calls); assertEquals(AnalysisPipeline.OUT_OF_SCOPE, r3.fallbackReason)
+    }
+
     @Test fun repairThenSuccess() = runTest {
         val llm = FakeLlm(mutableListOf("Sure! here is: {\"possible_categories\": [", valid))
         val r = pipeline(llm).run(answers, cv, false, null, "en") {}

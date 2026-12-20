@@ -355,13 +355,14 @@ fun ResultScreen(vm: SessionViewModel, onHome: () -> Unit, onRetake: () -> Unit,
         if (tier == Tier.MODERATE || tier == Tier.HIGH) card("carenav") { CareNavCard(tier, careSummary) }
         if (r.mode == Mode.basic && !r.noPhoto && r.fallbackReason != com.skinnova.app.ml.AnalysisPipeline.PENDING) card("basic") {
             Box(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(sn.surf2).padding(14.dp)) {
-                Text(stringResource(if (r.fallbackReason == com.skinnova.app.ml.AnalysisPipeline.STOPPED) R.string.res_stopped else R.string.res_basic_mode),
+                Text(stringResource(when (r.fallbackReason) { com.skinnova.app.ml.AnalysisPipeline.STOPPED -> R.string.res_stopped; com.skinnova.app.ml.AnalysisPipeline.OUT_OF_SCOPE -> R.string.res_app_only; else -> R.string.res_basic_mode }),
                     style = SnType.caption, color = sn.mut)
             }
         }
         // 6 More for you: secondary tools as one quiet list of rows that open in place (V7: the screen read as a crowded library)
         item(key = "more_header") { Box(if (still) Modifier else Modifier.animateItem()) { com.skinnova.app.ui.components.Overline(stringResource(R.string.res_more)) } }
-        if (!pending && vm.c.llm.available) more("more_ask", R.string.ask_title, R.string.ask_sub, "?") { AskCard(vm, tts, lang) }
+        // LLM-SCOPE: no chat about a condition the model was not trained on (it would answer about the folded "other")
+        if (!pending && vm.c.llm.available && r.fallbackReason != com.skinnova.app.ml.AnalysisPipeline.OUT_OF_SCOPE) more("more_ask", R.string.ask_title, R.string.ask_sub, "?") { AskCard(vm, tts, lang) }
         if (!pending && hasExamples) more("more_examples", R.string.ex_title, R.string.ex_sub, "▦") { com.skinnova.app.features.ExamplesCard(r) }
         // 6b home care, food and pharmacy relief: curated + cited (assets/care/relief.json), never LLM text
         if (hasRelief) more("more_relief", R.string.rl_title, R.string.rl_sub, "✚") { ReliefCard(vm, r, tier, tts, lang) }

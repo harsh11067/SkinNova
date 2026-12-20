@@ -112,12 +112,13 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
     /** The large pair (about 10 s) looks at the photo while the user answers the questions. null = not installed, not a skin photo, or a newer photo replaced it. */
     private var bigJob: kotlinx.coroutines.Deferred<com.skinnova.app.ml.CvOut?>? = null
     private var bigName = ""      // which set is looking (PhotoModels: "pair" or "big")
+    @Volatile private var bigOut: com.skinnova.app.ml.CvOut? = null   // the pair's answer for the photo on screen, once it has one
     private val _bigLooking = MutableStateFlow(false); val bigLooking: StateFlow<Boolean> = _bigLooking
     private fun startBig(b: Bitmap, rgb: com.skinnova.app.ml.Rgb, out: com.skinnova.app.ml.CvOut) {
         val pk = c.photo.active ?: return; if (out.scores.isEmpty()) return
         _bigLooking.value = true; bigName = pk.name
         if (c.engineHolder.isLoaded && com.skinnova.app.ml.BigMath.releaseFirst(com.skinnova.app.setup.freeMemMb(c.ctx), pk.spec?.need_mb ?: com.skinnova.app.ml.BigMath.NEED_MB)) c.engineHolder.releaseIfIdle()      // the language model is loaded again after the pair
-        bigJob = viewModelScope.async(Dispatchers.Default) { try { pk.answer(rgb, out) { _photo.value !== b } } finally { if (_photo.value === b) { _bigLooking.value = false; withContext(kotlinx.coroutines.NonCancellable + Dispatchers.Main) { warmUp() } } } }      // a replaced photo must not end the waiting of the new one
+        bigJob = viewModelScope.async(Dispatchers.Default) { try { pk.answer(rgb, out) { _photo.value !== b }.also { if (_photo.value === b) bigOut = it } } finally { if (_photo.value === b) { _bigLooking.value = false; withContext(kotlinx.coroutines.NonCancellable + Dispatchers.Main) { warmUp() } } } }      // a replaced photo must not end the waiting of the new one
     }
     private val _voice = MutableStateFlow<VoiceState>(VoiceState.Idle); val voice: StateFlow<VoiceState> = _voice
     private val _chat = MutableStateFlow<List<ChatTurn>>(emptyList()); val chat: StateFlow<List<ChatTurn>> = _chat
@@ -157,13 +158,13 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
         noPhoto.value = false; _photo.value = b; _quality.value = null; qualityForced = false;   // null: the last photo's verdict must never wave this one through
         _result.value = null; savedId = null; _cv.value = emptyList(); leaves = emptyList(); concepts = emptyList(); _chat.value = emptyList(); _early.value = null
         _draft.value = Draft(ageBand = prof.ageBand, skinTone = prof.skinTone)
-        photoModel = ""; bigJob = null; _bigLooking.value = false
-        if (c.photo.active == null) warmUp()   // v2.1 item 5: load the language model while the user answers; with the large photo models it waits for them (memory)
+        photoModel = ""; bigJob = null; bigOut = null; _bigLooking.value = false
+        // v2.1 item 5: the language model loads while the user answers, once the photo model has looked (LLM-SCOPE: not for a photo it will not write about); with the large photo models it waits for them (memory)
         viewModelScope.launch(Dispatchers.Default) {
             val rgb = b.toRgb()
             // skin detector first; the image model runs now (not at analysis time) so its scores are ready for the early look
             val (q, out) = checkPhoto(rgb)
-            if (_photo.value === b) { _cv.value = out.scores; leaves = out.leaves; concepts = out.concepts; if (!q.blocked) startBig(b, rgb, out); _quality.value = q; if (c.photo.active != null && bigJob == null) withContext(Dispatchers.Main) { warmUp() } }   // a newer photo replaced this one meanwhile
+            if (_photo.value === b) { _cv.value = out.scores; leaves = out.leaves; concepts = out.concepts; if (!q.blocked) startBig(b, rgb, out); _quality.value = q; if (bigJob == null && !q.blocked) withContext(Dispatchers.Main) { warmUp() } }   // a newer photo replaced this one meanwhile
         }
     }
 
@@ -194,9 +195,17 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Start loading the LLM while the user answers (architecture §4 warm-up). Not while the large photo models run: both together would not fit a 8 GB phone. */
     fun warmUp() {
-        if (_bigLooking.value) return
+        if (_bigLooking.value || gemmaWillNotWrite()) return
         if (!c.models.let { it.activeModelPath() != null } || c.engineHolder.isLoaded) return
         viewModelScope.launch { runCatching { c.engineHolder.use { } } }
+    }
+
+    /** LLM-SCOPE: during a check, the latest scores (the pair's once it has answered) point outside what Gemma was trained on, or are not known yet, so loading it now would only cost memory. */
+    private fun gemmaWillNotWrite(): Boolean {
+        if (_photo.value == null || _result.value != null) return false
+        val big = bigOut; val cv = big?.scores ?: _cv.value; val lv = big?.leaves ?: leaves
+        // no scores yet counts as "not now": the photo check (or the pair) calls warmUp itself once it has them
+        return !com.skinnova.app.ml.AnalysisPipeline.llmCovers(cv, lv, c.leafFloors.old)
     }
 
     // ---------- analysis ----------
@@ -262,7 +271,7 @@ class SessionViewModel(app: Application) : AndroidViewModel(app) {
                 onFinished(res)
                 _state.value = AnalysisState.Done(res)
                 com.skinnova.app.notify.Notifier.ready(app, com.skinnova.app.model.Tier.parse(res.finalTier) ?: com.skinnova.app.model.Tier.MODERATE,
-                    res.mode == com.skinnova.app.model.Mode.basic, quiet = com.skinnova.app.notify.Notifier.appVisible && resultOnScreen)
+                    res.mode == com.skinnova.app.model.Mode.basic && res.fallbackReason != com.skinnova.app.ml.AnalysisPipeline.OUT_OF_SCOPE, quiet = com.skinnova.app.notify.Notifier.appVisible && resultOnScreen)
             } catch (e: kotlinx.coroutines.CancellationException) {
                 stopWriting(); _state.value = AnalysisState.Idle; throw e
             } catch (e: Throwable) {

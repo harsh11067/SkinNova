@@ -43,7 +43,8 @@ sealed interface AnalysisState {
     data class Failed(val message: String) : AnalysisState
 }
 
-enum class FallbackReason { NO_MODEL, ENGINE_ERROR, INVALID_JSON, TIMEOUT }
+/** OUT_OF_SCOPE: the photo points at a condition the fine-tuned model was not trained on, so it is not asked (LLM-SCOPE); the app writes the analysis. */
+enum class FallbackReason { NO_MODEL, ENGINE_ERROR, INVALID_JSON, TIMEOUT, OUT_OF_SCOPE }
 
 /**
  * Pure orchestration (no Android types) so the full path incl. Basic mode is JVM-testable with a fake [Llm] (test.md A1, S7).
@@ -68,7 +69,10 @@ class AnalysisPipeline(
         val top3 = RedFlagRules.top3(cv)
         val top1p = top3.firstOrNull()?.p
         val basicTier = TierResolver.resolve(null, rules.tier, floor)
-        if (llm.available) {   // result first, explanation after: the screen shows this while Gemma writes
+        // LLM-SCOPE (owner 2026-12-21): Gemma writes only about the conditions it was trained on; otherwise the app's own analysis, at once
+        val inScope = llmCovers(cv, leaves, floors.old)
+        val useLlm = llm.available && inScope
+        if (useLlm) {   // result first, explanation after: the screen shows this while Gemma writes
             var b = Fallback.build(answers, top3, prompts.cards, rules.forceUncertaintyHigh, basicTier, pending = true)
             if (rules.forceUncertaintyHigh) b = b.copy(uncertainty = b.uncertainty.copy(level = "high"))
             emit(AnalysisState.Preliminary(FinalResult(output = b, cvTop3 = top3, ruleMessages = rules.messages, rulesFired = rules.fired,
@@ -78,7 +82,7 @@ class AnalysisPipeline(
 
         var output: AnalysisOutput? = null
         var reason: FallbackReason? = null; var said: Tier? = null
-        if (!llm.available) reason = FallbackReason.NO_MODEL else {
+        if (!llm.available) reason = FallbackReason.NO_MODEL else if (!inScope) reason = FallbackReason.OUT_OF_SCOPE else {
             try {
                 if (!isModelLoaded()) emit(AnalysisState.LoadingModel)
                 val p = prompts.analysis(answers, cv, rules.tier.name, rules.messages)
@@ -101,7 +105,7 @@ class AnalysisPipeline(
         }
         val llmTier = output?.let { o -> TierResolver.llmTier(Tier.parse(o.triage.tier), o.possibleCategories.map { it.key }, cv, labels, leaves, floors) }
         val finalTier = Tier.max(TierResolver.resolve(llmTier, rules.tier, floor), basicTier)   // never below the early result
-        var out = output ?: Fallback.build(answers, top3, prompts.cards, rules.forceUncertaintyHigh, finalTier)
+        var out = output ?: Fallback.build(answers, top3, prompts.cards, rules.forceUncertaintyHigh, finalTier, appOnly = reason == FallbackReason.OUT_OF_SCOPE)
         if (rules.forceUncertaintyHigh && out.uncertainty.level != "high")
             out = out.copy(uncertainty = out.uncertainty.copy(level = "high"))
         out = out.copy(triage = out.triage.copy(tier = finalTier.name))
@@ -145,9 +149,25 @@ class AnalysisPipeline(
         const val PENDING = "PENDING"
         const val STOPPED = "STOPPED"
         const val NO_PHOTO = "NO_PHOTO"
+        const val OUT_OF_SCOPE = "OUT_OF_SCOPE"   // = FallbackReason.OUT_OF_SCOPE.name (CoreTests)
         const val LEAVES_KEPT = 40
         /** Languages whose model-written text passed its gate; every other language keeps the model's English and the app's own translated text. */
         val LLM_LANGS = setOf("hi")
+        /** The 11 categories of the Gemma fine-tune (assets/labels.json) minus "other". Twin: ml/eval/llm_scope.py TRAINED. */
+        val LLM_TRAINED = setOf("eczema_atopic", "contact_dermatitis", "seborrheic_dermatitis", "tinea", "scabies", "acne", "psoriasis", "vitiligo", "benign_lesion", "suspicious_lesion")
+
+        /**
+         * LLM-SCOPE: true when the top of [cv] (the 11 categories) is a trained one and, when the photo model's own classes are
+         * known, its top class folds ([old]) into a trained one too. Twin of ml/eval/llm_scope.covers (tests/fixtures/llm_scope_cases.json).
+         * On India val with the Advanced pair it holds for 53 % of photos, whose top answer is right 78 % of the time (39 % for the rest).
+         */
+        fun llmCovers(cv: List<CvScore>, leaves: List<CvScore>, old: Map<String, String>): Boolean {
+            val top = cv.maxByOrNull { it.p } ?: return false
+            if (top.key !in LLM_TRAINED) return false
+            if (leaves.isEmpty() || old.isEmpty()) return true
+            return old[leaves.maxByOrNull { it.p }!!.key] in LLM_TRAINED
+        }
+
         val LANG_NAMES = mapOf("hi" to "Hindi", "kn" to "Kannada", "ta" to "Tamil", "te" to "Telugu", "bn" to "Bengali", "mr" to "Marathi")
     }
 }
@@ -169,7 +189,8 @@ object Fallback {
 
     private fun firstSentence(s: String): String = (Regex("""^[^.!?]*[.!?]""").find(s)?.value ?: s).take(200)
 
-    fun build(a: QuestionnaireAnswers, top3: List<CvScore>, cards: JsonObject, forcedHigh: Boolean, tier: Tier, pending: Boolean = false): AnalysisOutput {
+    /** [appOnly]: the app's analysis is the whole answer by design (LLM-SCOPE), so no "Basic mode" reason. */
+    fun build(a: QuestionnaireAnswers, top3: List<CvScore>, cards: JsonObject, forcedHigh: Boolean, tier: Tier, pending: Boolean = false, appOnly: Boolean = false): AnalysisOutput {
         val cats = top3.filter { it.p >= 0.05 }.ifEmpty { top3.take(1) }.mapIndexed { i, s ->
             val card = cards[s.key] as? JsonObject
             val summary = (card?.get("summary") as? JsonPrimitive)?.content ?: ""
@@ -178,7 +199,7 @@ object Fallback {
         val top1 = top3.firstOrNull()
         val unc = uncertainty(top1?.p, forcedHigh)
         val reasons = buildList {
-            if (!pending) add("Basic mode: written explanation not available")
+            if (!pending && !appOnly) add("Basic mode: written explanation not available")
             if (top1 != null && top1.p < 0.5) add("The image model is not confident")
             if (forcedHigh) add("Photo quality was poor")
         }
