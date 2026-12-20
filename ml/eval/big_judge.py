@@ -172,7 +172,7 @@ def judge_pack(a):
     out = {"rule": "V7-FINAL", "members": ms, "scin_pad_left_out": med, "temperature": T, "files_sha256": shas, "views": 1, "champion": "v4b0",
            **r, "replace_champion": final(r["items"], lo), "V5_lesion_ok": lo, "lesion_auroc": L, "rows": {s: len(v["y"]) for s, v in old.items()},
            "scores": {s: {m: {"champion": sc.score(old[s])[m]["value"], "challenger": sc.score(new[s])[m]["value"]} for m in M} for s in old}}
-    f = R / f"reports/v7/{a.name}_ladder.json"; f.write_text(json.dumps(out, indent=1)); print(json.dumps({x: out[x] for x in ("replace_champion", "items", "not_measured", "V5_lesion_ok", "india_val_top3", "tone_gap_top3", "suspicious_recall_p15")}, indent=1))
+    f = R / a.dir / f"{a.name}_ladder.json"; f.parent.mkdir(parents=True, exist_ok=True); f.write_text(json.dumps(out, indent=1)); print(json.dumps({x: out[x] for x in ("replace_champion", "items", "not_measured", "V5_lesion_ok", "india_val_top3", "tone_gap_top3", "suspicious_recall_p15")}, indent=1))
 
 
 def main():
@@ -181,7 +181,7 @@ def main():
     g.add_argument("--model", required=True, choices=MODELS); g.add_argument("--sets", default="", help="only these sets (default: every set in the file)")
     p.add_argument("--model", required=True, choices=MODELS); p.add_argument("--file", required=True); p.add_argument("--sets", default=",".join(SETS)); p.add_argument("--threads", type=int, default=4)
     j.add_argument("--fixtures-under-triage", type=int, default=None); j.add_argument("--device", default="")
-    k.add_argument("--members", required=True); k.add_argument("--name", required=True); k.add_argument("--fixtures-under-triage", type=int, default=None); k.add_argument("--device", default="")
+    k.add_argument("--members", required=True); k.add_argument("--name", required=True); k.add_argument("--dir", default="reports/v7"); k.add_argument("--fixtures-under-triage", type=int, default=None); k.add_argument("--device", default="")
     a = a.parse_args(); {"predict": predict, "judge": judge, "import-kaggle": import_kaggle, "judge-pack": judge_pack}[a.cmd](a)
 
 

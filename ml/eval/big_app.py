@@ -18,7 +18,7 @@ def guard(pair, app):
     return np.where((app >= FLAG) & (pair < FLAG), app, pair)
 
 
-def build(ladder=None, report=None):
+def build(ladder=None, report=None, spec_out=None):
     """V6 pair by default; with --ladder reports/v7/<name>_ladder.json any judged pack (members, temperatures and file hashes from that ladder)."""
     import pandas as pd
     from ml.eval import scorecard as sc
@@ -36,7 +36,7 @@ def build(ladder=None, report=None):
     rep = {"pair_is_the_judged_one": True, **({} if v6 else {"members": list(FILES), "ladder": str(Path(ladder).resolve().relative_to(R.resolve())), "scin_pad_left_out": med}),
            "ladder_adopted": res["replace_champion"], "ladder_items": res["items"], "selective": k,
            "suspicious_val": {"n": int(y.sum()), "recall": {"app": f(app, y), "pair": f(pair, y), "pair_with_guard": f(g, y)}, "flagged_others": {"app": f(app, ~y), "pair": f(pair, ~y), "pair_with_guard": f(g, ~y)}, "newly_missed_with_guard": int(((app >= FLAG) & (g < FLAG) & y).sum())}}
-    (R / "android/app/src/main/assets/cv/big.json").write_text(json.dumps({"version": 1, "classes": C, "t_leaf": k["t_leaf"], "t_group": k["t_group"], "models": [{"file": f"big_{m}_int8.tflite", "size": s, "bytes": f.stat().st_size, "sha256": sha(f), "temperature": T[m]} for m, (f, s) in FILES.items()]}, indent=1))
+    Path(spec_out or R / "android/app/src/main/assets/cv/big.json").write_text(json.dumps({"version": 1, "classes": C, "t_leaf": k["t_leaf"], "t_group": k["t_group"], "models": [{"file": f"big_{m}_int8.tflite", "size": s, "bytes": f.stat().st_size, "sha256": sha(f), "temperature": T[m]} for m, (f, s) in FILES.items()]}, indent=1))
     Path(report or R / "reports/v6/big_app.json").write_text(json.dumps(rep, indent=1)); print(json.dumps(rep, indent=1))
 
 
@@ -53,5 +53,5 @@ def fixtures():
 
 
 if __name__ == "__main__":
-    a = argparse.ArgumentParser(); a.add_argument("--fixtures", action="store_true"); a.add_argument("--ladder", default=None); a.add_argument("--report", default=None); a = a.parse_args()
-    fixtures() if a.fixtures else build(a.ladder, a.report)
+    a = argparse.ArgumentParser(); a.add_argument("--fixtures", action="store_true"); a.add_argument("--ladder", default=None); a.add_argument("--report", default=None); a.add_argument("--spec-out", default=None); a = a.parse_args()
+    fixtures() if a.fixtures else build(a.ladder, a.report, a.spec_out)

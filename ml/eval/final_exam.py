@@ -73,9 +73,10 @@ def score(champ, pack_P: np.ndarray, cc: dict) -> dict:
 
 def main(argv=None):
     a = argparse.ArgumentParser(); a.add_argument("--ladder", required=True); a.add_argument("--file", action="append", required=True, help="member=path")
-    a.add_argument("--confirm-once", action="store_true"); a.add_argument("--threads", type=int, default=4); a = a.parse_args(argv)
+    a.add_argument("--confirm-once", action="store_true"); a.add_argument("--threads", type=int, default=4)
+    a.add_argument("--report", default=str(REPORT)); a.add_argument("--rule", default="V7-FINAL final exam"); a = a.parse_args(argv); rep = Path(a.report)
     if not a.confirm_once: sys.exit("india_test is read once, for v4b0 and the chosen pack (V7-FINAL): add --confirm-once")
-    if REPORT.exists(): sys.exit(f"{REPORT} exists: the final exam has been run; nothing is run or chosen again")
+    if rep.exists(): sys.exit(f"{rep} exists: this exam has been run; nothing is run or chosen again")
     import pandas as pd
     from ml.common.paths import report_meta
     lad = json.loads(Path(a.ladder).read_text()); ms = lad["members"]; files = dict(x.split("=", 1) for x in a.file)
@@ -89,10 +90,10 @@ def main(argv=None):
     P = {m: temper(predict(m, Path(files[m]), lad["files_sha256"][m], imgs, a.threads), lad["temperature"][m]) for m in ms}
     _, q = blend([(imgs, P[m]) for m in ms])
     cc = json.loads((R / "reports/v4/classes_v4b0.json").read_text())
-    out = {"rule": "V7-FINAL final exam", **report_meta(model_sha=",".join(f"{m}:{lad['files_sha256'][m]}" for m in ms)),
+    out = {"rule": a.rule, **report_meta(model_sha=",".join(f"{m}:{lad['files_sha256'][m]}" for m in ms)),
            "ladder": str(Path(a.ladder)), "members": ms, "temperature": {m: lad["temperature"][m] for m in ms}, "views": {"v4b0": 4, "pack": 1},
            "pack_was_default": lad.get("replace_champion"), **score(champ, q, cc)}
-    REPORT.write_text(json.dumps(out, indent=1))
+    rep.parent.mkdir(parents=True, exist_ok=True); rep.write_text(json.dumps(out, indent=1))
     print(json.dumps({k: out[k] for k in ("n", "patients", "pack_top3", "goal_met", "pack_minus_v4b0_top3")}, indent=1))
     print("v4b0 top3", out["v4b0"]["leaf_top3"], "\npack top3", out["pack"]["leaf_top3"])
 
